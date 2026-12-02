@@ -1,6 +1,0 @@
-fn transform(x:i32)->i32{
-    var y:i32=x;
-    for i in 0..257{y=y*3+17;}
-    ret y;
-}
-fn main()->i32{ret transform(getc()&255);}

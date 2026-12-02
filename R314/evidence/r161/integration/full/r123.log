@@ -1,3 +1,0 @@
-R123 tail forwarding PASS: 6 executable branch/stack/swap/adjacency cases and 64 two-register forwarding layers
-R123 spill / ABI oracle PASS: 400 full-width two-GPR CALL2/RET2 programs, distinct ELF images 400, 14..39 live values
-R123 PASS: direct two-GPR sibling-tail lowering, 400 spill/ABI stress cases, six source/SSA/ELF parity fixtures, R122 compatibility, native bootstrap

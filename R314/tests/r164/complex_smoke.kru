@@ -1,9 +1,0 @@
-use std::math::cx164;
-pub fn main()->i32 {
-    let a := math::cx164::new(4613937818241073152u64,4616189618054758400u64)
-    let b := math::cx164::div(a,a)
-    assert_equal(b.re,4607182418800017408u64)
-    assert_equal(b.im,0u64)
-    assert_equal(math::cx164::norm(a),4617315517961601024u64)
-    ret 0
-}

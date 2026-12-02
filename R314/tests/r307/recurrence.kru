@@ -1,8 +1,0 @@
-fn sequence(n:u64)->u64 {
-    if n<2 {ret 7*n+11;}
-    ret 3*sequence(n-1)+5*sequence(n-2);
-}
-fn main()->i32 {
-    if sequence(18446744073709551614)==7583498772094772805 {ret 19;}
-    ret 7;
-}

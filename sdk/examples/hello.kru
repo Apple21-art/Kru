@@ -1,0 +1,4 @@
+fn main()->i32 {
+    puts("Hello, Kru!\n");
+    ret 0;
+}

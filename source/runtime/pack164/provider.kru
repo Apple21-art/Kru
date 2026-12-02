@@ -1,0 +1,81 @@
+use std::math::real160;
+use std::math::disc160::mod;
+use std::math::disc160::int;
+use std::math::disc160::comb;
+use std::math::disc160::prime;
+use std::math::disc160::factor;
+fn checked_key(x:u64)->u64{if (x & 9223372036854775808u64)!=0u64{ret x^18446744073709551615u64}ret x|9223372036854775808u64}
+fn check_0()->i32{if math::real160::bits::abs(1u64) != 1u64 {ret 1i32}ret 0}
+fn check_1()->i32{if math::real160::bits::copysign(0u64,18442240474082181120u64) != 9223372036854775808u64 {ret 1i32}ret 0}
+fn check_2()->i32{if math::real160::bits::is_finite(9223372036854775808u64) != 1u64 {ret 1i32}ret 0}
+fn check_3()->i32{if math::real160::bits::is_inf(9218868437227405312u64) != 1u64 {ret 1i32}ret 0}
+fn check_4()->i32{if math::real160::bits::is_nan(9221120237041090560u64) != 1u64 {ret 1i32}ret 0}
+fn check_5()->i32{if math::real160::bits::is_zero(9223372036854775808u64) != 1u64 {ret 1i32}ret 0}
+fn check_6()->i32{if math::real160::bits::maximum(4602678819172646912u64,18442240474082181119u64) != 4602678819172646912u64 {ret 1i32}ret 0}
+fn check_7()->i32{if math::real160::bits::minimum(4503599627370495u64,13826050856027422720u64) != 13826050856027422720u64 {ret 1i32}ret 0}
+fn check_8()->i32{if math::real160::bits::neg(1u64) != 9223372036854775809u64 {ret 1i32}ret 0}
+fn check_9()->i32{if math::real160::bits::ordered_key(9223372036854775808u64) != 9223372036854775807u64 {ret 1i32}ret 0}
+fn check_10()->i32{if math::real160::bits::signbit(9223372036854775808u64) != 1u64 {ret 1i32}ret 0}
+fn check_11()->i32{if math::real160::cvt::from_small(-1i64) != 13830554455654793216u64 {ret 1i32}ret 0}
+fn check_12()->i32{if math::real160::cvt::to_small(14069245235905429504u64) != -9007199254740992i64 {ret 1i32}ret 0}
+fn check_13()->i32{let k1 := checked_key(math::real160::exp::exp(13830554455654793216u64));if k1 < 13823670783629387636u64 {ret 1i32}if k1 > 13823670783629391612u64 {ret 1i32}ret 0}
+fn check_14()->i32{let k1 := checked_key(math::real160::exp::expm1(18442240474082181120u64));if k1 < 4616189618054757048u64 {ret 1i32}if k1 > 4616189618054761101u64 {ret 1i32}ret 0}
+fn check_15()->i32{let k1 := checked_key(math::real160::hyperbolic::cosh(13830554455654793216u64));if k1 < 13833000273399376500u64 {ret 1i32}if k1 > 13833000273399382060u64 {ret 1i32}ret 0}
+fn check_16()->i32{let k1 := checked_key(math::real160::hyperbolic::sinh(13830554455654793216u64));if k1 < 4615400582024347192u64 {ret 1i32}if k1 > 4615400582024351426u64 {ret 1i32}ret 0}
+fn check_17()->i32{let k1 := checked_key(math::real160::hyperbolic::tanh(18442240474082181120u64));if k1 < 4616189618054756598u64 {ret 1i32}if k1 > 4616189618054762002u64 {ret 1i32}ret 0}
+fn check_18()->i32{let k1 := checked_key(math::real160::ipow::powi(9221120237041090560u64,0i64));if k1 < 13830554455654793036u64 {ret 1i32}if k1 > 13830554455654793306u64 {ret 1i32}ret 0}
+fn check_19()->i32{let k1 := checked_key(math::real160::log::log(4602678819172646912u64));if k1 < 4618953502541333995u64 {ret 1i32}if k1 > 4618953502541334069u64 {ret 1i32}ret 0}
+fn check_20()->i32{let k1 := checked_key(math::real160::log::log10(4602678819172646912u64));if k1 < 4624277542631671244u64 {ret 1i32}if k1 > 4624277542631671348u64 {ret 1i32}ret 0}
+fn check_21()->i32{let k1 := checked_key(math::real160::log::log1p(13800290266158863483u64));if k1 < 4646424790906710839u64 {ret 1i32}if k1 > 4646424790906710873u64 {ret 1i32}ret 0}
+fn check_22()->i32{let k1 := checked_key(math::real160::log::log2(4602678819172646912u64));if k1 < 4616189618054758376u64 {ret 1i32}if k1 > 4616189618054758444u64 {ret 1i32}ret 0}
+fn check_23()->i32{if math::real160::mix::clamp(4598175219545276416u64,0u64,4607182418800017408u64) != 4598175219545276416u64 {ret 1i32}ret 0}
+fn check_24()->i32{let k1 := checked_key(math::real160::mix::inverse_lerp(4611686018427387904u64,4607182418800017408u64,4613937818241073152u64));if k1 < 13826050856027422715u64 {ret 1i32}if k1 > 13826050856027422723u64 {ret 1i32}ret 0}
+fn check_25()->i32{let k1 := checked_key(math::real160::mix::lerp(4607182418800017408u64,4613937818241073152u64,4598175219545276416u64));if k1 < 13832806255468478461u64 {ret 1i32}if k1 > 13832806255468478467u64 {ret 1i32}ret 0}
+fn check_26()->i32{if math::real160::mix::smoothstep(4598175219545276416u64) != 4594797519824748544u64 {ret 1i32}ret 0}
+fn check_27()->i32{if math::real160::next::next_after(4602678819172646912u64,18442240474082181119u64) != 4602678819172646911u64 {ret 1i32}ret 0}
+fn check_28()->i32{if math::real160::next::next_down(4602678819172646912u64) != 4602678819172646911u64 {ret 1i32}ret 0}
+fn check_29()->i32{if math::real160::next::next_up(4602678819172646912u64) != 4602678819172646913u64 {ret 1i32}ret 0}
+fn check_30()->i32{let k1 := checked_key(math::real160::power::pow(4611686018427387904u64,4602678819172646912u64));if k1 < 13832419907699923017u64 {ret 1i32}if k1 > 13832419907699973969u64 {ret 1i32}ret 0}
+fn check_31()->i32{let k1 := checked_key(math::real160::roots::hypot(4613937818241073152u64,4616189618054758400u64));if k1 < 13840687554816376827u64 {ret 1i32}if k1 > 13840687554816376837u64 {ret 1i32}ret 0}
+fn check_32()->i32{let k1 := checked_key(math::real160::roots::sqrt(4602678819172646912u64));if k1 < 13827916308072577994u64 {ret 1i32}if k1 > 13827916308072578000u64 {ret 1i32}ret 0}
+fn check_33()->i32{if math::real160::round::ceil(1u64) != 4607182418800017408u64 {ret 1i32}ret 0}
+fn check_34()->i32{if math::real160::round::floor(9223372036854775809u64) != 13830554455654793216u64 {ret 1i32}ret 0}
+fn check_35()->i32{if math::real160::round::round_away(4602678819172646912u64) != 4607182418800017408u64 {ret 1i32}ret 0}
+fn check_36()->i32{if math::real160::round::round_even(4607182418800017408u64) != 4607182418800017408u64 {ret 1i32}ret 0}
+fn check_37()->i32{if math::real160::round::trunc(4607182418800017408u64) != 4607182418800017408u64 {ret 1i32}ret 0}
+fn check_38()->i32{if math::real160::scaling::ilogb(9223372036854775808u64) != -2147483648i64 {ret 1i32}ret 0}
+fn check_39()->i32{if math::real160::scaling::scalbn(4503599627370495u64,1023i64) != 4611686018427387902u64 {ret 1i32}ret 0}
+fn check_40()->i32{let k1 := checked_key(math::real160::spec::erf(18442240474082181120u64));if k1 < 4616189617154038474u64 {ret 1i32}if k1 > 4616189619856198250u64 {ret 1i32}ret 0}
+fn check_41()->i32{let k1 := checked_key(math::real160::spec::erfc(18442240474082181120u64));if k1 < 13835058054381443787u64 {ret 1i32}if k1 > 13835058055732523675u64 {ret 1i32}ret 0}
+fn check_42()->i32{let k1 := checked_key(math::real160::spec::normal_cdf(13835058055282163712u64));if k1 < 13805586479706049285u64 {ret 1i32}if k1 > 13805586594998199745u64 {ret 1i32}ret 0}
+fn check_43()->i32{let k1 := checked_key(math::real160::spec::normal_pdf(13835058055282163712u64));if k1 < 13811313776184011684u64 {ret 1i32}if k1 > 13811313776184019464u64 {ret 1i32}ret 0}
+fn check_44()->i32{let k1 := checked_key(math::real160::trig::cos(13920209183539462144u64));if k1 < 13829984769465045534u64 {ret 1i32}if k1 > 13829984769465046074u64 {ret 1i32}ret 0}
+fn check_45()->i32{let k1 := checked_key(math::real160::trig::sin(13920209183539462144u64));if k1 < 13823348579196524107u64 {ret 1i32}if k1 > 13823348579196525187u64 {ret 1i32}ret 0}
+fn check_46()->i32{let k1 := checked_key(math::real160::trig::tan(13920209183539462144u64));if k1 < 13823774276572278447u64 {ret 1i32}if k1 > 13823774276587125457u64 {ret 1i32}ret 0}
+fn check_47()->i32{assert_equal(math::disc160::mod::add(18446744073709551614u64,3u64,18446744073709551615u64),2u64);ret 0}
+fn check_48()->i32{assert_equal(math::disc160::mod::sub(1u64,2u64,18446744073709551615u64),18446744073709551614u64);ret 0}
+fn check_49()->i32{assert_equal(math::disc160::mod::mul(18446744073709551614u64,18446744073709551614u64,18446744073709551615u64),1u64);ret 0}
+fn check_50()->i32{assert_equal(math::disc160::mod::pow(7u64,123u64,97u64),20u64);ret 0}
+fn check_51()->i32{assert_equal(math::disc160::mod::inverse(37u64,101u64),71u64);ret 0}
+fn check_52()->i32{assert_equal(math::disc160::int::gcd(18446744073709551615u64,18446744073709551614u64),1u64);ret 0}
+fn check_53()->i32{assert_equal(math::disc160::int::lcm(12u64,18u64),36u64);ret 0}
+fn check_54()->i32{assert_equal(math::disc160::int::ceil_div(18446744073709551615u64,3u64),6148914691236517205u64);ret 0}
+fn check_55()->i32{assert_equal(math::disc160::int::floor_log2(9223372036854775808u64),63u64);ret 0}
+fn check_56()->i32{assert_equal(math::disc160::int::isqrt(18446744073709551615u64),4294967295u64);ret 0}
+fn check_57()->i32{assert_equal(math::disc160::int::is_square(18446744065119617025u64),1u64);ret 0}
+fn check_58()->i32{assert_equal(math::disc160::comb::factorial(20u64),2432902008176640000u64);ret 0}
+fn check_59()->i32{assert_equal(math::disc160::comb::fibonacci(93u64),12200160415121876738u64);ret 0}
+fn check_60()->i32{assert_equal(math::disc160::comb::binomial(66u64,33u64),7219428434016265740u64);ret 0}
+fn check_61()->i32{assert_equal(math::disc160::comb::permute(20u64,3u64),6840u64);ret 0}
+fn check_62()->i32{assert_equal(math::disc160::comb::catalan(36u64),11959798385860453492u64);ret 0}
+fn check_63()->i32{assert_equal(math::disc160::prime::is_prime(18446744073709551557u64),1u64);ret 0}
+fn check_64()->i32{assert_equal(math::disc160::factor::count(360u64),24u64);ret 0}
+fn check_65()->i32{assert_equal(math::disc160::factor::totient(360u64),96u64);ret 0}
+fn check_66()->i32{assert_equal(math::disc160::factor::mobius(30u64),0u64);ret 0}
+fn group_0()->i32{assert_equal(check_0(),0);assert_equal(check_1(),0);assert_equal(check_2(),0);assert_equal(check_3(),0);assert_equal(check_4(),0);assert_equal(check_5(),0);assert_equal(check_6(),0);assert_equal(check_7(),0);assert_equal(check_8(),0);assert_equal(check_9(),0);assert_equal(check_10(),0);assert_equal(check_11(),0);assert_equal(check_12(),0);assert_equal(check_13(),0);assert_equal(check_14(),0);assert_equal(check_15(),0);ret 0}
+fn group_1()->i32{assert_equal(check_16(),0);assert_equal(check_17(),0);assert_equal(check_18(),0);assert_equal(check_19(),0);assert_equal(check_20(),0);assert_equal(check_21(),0);assert_equal(check_22(),0);assert_equal(check_23(),0);assert_equal(check_24(),0);assert_equal(check_25(),0);assert_equal(check_26(),0);assert_equal(check_27(),0);assert_equal(check_28(),0);assert_equal(check_29(),0);assert_equal(check_30(),0);assert_equal(check_31(),0);ret 0}
+fn group_2()->i32{assert_equal(check_32(),0);assert_equal(check_33(),0);assert_equal(check_34(),0);assert_equal(check_35(),0);assert_equal(check_36(),0);assert_equal(check_37(),0);assert_equal(check_38(),0);assert_equal(check_39(),0);assert_equal(check_40(),0);assert_equal(check_41(),0);assert_equal(check_42(),0);assert_equal(check_43(),0);assert_equal(check_44(),0);assert_equal(check_45(),0);assert_equal(check_46(),0);assert_equal(check_47(),0);ret 0}
+fn group_3()->i32{assert_equal(check_48(),0);assert_equal(check_49(),0);assert_equal(check_50(),0);assert_equal(check_51(),0);assert_equal(check_52(),0);assert_equal(check_53(),0);assert_equal(check_54(),0);assert_equal(check_55(),0);assert_equal(check_56(),0);assert_equal(check_57(),0);assert_equal(check_58(),0);assert_equal(check_59(),0);assert_equal(check_60(),0);assert_equal(check_61(),0);assert_equal(check_62(),0);assert_equal(check_63(),0);ret 0}
+fn group_4()->i32{assert_equal(check_64(),0);assert_equal(check_65(),0);assert_equal(check_66(),0);ret 0}
+fn r169_checks()->i32{assert_equal(math::real160::trig::atan(0u64),0u64);assert_equal(math::real160::trig::atan2(0u64,4607182418800017408u64),0u64);assert_equal(math::real160::trig::asin(0u64),0u64);assert_equal(math::real160::trig::acos(4607182418800017408u64),0u64);assert_equal(math::real160::roots::cbrt(4620693217682128896u64),4611686018427387904u64);assert_equal(math::real160::hyperbolic::asinh(0u64),0u64);assert_equal(math::real160::hyperbolic::acosh(4607182418800017408u64),0u64);assert_equal(math::real160::hyperbolic::atanh(0u64),0u64);assert_equal(math::real160::power::pow_full(13835058055282163712u64,4611686018427387904u64),4616189618054758400u64);ret 0}
+pub fn main()->i32{assert_equal(r169_checks(),0);assert_equal(group_0(),0);assert_equal(group_1(),0);assert_equal(group_2(),0);assert_equal(group_3(),0);assert_equal(group_4(),0);ret 0}

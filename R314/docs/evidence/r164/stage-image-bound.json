@@ -1,9 +1,0 @@
-{
-  "before_ELF_bytes": 49872,
-  "ELF_bytes": 45776,
-  "binary_bundle_bytes": 45840,
-  "exit": 0,
-  "stderr": "",
-  "same": true,
-  "link_flag": "--rosegment; separate R/NX rodata and RX text"
-}

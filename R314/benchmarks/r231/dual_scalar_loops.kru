@@ -1,8 +1,0 @@
-fn main()->i32 {
- var a:i32=1; var b:i32=2;
- var i:i32=0;
- while i<2500000 { a=(a*3+7)<<5; a=a^i; i+=1; }
- var j:i32=0;
- while j<2500000 { b=(b*5+13)<<4; b=b^j; j+=1; }
- ret a+b;
-}

@@ -1,2 +1,0 @@
-// Standalone first-party math operation. Same implementation as math/int.kru.
-fn math::square_wrapping(x: i32) -> i32 { ret x*x; }

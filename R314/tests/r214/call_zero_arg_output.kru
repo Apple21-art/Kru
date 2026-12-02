@@ -1,7 +1,0 @@
-fn a()->i32 {puts("A"); ret 0;}
-fn b()->i32 {puts("B"); ret 0;}
-fn main()->i32 {
- defer a();
- defer b();
- ret 0;
-}

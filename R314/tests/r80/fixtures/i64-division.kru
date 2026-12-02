@@ -1,7 +1,0 @@
-use std::math::i64::division as lib;
-pub fn main()->i32 {
-    assert_equal(lib.div_floor((0i64-7i64),3i64),(0i64-3i64))
-    assert_equal(lib.div_euclid((0i64-7i64),(0i64-3i64)),3i64)
-    assert_equal(lib.rem_euclid((0i64-7i64),(0i64-3i64)),2i64)
-    ret 0
-}

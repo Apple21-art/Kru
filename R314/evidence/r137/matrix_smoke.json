@@ -1,8 +1,0 @@
-{
-  "programs": 1365,
-  "full_width_results": 10875,
-  "panic_checks": 96,
-  "failures": [],
-  "seed": 4986,
-  "scope": "raw typed Machine operations; signed/unsigned32/64, count/value/result aliases, both banks, parameter pressure, immutable/multiply-defined bounds, zero-count upper-word checks; callee bank selected with unreachable CALL, no actual CALL execution"
-}

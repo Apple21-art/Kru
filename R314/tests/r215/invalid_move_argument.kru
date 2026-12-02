@@ -1,2 +1,0 @@
-fn make(a:buffer)->own buffer {ret moveown(a);}
-fn main()->i32 {ret 0;}

@@ -1,6 +1,0 @@
-test_standard_isqrt_matches_exact_python (tests.r160.test_discrete.Discrete.test_standard_isqrt_matches_exact_python) ... ok
-
-----------------------------------------------------------------------
-Ran 1 test in 0.045s
-
-OK

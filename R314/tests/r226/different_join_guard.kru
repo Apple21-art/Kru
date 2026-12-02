@@ -1,7 +1,0 @@
-fn sample(v:i32)->i32 {
- var a:i32=0; var b:i32=0;
- if v>0 {a=v; b=v+1;} else {a=v+2; b=v;}
- if (a==b) {ret 11;}
- ret 29;
-}
-fn main()->i32 {ret sample(4)+sample(0);}

@@ -1,7 +1,0 @@
-use std::math::u32::division as lib;
-pub fn main()->i32 {
-    assert_equal(lib.div_floor(4294967295u32,2u32),2147483647u32)
-    assert_equal(lib.div_euclid(4294967295u32,3u32),1431655765u32)
-    assert_equal(lib.rem_euclid(4294967295u32,3u32),0u32)
-    ret 0
-}

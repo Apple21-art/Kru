@@ -1,8 +1,0 @@
-use std::math::u64::saturating as lib;
-pub fn main()->i32 {
-    assert_equal(lib.add(18446744073709551615u64,1u64),18446744073709551615u64)
-    assert_equal(lib.sub(0u64,1u64),0u64)
-    assert_equal(lib.mul(18446744073709551615u64,2u64),18446744073709551615u64)
-    assert_equal(lib.mul(0u64,18446744073709551615u64),0u64)
-    ret 0
-}

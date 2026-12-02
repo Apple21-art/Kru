@@ -1,6 +1,0 @@
-// First-party u64 integer helpers, written in Kru; no allocation.
-// Unsigned output represents even the distance from signed MIN to MAX.
-fn math::u64::abs_diff(a: u64, b: u64) -> u64 {
-    if a >= b { ret a - b }
-    ret b - a
-}

@@ -1,1 +1,0 @@
-{"supported":true,"method":"actual execve/execveat seccomp notification with parent pathname reads; allowed-root ELF-only policy","execs":[{"pid":741,"syscall":59,"requested":"/tmp/deploy165-qstsemov/imports-build","canonical":"/tmp/deploy165-qstsemov/imports-build","readable":true,"elf":true,"allowed":true}],"events":1,"denied":0,"exit_code":0}

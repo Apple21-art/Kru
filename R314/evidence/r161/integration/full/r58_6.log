@@ -1,1 +1,0 @@
-R58.6 PASS: 6 normal native executions including checked trap; canonical typed HIR/SSA, mixed signatures, compact 1/2/32-function sidecars, 5 corrupt-wire rejections, fail-atomic output, deterministic ELF; host toolchain/Python blocked

@@ -1,2 +1,0 @@
-use std::math::real160::hyperbolic as lib;
-pub fn main()->i32 {ret 0}

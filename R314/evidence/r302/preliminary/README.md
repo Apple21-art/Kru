@@ -1,3 +1,0 @@
-Superseded exploratory selector: expanded small positive adjacent-power coefficients too. The final default keeps those on compact IMUL because the measured broad bitmix32 improvement was unresolved while its ELF grew by four bytes. These datasets do not describe the final compiler image and are not final release claims.
-
-For exploratory reproduction only: apply restore-small-adjacent.patch with patch -p1 to an isolated copy of the final kit, then rebuild_r302.sh. It restores the broader native selector used by these superseded measurements. The final cost-policy tests intentionally require the release policy instead.

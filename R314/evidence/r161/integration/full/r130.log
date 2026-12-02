@@ -1,4 +1,0 @@
-R130 PASS: 96/96 source-to-typed-MIR SSE bridge cases, 416 mixed calls/384 mixed returns, 5/5 invalid ABI wires rejected
-R124 typed two-GPR ABI PASS: 60 typed scalar-width cases, 60 spill/full-64-bit cases, 16 rejection cases, 60 distinct ELF images
-R123 tail forwarding PASS: 6 executable branch/stack/swap/adjacency cases and 64 two-register forwarding layers
-R130 PASS: mixed RAX/XMM0 ABI bridge, R124 integer pair compatibility, R123 tail calls

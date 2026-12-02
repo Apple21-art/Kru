@@ -1,2 +1,0 @@
-fn make()->own buffer {own b:buffer=buf(8);}
-fn main()->i32 {ret 0;}

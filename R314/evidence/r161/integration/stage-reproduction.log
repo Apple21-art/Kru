@@ -1,7 +1,0 @@
-Kru current native source/SSA/Machine/object/link and R75 CLI stages verified
-PASS source37: independently assembled ledger equals pinned ELF (06c5e724299e909180ab2e88c41101fd8121f620231930f8f5c7f97cb60bfdae)
-PASS ssa37: independently assembled ledger equals pinned ELF (5039353ae3efdbc7d3455eb753eedef300147f436c341296995c25e581c8c02e)
-PASS machine37: independently assembled ledger equals pinned ELF (3b1436fddd25b53858c531f2dbd665a6d8369e165ba2e8e018db60c07876dfd2)
-PASS elf-object34: independently assembled ledger equals pinned ELF (9386147d56e015a8bbbdd2d04df3e4e811e3b488064ebbd58615001c091e921a)
-PASS elf-link37: independently assembled ledger equals pinned ELF (a89f069ba504e7c1fb7dde0927c284be5970b8cb0e1a1f38da2353bf5cac4add)
-All five development ledgers reproduce pinned native stages byte-for-byte

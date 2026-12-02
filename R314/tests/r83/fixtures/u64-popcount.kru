@@ -1,8 +1,0 @@
-use std::math::u64::bitops::popcount as bit;
-pub fn main()->i32 {
-    assert_equal(bit(0u64),0u32)
-    assert_equal(bit(18446744073709551615u64),64u32)
-    assert_equal(bit(9223372036854775808u64),1u32)
-    assert_equal(bit(85u64),4u32)
-    ret 0
-}

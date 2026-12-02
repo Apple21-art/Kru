@@ -1,9 +1,0 @@
-fn worker(n:i32)->i32 {
- let a:buffer=buf(16);
- defer releasebuf(a);
- a[0]=44;
- if n==1 {ret a[0];}
- if n==2 {ret a[0]+3;}
- ret 4;
-}
-fn main()->i32 {ret worker(1)+worker(2);}

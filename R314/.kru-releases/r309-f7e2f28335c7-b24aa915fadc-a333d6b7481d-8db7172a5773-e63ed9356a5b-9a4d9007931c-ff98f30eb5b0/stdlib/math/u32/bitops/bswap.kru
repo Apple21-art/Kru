@@ -1,4 +1,0 @@
-// R138: native baseline bit operation; existing public signature preserved.
-fn math::u32::bitops::bswap(value: u32) -> u32 {
-    ret bswap32(value)
-}

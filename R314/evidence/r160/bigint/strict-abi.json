@@ -1,1 +1,0 @@
-{"guarded_abi_divisions": 48, "object_sha256": "c9a1e74de53a65fc3afb3919ee1c3306c169003353daea9e6324d13d75f5e264", "scope": "Exact Python quotient/remainder; protected pages both edges; SysV callee saves, direction flag and stack arguments."}

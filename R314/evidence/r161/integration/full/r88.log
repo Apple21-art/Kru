@@ -1,2 +1,0 @@
-Kru current native source/SSA/Machine/object/link and R75 CLI stages verified
-R88 PASS: four types, audited dead-code elimination, canonical SSA replay, direct and linked executables, no host tools

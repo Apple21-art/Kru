@@ -1,1 +1,0 @@
-{"avx512_eligible": false, "selected_isa": 1, "cached_cpu_capability": 7, "per_call_xcr0_checked": true, "forced_baseline_checked": true, "forced_cpu_unsupported_checked": true, "concurrent_calls": 32}

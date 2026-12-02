@@ -1,2 +1,0 @@
-R237 typed-Machine SSA replay: 2 source/packet/scalar semantic-parity cases PASS
-NOTE: source and SSA-Machine ELF bytes differ; packet path does not emit R237 SIMD on these shapes.

@@ -1,8 +1,0 @@
-struct Word { bits: u32 }
-fn get(w:Word)->Word { ret w }
-pub fn main()->i32 {
- let w := Word { bits: 4000000000u32 }
- let out := get(w)
- assert_equal(out.bits, 4000000000u32)
- ret 0
-}

@@ -1,9 +1,0 @@
-struct Ticket { code: u64 }
-fn first(x: Ticket)->Ticket { ret x }
-fn again(x: Ticket)->Ticket { ret first(x) }
-pub fn main()->i32 {
- let a := Ticket { code: 18446744073709551615u64 }
- let b:Ticket := again(a)
- assert_equal(b.code,18446744073709551615u64)
- ret 0
-}

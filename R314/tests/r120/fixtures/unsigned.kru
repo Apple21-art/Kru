@@ -1,3 +1,0 @@
-struct Pair {a:u32,b:u32}
-fn right(p:Pair)->u32{ret p.b}
-pub fn main()->i32{let p:=Pair{a:4294967295u32,b:4000000000u32};assert_equal(right(p),4000000000u32);ret 0}

@@ -1,7 +1,0 @@
-[
-  {
-    "case": "fresh process, path with spaces, empty tool PATH, direct and emitted all67",
-    "status": "PASS",
-    "emitted_bytes": 47984
-  }
-]

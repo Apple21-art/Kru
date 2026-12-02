@@ -1,2 +1,0 @@
-R126 ABI matrix PASS: 128/128 signedness/width/trailing-register and stack combinations
-R126 PASS: 3 native fixtures x direct/linked/replay, 128 layout matrix, 3 reject gates + executed two-GPR return, R125/R118 compatibility

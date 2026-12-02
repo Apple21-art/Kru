@@ -1,6 +1,6 @@
-# Kru v0.4.0-alpha.0 — R314
+# Kru v0.4.0-alpha.1 — R314 (public SDK)
 
-The previous public release was a snapshot from October. Since then, I've been working on the native side of Kru, not just adding syntax. R314 is the revision I'm releasing this time around.
+This is a packaging-only update to R314. I removed the development workspace from the public distribution so it is easier to download and use. The portable compiler is byte-for-byte unchanged. The previous major public snapshot was from October. Since then, I've been working on the native side of Kru, not just adding syntax. R314 is the revision I'm releasing this time around.
 
 The old public version still relied on a C compiler to build the compiler itself, even though it could directly emit machine code for supported programs. The current kit has a native assembly frontend, a strict CFG/SSA-to-x86-64 backend, a mature direct IR32 path, native ELF emission and a much larger standard library. The portable build is usable without installing another compiler for ordinary Kru compilation.
 
@@ -36,10 +36,9 @@ The full stage4 and stage5 compiler fixtures still reject. Ten stage4 array func
 
 ## Downloads
 
-- `Kru-R314-Portable-Linux-x86_64.tar.gz` — the smaller compiler distribution for using Kru.
-- `Kru-R314-Full-Working-Kit.zip` — compiler development sources, historical generations and full regression tools. Extract with symbolic links and executable permissions preserved on Linux.
-- `Kru-R314-Engineering-Report.md` — detailed engineering results.
-- `R314-Verification-and-Benchmarks.zip` — underlying verification evidence.
-- `R314-Release-SHA256.txt` — SHA-256 checksums for the four original release artifacts.
+- `Kru-R314-Portable-Linux-x86_64.tar.gz` — the runnable SDK, including all 93 public modules.
+- `Kru-R314-Implementation-Source.tar.gz` — a curated implementation source reference, not a standalone rebuild kit.
+- `Kru-R314-Engineering-Report.md` — engineering measurements and limitations from the original release audit.
+- `SHA256SUMS.txt` — checksums for these public downloads.
 
-The public version number follows the previous alpha release series; the internal compiler revision stays R314.
+The full development workspace and its historical regression artifacts are not distributed with this prerelease. The original audit results above describe R314; this packaging update did not rerun the full development regression suite. The portable SDK was freshly checked against all 307 internal hashes and tested with hello, arrays, Adler-32 and u64 division. The public version changes to alpha.1, but the compiler still reports R314.

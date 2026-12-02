@@ -1,1 +1,0 @@
-R250 paired compiler benchmark. Extract the original R249 kit and run `python3 benchmarks/r250/compare.py --reference-root /path/to/Kru-R249-Native-Working-Kit`. Raw 30-sample medians and p95s from initial run are in timings.json. Do not treat this small VM benchmark as a compiler-wide performance claim.

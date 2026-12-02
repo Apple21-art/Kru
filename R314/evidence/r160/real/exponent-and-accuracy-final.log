@@ -1,7 +1,0 @@
-test_compact_and_hyperbolic_review_regressions (tests.r160.test_compact_accuracy.Accuracy.test_compact_and_hyperbolic_review_regressions) ... ok
-test_exact_biased_exponent_conversion (tests.r160.test_compact_accuracy.Accuracy.test_exact_biased_exponent_conversion) ... ok
-
-----------------------------------------------------------------------
-Ran 2 tests in 0.224s
-
-OK

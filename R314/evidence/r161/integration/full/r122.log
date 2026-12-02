@@ -1,2 +1,0 @@
-R122 native Machine IR PASS: 331 distinct executable CALL2/RET2 cases, 9 fail-closed negatives, legacy scalar compatibility
-R122 PASS: native CALL2/RET2 tests, typed legacy ABI parity, no-host machine stage, R0/R2 bootstrap

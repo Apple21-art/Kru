@@ -1,1 +1,0 @@
-R124 typed two-GPR ABI PASS: 60 typed scalar-width cases, 200 spill/full-64-bit cases, 16 rejection cases, 200 distinct ELF images

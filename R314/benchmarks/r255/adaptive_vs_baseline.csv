@@ -1,9 +1,0 @@
-workload,adaptive_ms,baseline_ms,speed_ratio_baseline_over_adaptive,adaptive_elf_bytes,baseline_elf_bytes
-popcnt32-50m,163.97,182.388,1.112,718,673
-ctz32-50m,162.277,158.795,0.979,692,636
-clz32-50m,156.218,160.634,1.028,702,643
-popcnt64-50m,162.425,190.44,1.172,761,715
-ctz64-50m,166.332,157.511,0.947,699,642
-clz64-50m,166.157,169.432,1.02,709,649
-tiny,,,,354,354
-three-bits,,,,765,628

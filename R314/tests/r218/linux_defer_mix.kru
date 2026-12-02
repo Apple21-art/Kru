@@ -1,7 +1,0 @@
-fn use()->i32 {let x:i64=linux_syscall(39); if x<=0 {ret 1;} ret 0;}
-fn main()->i32 {
-  own x:buffer=buf64(1024);
-  defer use();
-  x[0]=92;
-  ret x[0];
-}

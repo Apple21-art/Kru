@@ -1,7 +1,0 @@
-// Compose a word from the low eight bits of each argument, in wire order.
-fn bytes::packing::le32(a:u32,b:u32,c:u32,d:u32)->u32 {
-    ret (a & 255u32) | ((b & 255u32) << 8u32) | ((c & 255u32) << 16u32) | ((d & 255u32) << 24u32)
-}
-fn bytes::packing::be32(a:u32,b:u32,c:u32,d:u32)->u32 {
-    ret ((a & 255u32) << 24u32) | ((b & 255u32) << 16u32) | ((c & 255u32) << 8u32) | (d & 255u32)
-}

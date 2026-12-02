@@ -1,8 +1,0 @@
-struct Pair { a: i64, b: i64 }
-fn add(p: Pair) -> i64 { ret p.a + p.b }
-fn plus(x: i64, y: i64) -> i64 { ret x + y }
-pub fn main() -> i32 {
-    let p := Pair { a: 20i64, b: 21i64 }
-    assert_equal(plus(add(p), 1i64), 42i64)
-    ret 0
-}

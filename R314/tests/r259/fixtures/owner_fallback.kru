@@ -1,5 +1,0 @@
-fn main()->i32 {
- own data:buffer=buf(16);
- data[0]=42;
- ret data[0];
-}

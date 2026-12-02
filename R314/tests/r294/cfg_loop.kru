@@ -1,7 +1,0 @@
-fn main()->i64 {
-    var x:i64=0;
-    for i in 0..4 {
-        if i>1 {x=x+3;} else {x=x+2;}
-    }
-    ret x;
-}

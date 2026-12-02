@@ -1,8 +1,0 @@
-struct Counter { value: i64 }
-fn make()->Counter { let c := Counter { value: 4294967297i64 }; ret c }
-fn read(c:Counter)->i64 { ret c.value }
-pub fn main()->i32 {
- let c:Counter := make()
- assert_equal(read(c), 4294967297i64)
- ret 0
-}

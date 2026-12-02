@@ -1,1 +1,0 @@
-fn main()->i32{var x:u64=7;var i:i32=0;while i<17{x=x*3+7;i=i+3;}if x==7651{if i==18{ret 19;}}ret 7;}

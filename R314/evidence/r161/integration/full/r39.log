@@ -1,1 +1,0 @@
-R39 PASS: integer LEA, general single-bit TEST fusion, liveness, safe fallbacks, checked shift, deterministic native output and bootstrap

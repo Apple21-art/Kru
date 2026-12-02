@@ -1,5 +1,0 @@
-PASS: 256 boundary removed; >500 helpers in direct and native public CLI
-PASS: 512-profile max 512 total definitions; explicit and nonpublishing errors at 513
-PASS: debug, typed SSA, public build/check/run/emit-ir, 1024/2048/4096 profiles
-PASS: identical 99,024-byte native backend across 256, 512, and 65,535 profiles
-PASS: 4,001 total function definitions with correct high-index call resolution

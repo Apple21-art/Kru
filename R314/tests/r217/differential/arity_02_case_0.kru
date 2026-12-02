@@ -1,9 +1,0 @@
-fn test(p0:f64,own p1:buffer)->i32 {
-    ret p1[0];
-}
-fn main()->i32 {
-    let one:f64=f64bits(4607182418800017408);
-    own data:buffer=buf64(64);
-    data[0]=35;
-    ret test(one,moveown(data));
-}

@@ -1,9 +1,0 @@
-struct Pair { first: i32, second: i32 }
-fn left() -> i32 { ret 18 }
-fn right() -> i32 { ret 24 }
-pub fn main() -> i32 {
-    let pair := Pair { second: right(), first: left() }
-    let answer := pair.second + pair.first
-    assert_equal(answer, 42)
-    ret 0
-}

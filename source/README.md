@@ -1,0 +1,3 @@
+# R314 implementation source reference
+
+These compiler and runtime implementation files are taken unchanged from the R314 full working kit. The public SDK contains the Kru standard library, headers, compiler executables and pinned runtime data. This source reference deliberately omits historical releases, development tooling, generated build trees, reference test programs and regression evidence. It is not a standalone source rebuild kit; several generated includes and build inputs are not shipped here. Ordinary compilation uses the runnable SDK under `../sdk/`. The repository retains its MIT license.

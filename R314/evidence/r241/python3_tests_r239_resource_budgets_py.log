@@ -1,7 +1,0 @@
-PASS: 512/1024/65535-function and 4/8/256 MiB input and 8/16/512 MiB output profiles, identical ELF size
-PASS: all profiles produce functioning executable
-PASS: input EOF exactly at cap, +1-byte rejection, >4 MiB profile and native public fallback where provisioned
-PASS: 32768-byte default string, 32769-byte rejection, 40000/65535-byte large strings and byte-exact output
-PASS: 501 and 1001 function definitions including high-index calls
-PASS: developer-selected 8192 local slots, 5000 declarations with native debug and successful execution
-PASS: 12 invalid profiles rejected without mutation

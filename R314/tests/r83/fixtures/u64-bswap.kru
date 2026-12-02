@@ -1,7 +1,0 @@
-use std::math::u64::bitops::bswap as bit;
-pub fn main()->i32 {
-    assert_equal(bit(0u64),0u64)
-    assert_equal(bit(18446744073709551615u64),18446744073709551615u64)
-    assert_equal(bit(1u64),72057594037927936u64)
-    ret 0
-}

@@ -1,7 +1,0 @@
-Kru current native source/SSA/Machine/object/link and R75 CLI stages verified
-publish_status=1 target=original
-{"in_use_permission_repair": "passed", "rounds": 1, "workers": 4, "native_object_reconstructions": 4, "failures": []}
-{"exact_products": 1440, "guard_page_profiles": 32, "abi_sentinel_calls": 721, "seed": 1400140, "failures": []}
-{"invalid_span_checks": 5, "output_and_sign_preserved": true, "failures": []}
-{"object_bytes": 48064, "budget_bytes": 49152, "sha256": "1c4fc676daef636393b7ef8060c19dbfc981784190117a8082ae03263eddfb4e", "failures": []}
-R140 PASS: native carry kernel, bounded writes, atomic cache and invalid-span rejection

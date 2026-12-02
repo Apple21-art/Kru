@@ -1,2 +1,0 @@
-fn make()->own i32 {ret 1;}
-fn main()->i32 {ret 0;}

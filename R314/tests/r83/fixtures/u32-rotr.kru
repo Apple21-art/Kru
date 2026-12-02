@@ -1,8 +1,0 @@
-use std::math::u32::bitops::rotr as bit;
-pub fn main()->i32 {
-    assert_equal(bit(1u32,0u32),1u32)
-    assert_equal(bit(1u32,32u32),1u32)
-    assert_equal(bit(1u32,1u32),2147483648u32)
-    assert_equal(bit(1u32,31u32),2u32)
-    ret 0
-}

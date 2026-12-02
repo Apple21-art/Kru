@@ -1,4 +1,0 @@
-// R138: native baseline bit operation; existing public signature preserved.
-fn math::u64::bitops::clz(value: u64) -> u32 {
-    ret cast<u32>(clz64(value))
-}

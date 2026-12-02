@@ -1,2 +1,0 @@
-R127 ABI randomized matrix PASS: 48/48 complete byte-width, nominal and stack-placement cases
-R127 PASS: 3 fixtures x fast/linked/independent replay; 48 matrix cases; three fail-closed rejects + executed two-GPR return; R121/R123-R126 ABI compatibility

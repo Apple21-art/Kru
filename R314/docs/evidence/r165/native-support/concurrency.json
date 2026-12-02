@@ -1,8 +1,0 @@
-{
-  "invocations": 128,
-  "workers": 16,
-  "errors": 0,
-  "sha256": "9a17b737ec3a0fe8de4037b2142fccd253aa18316449dd66a6888bab844da08f",
-  "leftover_temporary_directories": 0,
-  "path": "/nonexistent"
-}

@@ -1,7 +1,0 @@
-struct Pair { a: i64, b: i64 }
-fn sum(x: i64, p: Pair, y: i64) -> i64 { ret x + p.a + p.b + y }
-pub fn main() -> i32 {
-    let p := Pair { a: 20i64, b: 15i64 }
-    assert_equal(sum(3i64, p, 4i64), 42i64)
-    ret 0
-}

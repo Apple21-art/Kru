@@ -1,5 +1,0 @@
-use std::math::real160::power as lib;
-fn checked_key(x:u64)->u64{if (x & 9223372036854775808u64) != 0u64{ret x ^ 18446744073709551615u64}ret x | 9223372036854775808u64}
-pub fn main()->i32{if math::real160::power::powi(0u64,-3i64) != 9218868437227405312u64 {ret 1i32}
-if math::real160::power::powi(9223372036854775808u64,-3i64) != 18442240474082181120u64 {ret 2i32}
-let k3 := checked_key(math::real160::power::powi(9223372036854775808u64,3i64));if k3 < 9223372036854775807u64 {ret 3i32}if k3 > 9223372036854775808u64 {ret 3i32}ret 0}

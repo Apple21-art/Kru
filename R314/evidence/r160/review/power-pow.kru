@@ -1,2 +1,0 @@
-use std::math::real160::power as lib;
-pub fn main()->u64{ret math::real160::power::pow(0u64,0u64)}

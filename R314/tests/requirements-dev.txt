@@ -1,3 +1,0 @@
-# Optional development/reference tests only. Never a Kru build dependency.
-numpy
-ml_dtypes

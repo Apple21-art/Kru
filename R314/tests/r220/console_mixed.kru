@@ -1,7 +1,0 @@
-fn main()->i32 {
-  putc(65);
-  puts("BC");
-  let x:i32=getc();
-  if x==68 {putc(69); ret 70;}
-  ret 71;
-}

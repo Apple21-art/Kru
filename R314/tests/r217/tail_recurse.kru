@@ -1,9 +1,0 @@
-fn walk(own p:buffer, n:i32)->i32 {
-    if n==0 { ret p[0]; }
-    ret walk(moveown(p),n-1);
-}
-fn main()->i32 {
-    own x:buffer=buf64(16384);
-    x[0]=94;
-    ret walk(moveown(x),30000);
-}

@@ -1,5 +1,0 @@
-{
-  "checks": 224,
-  "failures": [],
-  "scope": "LF/CRLF, every vector alignment, read seams, comment use, real late imports"
-}

@@ -1,7 +1,0 @@
-use std::math::u64::pow as lib;
-pub fn main()->i32 {
-    assert_equal(lib(0u64,0u32),1u64)
-    assert_equal(lib(2u64,10u32),1024u64)
-    assert_equal(lib(18446744073709551615u64,2u32),1u64)
-    ret 0
-}

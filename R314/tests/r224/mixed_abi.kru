@@ -1,6 +1,0 @@
-fn f(a:i32,b:f64,c:i32)->i32 {
- var x:i32=a;
- if b>float64(0) {x=22;} else {x=22;}
- ret x+c;
-}
-fn main()->i32 {ret f(1,float64(2),3)+f(4,float64(-2),5);}

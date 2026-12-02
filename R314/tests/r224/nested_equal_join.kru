@@ -1,9 +1,0 @@
-fn f(a:i32,b:i32)->i32 {
- var v:i32=7;
- if a>0 {
-   if b>0 {v=29;} else {v=29;}
- } else {v=29;}
- var z:i32=v;
- ret z+2;
-}
-fn main()->i32 {ret f(0,0)+f(1,0)+f(1,1);}

@@ -1,7 +1,0 @@
-{
-  "status": "PASS",
-  "mutation": "replace the packed triangular division with multiplication",
-  "negative_control_sha256": "4808b56a1eed7001c08c21d86a461990bfffac8786d39934de7d54d1f8e758cf",
-  "observer_exit_code": 1,
-  "observer_last_line": "AssertionError: ('solve', 1, 1, 2, 0)"
-}

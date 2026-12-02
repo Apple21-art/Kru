@@ -1,8 +1,0 @@
-fn evolve(n:u64)->u64{
-    var a:u64=7; var b:u64=20; var i:u64=0;
-    while i<(n&15){let t:u64=5*b+3*a; a=b; b=t; i=i+1;}
-    ret a;
-}
-fn main()->i32{
-    if evolve(18446744073709551615)==557902125305{ret 19;}ret 1;
-}

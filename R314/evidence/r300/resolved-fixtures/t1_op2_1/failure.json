@@ -1,9 +1,0 @@
-{
-  "error": "AssertionError(('t1_op2_1', 'new', '', 101, 'feffff7f01', (19, b'\\xfe\\xff\\xff\\x7f\\x01\\xff\\xff\\xff\\xff\\xff\\xff\\xff')))",
-  "seeds": [
-    2462350499,
-    4294967295
-  ],
-  "op": 2,
-  "tag": 1
-}

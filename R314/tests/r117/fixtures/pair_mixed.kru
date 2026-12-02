@@ -1,9 +1,0 @@
-struct Pair { a: u64, b: i64 }
-fn read(p: Pair) -> u64 { ret p.a }
-fn other(p: Pair) -> i64 { ret p.b }
-pub fn main() -> i32 {
-    let v := Pair { a: 18446744073709551615u64, b: -9223372036854775807i64 }
-    assert_equal(read(v), 18446744073709551615u64)
-    assert_equal(other(v), -9223372036854775807i64)
-    ret 0
-}

@@ -1,8 +1,0 @@
-functions=512
-input_mib=4
-output_mib=8
-string_bytes=32768
-locals=4096
-ssa_budget_kib=16384
-ssa_nodes=131072
-ssa_edges=524288

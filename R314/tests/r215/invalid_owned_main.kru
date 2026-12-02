@@ -1,1 +1,0 @@
-fn main()->own buffer {own b:buffer=buf(8);ret moveown(b);}

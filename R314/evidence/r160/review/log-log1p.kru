@@ -1,2 +1,0 @@
-use std::math::real160::log as lib;
-pub fn main()->u64{ret math::real160::log::log1p(0u64)}

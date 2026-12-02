@@ -1,5 +1,0 @@
-fn main()->i32 {
- var a:i32=2;
- a=a+3;
- ret a;
-}

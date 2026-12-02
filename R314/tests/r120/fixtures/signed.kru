@@ -1,3 +1,0 @@
-struct Pair {a:i32,b:i32}
-fn calc(p:Pair)->i32{ret p.a+p.b}
-pub fn main()->i32{let p:=Pair{a:-2000000000,b:2000000042};assert_equal(calc(p),42);ret 0}

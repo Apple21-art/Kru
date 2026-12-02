@@ -1,1 +1,0 @@
-{"supported":true,"method":"actual execve/execveat seccomp notification with parent pathname reads; allowed-root ELF-only policy","execs":[{"pid":17,"syscall":59,"requested":"/bin/bash","canonical":"/usr/bin/bash","readable":true,"elf":true,"allowed":false}],"events":1,"denied":1,"exit_code":126}

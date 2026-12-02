@@ -1,8 +1,0 @@
-// L0: defined signed wrap, negative division and arithmetic shift.
-pub fn main() -> i32 {
-    assert_equal(2147483647i32 + 1i32, -2147483648i32)
-    assert_equal(-7 / 3, -2)
-    assert_equal(-7 % 3, -1)
-    assert_equal(-8 >> 2, -2)
-    ret 0
-}

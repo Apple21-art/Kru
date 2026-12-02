@@ -1,4 +1,0 @@
-R46 parity-loop differential: 360 source programs PASS; 360 optimized, others fallback
-R46 nested call differential: 120 source programs PASS
-R46 total 480 differential programs; 1.74s
-R46 native call-chain/parity-idiom differential PASS

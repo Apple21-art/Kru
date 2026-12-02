@@ -1,7 +1,0 @@
-fn f(seed:i32)->i32 {
- var x:i32=0;
- if seed>0 { x=13; } else { x=27; }
- var y:i32=x;
- ret y+1;
-}
-fn main()->i32 { ret f(1)+f(0); }

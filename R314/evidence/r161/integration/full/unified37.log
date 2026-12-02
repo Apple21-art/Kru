@@ -1,3 +1,0 @@
-Kru source/SSA/Machine checks passed: build/.unified37-test.s0vFvia2/all.kru
-Kru source/SSA/Machine checks passed: build/.unified37-test.s0vFvia2/all.kru
-Unified R37 PASS: 12 independent shell-oracle cases; functions/loop PHIs/recursion; PHI swaps; scopes; 12-arg calls; HIR/SSA/Machine serialization; native object/link; determinism; atomic failures

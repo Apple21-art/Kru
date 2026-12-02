@@ -1,1 +1,0 @@
-fn main()->i64{var v:i64=2;if getc()>0{v=v+5;}else{v=v+8;}ret v;}

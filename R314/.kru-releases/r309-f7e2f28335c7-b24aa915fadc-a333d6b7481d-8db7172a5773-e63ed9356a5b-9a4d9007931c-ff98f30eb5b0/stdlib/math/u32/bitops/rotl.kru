@@ -1,2 +1,0 @@
-// R135: native rotate; preserve the R83 public u32 count parameter.
-fn math::u32::bitops::rotl(value:u32,amount:u32)->u32{ret rotl32(value,amount)}

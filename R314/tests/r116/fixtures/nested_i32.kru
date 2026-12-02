@@ -1,5 +1,0 @@
-struct Counter { value: i32 }
-fn make(a:i32)->Counter{let c:=Counter{value:a};ret c}
-fn relay(x:Counter)->Counter{ret x}
-fn observe(x:Counter)->i32{ret x.value}
-pub fn main()->i32{assert_equal(observe(relay(make(42))),42);ret 0}

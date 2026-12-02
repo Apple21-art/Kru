@@ -1,8 +1,0 @@
-fn sample(v:i32)->i32 {
- var a:i32=v; var b:i32=v;
- var i:i32=0;
- while i<4 {if (i&1)==0 {a=a+1;} else {b=b+1;} i+=1;}
- if (a==b) {ret 41;}
- ret 99;
-}
-fn main()->i32 {ret sample(5);}

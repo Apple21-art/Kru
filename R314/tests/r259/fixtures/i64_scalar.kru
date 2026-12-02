@@ -1,7 +1,0 @@
-fn calc(n:i64)->i64 {
- var a:i64=n;
- a=a+5;
- a=a*2;
- ret a;
-}
-fn main()->i32 { if calc(7)==24 {ret 44;} ret 1; }

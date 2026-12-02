@@ -1,2 +1,0 @@
-use std::math::real160::hyperbolic as lib;
-pub fn main(argc:u64)->i32 {let got := math::real160::hyperbolic::sinh(4649456441864749056u64);ret cast<i32>((got >> ((argc-1u64)*8u64)) & 255u64)}

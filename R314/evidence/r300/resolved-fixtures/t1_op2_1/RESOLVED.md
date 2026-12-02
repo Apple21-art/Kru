@@ -1,1 +1,0 @@
-Test generator correction: GETC EOF is -1 and direct PUTC(-1) traps 101. The live-input observation now explicitly masks to 255 before PUTC, matching the byte oracle. All final cases retain EOF execution. This was not a compiler defect.

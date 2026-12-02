@@ -1,2 +1,0 @@
-# Developer origination: tools/development/build_resolver165.py
-resolver165_digest=a87dfccb2dca8233409555c52fabddc0491efd6263d6e67f62f81a7bd584c7f9

@@ -1,2 +1,0 @@
-fn make()->buffer {let b:buffer=buf(8);ret subbuf(b,0,4);}
-fn main()->i32 {own b:buffer=make();ret 0;}

@@ -1,8 +1,0 @@
-{
-  "programs_requested": 100,
-  "programs_completed": 100,
-  "full_width_results": 1600,
-  "failures": [],
-  "seed_base": 1269760,
-  "scope": "mutable raw typed u64 Machine IR, bounded CFG loops, copy chains, pressure and scalar ops; excludes calls, other widths and ABI aggregates"
-}

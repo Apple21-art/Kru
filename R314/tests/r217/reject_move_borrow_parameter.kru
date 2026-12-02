@@ -1,3 +1,0 @@
-fn take(own a:buffer)->i32 {ret a[0];}
-fn borrowed(a:buffer)->i32 {ret take(moveown(a));}
-fn main()->i32 {ret 1;}

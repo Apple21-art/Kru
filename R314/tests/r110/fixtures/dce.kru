@@ -1,8 +1,0 @@
-fn tested(c:i32,x:u64)->u64 {
-    let a:u64:=x+5u64
-    let b:u64:=a*7u64
-    let unobserved:u64:=b^9u64
-    if c>0 {let unused:u64:=x*19u64;ret x+3u64}
-    ret x+1u64
-}
-pub fn main()->i32 {assert_equal(tested(1,7u64),10u64);ret 0}

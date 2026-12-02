@@ -1,6 +1,0 @@
-fn make(n:i32)->own buffer {
-    own a:buffer=buf(12);
-    if n>0 {a[0]=13;ret moveown(a);}
-    else {a[0]=17;}
-}
-fn main()->i32 {ret 0;}

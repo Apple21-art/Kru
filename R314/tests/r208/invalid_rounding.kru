@@ -1,4 +1,0 @@
-fn main()->i32 {
-    let previous:i32=fpsetround(4);
-    ret previous;
-}

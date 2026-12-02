@@ -1,1 +1,0 @@
-R60 PASS: independent incoming ABI argument, terminal tail forwarding, repeated calls, leaf loops, byte-register selection and caller-saved code generation

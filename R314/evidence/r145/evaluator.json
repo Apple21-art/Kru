@@ -1,9 +1,0 @@
-{
-  "exact_polynomial_checks": 3360,
-  "signs": {
-    "0": 3032,
-    "1": 328
-  },
-  "seed": 145,
-  "failures": []
-}

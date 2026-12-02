@@ -1,1 +1,0 @@
-R58.9 PASS: 4 demonstrated malformed-type rejections, 2 native 42 returns, checked cast trap 101, deterministic ELF, fail-atomic outputs and legacy compatibility; host tools blocked

@@ -1,6 +1,0 @@
-fn rawpid()->i64 {ret linux_syscall(39);}
-fn main()->i32 {
-  let pid:i64=rawpid();
-  if pid>0 {ret 81;}
-  ret 1;
-}

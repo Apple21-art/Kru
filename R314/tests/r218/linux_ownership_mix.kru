@@ -1,8 +1,0 @@
-fn owned_get(own b:buffer)->i32 {ret b[0];}
-fn main()->i32 {
-  own b:buffer=buf64(1024);
-  b[0]=91;
-  let pid:i64=linux_syscall(39);
-  if pid<=0 {ret 1;}
-  ret owned_get(moveown(b));
-}
