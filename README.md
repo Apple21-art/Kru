@@ -1,4 +1,4 @@
-# Kru — R314
+# Kru - R314
 
 Kru is a systems programming language I've been making from scratch. It started as a personal project to see how far I could get with my own language and compiler, and I've been working toward a compiler that can eventually build itself.
 
