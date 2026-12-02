@@ -1,0 +1,11 @@
+{
+  "oracle_compilers": [
+    "gcc",
+    "clang"
+  ],
+  "oracle_configurations": 6,
+  "cases": 128,
+  "passed": 128,
+  "quiet_nan_class": 0,
+  "failures": []
+}

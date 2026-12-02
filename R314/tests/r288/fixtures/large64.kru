@@ -1,0 +1,5 @@
+fn main()->u64 {
+    let big:u64 = 1099511627776;
+    let scale:u64 = 5;
+    ret big * scale + 11;
+}

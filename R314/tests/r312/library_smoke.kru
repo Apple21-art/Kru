@@ -1,0 +1,16 @@
+use std::bytes::ascii as ascii;
+use std::bytes::packing as pack;
+use std::bytes::crc32 as crc;
+use std::math::u32::mean as m32;
+use std::math::u64::mean as m64;
+use std::math::u64::limb as limb;
+pub fn main(n:i32)->i32{
+  let code := cast<u32>(n) + 64u32;
+  assert_equal(ascii::hex_value(code),10u32);
+  assert_equal(pack::be32(255u32,0u32,0u32,code),4278190145u32);
+  assert_equal(crc::ieee_byte(0u32,code),3554254475u32);
+  assert_equal(m32::midpoint(1u32,0u32),1u32);
+  assert_equal(m64::ceil(0u64,18446744073709551615u64),9223372036854775808u64);
+  assert_equal(limb::mul_hi(18446744073709551615u64,18446744073709551615u64),18446744073709551614u64);
+  ret 19;
+}

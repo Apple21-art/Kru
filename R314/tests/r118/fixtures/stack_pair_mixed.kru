@@ -1,0 +1,13 @@
+struct Mix { a: u64, b: i64 }
+fn first(a:i64, b:i64, c:i64, d:i64, e:i64, p:Mix) -> u64 {
+    ret p.a
+}
+fn second(a:i64, b:i64, c:i64, d:i64, e:i64, p:Mix) -> i64 {
+    ret p.b
+}
+pub fn main() -> i32 {
+    let p := Mix { a: 18446744073709551600u64, b: 4294967297i64 }
+    assert_equal(first(10i64,20i64,30i64,40i64,50i64,p),18446744073709551600u64)
+    assert_equal(second(10i64,20i64,30i64,40i64,50i64,p),4294967297i64)
+    ret 0
+}

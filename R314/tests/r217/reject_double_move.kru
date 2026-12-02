@@ -1,0 +1,5 @@
+fn two(own a:buffer, own b:buffer)->i32 {ret a[0]+b[0];}
+fn main()->i32 {
+    own a:buffer=buf(8);
+    ret two(moveown(a),moveown(a));
+}

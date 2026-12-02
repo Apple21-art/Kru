@@ -1,0 +1,2786 @@
+{
+  "status": "PASS",
+  "release": "R165",
+  "content_bytes": 3602973,
+  "files": 172,
+  "archive_bytes": 804575,
+  "archive_sha256": "6823ce66280eb30b2528f3edce01fa00a6d2936276998786468308a03db99bf9",
+  "production": {
+    "production_execution": "native-only",
+    "shell_scripts": 0,
+    "production_files": 172,
+    "runtime_objects": 15,
+    "runtime_object_names": [
+      "numeric41",
+      "numeric42",
+      "numeric43",
+      "numeric44",
+      "numeric45",
+      "numeric48",
+      "numeric49",
+      "math50",
+      "math51",
+      "math52",
+      "bigint53",
+      "lowmul109",
+      "linalg152",
+      "science160",
+      "science164"
+    ],
+    "loader_bytes": 13704,
+    "pack_bytes": 87792,
+    "pack_stencils": 162,
+    "loader_sha256": "9a5230c29cc44a9ca5525be5d0a39c207470dbe1d9377f0dd7967587f5b05ae8",
+    "pack_sha256": "c8245a7fd1a10e550f321afb083b39b673e15f86abd0b7f4a8d12e181d799552",
+    "image_repairs": {
+      "release_images": 11,
+      "corrupt_cache_images": 11,
+      "repaired_paths": [
+        "compiler/bootstrap/image/kru-image.elf",
+        "compiler/bootstrap/seed/kru-seed.elf",
+        "compiler/prebuilt/kru-elf-link37.elf",
+        "compiler/prebuilt/kru-elf-object34.elf",
+        "compiler/prebuilt/kru-fused74.elf",
+        "compiler/prebuilt/kru-machine37.elf",
+        "compiler/prebuilt/kru-resolver165.elf",
+        "compiler/prebuilt/kru-source37.elf",
+        "compiler/prebuilt/kru-ssa37.elf",
+        "runtime/prebuilt/kru-numeric41.elf",
+        "runtime/prebuilt/kru-numeric42.elf"
+      ]
+    },
+    "tamper_controls": [
+      {
+        "control": "corrupt-resolver",
+        "mode": "fast-build",
+        "output_preserved": true
+      },
+      {
+        "control": "corrupt-resolver",
+        "mode": "object",
+        "output_preserved": true
+      },
+      {
+        "control": "corrupt-resolver",
+        "mode": "typed-machine",
+        "output_preserved": true
+      },
+      {
+        "control": "symlink-resolver",
+        "mode": "fast-build",
+        "output_preserved": true
+      },
+      {
+        "control": "symlink-resolver",
+        "mode": "object",
+        "output_preserved": true
+      },
+      {
+        "control": "symlink-resolver",
+        "mode": "typed-machine",
+        "output_preserved": true
+      },
+      {
+        "control": "corrupt-source-bundle",
+        "mode": "fast-build",
+        "output_preserved": true
+      },
+      {
+        "control": "corrupt-source-bundle",
+        "mode": "object",
+        "output_preserved": true
+      },
+      {
+        "control": "corrupt-source-bundle",
+        "mode": "typed-machine",
+        "output_preserved": true
+      },
+      {
+        "control": "corrupt-resolver-witness",
+        "mode": "fast-build",
+        "output_preserved": true
+      },
+      {
+        "control": "corrupt-resolver-witness",
+        "mode": "object",
+        "output_preserved": true
+      },
+      {
+        "control": "corrupt-resolver-witness",
+        "mode": "typed-machine",
+        "output_preserved": true
+      }
+    ],
+    "source_execution_modes": [
+      {},
+      {
+        "KRU_FUSED": "0"
+      },
+      {
+        "KRU_STAGE_FLOW": "files"
+      },
+      {
+        "KRU_NATIVE_FILES": "1"
+      }
+    ],
+    "smoke_sources": {
+      "complex164": "1f449120ab92b84df7b409525f420d5e9f3589e29bc6189d8043c36ad6878bf9",
+      "number164": "9ed880cfc9f23438e53e20fd285409c14a166ff8ce8ba88f9716f865be5fb509"
+    }
+  },
+  "installed_reference_parity": [
+    {
+      "source": "imports",
+      "mode": "fast-build",
+      "bytes": 51556,
+      "sha256": "3a05ada2053c40925776a9241f85af527f3491927ad94e8ee9d7c6a9e9218dab"
+    },
+    {
+      "source": "imports",
+      "mode": "build",
+      "bytes": 51556,
+      "sha256": "2ddb74070f9bcc57ee9ba145e526409bc170a0aa52db4f83b3651acaf58344f5"
+    },
+    {
+      "source": "imports",
+      "mode": "object",
+      "bytes": 51608,
+      "sha256": "2c80c266fd59687d34a2b41e9a3e25ab0094a258ab253627acd0b12aa65f4c86"
+    },
+    {
+      "source": "imports",
+      "mode": "typed-hir",
+      "bytes": 93994,
+      "sha256": "4188c91ba28dfd4750e339e8e77d46df92caaa0c569381efd7840d395b795668"
+    },
+    {
+      "source": "imports",
+      "mode": "typed-ssa",
+      "bytes": 99178,
+      "sha256": "79b8abe523639b788ded4826fcc067dd82c3f9f0f2759548c4835ddde0dc7656"
+    },
+    {
+      "source": "imports",
+      "mode": "typed-fnir",
+      "bytes": 99178,
+      "sha256": "79b8abe523639b788ded4826fcc067dd82c3f9f0f2759548c4835ddde0dc7656"
+    },
+    {
+      "source": "imports",
+      "mode": "typed-machine",
+      "bytes": 99050,
+      "sha256": "2b6ca8cd82efcb2c95e92156fec66e2bcbf4c22501c7488643d972cc2762478a"
+    },
+    {
+      "source": "complex164",
+      "mode": "fast-build",
+      "bytes": 16831,
+      "sha256": "ba0d6eb51545815e45e91c88267b3237b42b56be04dfb07edc08be9f7b6f9bc9"
+    },
+    {
+      "source": "complex164",
+      "mode": "build",
+      "bytes": 16831,
+      "sha256": "31708777279171a9cc2e9e9a38c4f852559c3efb2c50222ad02957ccc1dfabd1"
+    },
+    {
+      "source": "complex164",
+      "mode": "object",
+      "bytes": 16880,
+      "sha256": "a995745b8380b9c21ea0d8572d97715d30d8531228fc458489d092a68aa1d262"
+    },
+    {
+      "source": "complex164",
+      "mode": "typed-hir",
+      "bytes": 22012,
+      "sha256": "16ac62a18f8bea3eb1d612b8c2a9de4660985476dc46a908368bc7ea5b605002"
+    },
+    {
+      "source": "complex164",
+      "mode": "typed-ssa",
+      "bytes": 23132,
+      "sha256": "fbbfe7bc110f8b8cd4f43a765ec50bf7662bd1528b69ed454703187ef58af184"
+    },
+    {
+      "source": "complex164",
+      "mode": "typed-fnir",
+      "bytes": 23132,
+      "sha256": "fbbfe7bc110f8b8cd4f43a765ec50bf7662bd1528b69ed454703187ef58af184"
+    },
+    {
+      "source": "complex164",
+      "mode": "typed-machine",
+      "bytes": 23460,
+      "sha256": "11e2ce1df9645151216d2e79d58ddfa3f4a980ed38d4a3d83978e0e730b79c6e"
+    },
+    {
+      "source": "number164",
+      "mode": "fast-build",
+      "bytes": 13768,
+      "sha256": "36db75c0006206738247912bdbd4c67cf0b73edfc30b471e936fc3fe152c6bd5"
+    },
+    {
+      "source": "number164",
+      "mode": "build",
+      "bytes": 13768,
+      "sha256": "cd06ec0faba751f8eacf36f56beb629b17b61a0347b591b38cdc857a78ad3def"
+    },
+    {
+      "source": "number164",
+      "mode": "object",
+      "bytes": 13816,
+      "sha256": "5749b0f28765f5f26669d7a9b4941eab193ef94a43b4bc9dbb67bd73e0863e15"
+    },
+    {
+      "source": "number164",
+      "mode": "typed-hir",
+      "bytes": 17346,
+      "sha256": "78de89bcb805c80c8e06c8274d2501919c42bb94f09e5d30e9fb7492c2e1cf9e"
+    },
+    {
+      "source": "number164",
+      "mode": "typed-ssa",
+      "bytes": 18178,
+      "sha256": "76cdd74f0579b2af1cdc727b87c27d49e93d840c10a70f1b1d48fe8839bf1e09"
+    },
+    {
+      "source": "number164",
+      "mode": "typed-fnir",
+      "bytes": 18178,
+      "sha256": "76cdd74f0579b2af1cdc727b87c27d49e93d840c10a70f1b1d48fe8839bf1e09"
+    },
+    {
+      "source": "number164",
+      "mode": "typed-machine",
+      "bytes": 20306,
+      "sha256": "3f3b7220c930bf67ef42d4e23730b8b824b98fdab2005eed0fa77d5db931119b"
+    }
+  ],
+  "observed_commands": [
+    {
+      "command": [
+        "/bin/bash",
+        "-c",
+        "exit 0"
+      ],
+      "exit": 126,
+      "expected_success": false,
+      "seconds": 0.002259411000068212,
+      "log": "deployment-000.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exec_report": "deployment-000.exec.json",
+      "exec_report_sha256": "52edc9a67812c1bba2c1dae2e3325394b8e4947440d6be86f61ede1b8564e148",
+      "exec_events": 1,
+      "denied": 1
+    },
+    {
+      "command": [
+        "/tmp/deploy165-qstsemov/extracted/Kru-R165/kru",
+        "bootstrap"
+      ],
+      "exit": 0,
+      "expected_success": true,
+      "seconds": 0.016489710000087143,
+      "log": "deployment-001.log",
+      "log_sha256": "6e8f361d71d8dd9170bc1175b38e17b77ffc02444e10721953ce69d98bc0c339",
+      "exec_report": "deployment-001.exec.json",
+      "exec_report_sha256": "1a5b2cca59715b4faf19a19bb2edbc8bbbbe5f5d7831e97c4bd5fbce2f147b3b",
+      "exec_events": 7,
+      "denied": 0
+    },
+    {
+      "command": [
+        "/tmp/deploy165-qstsemov/extracted/Kru-R165/kru",
+        "native-bootstrap"
+      ],
+      "exit": 0,
+      "expected_success": true,
+      "seconds": 0.018555470000137575,
+      "log": "deployment-002.log",
+      "log_sha256": "6e8f361d71d8dd9170bc1175b38e17b77ffc02444e10721953ce69d98bc0c339",
+      "exec_report": "deployment-002.exec.json",
+      "exec_report_sha256": "6526956d286b6a294c194002c7fe64b4c57cfdf0f24e45937c1a6ca9f07d9c68",
+      "exec_events": 7,
+      "denied": 0
+    },
+    {
+      "command": [
+        "/tmp/deploy165-qstsemov/extracted/Kru-R165/kru",
+        "runtime",
+        "list"
+      ],
+      "exit": 0,
+      "expected_success": true,
+      "seconds": 0.002019819999986794,
+      "log": "deployment-003.log",
+      "log_sha256": "82ec8f944bfa16579e47e43ae236e86d4ab697f7ecfdda83e21c9dfa357c7e10",
+      "exec_report": "deployment-003.exec.json",
+      "exec_report_sha256": "fd8d24447e8eeaa34f0f3bab359f50525194263c2d3227435d607ed74ee4865b",
+      "exec_events": 1,
+      "denied": 0
+    },
+    {
+      "command": [
+        "/tmp/deploy165-qstsemov/extracted/Kru-R165/kru",
+        "runtime",
+        "object",
+        "numeric41",
+        "/tmp/deploy165-qstsemov/production/numeric41.o"
+      ],
+      "exit": 0,
+      "expected_success": true,
+      "seconds": 0.006752654000138136,
+      "log": "deployment-004.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exec_report": "deployment-004.exec.json",
+      "exec_report_sha256": "844d1e3ccd8c614f980cd3ad83da06af56c6323089e7aaaea2f595b3c28154f7",
+      "exec_events": 3,
+      "denied": 0
+    },
+    {
+      "command": [
+        "/tmp/deploy165-qstsemov/extracted/Kru-R165/kru",
+        "numeric41-object",
+        "/tmp/deploy165-qstsemov/production/numeric41.alias.o"
+      ],
+      "exit": 0,
+      "expected_success": true,
+      "seconds": 0.003971487000171692,
+      "log": "deployment-005.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exec_report": "deployment-005.exec.json",
+      "exec_report_sha256": "1643eb25622788f6db8d72a3a3fd04063c5297c6f2b53a05a20b9d4ac0fd5e74",
+      "exec_events": 3,
+      "denied": 0
+    },
+    {
+      "command": [
+        "/tmp/deploy165-qstsemov/extracted/Kru-R165/kru",
+        "runtime",
+        "object",
+        "numeric42",
+        "/tmp/deploy165-qstsemov/production/numeric42.o"
+      ],
+      "exit": 0,
+      "expected_success": true,
+      "seconds": 0.004367413999943892,
+      "log": "deployment-006.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exec_report": "deployment-006.exec.json",
+      "exec_report_sha256": "1a6d1e551726b1bb2dbd1ecd28ed906f20c8ea948159c21d455e648932475ecb",
+      "exec_events": 3,
+      "denied": 0
+    },
+    {
+      "command": [
+        "/tmp/deploy165-qstsemov/extracted/Kru-R165/kru",
+        "numeric42-object",
+        "/tmp/deploy165-qstsemov/production/numeric42.alias.o"
+      ],
+      "exit": 0,
+      "expected_success": true,
+      "seconds": 0.006463639000003241,
+      "log": "deployment-007.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exec_report": "deployment-007.exec.json",
+      "exec_report_sha256": "fd146c1ec2cb7e6b9d9244ae86e294dab4e4c04cbb1329c11906b21d758ce230",
+      "exec_events": 3,
+      "denied": 0
+    },
+    {
+      "command": [
+        "/tmp/deploy165-qstsemov/extracted/Kru-R165/kru",
+        "runtime",
+        "object",
+        "numeric43",
+        "/tmp/deploy165-qstsemov/production/numeric43.o"
+      ],
+      "exit": 0,
+      "expected_success": true,
+      "seconds": 0.004928027000005386,
+      "log": "deployment-008.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exec_report": "deployment-008.exec.json",
+      "exec_report_sha256": "eaeb90ee09fdff6c26a985e0860b1e15d80b278963b1d4a089b748b508d80737",
+      "exec_events": 3,
+      "denied": 0
+    },
+    {
+      "command": [
+        "/tmp/deploy165-qstsemov/extracted/Kru-R165/kru",
+        "numeric43-object",
+        "/tmp/deploy165-qstsemov/production/numeric43.alias.o"
+      ],
+      "exit": 0,
+      "expected_success": true,
+      "seconds": 0.004919425000025512,
+      "log": "deployment-009.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exec_report": "deployment-009.exec.json",
+      "exec_report_sha256": "6c900b2fa60d44f1042247b767a7169f4e11abf75c80cc87997cf209cf5ce202",
+      "exec_events": 3,
+      "denied": 0
+    },
+    {
+      "command": [
+        "/tmp/deploy165-qstsemov/extracted/Kru-R165/kru",
+        "runtime",
+        "object",
+        "numeric44",
+        "/tmp/deploy165-qstsemov/production/numeric44.o"
+      ],
+      "exit": 0,
+      "expected_success": true,
+      "seconds": 0.0057034839999232645,
+      "log": "deployment-010.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exec_report": "deployment-010.exec.json",
+      "exec_report_sha256": "91daedd176a5750116021ec6a9e1270461c78e40e1bdff3c17484ff5c9ec72c5",
+      "exec_events": 3,
+      "denied": 0
+    },
+    {
+      "command": [
+        "/tmp/deploy165-qstsemov/extracted/Kru-R165/kru",
+        "numeric44-object",
+        "/tmp/deploy165-qstsemov/production/numeric44.alias.o"
+      ],
+      "exit": 0,
+      "expected_success": true,
+      "seconds": 0.004764476999980616,
+      "log": "deployment-011.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exec_report": "deployment-011.exec.json",
+      "exec_report_sha256": "e4233520041c6f9770ae0cb9ebe9b9ec8d54cac11856e4780458a809f4aa47df",
+      "exec_events": 3,
+      "denied": 0
+    },
+    {
+      "command": [
+        "/tmp/deploy165-qstsemov/extracted/Kru-R165/kru",
+        "runtime",
+        "object",
+        "numeric45",
+        "/tmp/deploy165-qstsemov/production/numeric45.o"
+      ],
+      "exit": 0,
+      "expected_success": true,
+      "seconds": 0.0070629409999583,
+      "log": "deployment-012.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exec_report": "deployment-012.exec.json",
+      "exec_report_sha256": "ce912eb60cf356b6cf79a0df02167f3ff5b256a5978bce4be212862870015e78",
+      "exec_events": 3,
+      "denied": 0
+    },
+    {
+      "command": [
+        "/tmp/deploy165-qstsemov/extracted/Kru-R165/kru",
+        "numeric45-object",
+        "/tmp/deploy165-qstsemov/production/numeric45.alias.o"
+      ],
+      "exit": 0,
+      "expected_success": true,
+      "seconds": 0.006620846000032543,
+      "log": "deployment-013.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exec_report": "deployment-013.exec.json",
+      "exec_report_sha256": "ac0aad17e202db71bccab77f27d44bfded8aad90aa04ab9beb456316d657d59e",
+      "exec_events": 3,
+      "denied": 0
+    },
+    {
+      "command": [
+        "/tmp/deploy165-qstsemov/extracted/Kru-R165/kru",
+        "runtime",
+        "object",
+        "numeric48",
+        "/tmp/deploy165-qstsemov/production/numeric48.o"
+      ],
+      "exit": 0,
+      "expected_success": true,
+      "seconds": 0.004399222000074587,
+      "log": "deployment-014.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exec_report": "deployment-014.exec.json",
+      "exec_report_sha256": "dbbfc887db6a7d69e9da6975d86432f1335241c3bfe968956ff35a10e834ca22",
+      "exec_events": 3,
+      "denied": 0
+    },
+    {
+      "command": [
+        "/tmp/deploy165-qstsemov/extracted/Kru-R165/kru",
+        "numeric48-object",
+        "/tmp/deploy165-qstsemov/production/numeric48.alias.o"
+      ],
+      "exit": 0,
+      "expected_success": true,
+      "seconds": 0.004302305999999589,
+      "log": "deployment-015.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exec_report": "deployment-015.exec.json",
+      "exec_report_sha256": "b211313465017ffaf9f62786af5d2e5e6e9ccd1cac665810c6e9045a024642cd",
+      "exec_events": 3,
+      "denied": 0
+    },
+    {
+      "command": [
+        "/tmp/deploy165-qstsemov/extracted/Kru-R165/kru",
+        "runtime",
+        "object",
+        "numeric49",
+        "/tmp/deploy165-qstsemov/production/numeric49.o"
+      ],
+      "exit": 0,
+      "expected_success": true,
+      "seconds": 0.003870505000122648,
+      "log": "deployment-016.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exec_report": "deployment-016.exec.json",
+      "exec_report_sha256": "3cf521533731bd6406652c286847dfae76864280e42057893a3bafe062f5e42e",
+      "exec_events": 3,
+      "denied": 0
+    },
+    {
+      "command": [
+        "/tmp/deploy165-qstsemov/extracted/Kru-R165/kru",
+        "numeric49-object",
+        "/tmp/deploy165-qstsemov/production/numeric49.alias.o"
+      ],
+      "exit": 0,
+      "expected_success": true,
+      "seconds": 0.004059976000007737,
+      "log": "deployment-017.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exec_report": "deployment-017.exec.json",
+      "exec_report_sha256": "d4427929db3f0041f66908e4ceeb4c3b453bfe1fb2610eebcda2b9db2d9bad2d",
+      "exec_events": 3,
+      "denied": 0
+    },
+    {
+      "command": [
+        "/tmp/deploy165-qstsemov/extracted/Kru-R165/kru",
+        "runtime",
+        "object",
+        "math50",
+        "/tmp/deploy165-qstsemov/production/math50.o"
+      ],
+      "exit": 0,
+      "expected_success": true,
+      "seconds": 0.004262887000095361,
+      "log": "deployment-018.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exec_report": "deployment-018.exec.json",
+      "exec_report_sha256": "1c69f08e5d7d68c0b208f323bcb81377779d42313710b7a33d51c7ea59c8bae4",
+      "exec_events": 3,
+      "denied": 0
+    },
+    {
+      "command": [
+        "/tmp/deploy165-qstsemov/extracted/Kru-R165/kru",
+        "math50-object",
+        "/tmp/deploy165-qstsemov/production/math50.alias.o"
+      ],
+      "exit": 0,
+      "expected_success": true,
+      "seconds": 0.005030511999848386,
+      "log": "deployment-019.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exec_report": "deployment-019.exec.json",
+      "exec_report_sha256": "ff70ff4e9dda42b2c226b33092a9de97a8ce64354e2aef825d771a1b857000ec",
+      "exec_events": 3,
+      "denied": 0
+    },
+    {
+      "command": [
+        "/tmp/deploy165-qstsemov/extracted/Kru-R165/kru",
+        "runtime",
+        "object",
+        "math51",
+        "/tmp/deploy165-qstsemov/production/math51.o"
+      ],
+      "exit": 0,
+      "expected_success": true,
+      "seconds": 0.0035911449999730394,
+      "log": "deployment-020.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exec_report": "deployment-020.exec.json",
+      "exec_report_sha256": "3d589ffe2a786ba8bed1190d224b31b4aeed8845d13064e59a6ef5115585b266",
+      "exec_events": 3,
+      "denied": 0
+    },
+    {
+      "command": [
+        "/tmp/deploy165-qstsemov/extracted/Kru-R165/kru",
+        "math51-object",
+        "/tmp/deploy165-qstsemov/production/math51.alias.o"
+      ],
+      "exit": 0,
+      "expected_success": true,
+      "seconds": 0.003900932000078683,
+      "log": "deployment-021.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exec_report": "deployment-021.exec.json",
+      "exec_report_sha256": "abbdfda728ae084d1c383a629e650deaf661090e4506e98c426e98ce8ac1a563",
+      "exec_events": 3,
+      "denied": 0
+    },
+    {
+      "command": [
+        "/tmp/deploy165-qstsemov/extracted/Kru-R165/kru",
+        "runtime",
+        "object",
+        "math52",
+        "/tmp/deploy165-qstsemov/production/math52.o"
+      ],
+      "exit": 0,
+      "expected_success": true,
+      "seconds": 0.009677255999804402,
+      "log": "deployment-022.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exec_report": "deployment-022.exec.json",
+      "exec_report_sha256": "3a0e65c326dfa5f40a73e8777ecfba1d20ec7a496ecc0ff3dd24df03979d12bf",
+      "exec_events": 3,
+      "denied": 0
+    },
+    {
+      "command": [
+        "/tmp/deploy165-qstsemov/extracted/Kru-R165/kru",
+        "math52-object",
+        "/tmp/deploy165-qstsemov/production/math52.alias.o"
+      ],
+      "exit": 0,
+      "expected_success": true,
+      "seconds": 0.004512371999908282,
+      "log": "deployment-023.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exec_report": "deployment-023.exec.json",
+      "exec_report_sha256": "d23c2eab206383f5e4761f5b61ca32809fce4f27bcacc7185b8d96808b7d3621",
+      "exec_events": 3,
+      "denied": 0
+    },
+    {
+      "command": [
+        "/tmp/deploy165-qstsemov/extracted/Kru-R165/kru",
+        "runtime",
+        "object",
+        "bigint53",
+        "/tmp/deploy165-qstsemov/production/bigint53.o"
+      ],
+      "exit": 0,
+      "expected_success": true,
+      "seconds": 0.006919095000057496,
+      "log": "deployment-024.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exec_report": "deployment-024.exec.json",
+      "exec_report_sha256": "0f168cf8583459f044d7f3657165db6431e4234fe2cf6a726272d68199441d81",
+      "exec_events": 3,
+      "denied": 0
+    },
+    {
+      "command": [
+        "/tmp/deploy165-qstsemov/extracted/Kru-R165/kru",
+        "bigint53-object",
+        "/tmp/deploy165-qstsemov/production/bigint53.alias.o"
+      ],
+      "exit": 0,
+      "expected_success": true,
+      "seconds": 0.006347655000126906,
+      "log": "deployment-025.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exec_report": "deployment-025.exec.json",
+      "exec_report_sha256": "af293f4b4d348971b1b1099c42d6957af12ede87b9b7168e95f461957be882fd",
+      "exec_events": 3,
+      "denied": 0
+    },
+    {
+      "command": [
+        "/tmp/deploy165-qstsemov/extracted/Kru-R165/kru",
+        "runtime",
+        "object",
+        "lowmul109",
+        "/tmp/deploy165-qstsemov/production/lowmul109.o"
+      ],
+      "exit": 0,
+      "expected_success": true,
+      "seconds": 0.006326542000124391,
+      "log": "deployment-026.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exec_report": "deployment-026.exec.json",
+      "exec_report_sha256": "eab343332f96706241ab09cca2bb99315f8fbf6d2f2aa30d50c6004b7126e401",
+      "exec_events": 3,
+      "denied": 0
+    },
+    {
+      "command": [
+        "/tmp/deploy165-qstsemov/extracted/Kru-R165/kru",
+        "lowmul109-object",
+        "/tmp/deploy165-qstsemov/production/lowmul109.alias.o"
+      ],
+      "exit": 0,
+      "expected_success": true,
+      "seconds": 0.005687700999942535,
+      "log": "deployment-027.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exec_report": "deployment-027.exec.json",
+      "exec_report_sha256": "433562dc0c7cfa91791121b21462d3ad2de931b46842a3ebb932a152efc2a2db",
+      "exec_events": 3,
+      "denied": 0
+    },
+    {
+      "command": [
+        "/tmp/deploy165-qstsemov/extracted/Kru-R165/kru",
+        "runtime",
+        "object",
+        "linalg152",
+        "/tmp/deploy165-qstsemov/production/linalg152.o"
+      ],
+      "exit": 0,
+      "expected_success": true,
+      "seconds": 0.004008833999932904,
+      "log": "deployment-028.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exec_report": "deployment-028.exec.json",
+      "exec_report_sha256": "5da0c57df04c81a48bddb608223b895d51cc1c6ed7d792bde23c948bfdf61af7",
+      "exec_events": 3,
+      "denied": 0
+    },
+    {
+      "command": [
+        "/tmp/deploy165-qstsemov/extracted/Kru-R165/kru",
+        "linalg152-object",
+        "/tmp/deploy165-qstsemov/production/linalg152.alias.o"
+      ],
+      "exit": 0,
+      "expected_success": true,
+      "seconds": 0.005081238000002486,
+      "log": "deployment-029.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exec_report": "deployment-029.exec.json",
+      "exec_report_sha256": "b432b66bf1512740e2514c0a44f1f7b0490be86a63c51e2493aa5099c058933f",
+      "exec_events": 3,
+      "denied": 0
+    },
+    {
+      "command": [
+        "/tmp/deploy165-qstsemov/extracted/Kru-R165/kru",
+        "runtime",
+        "object",
+        "science160",
+        "/tmp/deploy165-qstsemov/production/science160.o"
+      ],
+      "exit": 0,
+      "expected_success": true,
+      "seconds": 0.005539208000072904,
+      "log": "deployment-030.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exec_report": "deployment-030.exec.json",
+      "exec_report_sha256": "d620dfd5131309f5914237327a0406b06c74991ca3044e4c4c24fc3889f5203a",
+      "exec_events": 3,
+      "denied": 0
+    },
+    {
+      "command": [
+        "/tmp/deploy165-qstsemov/extracted/Kru-R165/kru",
+        "science160-object",
+        "/tmp/deploy165-qstsemov/production/science160.alias.o"
+      ],
+      "exit": 0,
+      "expected_success": true,
+      "seconds": 0.008831373000020903,
+      "log": "deployment-031.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exec_report": "deployment-031.exec.json",
+      "exec_report_sha256": "962377064a4318743bcfd85b345ac326559fe6372c8c4aeea54218765d759a5e",
+      "exec_events": 3,
+      "denied": 0
+    },
+    {
+      "command": [
+        "/tmp/deploy165-qstsemov/extracted/Kru-R165/kru",
+        "runtime",
+        "object",
+        "science164",
+        "/tmp/deploy165-qstsemov/production/science164.o"
+      ],
+      "exit": 0,
+      "expected_success": true,
+      "seconds": 0.0039051180001479224,
+      "log": "deployment-032.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exec_report": "deployment-032.exec.json",
+      "exec_report_sha256": "47796bc4eb2c1208a19b3f9b804d93b8394884ea452363f252c80015fde46379",
+      "exec_events": 3,
+      "denied": 0
+    },
+    {
+      "command": [
+        "/tmp/deploy165-qstsemov/extracted/Kru-R165/kru",
+        "science164-object",
+        "/tmp/deploy165-qstsemov/production/science164.alias.o"
+      ],
+      "exit": 0,
+      "expected_success": true,
+      "seconds": 0.0045006939999439055,
+      "log": "deployment-033.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exec_report": "deployment-033.exec.json",
+      "exec_report_sha256": "d97606126e029639afab2cc69a5ccf25e23141d34c1b1707960c910d6fe99a28",
+      "exec_events": 3,
+      "denied": 0
+    },
+    {
+      "command": [
+        "/tmp/deploy165-qstsemov/extracted/Kru-R165/kru",
+        "numeric-object",
+        "/tmp/deploy165-qstsemov/production/numeric.alias.o"
+      ],
+      "exit": 0,
+      "expected_success": true,
+      "seconds": 0.005934382000077676,
+      "log": "deployment-034.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exec_report": "deployment-034.exec.json",
+      "exec_report_sha256": "acd7c1e38ba1703af730e68212c6c21235d69f34f2009f44ca053f333f171415",
+      "exec_events": 3,
+      "denied": 0
+    },
+    {
+      "command": [
+        "/tmp/deploy165-qstsemov/extracted/Kru-R165/kru",
+        "fast-build",
+        "/tmp/deploy165-qstsemov/production/complex164.kru",
+        "/tmp/deploy165-qstsemov/production/complex164-fast-build"
+      ],
+      "exit": 0,
+      "expected_success": true,
+      "seconds": 0.016317330999982005,
+      "log": "deployment-035.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exec_report": "deployment-035.exec.json",
+      "exec_report_sha256": "13f1d828e11002c935790245617d7e2bc8c16d5df7d47d402f80e80b6fbf847e",
+      "exec_events": 3,
+      "denied": 0
+    },
+    {
+      "command": [
+        "/tmp/deploy165-qstsemov/production/complex164-fast-build"
+      ],
+      "exit": 0,
+      "expected_success": true,
+      "seconds": 0.0027586880000853853,
+      "log": "deployment-036.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exec_report": "deployment-036.exec.json",
+      "exec_report_sha256": "09cab58d6a5738bd88065ebfccd2f34d79d197b7b833e1b2b5aa446b427edb3a",
+      "exec_events": 1,
+      "denied": 0
+    },
+    {
+      "command": [
+        "/tmp/deploy165-qstsemov/extracted/Kru-R165/kru",
+        "build",
+        "/tmp/deploy165-qstsemov/production/complex164.kru",
+        "/tmp/deploy165-qstsemov/production/complex164-build"
+      ],
+      "exit": 0,
+      "expected_success": true,
+      "seconds": 0.011132897999914348,
+      "log": "deployment-037.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exec_report": "deployment-037.exec.json",
+      "exec_report_sha256": "eadca820e44e0a2a166d7abec0acee8e3fccf1ff5ffe9f94e7b6b155f506ef93",
+      "exec_events": 5,
+      "denied": 0
+    },
+    {
+      "command": [
+        "/tmp/deploy165-qstsemov/production/complex164-build"
+      ],
+      "exit": 0,
+      "expected_success": true,
+      "seconds": 0.001824876000000586,
+      "log": "deployment-038.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exec_report": "deployment-038.exec.json",
+      "exec_report_sha256": "c74b2d470addeeb3f134242fb704e5c18ee5150dda9808e6c49ea328cca57748",
+      "exec_events": 1,
+      "denied": 0
+    },
+    {
+      "command": [
+        "/tmp/deploy165-qstsemov/extracted/Kru-R165/kru",
+        "object",
+        "/tmp/deploy165-qstsemov/production/complex164.kru",
+        "/tmp/deploy165-qstsemov/production/complex164-object"
+      ],
+      "exit": 0,
+      "expected_success": true,
+      "seconds": 0.014966517999937423,
+      "log": "deployment-039.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exec_report": "deployment-039.exec.json",
+      "exec_report_sha256": "79887a2bcf2631531d400a4376dc21b977678dfa36f8bd1cd18da50966c1532f",
+      "exec_events": 4,
+      "denied": 0
+    },
+    {
+      "command": [
+        "/tmp/deploy165-qstsemov/extracted/Kru-R165/kru",
+        "typed-hir",
+        "/tmp/deploy165-qstsemov/production/complex164.kru",
+        "/tmp/deploy165-qstsemov/production/complex164-typed-hir"
+      ],
+      "exit": 0,
+      "expected_success": true,
+      "seconds": 0.004606793999982983,
+      "log": "deployment-040.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exec_report": "deployment-040.exec.json",
+      "exec_report_sha256": "a9f81f3f64873045ed8172cc7c0209e6b4ec914ab4ea8ff99ee03d6c3320b8f9",
+      "exec_events": 3,
+      "denied": 0
+    },
+    {
+      "command": [
+        "/tmp/deploy165-qstsemov/extracted/Kru-R165/kru",
+        "typed-ssa",
+        "/tmp/deploy165-qstsemov/production/complex164.kru",
+        "/tmp/deploy165-qstsemov/production/complex164-typed-ssa"
+      ],
+      "exit": 0,
+      "expected_success": true,
+      "seconds": 0.009547020000127304,
+      "log": "deployment-041.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exec_report": "deployment-041.exec.json",
+      "exec_report_sha256": "b18af3325f7219dbda997d88d5729e42edb3e41031f45e4b25f3d2639c6e5111",
+      "exec_events": 4,
+      "denied": 0
+    },
+    {
+      "command": [
+        "/tmp/deploy165-qstsemov/extracted/Kru-R165/kru",
+        "typed-fnir",
+        "/tmp/deploy165-qstsemov/production/complex164.kru",
+        "/tmp/deploy165-qstsemov/production/complex164-typed-fnir"
+      ],
+      "exit": 0,
+      "expected_success": true,
+      "seconds": 0.006328460999839081,
+      "log": "deployment-042.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exec_report": "deployment-042.exec.json",
+      "exec_report_sha256": "193ff1bbcb4f6f23930ff0a438f6edb3ab41accffc316efbfdcb2170cdbd4ae2",
+      "exec_events": 4,
+      "denied": 0
+    },
+    {
+      "command": [
+        "/tmp/deploy165-qstsemov/extracted/Kru-R165/kru",
+        "typed-machine",
+        "/tmp/deploy165-qstsemov/production/complex164.kru",
+        "/tmp/deploy165-qstsemov/production/complex164-typed-machine"
+      ],
+      "exit": 0,
+      "expected_success": true,
+      "seconds": 0.013685489000181406,
+      "log": "deployment-043.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exec_report": "deployment-043.exec.json",
+      "exec_report_sha256": "92c2ea9e377b5f8f8ccd74251e940770ad8848ce561b8607573a358922129c1a",
+      "exec_events": 6,
+      "denied": 0
+    },
+    {
+      "command": [
+        "/tmp/deploy165-qstsemov/extracted/Kru-R165/kru",
+        "fast-build",
+        "/tmp/deploy165-qstsemov/production/number164.kru",
+        "/tmp/deploy165-qstsemov/production/number164-fast-build"
+      ],
+      "exit": 0,
+      "expected_success": true,
+      "seconds": 0.009573930999977165,
+      "log": "deployment-044.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exec_report": "deployment-044.exec.json",
+      "exec_report_sha256": "5c3182e9ed43e03ad4b79e4b1bcf6583e61b257dd8773525c00d695f0255fc54",
+      "exec_events": 3,
+      "denied": 0
+    },
+    {
+      "command": [
+        "/tmp/deploy165-qstsemov/production/number164-fast-build"
+      ],
+      "exit": 0,
+      "expected_success": true,
+      "seconds": 0.00180604799993489,
+      "log": "deployment-045.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exec_report": "deployment-045.exec.json",
+      "exec_report_sha256": "dca7239688317827b19d48d5c7faa42bfdf1566afd9ba722951c8eedd5f5d652",
+      "exec_events": 1,
+      "denied": 0
+    },
+    {
+      "command": [
+        "/tmp/deploy165-qstsemov/extracted/Kru-R165/kru",
+        "build",
+        "/tmp/deploy165-qstsemov/production/number164.kru",
+        "/tmp/deploy165-qstsemov/production/number164-build"
+      ],
+      "exit": 0,
+      "expected_success": true,
+      "seconds": 0.01239933400006521,
+      "log": "deployment-046.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exec_report": "deployment-046.exec.json",
+      "exec_report_sha256": "2124a560cef9a59b1c052d6b15f34f041a71d037d63512cd0d011f63a01c4f8f",
+      "exec_events": 5,
+      "denied": 0
+    },
+    {
+      "command": [
+        "/tmp/deploy165-qstsemov/production/number164-build"
+      ],
+      "exit": 0,
+      "expected_success": true,
+      "seconds": 0.0036048760000539914,
+      "log": "deployment-047.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exec_report": "deployment-047.exec.json",
+      "exec_report_sha256": "465a890bfcab49bf944369a49fe276a441dc489f6aad464532561820b5ba6915",
+      "exec_events": 1,
+      "denied": 0
+    },
+    {
+      "command": [
+        "/tmp/deploy165-qstsemov/extracted/Kru-R165/kru",
+        "object",
+        "/tmp/deploy165-qstsemov/production/number164.kru",
+        "/tmp/deploy165-qstsemov/production/number164-object"
+      ],
+      "exit": 0,
+      "expected_success": true,
+      "seconds": 0.012683941999966919,
+      "log": "deployment-048.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exec_report": "deployment-048.exec.json",
+      "exec_report_sha256": "2142a249e533e4c90d987adabfbd96fc0f8c92b134e74a0f07af72bb71dc8328",
+      "exec_events": 4,
+      "denied": 0
+    },
+    {
+      "command": [
+        "/tmp/deploy165-qstsemov/extracted/Kru-R165/kru",
+        "typed-hir",
+        "/tmp/deploy165-qstsemov/production/number164.kru",
+        "/tmp/deploy165-qstsemov/production/number164-typed-hir"
+      ],
+      "exit": 0,
+      "expected_success": true,
+      "seconds": 0.006187283999906867,
+      "log": "deployment-049.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exec_report": "deployment-049.exec.json",
+      "exec_report_sha256": "1e3209de098d9f5225623904fa74b1495924f4ce36f841ff6c0cc63e4c4b8808",
+      "exec_events": 3,
+      "denied": 0
+    },
+    {
+      "command": [
+        "/tmp/deploy165-qstsemov/extracted/Kru-R165/kru",
+        "typed-ssa",
+        "/tmp/deploy165-qstsemov/production/number164.kru",
+        "/tmp/deploy165-qstsemov/production/number164-typed-ssa"
+      ],
+      "exit": 0,
+      "expected_success": true,
+      "seconds": 0.007306646999950317,
+      "log": "deployment-050.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exec_report": "deployment-050.exec.json",
+      "exec_report_sha256": "6901377396b40bc03d208d53e68c495cc241883da27b3e1b4f3437ca9d8b3df3",
+      "exec_events": 4,
+      "denied": 0
+    },
+    {
+      "command": [
+        "/tmp/deploy165-qstsemov/extracted/Kru-R165/kru",
+        "typed-fnir",
+        "/tmp/deploy165-qstsemov/production/number164.kru",
+        "/tmp/deploy165-qstsemov/production/number164-typed-fnir"
+      ],
+      "exit": 0,
+      "expected_success": true,
+      "seconds": 0.009324495000100796,
+      "log": "deployment-051.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exec_report": "deployment-051.exec.json",
+      "exec_report_sha256": "3a2876290c64377a4a817036ec1891a05955430b7f3aa42c92beba9750bff40f",
+      "exec_events": 4,
+      "denied": 0
+    },
+    {
+      "command": [
+        "/tmp/deploy165-qstsemov/extracted/Kru-R165/kru",
+        "typed-machine",
+        "/tmp/deploy165-qstsemov/production/number164.kru",
+        "/tmp/deploy165-qstsemov/production/number164-typed-machine"
+      ],
+      "exit": 0,
+      "expected_success": true,
+      "seconds": 0.01638163200004783,
+      "log": "deployment-052.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exec_report": "deployment-052.exec.json",
+      "exec_report_sha256": "ca0f69db8f0b06641a83991ae29d67a2c2b1b548497632b8ea31b62dfd295372",
+      "exec_events": 6,
+      "denied": 0
+    },
+    {
+      "command": [
+        "/tmp/deploy165-qstsemov/extracted/Kru-R165/kru",
+        "fast-build",
+        "/tmp/deploy165-qstsemov/extracted/Kru-R165/runtime/pack164/provider.kru",
+        "/tmp/deploy165-qstsemov/production/all67"
+      ],
+      "exit": 0,
+      "expected_success": true,
+      "seconds": 0.03126013799987959,
+      "log": "deployment-053.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exec_report": "deployment-053.exec.json",
+      "exec_report_sha256": "d2db724d31050e22825c0a16aee6353e53b6b005f1560f23deb5b04c5ad5d11d",
+      "exec_events": 3,
+      "denied": 0
+    },
+    {
+      "command": [
+        "/tmp/deploy165-qstsemov/production/all67"
+      ],
+      "exit": 0,
+      "expected_success": true,
+      "seconds": 0.001888061999807178,
+      "log": "deployment-054.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exec_report": "deployment-054.exec.json",
+      "exec_report_sha256": "53ea2f51d662f47398f08dfe45c80ab51535a76cf005aaa49d860558b7dfa6d5",
+      "exec_events": 1,
+      "denied": 0
+    },
+    {
+      "command": [
+        "/tmp/deploy165-qstsemov/extracted/Kru-R165/runtime/pack164/loader.elf",
+        "/tmp/deploy165-qstsemov/extracted/Kru-R165/runtime/pack164/math164.kpack",
+        "1"
+      ],
+      "exit": 0,
+      "expected_success": true,
+      "seconds": 0.0027812159999029973,
+      "log": "deployment-055.log",
+      "log_sha256": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
+      "exec_report": "deployment-055.exec.json",
+      "exec_report_sha256": "74af70adb33bdbd7aef9e16ffb92574b43628000f6fb52c0f9124399ec92176c",
+      "exec_events": 1,
+      "denied": 0
+    },
+    {
+      "command": [
+        "/tmp/deploy165-qstsemov/extracted/Kru-R165/runtime/pack164/loader.elf",
+        "--emit",
+        "/tmp/deploy165-qstsemov/extracted/Kru-R165/runtime/pack164/math164.kpack",
+        "1"
+      ],
+      "exit": 0,
+      "expected_success": true,
+      "seconds": 0.0027500590001636738,
+      "log": "deployment-056.log",
+      "log_sha256": "fdf3899b09a773162c878ddda22ba9afedcff0919f38a5376ce7b38abd50af77",
+      "exec_report": "deployment-056.exec.json",
+      "exec_report_sha256": "e862f7a9fa8d26d114346aae2a7ab57e669e524070f8910bfd3378381b424583",
+      "exec_events": 1,
+      "denied": 0
+    },
+    {
+      "command": [
+        "/tmp/deploy165-qstsemov/production/all67-emitted"
+      ],
+      "exit": 0,
+      "expected_success": true,
+      "seconds": 0.0026823969999441033,
+      "log": "deployment-057.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exec_report": "deployment-057.exec.json",
+      "exec_report_sha256": "cd03ec57c36028b10dfd8eeffc8aba3460c60cd76e501f5ec2b0a722331bdc02",
+      "exec_events": 1,
+      "denied": 0
+    },
+    {
+      "command": [
+        "/tmp/deploy165-qstsemov/extracted/Kru-R165/kru",
+        "numeric41",
+        "f64-add",
+        "/tmp/deploy165-qstsemov/production/a.bin",
+        "/tmp/deploy165-qstsemov/production/b.bin",
+        "/tmp/deploy165-qstsemov/production/numeric41.bin"
+      ],
+      "exit": 0,
+      "expected_success": true,
+      "seconds": 0.002808255999980247,
+      "log": "deployment-058.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exec_report": "deployment-058.exec.json",
+      "exec_report_sha256": "c64515bb065685d19e06b68fb00490d8eb98f48c94ae388ef4066ace28ce647d",
+      "exec_events": 2,
+      "denied": 0
+    },
+    {
+      "command": [
+        "/tmp/deploy165-qstsemov/extracted/Kru-R165/kru",
+        "numeric",
+        "f64-add",
+        "/tmp/deploy165-qstsemov/production/a.bin",
+        "/tmp/deploy165-qstsemov/production/b.bin",
+        "/tmp/deploy165-qstsemov/production/numeric.bin"
+      ],
+      "exit": 0,
+      "expected_success": true,
+      "seconds": 0.0032496619999164977,
+      "log": "deployment-059.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exec_report": "deployment-059.exec.json",
+      "exec_report_sha256": "3777e1085d513652ee66916e158bde0d5d1587328c0f711298c30060ca840759",
+      "exec_events": 2,
+      "denied": 0
+    },
+    {
+      "command": [
+        "/tmp/deploy165-qstsemov/extracted/Kru-R165/kru",
+        "fast-build",
+        "/tmp/deploy165-qstsemov/production/direct.kru",
+        "/tmp/deploy165-qstsemov/production/direct-native-0"
+      ],
+      "exit": 0,
+      "expected_success": true,
+      "seconds": 0.005093406000014511,
+      "log": "deployment-060.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exec_report": "deployment-060.exec.json",
+      "exec_report_sha256": "1ae74a8f1acc2b928b4598da7d9e923bde1ea659407df4448268462dfb0f628e",
+      "exec_events": 2,
+      "denied": 0
+    },
+    {
+      "command": [
+        "/tmp/deploy165-qstsemov/production/direct-native-0"
+      ],
+      "exit": 0,
+      "expected_success": true,
+      "seconds": 0.0018722540000908339,
+      "log": "deployment-061.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exec_report": "deployment-061.exec.json",
+      "exec_report_sha256": "7f3862aca88faa9a62a970c21fd55895bcf782dbabace3d360474d16ec8e30f1",
+      "exec_events": 1,
+      "denied": 0
+    },
+    {
+      "command": [
+        "/tmp/deploy165-qstsemov/extracted/Kru-R165/kru",
+        "fast-build",
+        "/tmp/deploy165-qstsemov/production/direct.kru",
+        "/tmp/deploy165-qstsemov/production/direct-native-1"
+      ],
+      "exit": 0,
+      "expected_success": true,
+      "seconds": 0.01052564299993719,
+      "log": "deployment-062.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exec_report": "deployment-062.exec.json",
+      "exec_report_sha256": "a4351c0df52606e0b12242806d1184ec619d215e6273615bd98d5414ac95da26",
+      "exec_events": 5,
+      "denied": 0
+    },
+    {
+      "command": [
+        "/tmp/deploy165-qstsemov/production/direct-native-1"
+      ],
+      "exit": 0,
+      "expected_success": true,
+      "seconds": 0.0019115279999368795,
+      "log": "deployment-063.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exec_report": "deployment-063.exec.json",
+      "exec_report_sha256": "549413def4038729481b372d2f4d10c7117cf50248285ea30c4909b9dfb4ff3f",
+      "exec_events": 1,
+      "denied": 0
+    },
+    {
+      "command": [
+        "/tmp/deploy165-qstsemov/extracted/Kru-R165/kru",
+        "fast-build",
+        "/tmp/deploy165-qstsemov/production/direct.kru",
+        "/tmp/deploy165-qstsemov/production/direct-native-2"
+      ],
+      "exit": 0,
+      "expected_success": true,
+      "seconds": 0.010278141000071628,
+      "log": "deployment-064.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exec_report": "deployment-064.exec.json",
+      "exec_report_sha256": "26b749ebb0a6f6fe8682ab54a720bb1dc12514e21712733d9d95b245770c474b",
+      "exec_events": 5,
+      "denied": 0
+    },
+    {
+      "command": [
+        "/tmp/deploy165-qstsemov/production/direct-native-2"
+      ],
+      "exit": 0,
+      "expected_success": true,
+      "seconds": 0.0025820470000326168,
+      "log": "deployment-065.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exec_report": "deployment-065.exec.json",
+      "exec_report_sha256": "e2f0a0811e9be6fefaecc1c1589bfdc2b1df93c68c078d9b6de6eefae2b73ab2",
+      "exec_events": 1,
+      "denied": 0
+    },
+    {
+      "command": [
+        "/tmp/deploy165-qstsemov/extracted/Kru-R165/kru",
+        "fast-build",
+        "/tmp/deploy165-qstsemov/production/direct.kru",
+        "/tmp/deploy165-qstsemov/production/direct-native-3"
+      ],
+      "exit": 0,
+      "expected_success": true,
+      "seconds": 0.008113721999961854,
+      "log": "deployment-066.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exec_report": "deployment-066.exec.json",
+      "exec_report_sha256": "c87eb4ce98a40eef55ca95f5e942f912899168b1e2fa52ddac8b196c272c7c4c",
+      "exec_events": 5,
+      "denied": 0
+    },
+    {
+      "command": [
+        "/tmp/deploy165-qstsemov/production/direct-native-3"
+      ],
+      "exit": 0,
+      "expected_success": true,
+      "seconds": 0.0023063410001213924,
+      "log": "deployment-067.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exec_report": "deployment-067.exec.json",
+      "exec_report_sha256": "c72a32d7777f13d66dd16fefc5e26afd0f947b80780c8a92ef1285afeb76f781",
+      "exec_events": 1,
+      "denied": 0
+    },
+    {
+      "command": [
+        "/tmp/deploy165-qstsemov/extracted/Kru-R165/kru",
+        "check",
+        "/tmp/deploy165-qstsemov/production/direct.kru"
+      ],
+      "exit": 0,
+      "expected_success": true,
+      "seconds": 0.00782805299991196,
+      "log": "deployment-068.log",
+      "log_sha256": "8daf6f22c49584d0a63e72086273ef19ec548fb7a2f3321aea275406a49765f2",
+      "exec_report": "deployment-068.exec.json",
+      "exec_report_sha256": "e19a9acc6536f0a963075f7cbf199b8c5157a1ec59b6f3ba4b4183966a6dfa0d",
+      "exec_events": 5,
+      "denied": 0
+    },
+    {
+      "command": [
+        "/tmp/deploy165-qstsemov/extracted/Kru-R165/kru",
+        "fast-run",
+        "/tmp/deploy165-qstsemov/production/direct.kru"
+      ],
+      "exit": 0,
+      "expected_success": true,
+      "seconds": 0.00417371200001071,
+      "log": "deployment-069.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exec_report": "deployment-069.exec.json",
+      "exec_report_sha256": "bbbe8ed7faca15ebbf2b1e5168c31961f8ce25f5923e59b01e9f30bc8324e9a9",
+      "exec_events": 3,
+      "denied": 0
+    },
+    {
+      "command": [
+        "/tmp/deploy165-qstsemov/extracted/Kru-R165/kru",
+        "run",
+        "/tmp/deploy165-qstsemov/production/direct.kru"
+      ],
+      "exit": 0,
+      "expected_success": true,
+      "seconds": 0.006814802999997482,
+      "log": "deployment-070.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exec_report": "deployment-070.exec.json",
+      "exec_report_sha256": "01539ac57f05b3f059d8d163d5a5feb82935039e10aab4f44029a91500b3a315",
+      "exec_events": 5,
+      "denied": 0
+    },
+    {
+      "command": [
+        "/tmp/deploy165-qstsemov/production/repair-root/kru",
+        "bootstrap"
+      ],
+      "exit": 0,
+      "expected_success": true,
+      "seconds": 0.0448396680001224,
+      "log": "deployment-071.log",
+      "log_sha256": "6e8f361d71d8dd9170bc1175b38e17b77ffc02444e10721953ce69d98bc0c339",
+      "exec_report": "deployment-071.exec.json",
+      "exec_report_sha256": "716e26519d1936b2fd833c0863a7819985ff282161c53ef6047f1feb6e551410",
+      "exec_events": 27,
+      "denied": 0
+    },
+    {
+      "command": [
+        "/tmp/deploy165-qstsemov/production/repair-root/kru",
+        "fast-build",
+        "/tmp/deploy165-qstsemov/production/complex164.kru",
+        "/tmp/deploy165-qstsemov/production/repaired-imports"
+      ],
+      "exit": 0,
+      "expected_success": true,
+      "seconds": 0.00910336699985237,
+      "log": "deployment-072.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exec_report": "deployment-072.exec.json",
+      "exec_report_sha256": "fb619870d5a8303dce6c29507a88b1abbeeba51b0926d16515f078ac73c7a8ef",
+      "exec_events": 3,
+      "denied": 0
+    },
+    {
+      "command": [
+        "/tmp/deploy165-qstsemov/production/repaired-imports"
+      ],
+      "exit": 0,
+      "expected_success": true,
+      "seconds": 0.0014829419999387028,
+      "log": "deployment-073.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exec_report": "deployment-073.exec.json",
+      "exec_report_sha256": "35ea0e5416f215c501882d7dee3788d6ca7e1d980f0a4865bad26862be0581b6",
+      "exec_events": 1,
+      "denied": 0
+    },
+    {
+      "command": [
+        "/tmp/deploy165-qstsemov/production/repair-root/kru",
+        "bootstrap"
+      ],
+      "exit": 0,
+      "expected_success": true,
+      "seconds": 0.016518648999863217,
+      "log": "deployment-074.log",
+      "log_sha256": "6e8f361d71d8dd9170bc1175b38e17b77ffc02444e10721953ce69d98bc0c339",
+      "exec_report": "deployment-074.exec.json",
+      "exec_report_sha256": "f48423adfd1c47ab79cd42d5989be3ed0dd292f01299319b6ff473c9851b7ddd",
+      "exec_events": 7,
+      "denied": 0
+    },
+    {
+      "command": [
+        "/tmp/deploy165-qstsemov/production/repair-root/kru",
+        "fast-build",
+        "/tmp/deploy165-qstsemov/production/complex164.kru",
+        "/tmp/deploy165-qstsemov/production/preserved-fast-build"
+      ],
+      "exit": 78,
+      "expected_success": false,
+      "seconds": 0.0019275910001397278,
+      "log": "deployment-075.log",
+      "log_sha256": "4f8c4667adc2b4fa451dd6fcc2f329f2b9bed7f9429a33944d025522128dc8a0",
+      "exec_report": "deployment-075.exec.json",
+      "exec_report_sha256": "717c55bc3f501a9e6b8ddce0ef9d2fdad1087b6a47034b4f4a4f8ab81efc24ee",
+      "exec_events": 1,
+      "denied": 0
+    },
+    {
+      "command": [
+        "/tmp/deploy165-qstsemov/production/repair-root/kru",
+        "object",
+        "/tmp/deploy165-qstsemov/production/complex164.kru",
+        "/tmp/deploy165-qstsemov/production/preserved-object"
+      ],
+      "exit": 78,
+      "expected_success": false,
+      "seconds": 0.001931566999928691,
+      "log": "deployment-076.log",
+      "log_sha256": "4f8c4667adc2b4fa451dd6fcc2f329f2b9bed7f9429a33944d025522128dc8a0",
+      "exec_report": "deployment-076.exec.json",
+      "exec_report_sha256": "13dd35f4f56be0457d38490f189a9e370af658bd3f0d5bd5b5ef13038686adbe",
+      "exec_events": 1,
+      "denied": 0
+    },
+    {
+      "command": [
+        "/tmp/deploy165-qstsemov/production/repair-root/kru",
+        "typed-machine",
+        "/tmp/deploy165-qstsemov/production/complex164.kru",
+        "/tmp/deploy165-qstsemov/production/preserved-typed-machine"
+      ],
+      "exit": 78,
+      "expected_success": false,
+      "seconds": 0.0016800790001525456,
+      "log": "deployment-077.log",
+      "log_sha256": "4f8c4667adc2b4fa451dd6fcc2f329f2b9bed7f9429a33944d025522128dc8a0",
+      "exec_report": "deployment-077.exec.json",
+      "exec_report_sha256": "e3b83523ed3b7af872a218c363c8547f80d35aa6cd78886d46fadfbbc2274008",
+      "exec_events": 1,
+      "denied": 0
+    },
+    {
+      "command": [
+        "/tmp/deploy165-qstsemov/production/repair-root/kru",
+        "fast-build",
+        "/tmp/deploy165-qstsemov/production/complex164.kru",
+        "/tmp/deploy165-qstsemov/production/preserved-fast-build"
+      ],
+      "exit": 78,
+      "expected_success": false,
+      "seconds": 0.00198779199990895,
+      "log": "deployment-078.log",
+      "log_sha256": "19e5b3bc43fe13932dada3a99e9b24d217b295f4691a9e93709b07c4cedd26cb",
+      "exec_report": "deployment-078.exec.json",
+      "exec_report_sha256": "1618cc5d433b770ab47736b10b2c628227787d68f5dd8930741354bba95431b9",
+      "exec_events": 1,
+      "denied": 0
+    },
+    {
+      "command": [
+        "/tmp/deploy165-qstsemov/production/repair-root/kru",
+        "object",
+        "/tmp/deploy165-qstsemov/production/complex164.kru",
+        "/tmp/deploy165-qstsemov/production/preserved-object"
+      ],
+      "exit": 78,
+      "expected_success": false,
+      "seconds": 0.002832442999988416,
+      "log": "deployment-079.log",
+      "log_sha256": "19e5b3bc43fe13932dada3a99e9b24d217b295f4691a9e93709b07c4cedd26cb",
+      "exec_report": "deployment-079.exec.json",
+      "exec_report_sha256": "45c9410ab781e5fe935329daea588410aab4c478b8edf85c4006c7d90090aea3",
+      "exec_events": 1,
+      "denied": 0
+    },
+    {
+      "command": [
+        "/tmp/deploy165-qstsemov/production/repair-root/kru",
+        "typed-machine",
+        "/tmp/deploy165-qstsemov/production/complex164.kru",
+        "/tmp/deploy165-qstsemov/production/preserved-typed-machine"
+      ],
+      "exit": 78,
+      "expected_success": false,
+      "seconds": 0.0018547919999036822,
+      "log": "deployment-080.log",
+      "log_sha256": "19e5b3bc43fe13932dada3a99e9b24d217b295f4691a9e93709b07c4cedd26cb",
+      "exec_report": "deployment-080.exec.json",
+      "exec_report_sha256": "7e7da89ac42ad0baf16f93b6414c7d95d29647df5b4c62f4a5ff668d650badbe",
+      "exec_events": 1,
+      "denied": 0
+    },
+    {
+      "command": [
+        "/tmp/deploy165-qstsemov/production/repair-root/kru",
+        "fast-build",
+        "/tmp/deploy165-qstsemov/production/complex164.kru",
+        "/tmp/deploy165-qstsemov/production/preserved-fast-build"
+      ],
+      "exit": 78,
+      "expected_success": false,
+      "seconds": 0.003201053999873693,
+      "log": "deployment-081.log",
+      "log_sha256": "4f8c4667adc2b4fa451dd6fcc2f329f2b9bed7f9429a33944d025522128dc8a0",
+      "exec_report": "deployment-081.exec.json",
+      "exec_report_sha256": "0f9c55540f3b4c40ff7f822422b8f7e720170f6d866a074f72f125eef1a3a615",
+      "exec_events": 2,
+      "denied": 0
+    },
+    {
+      "command": [
+        "/tmp/deploy165-qstsemov/production/repair-root/kru",
+        "object",
+        "/tmp/deploy165-qstsemov/production/complex164.kru",
+        "/tmp/deploy165-qstsemov/production/preserved-object"
+      ],
+      "exit": 78,
+      "expected_success": false,
+      "seconds": 0.004446093000069595,
+      "log": "deployment-082.log",
+      "log_sha256": "4f8c4667adc2b4fa451dd6fcc2f329f2b9bed7f9429a33944d025522128dc8a0",
+      "exec_report": "deployment-082.exec.json",
+      "exec_report_sha256": "2187ca27bf9a4a827cb6f1690b600220502d01c190860c379344906a0fea01d1",
+      "exec_events": 2,
+      "denied": 0
+    },
+    {
+      "command": [
+        "/tmp/deploy165-qstsemov/production/repair-root/kru",
+        "typed-machine",
+        "/tmp/deploy165-qstsemov/production/complex164.kru",
+        "/tmp/deploy165-qstsemov/production/preserved-typed-machine"
+      ],
+      "exit": 78,
+      "expected_success": false,
+      "seconds": 0.002874397000141471,
+      "log": "deployment-083.log",
+      "log_sha256": "4f8c4667adc2b4fa451dd6fcc2f329f2b9bed7f9429a33944d025522128dc8a0",
+      "exec_report": "deployment-083.exec.json",
+      "exec_report_sha256": "ab79627bc6016e690eab8da788fce83bb546d8872f7f043b820ebad5bbceed69",
+      "exec_events": 2,
+      "denied": 0
+    },
+    {
+      "command": [
+        "/tmp/deploy165-qstsemov/production/repair-root/kru",
+        "fast-build",
+        "/tmp/deploy165-qstsemov/production/complex164.kru",
+        "/tmp/deploy165-qstsemov/production/preserved-fast-build"
+      ],
+      "exit": 78,
+      "expected_success": false,
+      "seconds": 0.002836959999967803,
+      "log": "deployment-084.log",
+      "log_sha256": "4f8c4667adc2b4fa451dd6fcc2f329f2b9bed7f9429a33944d025522128dc8a0",
+      "exec_report": "deployment-084.exec.json",
+      "exec_report_sha256": "d7146df7c220d5cbf7cd2d387cead90981095451f0fba4298b21481e70aecabe",
+      "exec_events": 1,
+      "denied": 0
+    },
+    {
+      "command": [
+        "/tmp/deploy165-qstsemov/production/repair-root/kru",
+        "object",
+        "/tmp/deploy165-qstsemov/production/complex164.kru",
+        "/tmp/deploy165-qstsemov/production/preserved-object"
+      ],
+      "exit": 78,
+      "expected_success": false,
+      "seconds": 0.002138868999963961,
+      "log": "deployment-085.log",
+      "log_sha256": "4f8c4667adc2b4fa451dd6fcc2f329f2b9bed7f9429a33944d025522128dc8a0",
+      "exec_report": "deployment-085.exec.json",
+      "exec_report_sha256": "d1023136e59272809f423554a8d28a8df195ce2f945f7379f2d47afa344807a4",
+      "exec_events": 1,
+      "denied": 0
+    },
+    {
+      "command": [
+        "/tmp/deploy165-qstsemov/production/repair-root/kru",
+        "typed-machine",
+        "/tmp/deploy165-qstsemov/production/complex164.kru",
+        "/tmp/deploy165-qstsemov/production/preserved-typed-machine"
+      ],
+      "exit": 78,
+      "expected_success": false,
+      "seconds": 0.0023010739998881036,
+      "log": "deployment-086.log",
+      "log_sha256": "4f8c4667adc2b4fa451dd6fcc2f329f2b9bed7f9429a33944d025522128dc8a0",
+      "exec_report": "deployment-086.exec.json",
+      "exec_report_sha256": "8ad3409c39c16b9f1ec1962bc786a36a0eadc2c3936dedb86f6b1226e884d53c",
+      "exec_events": 1,
+      "denied": 0
+    },
+    {
+      "command": [
+        "/tmp/deploy165-qstsemov/extracted/Kru-R165/kru",
+        "fast-build",
+        "/workspace/scratch/b6c22ab17477/work/Kru-R165/examples/showcase/20_library_composition.kru",
+        "/tmp/deploy165-qstsemov/imports-fast-build"
+      ],
+      "exit": 0,
+      "expected_success": true,
+      "seconds": 0.030489974000147413,
+      "log": "deployment-087.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exec_report": "deployment-087.exec.json",
+      "exec_report_sha256": "ab00a76f052534dc40835060b27572d7539ceca4686e07dfcd18833befabe677",
+      "exec_events": 3,
+      "denied": 0
+    },
+    {
+      "command": [
+        "/workspace/scratch/b6c22ab17477/work/Kru-R165/kru",
+        "fast-build",
+        "/workspace/scratch/b6c22ab17477/work/Kru-R165/examples/showcase/20_library_composition.kru",
+        "/tmp/deploy165-qstsemov/imports-fast-build-reference"
+      ],
+      "exit": 0,
+      "expected_success": true,
+      "seconds": 0.030436413000188622,
+      "log": "deployment-088.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exec_report": "deployment-088.exec.json",
+      "exec_report_sha256": "d9cfb0037fce5b3c8057cca265e8081bb0c3282c37f840bd77587bed45efa19b",
+      "exec_events": 3,
+      "denied": 0
+    },
+    {
+      "command": [
+        "/tmp/deploy165-qstsemov/imports-fast-build"
+      ],
+      "exit": 0,
+      "expected_success": true,
+      "seconds": 0.001977896999960649,
+      "log": "deployment-089.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exec_report": "deployment-089.exec.json",
+      "exec_report_sha256": "3bc07fbbfce6bea803ac06d90651ed36f5b3070573acd62e93c1e29d66ff327a",
+      "exec_events": 1,
+      "denied": 0
+    },
+    {
+      "command": [
+        "/tmp/deploy165-qstsemov/extracted/Kru-R165/kru",
+        "build",
+        "/workspace/scratch/b6c22ab17477/work/Kru-R165/examples/showcase/20_library_composition.kru",
+        "/tmp/deploy165-qstsemov/imports-build"
+      ],
+      "exit": 0,
+      "expected_success": true,
+      "seconds": 0.03181362099985563,
+      "log": "deployment-090.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exec_report": "deployment-090.exec.json",
+      "exec_report_sha256": "cb600811063c9d614251bb1eebb192880471a050ddeb885dfa52f72d45159758",
+      "exec_events": 5,
+      "denied": 0
+    },
+    {
+      "command": [
+        "/workspace/scratch/b6c22ab17477/work/Kru-R165/kru",
+        "build",
+        "/workspace/scratch/b6c22ab17477/work/Kru-R165/examples/showcase/20_library_composition.kru",
+        "/tmp/deploy165-qstsemov/imports-build-reference"
+      ],
+      "exit": 0,
+      "expected_success": true,
+      "seconds": 0.033510311000100046,
+      "log": "deployment-091.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exec_report": "deployment-091.exec.json",
+      "exec_report_sha256": "ce69d9cfac6bc1f4ece220c7f7c69f62bdacac68e934ec508efe9f9844f7188b",
+      "exec_events": 5,
+      "denied": 0
+    },
+    {
+      "command": [
+        "/tmp/deploy165-qstsemov/imports-build"
+      ],
+      "exit": 0,
+      "expected_success": true,
+      "seconds": 0.002371208999875307,
+      "log": "deployment-092.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exec_report": "deployment-092.exec.json",
+      "exec_report_sha256": "7880fbf62d4976c6aee05a647b0ad33960984eeb09ee8ae119aea6bb7b6b37da",
+      "exec_events": 1,
+      "denied": 0
+    },
+    {
+      "command": [
+        "/tmp/deploy165-qstsemov/extracted/Kru-R165/kru",
+        "object",
+        "/workspace/scratch/b6c22ab17477/work/Kru-R165/examples/showcase/20_library_composition.kru",
+        "/tmp/deploy165-qstsemov/imports-object"
+      ],
+      "exit": 0,
+      "expected_success": true,
+      "seconds": 0.031459738999956244,
+      "log": "deployment-093.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exec_report": "deployment-093.exec.json",
+      "exec_report_sha256": "2f9956fbc9ab365873efbd393065d84d2a0931368234061064d8407f01f8cfa6",
+      "exec_events": 4,
+      "denied": 0
+    },
+    {
+      "command": [
+        "/workspace/scratch/b6c22ab17477/work/Kru-R165/kru",
+        "object",
+        "/workspace/scratch/b6c22ab17477/work/Kru-R165/examples/showcase/20_library_composition.kru",
+        "/tmp/deploy165-qstsemov/imports-object-reference"
+      ],
+      "exit": 0,
+      "expected_success": true,
+      "seconds": 0.035950036000031105,
+      "log": "deployment-094.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exec_report": "deployment-094.exec.json",
+      "exec_report_sha256": "7b15576239eac22e13c88e9ed8af624d023bfaa4be42524c6723fadbc9b52388",
+      "exec_events": 4,
+      "denied": 0
+    },
+    {
+      "command": [
+        "/tmp/deploy165-qstsemov/extracted/Kru-R165/kru",
+        "typed-hir",
+        "/workspace/scratch/b6c22ab17477/work/Kru-R165/examples/showcase/20_library_composition.kru",
+        "/tmp/deploy165-qstsemov/imports-typed-hir"
+      ],
+      "exit": 0,
+      "expected_success": true,
+      "seconds": 0.012957173999893712,
+      "log": "deployment-095.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exec_report": "deployment-095.exec.json",
+      "exec_report_sha256": "713fe7e13ff06171cd84aaefe01bc6a3de99df62e842f093b46a28b0589da2d7",
+      "exec_events": 3,
+      "denied": 0
+    },
+    {
+      "command": [
+        "/workspace/scratch/b6c22ab17477/work/Kru-R165/kru",
+        "typed-hir",
+        "/workspace/scratch/b6c22ab17477/work/Kru-R165/examples/showcase/20_library_composition.kru",
+        "/tmp/deploy165-qstsemov/imports-typed-hir-reference"
+      ],
+      "exit": 0,
+      "expected_success": true,
+      "seconds": 0.012934759000017948,
+      "log": "deployment-096.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exec_report": "deployment-096.exec.json",
+      "exec_report_sha256": "c4b1adf71c325cc2d26b05b5b4d71a7540fae153253ca3ae213f23b7354646ab",
+      "exec_events": 3,
+      "denied": 0
+    },
+    {
+      "command": [
+        "/tmp/deploy165-qstsemov/extracted/Kru-R165/kru",
+        "typed-ssa",
+        "/workspace/scratch/b6c22ab17477/work/Kru-R165/examples/showcase/20_library_composition.kru",
+        "/tmp/deploy165-qstsemov/imports-typed-ssa"
+      ],
+      "exit": 0,
+      "expected_success": true,
+      "seconds": 0.018118832000027396,
+      "log": "deployment-097.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exec_report": "deployment-097.exec.json",
+      "exec_report_sha256": "60ad424c9a01220143b5ff67856a0ebcfaeda6589f6a0371b1153bcd540cfd45",
+      "exec_events": 4,
+      "denied": 0
+    },
+    {
+      "command": [
+        "/workspace/scratch/b6c22ab17477/work/Kru-R165/kru",
+        "typed-ssa",
+        "/workspace/scratch/b6c22ab17477/work/Kru-R165/examples/showcase/20_library_composition.kru",
+        "/tmp/deploy165-qstsemov/imports-typed-ssa-reference"
+      ],
+      "exit": 0,
+      "expected_success": true,
+      "seconds": 0.015398217999972985,
+      "log": "deployment-098.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exec_report": "deployment-098.exec.json",
+      "exec_report_sha256": "9706fdb63f95f353f90313ae61d4669f5187ff9d61377308298dda67ee12bf88",
+      "exec_events": 4,
+      "denied": 0
+    },
+    {
+      "command": [
+        "/tmp/deploy165-qstsemov/extracted/Kru-R165/kru",
+        "typed-fnir",
+        "/workspace/scratch/b6c22ab17477/work/Kru-R165/examples/showcase/20_library_composition.kru",
+        "/tmp/deploy165-qstsemov/imports-typed-fnir"
+      ],
+      "exit": 0,
+      "expected_success": true,
+      "seconds": 0.016477981999969415,
+      "log": "deployment-099.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exec_report": "deployment-099.exec.json",
+      "exec_report_sha256": "54cbe1d4c72c937617098ba32290d1099cecada710277ac5444d173251fb456b",
+      "exec_events": 4,
+      "denied": 0
+    },
+    {
+      "command": [
+        "/workspace/scratch/b6c22ab17477/work/Kru-R165/kru",
+        "typed-fnir",
+        "/workspace/scratch/b6c22ab17477/work/Kru-R165/examples/showcase/20_library_composition.kru",
+        "/tmp/deploy165-qstsemov/imports-typed-fnir-reference"
+      ],
+      "exit": 0,
+      "expected_success": true,
+      "seconds": 0.015933123000195337,
+      "log": "deployment-100.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exec_report": "deployment-100.exec.json",
+      "exec_report_sha256": "eb00cdb5df4592c659355b49da422e6d5ac84802242745d2ad64871552f64373",
+      "exec_events": 4,
+      "denied": 0
+    },
+    {
+      "command": [
+        "/tmp/deploy165-qstsemov/extracted/Kru-R165/kru",
+        "typed-machine",
+        "/workspace/scratch/b6c22ab17477/work/Kru-R165/examples/showcase/20_library_composition.kru",
+        "/tmp/deploy165-qstsemov/imports-typed-machine"
+      ],
+      "exit": 0,
+      "expected_success": true,
+      "seconds": 0.04140407099998811,
+      "log": "deployment-101.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exec_report": "deployment-101.exec.json",
+      "exec_report_sha256": "d26bbce8a24e1bf66cf6b3839d86e2289a4112178c4ff72e5a2f47403b85af40",
+      "exec_events": 6,
+      "denied": 0
+    },
+    {
+      "command": [
+        "/workspace/scratch/b6c22ab17477/work/Kru-R165/kru",
+        "typed-machine",
+        "/workspace/scratch/b6c22ab17477/work/Kru-R165/examples/showcase/20_library_composition.kru",
+        "/tmp/deploy165-qstsemov/imports-typed-machine-reference"
+      ],
+      "exit": 0,
+      "expected_success": true,
+      "seconds": 0.04382615600002282,
+      "log": "deployment-102.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exec_report": "deployment-102.exec.json",
+      "exec_report_sha256": "28cb43ef9c531893b01220150540a465f9f6b216bfdde3aff4f4dba04967373f",
+      "exec_events": 6,
+      "denied": 0
+    },
+    {
+      "command": [
+        "/tmp/deploy165-qstsemov/extracted/Kru-R165/kru",
+        "fast-build",
+        "/workspace/scratch/b6c22ab17477/work/Kru-R165/tests/r164/complex_composition.kru",
+        "/tmp/deploy165-qstsemov/complex164-fast-build"
+      ],
+      "exit": 0,
+      "expected_success": true,
+      "seconds": 0.010941810000076657,
+      "log": "deployment-103.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exec_report": "deployment-103.exec.json",
+      "exec_report_sha256": "7482d64e0bb0b91d7c5ac2a934f44d4ccad86a2e56fe04edeb8364499c62b128",
+      "exec_events": 3,
+      "denied": 0
+    },
+    {
+      "command": [
+        "/workspace/scratch/b6c22ab17477/work/Kru-R165/kru",
+        "fast-build",
+        "/workspace/scratch/b6c22ab17477/work/Kru-R165/tests/r164/complex_composition.kru",
+        "/tmp/deploy165-qstsemov/complex164-fast-build-reference"
+      ],
+      "exit": 0,
+      "expected_success": true,
+      "seconds": 0.015090474999851722,
+      "log": "deployment-104.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exec_report": "deployment-104.exec.json",
+      "exec_report_sha256": "223a5cad2bdd29da806698f1682ade6b174fa7e75ac1a57a0e61608cda6dc57a",
+      "exec_events": 3,
+      "denied": 0
+    },
+    {
+      "command": [
+        "/tmp/deploy165-qstsemov/complex164-fast-build"
+      ],
+      "exit": 0,
+      "expected_success": true,
+      "seconds": 0.0017251060000944562,
+      "log": "deployment-105.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exec_report": "deployment-105.exec.json",
+      "exec_report_sha256": "30619d557ca40e4df9ac32cb63140c4c1e540afbff3a199f95775d0420d2fe93",
+      "exec_events": 1,
+      "denied": 0
+    },
+    {
+      "command": [
+        "/tmp/deploy165-qstsemov/extracted/Kru-R165/kru",
+        "build",
+        "/workspace/scratch/b6c22ab17477/work/Kru-R165/tests/r164/complex_composition.kru",
+        "/tmp/deploy165-qstsemov/complex164-build"
+      ],
+      "exit": 0,
+      "expected_success": true,
+      "seconds": 0.012030001000084667,
+      "log": "deployment-106.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exec_report": "deployment-106.exec.json",
+      "exec_report_sha256": "b5a0bd59d6a22a7b5b6e242f1f76a7bd3ebdbc4fc4b780ca390ebc49916f6533",
+      "exec_events": 5,
+      "denied": 0
+    },
+    {
+      "command": [
+        "/workspace/scratch/b6c22ab17477/work/Kru-R165/kru",
+        "build",
+        "/workspace/scratch/b6c22ab17477/work/Kru-R165/tests/r164/complex_composition.kru",
+        "/tmp/deploy165-qstsemov/complex164-build-reference"
+      ],
+      "exit": 0,
+      "expected_success": true,
+      "seconds": 0.012914930000079039,
+      "log": "deployment-107.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exec_report": "deployment-107.exec.json",
+      "exec_report_sha256": "8d1713d953eefad28a98cb03864ec18ac39a73d5c2d2625351a06a1398d499cc",
+      "exec_events": 5,
+      "denied": 0
+    },
+    {
+      "command": [
+        "/tmp/deploy165-qstsemov/complex164-build"
+      ],
+      "exit": 0,
+      "expected_success": true,
+      "seconds": 0.0027894989998458186,
+      "log": "deployment-108.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exec_report": "deployment-108.exec.json",
+      "exec_report_sha256": "2ca80745016aea17bf85defb1b13b2bd408ad2ceaba04b78074abf95d42a1c53",
+      "exec_events": 1,
+      "denied": 0
+    },
+    {
+      "command": [
+        "/tmp/deploy165-qstsemov/extracted/Kru-R165/kru",
+        "object",
+        "/workspace/scratch/b6c22ab17477/work/Kru-R165/tests/r164/complex_composition.kru",
+        "/tmp/deploy165-qstsemov/complex164-object"
+      ],
+      "exit": 0,
+      "expected_success": true,
+      "seconds": 0.012131576000001587,
+      "log": "deployment-109.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exec_report": "deployment-109.exec.json",
+      "exec_report_sha256": "be98bf2ea570699afcb81c1f3c42e801061c79c3336943490e49389e58396eee",
+      "exec_events": 4,
+      "denied": 0
+    },
+    {
+      "command": [
+        "/workspace/scratch/b6c22ab17477/work/Kru-R165/kru",
+        "object",
+        "/workspace/scratch/b6c22ab17477/work/Kru-R165/tests/r164/complex_composition.kru",
+        "/tmp/deploy165-qstsemov/complex164-object-reference"
+      ],
+      "exit": 0,
+      "expected_success": true,
+      "seconds": 0.013592163000112123,
+      "log": "deployment-110.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exec_report": "deployment-110.exec.json",
+      "exec_report_sha256": "36d503aedd8915768c0119c8872613f583fa54c8b295d90ffe0056f876489b66",
+      "exec_events": 4,
+      "denied": 0
+    },
+    {
+      "command": [
+        "/tmp/deploy165-qstsemov/extracted/Kru-R165/kru",
+        "typed-hir",
+        "/workspace/scratch/b6c22ab17477/work/Kru-R165/tests/r164/complex_composition.kru",
+        "/tmp/deploy165-qstsemov/complex164-typed-hir"
+      ],
+      "exit": 0,
+      "expected_success": true,
+      "seconds": 0.004522707999967679,
+      "log": "deployment-111.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exec_report": "deployment-111.exec.json",
+      "exec_report_sha256": "32aea19511b13fd99a3d0badaa9c41dc4402b4228b29bbd5e8c428b8cbafe9a7",
+      "exec_events": 3,
+      "denied": 0
+    },
+    {
+      "command": [
+        "/workspace/scratch/b6c22ab17477/work/Kru-R165/kru",
+        "typed-hir",
+        "/workspace/scratch/b6c22ab17477/work/Kru-R165/tests/r164/complex_composition.kru",
+        "/tmp/deploy165-qstsemov/complex164-typed-hir-reference"
+      ],
+      "exit": 0,
+      "expected_success": true,
+      "seconds": 0.004194833999918046,
+      "log": "deployment-112.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exec_report": "deployment-112.exec.json",
+      "exec_report_sha256": "b1a729e27d66774fa8f8b7fada4eb1da69e074b00938108328f8174f355196f6",
+      "exec_events": 3,
+      "denied": 0
+    },
+    {
+      "command": [
+        "/tmp/deploy165-qstsemov/extracted/Kru-R165/kru",
+        "typed-ssa",
+        "/workspace/scratch/b6c22ab17477/work/Kru-R165/tests/r164/complex_composition.kru",
+        "/tmp/deploy165-qstsemov/complex164-typed-ssa"
+      ],
+      "exit": 0,
+      "expected_success": true,
+      "seconds": 0.006518462000030922,
+      "log": "deployment-113.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exec_report": "deployment-113.exec.json",
+      "exec_report_sha256": "8d774bdd4818e3f834073b739fab63d76f0ae661bfa9830a9f51fe51cebfec17",
+      "exec_events": 4,
+      "denied": 0
+    },
+    {
+      "command": [
+        "/workspace/scratch/b6c22ab17477/work/Kru-R165/kru",
+        "typed-ssa",
+        "/workspace/scratch/b6c22ab17477/work/Kru-R165/tests/r164/complex_composition.kru",
+        "/tmp/deploy165-qstsemov/complex164-typed-ssa-reference"
+      ],
+      "exit": 0,
+      "expected_success": true,
+      "seconds": 0.00785418700002083,
+      "log": "deployment-114.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exec_report": "deployment-114.exec.json",
+      "exec_report_sha256": "5c1baf9529ea48b5118b9e380683c6a1465dd122f8181c1e49b1238825513e22",
+      "exec_events": 4,
+      "denied": 0
+    },
+    {
+      "command": [
+        "/tmp/deploy165-qstsemov/extracted/Kru-R165/kru",
+        "typed-fnir",
+        "/workspace/scratch/b6c22ab17477/work/Kru-R165/tests/r164/complex_composition.kru",
+        "/tmp/deploy165-qstsemov/complex164-typed-fnir"
+      ],
+      "exit": 0,
+      "expected_success": true,
+      "seconds": 0.0066124630000103934,
+      "log": "deployment-115.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exec_report": "deployment-115.exec.json",
+      "exec_report_sha256": "8715dcad4ee508cce89d6cd556dd62400e658f87f4ec38c2fa1abea26b674bc4",
+      "exec_events": 4,
+      "denied": 0
+    },
+    {
+      "command": [
+        "/workspace/scratch/b6c22ab17477/work/Kru-R165/kru",
+        "typed-fnir",
+        "/workspace/scratch/b6c22ab17477/work/Kru-R165/tests/r164/complex_composition.kru",
+        "/tmp/deploy165-qstsemov/complex164-typed-fnir-reference"
+      ],
+      "exit": 0,
+      "expected_success": true,
+      "seconds": 0.0067746619999979885,
+      "log": "deployment-116.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exec_report": "deployment-116.exec.json",
+      "exec_report_sha256": "59de7440d4f0820e076a9a46c8a5ab150b3e27f4f96d7da9c070643018c07564",
+      "exec_events": 4,
+      "denied": 0
+    },
+    {
+      "command": [
+        "/tmp/deploy165-qstsemov/extracted/Kru-R165/kru",
+        "typed-machine",
+        "/workspace/scratch/b6c22ab17477/work/Kru-R165/tests/r164/complex_composition.kru",
+        "/tmp/deploy165-qstsemov/complex164-typed-machine"
+      ],
+      "exit": 0,
+      "expected_success": true,
+      "seconds": 0.015867934999960198,
+      "log": "deployment-117.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exec_report": "deployment-117.exec.json",
+      "exec_report_sha256": "30d6be1c898c115994f5236b9e66eb95ff4d546c15202b93c25a3bc08b364934",
+      "exec_events": 6,
+      "denied": 0
+    },
+    {
+      "command": [
+        "/workspace/scratch/b6c22ab17477/work/Kru-R165/kru",
+        "typed-machine",
+        "/workspace/scratch/b6c22ab17477/work/Kru-R165/tests/r164/complex_composition.kru",
+        "/tmp/deploy165-qstsemov/complex164-typed-machine-reference"
+      ],
+      "exit": 0,
+      "expected_success": true,
+      "seconds": 0.018244841000068845,
+      "log": "deployment-118.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exec_report": "deployment-118.exec.json",
+      "exec_report_sha256": "96f2afb03e0191c0c47f01157f18908e173626c6e23cb759bc5447c88dd4dbdf",
+      "exec_events": 6,
+      "denied": 0
+    },
+    {
+      "command": [
+        "/tmp/deploy165-qstsemov/extracted/Kru-R165/kru",
+        "fast-build",
+        "/workspace/scratch/b6c22ab17477/work/Kru-R165/tests/r164/number_smoke.kru",
+        "/tmp/deploy165-qstsemov/number164-fast-build"
+      ],
+      "exit": 0,
+      "expected_success": true,
+      "seconds": 0.009799690999898303,
+      "log": "deployment-119.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exec_report": "deployment-119.exec.json",
+      "exec_report_sha256": "7a3117150a48c015d71768f516ce16631d205e728878a8b223164f9ba851f78b",
+      "exec_events": 3,
+      "denied": 0
+    },
+    {
+      "command": [
+        "/workspace/scratch/b6c22ab17477/work/Kru-R165/kru",
+        "fast-build",
+        "/workspace/scratch/b6c22ab17477/work/Kru-R165/tests/r164/number_smoke.kru",
+        "/tmp/deploy165-qstsemov/number164-fast-build-reference"
+      ],
+      "exit": 0,
+      "expected_success": true,
+      "seconds": 0.013005697000153305,
+      "log": "deployment-120.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exec_report": "deployment-120.exec.json",
+      "exec_report_sha256": "ade424f92f0614ea04cb91273448553cd1df3ce533ce0a10f11f8df6403023e3",
+      "exec_events": 3,
+      "denied": 0
+    },
+    {
+      "command": [
+        "/tmp/deploy165-qstsemov/number164-fast-build"
+      ],
+      "exit": 0,
+      "expected_success": true,
+      "seconds": 0.0018910910000613512,
+      "log": "deployment-121.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exec_report": "deployment-121.exec.json",
+      "exec_report_sha256": "87ef311b2763946dc22dd7c9c33425f8a148132c1d849943865c967c2730b60e",
+      "exec_events": 1,
+      "denied": 0
+    },
+    {
+      "command": [
+        "/tmp/deploy165-qstsemov/extracted/Kru-R165/kru",
+        "build",
+        "/workspace/scratch/b6c22ab17477/work/Kru-R165/tests/r164/number_smoke.kru",
+        "/tmp/deploy165-qstsemov/number164-build"
+      ],
+      "exit": 0,
+      "expected_success": true,
+      "seconds": 0.011325520999889704,
+      "log": "deployment-122.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exec_report": "deployment-122.exec.json",
+      "exec_report_sha256": "6b656121c283ef8e0c7ea0d758fdbbafb08955942e54b326043ac2ca96dfa8ad",
+      "exec_events": 5,
+      "denied": 0
+    },
+    {
+      "command": [
+        "/workspace/scratch/b6c22ab17477/work/Kru-R165/kru",
+        "build",
+        "/workspace/scratch/b6c22ab17477/work/Kru-R165/tests/r164/number_smoke.kru",
+        "/tmp/deploy165-qstsemov/number164-build-reference"
+      ],
+      "exit": 0,
+      "expected_success": true,
+      "seconds": 0.013358868000068469,
+      "log": "deployment-123.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exec_report": "deployment-123.exec.json",
+      "exec_report_sha256": "a8e0cc8ca6b87669d6436ce48b31d1ef4b604f3b4d7ee5171c65d9094c7d25a0",
+      "exec_events": 5,
+      "denied": 0
+    },
+    {
+      "command": [
+        "/tmp/deploy165-qstsemov/number164-build"
+      ],
+      "exit": 0,
+      "expected_success": true,
+      "seconds": 0.0026150250000682718,
+      "log": "deployment-124.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exec_report": "deployment-124.exec.json",
+      "exec_report_sha256": "86b767c758fd16fe0859095fafec446019aaa0a747d2cc6f082dc2a69d9610ff",
+      "exec_events": 1,
+      "denied": 0
+    },
+    {
+      "command": [
+        "/tmp/deploy165-qstsemov/extracted/Kru-R165/kru",
+        "object",
+        "/workspace/scratch/b6c22ab17477/work/Kru-R165/tests/r164/number_smoke.kru",
+        "/tmp/deploy165-qstsemov/number164-object"
+      ],
+      "exit": 0,
+      "expected_success": true,
+      "seconds": 0.01118926799995279,
+      "log": "deployment-125.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exec_report": "deployment-125.exec.json",
+      "exec_report_sha256": "21bd9aa4390d0127615b35c1b39692e8c625463abb6ec078447dddfc6a5d9ecf",
+      "exec_events": 4,
+      "denied": 0
+    },
+    {
+      "command": [
+        "/workspace/scratch/b6c22ab17477/work/Kru-R165/kru",
+        "object",
+        "/workspace/scratch/b6c22ab17477/work/Kru-R165/tests/r164/number_smoke.kru",
+        "/tmp/deploy165-qstsemov/number164-object-reference"
+      ],
+      "exit": 0,
+      "expected_success": true,
+      "seconds": 0.013458197000090877,
+      "log": "deployment-126.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exec_report": "deployment-126.exec.json",
+      "exec_report_sha256": "f1379eff44209e01afaef2fd2be9554280825eb6601b273ad3e1884f9cd1c691",
+      "exec_events": 4,
+      "denied": 0
+    },
+    {
+      "command": [
+        "/tmp/deploy165-qstsemov/extracted/Kru-R165/kru",
+        "typed-hir",
+        "/workspace/scratch/b6c22ab17477/work/Kru-R165/tests/r164/number_smoke.kru",
+        "/tmp/deploy165-qstsemov/number164-typed-hir"
+      ],
+      "exit": 0,
+      "expected_success": true,
+      "seconds": 0.0039334510001936,
+      "log": "deployment-127.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exec_report": "deployment-127.exec.json",
+      "exec_report_sha256": "0f034538db216fe276b0583f764441a5ab0ad18f8531361a7670158c454048a4",
+      "exec_events": 3,
+      "denied": 0
+    },
+    {
+      "command": [
+        "/workspace/scratch/b6c22ab17477/work/Kru-R165/kru",
+        "typed-hir",
+        "/workspace/scratch/b6c22ab17477/work/Kru-R165/tests/r164/number_smoke.kru",
+        "/tmp/deploy165-qstsemov/number164-typed-hir-reference"
+      ],
+      "exit": 0,
+      "expected_success": true,
+      "seconds": 0.004476198000020304,
+      "log": "deployment-128.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exec_report": "deployment-128.exec.json",
+      "exec_report_sha256": "c9bd321c23f44ef9004cfa7248969f9dc21977397b1e935455263f6b444d1c7d",
+      "exec_events": 3,
+      "denied": 0
+    },
+    {
+      "command": [
+        "/tmp/deploy165-qstsemov/extracted/Kru-R165/kru",
+        "typed-ssa",
+        "/workspace/scratch/b6c22ab17477/work/Kru-R165/tests/r164/number_smoke.kru",
+        "/tmp/deploy165-qstsemov/number164-typed-ssa"
+      ],
+      "exit": 0,
+      "expected_success": true,
+      "seconds": 0.007380880000027901,
+      "log": "deployment-129.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exec_report": "deployment-129.exec.json",
+      "exec_report_sha256": "e77e5a6648a31fa3b7f98a1ed98c0d02a8a9e182107679509c5ec356453c1583",
+      "exec_events": 4,
+      "denied": 0
+    },
+    {
+      "command": [
+        "/workspace/scratch/b6c22ab17477/work/Kru-R165/kru",
+        "typed-ssa",
+        "/workspace/scratch/b6c22ab17477/work/Kru-R165/tests/r164/number_smoke.kru",
+        "/tmp/deploy165-qstsemov/number164-typed-ssa-reference"
+      ],
+      "exit": 0,
+      "expected_success": true,
+      "seconds": 0.006538643000112643,
+      "log": "deployment-130.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exec_report": "deployment-130.exec.json",
+      "exec_report_sha256": "92cbdc1311fd26e5d917216cebce73b27fc288f9892bad1c7a657913224a9eb7",
+      "exec_events": 4,
+      "denied": 0
+    },
+    {
+      "command": [
+        "/tmp/deploy165-qstsemov/extracted/Kru-R165/kru",
+        "typed-fnir",
+        "/workspace/scratch/b6c22ab17477/work/Kru-R165/tests/r164/number_smoke.kru",
+        "/tmp/deploy165-qstsemov/number164-typed-fnir"
+      ],
+      "exit": 0,
+      "expected_success": true,
+      "seconds": 0.007414499999867985,
+      "log": "deployment-131.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exec_report": "deployment-131.exec.json",
+      "exec_report_sha256": "f562d3e7b42ddc173ff5db8a206e0f8fdf49ccc96358546f5170cd41d138c3a5",
+      "exec_events": 4,
+      "denied": 0
+    },
+    {
+      "command": [
+        "/workspace/scratch/b6c22ab17477/work/Kru-R165/kru",
+        "typed-fnir",
+        "/workspace/scratch/b6c22ab17477/work/Kru-R165/tests/r164/number_smoke.kru",
+        "/tmp/deploy165-qstsemov/number164-typed-fnir-reference"
+      ],
+      "exit": 0,
+      "expected_success": true,
+      "seconds": 0.0071893859999363485,
+      "log": "deployment-132.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exec_report": "deployment-132.exec.json",
+      "exec_report_sha256": "101de4c5604bede5c995681710378eaab7bfe2217eff4f245ce78298949397ac",
+      "exec_events": 4,
+      "denied": 0
+    },
+    {
+      "command": [
+        "/tmp/deploy165-qstsemov/extracted/Kru-R165/kru",
+        "typed-machine",
+        "/workspace/scratch/b6c22ab17477/work/Kru-R165/tests/r164/number_smoke.kru",
+        "/tmp/deploy165-qstsemov/number164-typed-machine"
+      ],
+      "exit": 0,
+      "expected_success": true,
+      "seconds": 0.016231056999913562,
+      "log": "deployment-133.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exec_report": "deployment-133.exec.json",
+      "exec_report_sha256": "873397a5dd6ea42cac3800f32288f6cf01ab7bfc7288b32462305e3e8b3b24df",
+      "exec_events": 6,
+      "denied": 0
+    },
+    {
+      "command": [
+        "/workspace/scratch/b6c22ab17477/work/Kru-R165/kru",
+        "typed-machine",
+        "/workspace/scratch/b6c22ab17477/work/Kru-R165/tests/r164/number_smoke.kru",
+        "/tmp/deploy165-qstsemov/number164-typed-machine-reference"
+      ],
+      "exit": 0,
+      "expected_success": true,
+      "seconds": 0.015852956000117047,
+      "log": "deployment-134.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exec_report": "deployment-134.exec.json",
+      "exec_report_sha256": "533b799bec5d44976813a777efc0b8e05893bd21fae25e19ccc30ede7edaea4d",
+      "exec_events": 6,
+      "denied": 0
+    },
+    {
+      "command": [
+        "/workspace/scratch/b6c22ab17477/work/Kru-R165/kru",
+        "runtime",
+        "object",
+        "numeric41",
+        "/tmp/deploy165-qstsemov/numeric41.reference.o"
+      ],
+      "exit": 0,
+      "expected_success": true,
+      "seconds": 0.004151468999907593,
+      "log": "deployment-135.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exec_report": "deployment-135.exec.json",
+      "exec_report_sha256": "e3a1fd9331adb995df6561e6cf797aaf36af55609114a589469ea84190c84633",
+      "exec_events": 3,
+      "denied": 0
+    },
+    {
+      "command": [
+        "/workspace/scratch/b6c22ab17477/work/Kru-R165/kru",
+        "runtime",
+        "object",
+        "numeric42",
+        "/tmp/deploy165-qstsemov/numeric42.reference.o"
+      ],
+      "exit": 0,
+      "expected_success": true,
+      "seconds": 0.00390605500001584,
+      "log": "deployment-136.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exec_report": "deployment-136.exec.json",
+      "exec_report_sha256": "54df982ca36746180e7be1ac83a902128638b72de0f37ca8cf113ae204dcc9ef",
+      "exec_events": 3,
+      "denied": 0
+    },
+    {
+      "command": [
+        "/workspace/scratch/b6c22ab17477/work/Kru-R165/kru",
+        "runtime",
+        "object",
+        "numeric43",
+        "/tmp/deploy165-qstsemov/numeric43.reference.o"
+      ],
+      "exit": 0,
+      "expected_success": true,
+      "seconds": 0.004031077000036021,
+      "log": "deployment-137.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exec_report": "deployment-137.exec.json",
+      "exec_report_sha256": "f0bf16c15babef74147b30d256812b7092bcb363c02722d296210941a1698ea9",
+      "exec_events": 3,
+      "denied": 0
+    },
+    {
+      "command": [
+        "/workspace/scratch/b6c22ab17477/work/Kru-R165/kru",
+        "runtime",
+        "object",
+        "numeric44",
+        "/tmp/deploy165-qstsemov/numeric44.reference.o"
+      ],
+      "exit": 0,
+      "expected_success": true,
+      "seconds": 0.004362226000012015,
+      "log": "deployment-138.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exec_report": "deployment-138.exec.json",
+      "exec_report_sha256": "49e1adc18c06232d452f3fb95fffba055bdcff0e9c150379a4de33abe6ec2fc0",
+      "exec_events": 3,
+      "denied": 0
+    },
+    {
+      "command": [
+        "/workspace/scratch/b6c22ab17477/work/Kru-R165/kru",
+        "runtime",
+        "object",
+        "numeric45",
+        "/tmp/deploy165-qstsemov/numeric45.reference.o"
+      ],
+      "exit": 0,
+      "expected_success": true,
+      "seconds": 0.004719283999975232,
+      "log": "deployment-139.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exec_report": "deployment-139.exec.json",
+      "exec_report_sha256": "4af4c3a0062f71ffeaaccb712e9b0c5d726aabd2d75046fa87beb6a5f1572f69",
+      "exec_events": 3,
+      "denied": 0
+    },
+    {
+      "command": [
+        "/workspace/scratch/b6c22ab17477/work/Kru-R165/kru",
+        "runtime",
+        "object",
+        "numeric48",
+        "/tmp/deploy165-qstsemov/numeric48.reference.o"
+      ],
+      "exit": 0,
+      "expected_success": true,
+      "seconds": 0.004901737999944089,
+      "log": "deployment-140.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exec_report": "deployment-140.exec.json",
+      "exec_report_sha256": "d7b8e603f70a06b129a6b7795b1f80b8149be10c56be2639e5a41bceee9ac426",
+      "exec_events": 3,
+      "denied": 0
+    },
+    {
+      "command": [
+        "/workspace/scratch/b6c22ab17477/work/Kru-R165/kru",
+        "runtime",
+        "object",
+        "numeric49",
+        "/tmp/deploy165-qstsemov/numeric49.reference.o"
+      ],
+      "exit": 0,
+      "expected_success": true,
+      "seconds": 0.0039992590000110795,
+      "log": "deployment-141.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exec_report": "deployment-141.exec.json",
+      "exec_report_sha256": "29b1838b1b5a42a674e6bb86fcef159ed0ae52d2b2f41241c3a3dff7830aaccf",
+      "exec_events": 3,
+      "denied": 0
+    },
+    {
+      "command": [
+        "/workspace/scratch/b6c22ab17477/work/Kru-R165/kru",
+        "runtime",
+        "object",
+        "math50",
+        "/tmp/deploy165-qstsemov/math50.reference.o"
+      ],
+      "exit": 0,
+      "expected_success": true,
+      "seconds": 0.004175560000021505,
+      "log": "deployment-142.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exec_report": "deployment-142.exec.json",
+      "exec_report_sha256": "217d6bd65c22ba4b3594e88deb3bd826b1877f06da6fadaadc02dea1bf0e830c",
+      "exec_events": 3,
+      "denied": 0
+    },
+    {
+      "command": [
+        "/workspace/scratch/b6c22ab17477/work/Kru-R165/kru",
+        "runtime",
+        "object",
+        "math51",
+        "/tmp/deploy165-qstsemov/math51.reference.o"
+      ],
+      "exit": 0,
+      "expected_success": true,
+      "seconds": 0.003857286000084059,
+      "log": "deployment-143.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exec_report": "deployment-143.exec.json",
+      "exec_report_sha256": "af1dd11e56de81f7ad3d513af5c9ca33d3fc4380fa1572392604b79a35e7d74e",
+      "exec_events": 3,
+      "denied": 0
+    },
+    {
+      "command": [
+        "/workspace/scratch/b6c22ab17477/work/Kru-R165/kru",
+        "runtime",
+        "object",
+        "math52",
+        "/tmp/deploy165-qstsemov/math52.reference.o"
+      ],
+      "exit": 0,
+      "expected_success": true,
+      "seconds": 0.005207548000043971,
+      "log": "deployment-144.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exec_report": "deployment-144.exec.json",
+      "exec_report_sha256": "2e9b6741ceac083a998f18d048777e9d4caa6be97da6419dc4f15fc03f0ae357",
+      "exec_events": 3,
+      "denied": 0
+    },
+    {
+      "command": [
+        "/workspace/scratch/b6c22ab17477/work/Kru-R165/kru",
+        "runtime",
+        "object",
+        "bigint53",
+        "/tmp/deploy165-qstsemov/bigint53.reference.o"
+      ],
+      "exit": 0,
+      "expected_success": true,
+      "seconds": 0.0076851829999213805,
+      "log": "deployment-145.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exec_report": "deployment-145.exec.json",
+      "exec_report_sha256": "d3868b045925b10be62a3036c120b4433e776c67e99a1d4a61d0316a3223af3a",
+      "exec_events": 3,
+      "denied": 0
+    },
+    {
+      "command": [
+        "/workspace/scratch/b6c22ab17477/work/Kru-R165/kru",
+        "runtime",
+        "object",
+        "lowmul109",
+        "/tmp/deploy165-qstsemov/lowmul109.reference.o"
+      ],
+      "exit": 0,
+      "expected_success": true,
+      "seconds": 0.005597244999989925,
+      "log": "deployment-146.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exec_report": "deployment-146.exec.json",
+      "exec_report_sha256": "be67df4d9c3f57ed9a42a3a5173b46faeb6fac315e33fe82b3c614bb8fea3f1b",
+      "exec_events": 3,
+      "denied": 0
+    },
+    {
+      "command": [
+        "/workspace/scratch/b6c22ab17477/work/Kru-R165/kru",
+        "runtime",
+        "object",
+        "linalg152",
+        "/tmp/deploy165-qstsemov/linalg152.reference.o"
+      ],
+      "exit": 0,
+      "expected_success": true,
+      "seconds": 0.004518045999930109,
+      "log": "deployment-147.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exec_report": "deployment-147.exec.json",
+      "exec_report_sha256": "d18e6715860222882b18bbcf96646216b071fa1a06a9f69de7ce006379a93456",
+      "exec_events": 3,
+      "denied": 0
+    },
+    {
+      "command": [
+        "/workspace/scratch/b6c22ab17477/work/Kru-R165/kru",
+        "runtime",
+        "object",
+        "science160",
+        "/tmp/deploy165-qstsemov/science160.reference.o"
+      ],
+      "exit": 0,
+      "expected_success": true,
+      "seconds": 0.004859463999991931,
+      "log": "deployment-148.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exec_report": "deployment-148.exec.json",
+      "exec_report_sha256": "d0825cbfa55a7efacb52576a75ef61f2c8bac3ec845358d551f80eb21a9e8a62",
+      "exec_events": 3,
+      "denied": 0
+    },
+    {
+      "command": [
+        "/workspace/scratch/b6c22ab17477/work/Kru-R165/kru",
+        "runtime",
+        "object",
+        "science164",
+        "/tmp/deploy165-qstsemov/science164.reference.o"
+      ],
+      "exit": 0,
+      "expected_success": true,
+      "seconds": 0.004243051999992531,
+      "log": "deployment-149.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exec_report": "deployment-149.exec.json",
+      "exec_report_sha256": "bdcef1c922442ea5b06790072324e36e019194d9fcb7323eed160bd02e08c2a9",
+      "exec_events": 3,
+      "denied": 0
+    }
+  ],
+  "production_exec_events": 493,
+  "production_exec_denials": 0,
+  "shell_negative_control_denials": 1,
+  "checks": [
+    "deterministic ZIP bytes/modes",
+    "CRC and full SHA256 manifest coverage",
+    "bootstrap fixed point",
+    "source/import/build/object/typed parity",
+    "all15 pinned runtime objects and aliases",
+    "new complex/number APIs",
+    "native numeric paths",
+    "current all67 source and pack execute/emit",
+    "PATH=/nonexistent plus actual ELF-only exec observer",
+    "shell negative control rejected",
+    "zero shell files or shell wrappers in Daily",
+    "native imports/resolver/compiler/IR/runtime",
+    "all shipped native images and corrupt bootstrap caches repaired",
+    "resolver/source/witness tamper fail atomic",
+    "missing/corrupt/nonexecutable resolver publication rejected",
+    "exact R164 fixture SHA/CRC/manifest/modes and repeat-use generated caches",
+    "R164 fixture byte/mode tampering rejected"
+  ]
+}

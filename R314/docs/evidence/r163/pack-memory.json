@@ -1,0 +1,62 @@
+{
+  "status": "PASS",
+  "method": "Native assembly copies of exact loaders pause with getpid/kill(SIGSTOP) at success, after actual selected execution. Parent reads Linux /proc/PID/smaps and smaps_rollup, then resumes and verifies normal eight-byte result. Instrumentation adds pause instructions; these are native self-mapping observations, not Python process RSS or latency measurements.",
+  "rows": [
+    {
+      "version": 162,
+      "case": "abs",
+      "native_RSS_kib": 40,
+      "arena_mapping_bytes": 94208,
+      "arena_RSS_kib": 4,
+      "arena_permissions": "r-xp"
+    },
+    {
+      "version": 162,
+      "case": "isqrt",
+      "native_RSS_kib": 40,
+      "arena_mapping_bytes": 94208,
+      "arena_RSS_kib": 4,
+      "arena_permissions": "r-xp"
+    },
+    {
+      "version": 162,
+      "case": "all67",
+      "native_RSS_kib": 128,
+      "arena_mapping_bytes": 94208,
+      "arena_RSS_kib": 92,
+      "arena_permissions": "r-xp"
+    },
+    {
+      "version": 163,
+      "case": "abs",
+      "native_RSS_kib": 36,
+      "arena_mapping_bytes": 4096,
+      "arena_RSS_kib": 4,
+      "arena_permissions": "r-xp"
+    },
+    {
+      "version": 163,
+      "case": "isqrt",
+      "native_RSS_kib": 40,
+      "arena_mapping_bytes": 4096,
+      "arena_RSS_kib": 4,
+      "arena_permissions": "r-xp"
+    },
+    {
+      "version": 163,
+      "case": "all67",
+      "native_RSS_kib": 84,
+      "arena_mapping_bytes": 49152,
+      "arena_RSS_kib": 48,
+      "arena_permissions": "r-xp"
+    },
+    {
+      "version": 163,
+      "case": "page-boundary-proof",
+      "native_RSS_kib": 40,
+      "arena_mapping_bytes": 4096,
+      "arena_RSS_kib": 4,
+      "arena_permissions": "r-xp"
+    }
+  ]
+}

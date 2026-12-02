@@ -1,0 +1,17 @@
+R43_ELF_CONTENT_PASS (machine bytes, symbols, relocations; layout independent)
+R43_ELF_NEGATIVE_PASS (code, relocations, data mutations rejected)
+R43: local assembler object layout differs; ELF contents verified
+R43_PARALLEL_PASS checks=1837 affinity=9 cpus maps_before=154 maps_after=207 tids_before=9 tids_after=9
+R43_FIXED_BUFFER_LEAK_PASS calls=2000 maps=60->60 tasks=1->1 affinity=9
+R43_C_ABI_PASS
+R42_DISPATCH_AND_LEAK_PASS cases=2209 max_isa=2 maps_before=188 maps_after=188
+R42_NATIVE_PASS cases=2748 isa=AVX512 live_mappings_after=0 800_lifetimes_checked
+kru-numeric: invalid input or I/O
+R41_STREAMING_ORACLE_PASS cases=95, chunk_size=1048576
+R41_NUMERIC_ORACLE_PASS cases=454 large_f64_elements=8388608 large_data_bytes=201326592
+R41_NUMERIC_ORACLE_PASS cases=454 large_f64_elements=8388608 large_data_bytes=201326592
+kru-numeric: invalid input or I/O
+R41_STREAMING_ORACLE_PASS cases=95, chunk_size=1048576
+R41 numeric source, kernel and streaming tests passed
+R42 SSE2/AVX2/AVX512 dispatch, memory ownership, R41 compatibility and stream tests passed
+R43 multicore native ISA / NumPy oracle / repeated worker join / leak & R42 regressions PASS

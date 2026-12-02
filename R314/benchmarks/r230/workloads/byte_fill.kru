@@ -1,0 +1,9 @@
+fn fill(b:buffer,n:i32,v:i32)->i32 {
+    for i in 0..n { b[i]=v; }
+    ret n;
+}
+fn main()->i32 {
+    own b:buffer=buf(4194317);
+    let n:i32=fill(b,4194317,113);
+    ret b[n-1]+b[0];
+}

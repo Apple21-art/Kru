@@ -1,0 +1,92 @@
+{
+  "all": {
+    "cases": 266,
+    "geomean_new_old": 1.001247202403685,
+    "geomean_new_gmp": 1.5849877610934657,
+    "separated_wins": 4,
+    "separated_losses": 4,
+    "worst_new_old": 1.2709014895302857,
+    "aa_geomean": 0.9954429330094299,
+    "aa_separated": 7
+  },
+  "division": {
+    "cases": 186,
+    "geomean_new_old": 1.0018904996553786,
+    "geomean_new_gmp": 1.6554752149679846,
+    "separated_wins": 3,
+    "separated_losses": 2,
+    "worst_new_old": 1.2709014895302857,
+    "aa_geomean": 0.9937833848676788,
+    "aa_separated": 4
+  },
+  "recursive": {
+    "cases": 59,
+    "geomean_new_old": 1.003865560084204,
+    "geomean_new_gmp": 2.1580246351561763,
+    "separated_wins": 2,
+    "separated_losses": 0,
+    "worst_new_old": 1.2709014895302857,
+    "aa_geomean": 0.9916279166446422,
+    "aa_separated": 2
+  },
+  "minimum": {
+    "cases": 53,
+    "geomean_new_old": 1.0057212221167546,
+    "geomean_new_gmp": 1.7105792095979406,
+    "separated_wins": 1,
+    "separated_losses": 1,
+    "worst_new_old": 1.160826547819573,
+    "aa_geomean": 0.9879532278137082,
+    "aa_separated": 1
+  },
+  "expanded": {
+    "cases": 95,
+    "geomean_new_old": 1.001452976159059,
+    "geomean_new_gmp": 1.8677115070419208,
+    "separated_wins": 2,
+    "separated_losses": 1,
+    "worst_new_old": 1.2709014895302857,
+    "aa_geomean": 0.9941612009139881,
+    "aa_separated": 2
+  },
+  "word": {
+    "cases": 38,
+    "geomean_new_old": 0.9976608391080615,
+    "geomean_new_gmp": 1.1698253831753662,
+    "separated_wins": 0,
+    "separated_losses": 0,
+    "worst_new_old": 1.1180273708200685,
+    "aa_geomean": 1.0010207313042485,
+    "aa_separated": 1
+  },
+  "multiplication": {
+    "cases": 80,
+    "geomean_new_old": 0.9997531324099469,
+    "geomean_new_gmp": 1.4324877696826122,
+    "separated_wins": 1,
+    "separated_losses": 2,
+    "worst_new_old": 1.1188385311124887,
+    "aa_geomean": 0.9993121023907512,
+    "aa_separated": 3
+  },
+  "inherited_large_quotient": {
+    "cases": 16,
+    "geomean_new_old": 0.9885488290000033,
+    "geomean_new_gmp": 2.394536278487141,
+    "separated_wins": 1,
+    "separated_losses": 0,
+    "worst_new_old": 1.0379533132613803,
+    "aa_geomean": 1.0022106495952154,
+    "aa_separated": 0
+  },
+  "irregular_holdout": {
+    "cases": 8,
+    "geomean_new_old": 0.9988925559556691,
+    "geomean_new_gmp": 2.677494032125967,
+    "separated_wins": 0,
+    "separated_losses": 0,
+    "worst_new_old": 1.064825112988531,
+    "aa_geomean": 0.9797360721445598,
+    "aa_separated": 1
+  }
+}

@@ -1,0 +1,12 @@
+use std::math::u64::bitops::popcount as count;
+use std::math::u64::bitops::clz as leading;
+use std::math::u64::bitops::ctz as trailing;
+fn bounded(x:u64)->i32 { ret cast<i32>(clz64(x)) }
+pub fn main()->i32 {
+    let n:u32 := count(18446744073709551615u64);
+    assert_equal(n,64u32);
+    assert_equal(leading(0u64),64u32);
+    assert_equal(trailing(9223372036854775808u64),63u32);
+    assert_equal(bounded(1u64),63i32);
+    ret 0
+}

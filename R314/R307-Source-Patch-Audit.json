@@ -1,0 +1,19 @@
+{
+  "release": "R307",
+  "baseline_archive_sha256": "03f8eabe5e7b2f616d8e261d908f1ccacaf216825c96faa837b8d6b89350da0f",
+  "patch_sha256": "226e0829174864f4dbac5a5f2259330cd499ec619bdbd210ae02186b0ad37389",
+  "dry_run": "passed",
+  "apply": "passed",
+  "native_rebuild": "all seven executables byte-identical to final R307 generation",
+  "selected_generation": "r307-b8f7a07a1140-f53c2d37dd34-a333d6b7481d-8db7172a5773-e63ed9356a5b-9a4d9007931c-ff98f30eb5b0",
+  "executables": {
+    "kru": "f53c2d37dd340aebdcb02bdaea6b4f99b8b5c4f6987a768e9f5cc6e8983a3462",
+    "kru-wide180": "b8f7a07a114083853da5dd707d8a8a0e46d8593ad3d2fa100ca3b7d1dacf9b16",
+    "kru-phi-copies": "a333d6b7481d95c40f240b4ffb00836b49e41ac5914bed874f0621ce641ef5a8",
+    "kru-phi-edge-lower": "8db7172a5773ddb8127ab1cdfcf984d15e48a585d214648ad64a6434064b6ce1",
+    "kru-phi-machine": "e63ed9356a5bf50088575cca8eb68e4c1f7ff9b792e47644e30e4ce9bd6543c4",
+    "kru-phi-cfg-link": "9a4d9007931cb643e1808f73d88547fe383e82655aa8c81910f596f156f22953",
+    "kru-ssa-machine": "ff98f30eb5b0d3fdf8c49c75ecb84ebf3d13f9bc973a1a03340722c53677dcf8"
+  },
+  "scope": "text-source patch; generated release evidence/manifests are distributed separately in the kit"
+}

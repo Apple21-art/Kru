@@ -1,0 +1,6 @@
+{
+  "status": "EXPECTED_FAILURE",
+  "baseline": "R163 v2",
+  "assertion": "R163 is v2: anchor format missing",
+  "exit_status": 1
+}

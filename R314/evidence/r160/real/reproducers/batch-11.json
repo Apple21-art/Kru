@@ -1,0 +1,37 @@
+{
+  "phase": "execute",
+  "mode": "fast-build",
+  "batch": 11,
+  "returncode": 1,
+  "stderr": "",
+  "failed_case": {
+    "module": "hyperbolic",
+    "name": "sinh",
+    "args": [
+      4649456441864749056
+    ],
+    "types": [
+      "u64"
+    ],
+    "expected": 9215457865006123002,
+    "rtol": 4e-13,
+    "atol": 5e-324,
+    "integer": false
+  },
+  "cases": [
+    {
+      "module": "hyperbolic",
+      "name": "sinh",
+      "args": [
+        4649456441864749056
+      ],
+      "types": [
+        "u64"
+      ],
+      "expected": 9215457865006123002,
+      "rtol": 4e-13,
+      "atol": 5e-324,
+      "integer": false
+    }
+  ]
+}

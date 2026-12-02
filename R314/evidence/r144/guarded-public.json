@@ -1,0 +1,6 @@
+{
+  "guarded_product_abi_calls": 48,
+  "prior_error_checks": 48,
+  "zero_abi_calls": 2,
+  "failures": []
+}

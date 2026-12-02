@@ -1,0 +1,15 @@
+{
+  "stage_sha256": "dc021131cc42a489de581d2d6884725f30cb55afe08e870522405ce614a26239",
+  "inclusive_functions": 256,
+  "late_callee": 255,
+  "inclusive_global_hir_and_machine_records": 65535,
+  "inclusive_per_function_hir_and_machine_records": 511,
+  "max_machine_bytes": 560690,
+  "max_receipt_bytes": 562786,
+  "receipt_single_bit_mutations_rejected": 192,
+  "hir_mutations_no_crash_or_partial_rejection": 192,
+  "hir_mutations_accepted_as_valid": 74,
+  "local_and_global_machine_expansion_rejected_atomically": true,
+  "onepass_parity_and_rejections_checked": true,
+  "scope": "native boundary tests; Python only generates packets and checks results; no production dependency"
+}

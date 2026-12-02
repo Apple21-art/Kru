@@ -1,0 +1,9 @@
+// L0: numeric identities, modular arithmetic, and high bits checked in process.
+pub fn main() -> i32 {
+    let x: u32 := 4_294_967_295u32
+    assert_equal(x + 2u32, 1u32)
+    assert_equal(0xffff_ffff_ffff_ffffu64 + 4u64, 3u64)
+    assert_equal(0x8000_0000u32 >> 31u32, 1u32)
+    assert_equal(cast<u64>(0xffff_ffffu32), 4294967295u64)
+    ret 0
+}

@@ -1,0 +1,10 @@
+struct Pair { a: i64, b: i64 }
+fn add(p: Pair) -> i64 { ret p.a + p.b }
+pub fn main() -> i32 {
+    var p := Pair { a: 20i64, b: 10i64 }
+    let copy := p
+    p.b = 22i64
+    assert_equal(add(p), 42i64)
+    assert_equal(add(copy), 30i64)
+    ret 0
+}

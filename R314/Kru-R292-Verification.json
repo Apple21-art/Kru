@@ -1,0 +1,112 @@
+{
+  "benchmarks_file": "R292-Benchmark-Results.json",
+  "classification": "experimental integrated source/ABI/regression development kit",
+  "executed_suites": [
+    {
+      "assertions": 226,
+      "compiles": 56,
+      "executions": 56,
+      "expected_rejections": 7,
+      "name": "R292 cross-feature gates"
+    },
+    {
+      "assertions": 314,
+      "name": "R292 runtime ABI comparisons"
+    },
+    {
+      "assertions": 42,
+      "name": "R292 explicit backend route"
+    },
+    {
+      "name": "R292 mutation corpus",
+      "observed_crashes": 0,
+      "rejected": 3082,
+      "structurally_accepted": 118,
+      "tested": 3200
+    },
+    {
+      "assertions": 11,
+      "name": "R292 release safety"
+    },
+    {
+      "checks_and_assertions": 11237,
+      "name": "R291 inherited experimental gates"
+    },
+    {
+      "checks": 2255,
+      "name": "R271 paired returns"
+    },
+    {
+      "checks": 1296,
+      "name": "R276 cyclic CFG SSA"
+    },
+    {
+      "checks": 2781,
+      "name": "R281 64-bit call return semantics"
+    },
+    {
+      "checks": 64,
+      "name": "R205 mixed ABI/DWARF"
+    },
+    {
+      "checks": 26,
+      "name": "R206 lexical DWARF/unwind"
+    }
+  ],
+  "kru_v1_complete": false,
+  "legacy_retirement_gate": "BLOCKED",
+  "mature_compiler_support_gaps": [
+    {
+      "feature": "pair return within loop",
+      "kru_build": "rejects",
+      "wide_native": "passes"
+    },
+    {
+      "feature": "owned buffer returns",
+      "kru_build": "passes",
+      "wide_native": "rejects"
+    },
+    {
+      "feature": "float64 sqrt intrinsic",
+      "kru_build": "passes",
+      "wide_native": "rejects"
+    }
+  ],
+  "new_native_generation": {
+    "bridge_sha256": "db53dfb0f4fe67c4b46d1d804bfdb3bddd2d91613e84433fdf611a5f2d8cf020",
+    "emitter_sha256": "907e4c99ad9f01bf296c93b3418fc1963bc5951fa6f971e818dd91b7861b799c",
+    "id": "19f16b90316d8fa05568b1e0",
+    "r291_bridge_byte_identical": true
+  },
+  "note": "Testing and publication metadata is not a proof of full v1 equivalence. Full 35 historical scripts not rerun.",
+  "r292_compiler_scope": "strict bounded R291 source packet; normal Linux process exit ABI",
+  "release": "R292",
+  "selected_production": {
+    "compiler/machine/wide180.sha256": {
+      "byte_identical_to_r291": true,
+      "sha256": "6f199eb3eb9ec2df646d138dea52724631ba1dc882c218682808b8635db8a32e"
+    },
+    "kru": {
+      "byte_identical_to_r291": true,
+      "sha256": "dc32b80420b5dfad416ba25a15ce55fa595bc25c3fb272c68bf1f0d53592851c"
+    },
+    "kru-wide180": {
+      "byte_identical_to_r291": true,
+      "sha256": "a1c15fc2d3be6e4f6756c40a0f053046e5c22b12c44e1586fd8bbf9a18845aa0"
+    }
+  },
+  "unmet_v1_gates": [
+    "general_source_to_ssa_machine",
+    "arbitrary_machine_cfg",
+    "call_aware_regalloc",
+    "full_ownership_parity",
+    "complete_aggregate_ffi_abi",
+    "full_fp_semantics",
+    "dwarf_parity",
+    "auto_vectorization",
+    "cpu_multiversioning",
+    "native_self_hosting",
+    "cross_generation_qemu",
+    "production_replacement_parity"
+  ]
+}

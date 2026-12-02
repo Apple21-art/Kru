@@ -1,0 +1,150 @@
+Kru current native source/SSA/Machine/object/link and R75 CLI stages verified
+PASS i32 mul_one
+PASS i32 one_mul
+PASS i32 add_zero
+PASS i32 zero_add
+PASS i32 sub_zero
+PASS i32 xor_zero
+PASS i32 or_zero
+PASS i32 and_zero
+PASS i32 mul_zero
+PASS i32 zero_mul
+PASS i32 self_xor
+PASS i32 self_sub
+PASS i32 self_or
+PASS i32 self_and
+PASS i32 chain
+PASS i32 chain2
+PASS i32 two
+PASS u32 mul_one
+PASS u32 one_mul
+PASS u32 add_zero
+PASS u32 zero_add
+PASS u32 sub_zero
+PASS u32 xor_zero
+PASS u32 or_zero
+PASS u32 and_zero
+PASS u32 mul_zero
+PASS u32 zero_mul
+PASS u32 self_xor
+PASS u32 self_sub
+PASS u32 self_or
+PASS u32 self_and
+PASS u32 chain
+PASS u32 chain2
+PASS u32 two
+PASS i64 mul_one
+PASS i64 one_mul
+PASS i64 add_zero
+PASS i64 zero_add
+PASS i64 sub_zero
+PASS i64 xor_zero
+PASS i64 or_zero
+PASS i64 and_zero
+PASS i64 mul_zero
+PASS i64 zero_mul
+PASS i64 self_xor
+PASS i64 self_sub
+PASS i64 self_or
+PASS i64 self_and
+PASS i64 chain
+PASS i64 chain2
+PASS i64 two
+PASS u64 mul_one
+PASS u64 one_mul
+PASS u64 add_zero
+PASS u64 zero_add
+PASS u64 sub_zero
+PASS u64 xor_zero
+PASS u64 or_zero
+PASS u64 and_zero
+PASS u64 mul_zero
+PASS u64 zero_mul
+PASS u64 self_xor
+PASS u64 self_sub
+PASS u64 self_or
+PASS u64 self_and
+PASS u64 chain
+PASS u64 chain2
+PASS u64 two
+R79 oracle PASS: 68 programs, 1088 full-width assertions
+PASS i32 canonical
+PASS i32 reverse
+PASS i32 parens
+PASS i32 summation
+PASS i32 not_affine
+PASS i32 offset_index
+PASS i32 extra_term
+PASS i32 step2
+PASS i32 branch
+PASS i32 induction
+PASS i32 scale_only
+PASS i32 scale_reversed
+PASS i32 offset_only
+PASS i32 offset_reversed
+PASS u32 canonical
+PASS u32 reverse
+PASS u32 parens
+PASS u32 summation
+PASS u32 not_affine
+PASS u32 offset_index
+PASS u32 extra_term
+PASS u32 step2
+PASS u32 branch
+PASS u32 induction
+PASS u32 scale_only
+PASS u32 scale_reversed
+PASS u32 offset_only
+PASS u32 offset_reversed
+PASS i64 canonical
+PASS i64 reverse
+PASS i64 parens
+PASS i64 summation
+PASS i64 not_affine
+PASS i64 offset_index
+PASS i64 extra_term
+PASS i64 step2
+PASS i64 branch
+PASS i64 induction
+PASS i64 scale_only
+PASS i64 scale_reversed
+PASS i64 offset_only
+PASS i64 offset_reversed
+PASS u64 canonical
+PASS u64 reverse
+PASS u64 parens
+PASS u64 summation
+PASS u64 not_affine
+PASS u64 offset_index
+PASS u64 extra_term
+PASS u64 step2
+PASS u64 branch
+PASS u64 induction
+PASS u64 scale_only
+PASS u64 scale_reversed
+PASS u64 offset_only
+PASS u64 offset_reversed
+R78 full-width differential PASS: 56 programs 9078 calls
+R78 PASS: native affine bricks, four modular scalar widths, signed bounds, fallbacks, SSA replay, no-host toolchain
+PASS 01_mixed_integers.kru (exit 0)
+PASS 02_recursion.kru (exit 0)
+PASS 03_compile_time_layout.kru (exit 0)
+PASS 04_control_flow.kru (exit 0)
+PASS 05_standard_library.kru (exit 0)
+PASS 06_local_library/main.kru (exit 0)
+PASS 07_signed_constants.kru (exit 0)
+PASS 08_function_composition.kru (exit 0)
+PASS 09_power_of_two_math.kru (exit 0)
+PASS 10_constant_division.kru (exit 0)
+PASS 11_integer_library.kru (exit 0)
+PASS 12_cfg_integer_facts.kru (exit 0)
+PASS 13_bit_operations.kru (exit 0)
+PASS 14_affine_recurrence.kru (exit 0)
+PASS 15_native_rotates.kru (exit 0)
+PASS 16_native_bit_operations.kru (exit 0)
+PASS 17_bounded_count_casts.kru (exit 0)
+PASS 18_real_math.kru (exit 0)
+PASS 19_discrete_math.kru (exit 0)
+PASS 20_library_composition.kru (exit 0)
+Showcase: 20 native programs passed
+R79 native algebra, R78 affine regressions and showcases PASS

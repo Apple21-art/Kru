@@ -1,0 +1,30 @@
+{
+  "status": "PASS",
+  "observed": {
+    "sinh": {
+      "cases": 20006,
+      "maximum_relative_error": 2.2693724303111234e-16,
+      "tolerance": 4e-13,
+      "elf_bytes": 10167
+    },
+    "cosh": {
+      "cases": 20006,
+      "maximum_relative_error": 2.2120620780912916e-16,
+      "tolerance": 4e-13,
+      "elf_bytes": 10167
+    },
+    "tanh": {
+      "cases": 20006,
+      "maximum_relative_error": 2.3661781853730046e-16,
+      "tolerance": 4e-13,
+      "elf_bytes": 10167
+    },
+    "exp": {
+      "cases": 20006,
+      "maximum_relative_error": 2.307525578902614e-13,
+      "tolerance": 3e-13,
+      "elf_bytes": 2188
+    }
+  },
+  "note": "Observed error on deterministic cases; not a proof of a uniform bound."
+}

@@ -1,0 +1,6 @@
+functions=512
+input_mib=4
+output_mib=8
+string_bytes=32768
+locals=4096
+ssa_budget_kib=16384

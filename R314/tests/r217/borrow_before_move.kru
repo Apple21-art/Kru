@@ -1,0 +1,8 @@
+fn observe(a:buffer)->i32 {ret a[0];}
+fn take(own a:buffer)->i32 {ret a[0];}
+fn main()->i32 {
+    own a:buffer=buf(64);
+    a[0]=44;
+    let b:i32=observe(a);
+    ret b+take(moveown(a));
+}

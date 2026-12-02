@@ -1,0 +1,2 @@
+Kru current native source/SSA/Machine/object/link and R75 CLI stages verified
+R91 PASS: native SSA CSE default parity, four widths, pinned R0/R2 bootstrap, no host tools, default/graph parity

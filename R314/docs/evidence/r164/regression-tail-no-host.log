@@ -1,0 +1,3 @@
+Kru current native source/SSA/Machine/object/link and R75 CLI stages verified
+Kru source/SSA/Machine checks passed: /tmp/kru-no-host.Oix0Xxxu/main.kru
+No-host-tools PASS: cold bootstrap, spaced paths, typed source/imports, native function-local IR, object/link parity, 15 runtime objects and aliases, numeric streaming

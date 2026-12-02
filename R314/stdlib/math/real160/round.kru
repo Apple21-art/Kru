@@ -1,0 +1,49 @@
+// All finite results are exact, with signed zero preserved.
+fn math::real160::round::trunc(x:u64)->u64 {
+    let e := (x >> 52u64) & 2047u64
+    if e == 2047u64 { ret f64_add_bits(x,0u64) }
+    if e < 1023u64 { ret x & 9223372036854775808u64 }
+    if e >= 1075u64 { ret x }
+    let mask := (1u64 << (1075u64 - e)) - 1u64
+    ret x & (mask ^ 18446744073709551615u64)
+}
+fn math::real160::round::floor(x:u64)->u64 {
+    let a := x & 9223372036854775807u64
+    if a >= 9218868437227405312u64 { ret f64_add_bits(x,0u64) }
+    let t := math::real160::round::trunc(x)
+    if t != x {
+        if (x >> 63u64) != 0u64 { ret f64_sub_bits(t,4607182418800017408u64) }
+    }
+    ret t
+}
+fn math::real160::round::ceil(x:u64)->u64 {
+    ret math::real160::round::floor(x ^ 9223372036854775808u64) ^ 9223372036854775808u64
+}
+fn math::real160::round::round_away(x:u64)->u64 {
+    let a := x & 9223372036854775807u64
+    let sign := x & 9223372036854775808u64
+    if a >= 4841369599423283200u64 { ret f64_add_bits(x,0u64) }
+    if a < 4602678819172646912u64 { ret sign }
+    if a < 4607182418800017408u64 { ret sign | 4607182418800017408u64 }
+    let t := math::real160::round::trunc(a)
+    if f64_sub_bits(a,t) >= 4602678819172646912u64 {
+        ret f64_add_bits(t,4607182418800017408u64) | sign
+    }
+    ret t | sign
+}
+fn math::real160::round::round_even(x:u64)->u64 {
+    let a := x & 9223372036854775807u64
+    let sign := x & 9223372036854775808u64
+    if a >= 4841369599423283200u64 { ret f64_add_bits(x,0u64) }
+    if a <= 4602678819172646912u64 { ret sign }
+    if a < 4607182418800017408u64 { ret sign | 4607182418800017408u64 }
+    let t := math::real160::round::trunc(a)
+    let d := f64_sub_bits(a,t)
+    let e := (a >> 52u64) & 2047u64
+    let odd := (t >> (1075u64-e)) & 1u64
+    if d > 4602678819172646912u64 { ret f64_add_bits(t,4607182418800017408u64) | sign }
+    if d == 4602678819172646912u64 {
+        if odd != 0u64 { ret f64_add_bits(t,4607182418800017408u64) | sign }
+    }
+    ret t | sign
+}

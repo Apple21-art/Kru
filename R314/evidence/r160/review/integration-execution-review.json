@@ -1,0 +1,41 @@
+[
+  {
+    "source": "evidence/r160/review/documented-real-example.kru",
+    "mode": "fast-build",
+    "exit": 0
+  },
+  {
+    "source": "evidence/r160/review/documented-real-example.kru",
+    "mode": "build",
+    "exit": 0
+  },
+  {
+    "source": "examples/showcase/18_real_math.kru",
+    "mode": "fast-build",
+    "exit": 0
+  },
+  {
+    "source": "examples/showcase/18_real_math.kru",
+    "mode": "build",
+    "exit": 0
+  },
+  {
+    "source": "examples/showcase/19_discrete_math.kru",
+    "mode": "fast-build",
+    "exit": 0
+  },
+  {
+    "source": "examples/showcase/19_discrete_math.kru",
+    "mode": "build",
+    "exit": 0
+  },
+  {
+    "check": "check_native",
+    "exit": 1,
+    "stdout": "",
+    "stderr": "Traceback (most recent call last):\n  File \"/workspace/scratch/b6c22ab17477/work/Kru-R159/tests/r160/check_native.py\", line 8, in <module>\n    assert sha((D/'kru_science160.c').read_bytes())==m['source_sha256']\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+  },
+  {
+    "bigint53_unchanged_files": 15
+  }
+]

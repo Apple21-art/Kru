@@ -1,0 +1,5 @@
+{
+  "status": "CHECKED bounded enumeration; mathematical argument above",
+  "injectivity_cases": 40000,
+  "proof_scope": "integer lattice injectivity and corner extrema argument; no Lean/ISA proof claim"
+}

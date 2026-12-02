@@ -1,0 +1,22 @@
+// Incremental reflected CRCs. Start with zero. Each call accepts and returns
+// the finalized checksum, so callers may split a stream at any byte.
+fn bytes::crc32::ieee_byte(previous:u32, octet:u32)->u32 {
+    var x := (previous ^ 4294967295u32) ^ (octet & 255u32)
+    var n := 0u32
+    while n < 8u32 {
+        let mask := 0u32 - (x & 1u32)
+        x = (x >> 1u32) ^ (3988292384u32 & mask)
+        n += 1u32
+    }
+    ret x ^ 4294967295u32
+}
+fn bytes::crc32::castagnoli_byte(previous:u32, octet:u32)->u32 {
+    var x := (previous ^ 4294967295u32) ^ (octet & 255u32)
+    var n := 0u32
+    while n < 8u32 {
+        let mask := 0u32 - (x & 1u32)
+        x = (x >> 1u32) ^ (2197175160u32 & mask)
+        n += 1u32
+    }
+    ret x ^ 4294967295u32
+}

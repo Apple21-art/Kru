@@ -1,0 +1,19 @@
+{
+  "scope": "native tool process startup + packet verification + codegen + ELF stdout serialization, not source compilation or program runtime",
+  "small_one_op_per_branch": {
+    "runs": 100,
+    "input_bytes": 524,
+    "elf_bytes": 4384,
+    "process_end_to_end_median_ms": 0.3461,
+    "min_ms": 0.1845,
+    "max_ms": 2.019
+  },
+  "maximum_256_ops_per_branch": {
+    "runs": 50,
+    "input_bytes": 40268,
+    "elf_bytes": 26277,
+    "process_end_to_end_median_ms": 0.3161,
+    "min_ms": 0.2286,
+    "max_ms": 0.5296
+  }
+}

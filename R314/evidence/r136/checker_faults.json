@@ -1,0 +1,31 @@
+{
+  "mutants_rejected": 4,
+  "results": [
+    {
+      "mutant": "all_colors_alias",
+      "exit": 2,
+      "published_bytes": 0,
+      "diagnostic": "kru: invalid register or spill allocation"
+    },
+    {
+      "mutant": "all_slots_alias",
+      "exit": 2,
+      "published_bytes": 0,
+      "diagnostic": "kru: invalid register or spill allocation"
+    },
+    {
+      "mutant": "spill_conflict_in_range",
+      "exit": 2,
+      "published_bytes": 0,
+      "diagnostic": "kru: invalid register or spill allocation"
+    },
+    {
+      "mutant": "invalid_color",
+      "exit": 2,
+      "published_bytes": 0,
+      "diagnostic": "kru: invalid register or spill allocation"
+    }
+  ],
+  "failures": [],
+  "scope": "faults in native coloring/spill tables; not a symbolic dataflow proof"
+}

@@ -1,0 +1,7 @@
+Kru current native source/SSA/Machine/object/link and R75 CLI stages verified
+SHA-256 PASS {"nist_examples": 3, "cavp_short": 65, "cavp_long": 64, "cavp_monte_hashes": 100000, "cavp_monte_checkpoints": 100, "differential": 345, "segmented": 345, "guard_pages": 9, "abi": 10}
+Driver failures PASS: {"read_EIO": true, "file_kind_rejections": 6, "digest_mismatch": true, "EINTR_retry": "blocked: sandbox denies ptrace; retry branch reviewed, not fault-injected", "short_reads": "fragmented-input SHA oracle; no syscall-byte rewriting claimed"}
+PASS signed i32 cast into unsigned return ABI; 8 malformed trap mutations rejected; negative casts panic
+PASS forced kernel-hash denial and absent host tools: direct/linked/object builds; all 8 pin tampers reject atomically
+R75 PASS: native direct/linked/object parity, imports, no-host builds, R0 image, tamper rejection, fail-atomic, recovery
+R81 PASS: first-party SHA vectors, native verification, fault/tamper rejection, kernel-independent R75 gate

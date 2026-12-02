@@ -1,0 +1,65 @@
+{
+  "seed": 1600160,
+  "cases": 187,
+  "passed": 0,
+  "builds": 1,
+  "api_count": 11,
+  "modes": [
+    "fast-build"
+  ],
+  "failures": [
+    {
+      "phase": "compile",
+      "mode": "fast-build",
+      "batch": 0,
+      "stderr": "Kru: library not found: std::math::real160::bits (expected .kru or folder/mod.kru)\n",
+      "cases": [
+        {
+          "module": "bits",
+          "name": "abs",
+          "args": [
+            0
+          ],
+          "types": [
+            "u64"
+          ],
+          "expected": 0,
+          "rtol": 0.0,
+          "atol": 0.0,
+          "integer": false
+        },
+        {
+          "module": "bits",
+          "name": "neg",
+          "args": [
+            0
+          ],
+          "types": [
+            "u64"
+          ],
+          "expected": 9223372036854775808,
+          "rtol": 0.0,
+          "atol": 0.0,
+          "integer": false
+        },
+        {
+          "module": "bits",
+          "name": "is_nan",
+          "args": [
+            0
+          ],
+          "types": [
+            "u64"
+          ],
+          "expected": 0,
+          "rtol": 0.0,
+          "atol": 0.0,
+          "integer": true
+        }
+      ]
+    }
+  ],
+  "elf_bytes": {},
+  "oracle": "Python standard-library math / exact bit and integer expectations",
+  "note": "Actual compiled Kru executables; finite comparisons use independently computed intervals."
+}

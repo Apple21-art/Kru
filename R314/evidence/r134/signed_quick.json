@@ -1,0 +1,8 @@
+{
+  "programs": 80,
+  "full_width_checks": 25320,
+  "divisors": 20,
+  "seed": 79057,
+  "failures": [],
+  "scope": "generic CFG emitter; nonpower signed i32 constants; one and two loop iterations observed independently"
+}

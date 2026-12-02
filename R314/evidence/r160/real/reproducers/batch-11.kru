@@ -1,0 +1,3 @@
+use std::math::real160::hyperbolic as lib;
+fn checked_key(x:u64)->u64{if (x & 9223372036854775808u64) != 0u64{ret x ^ 18446744073709551615u64}ret x | 9223372036854775808u64}
+pub fn main()->i32{let k1 := checked_key(math::real160::hyperbolic::sinh(4649456441864749056u64));if k1 < 18438829901860896571u64 {ret 1i32}if k1 > 18438829901860901049u64 {ret 1i32}ret 0}

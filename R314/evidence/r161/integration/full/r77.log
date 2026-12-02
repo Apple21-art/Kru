@@ -1,0 +1,1 @@
+R77 PASS: exact scalar induction sum (4 integer types), extreme bounds, negative/zero trip, SSA replay and no-host compilation

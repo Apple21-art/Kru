@@ -1,0 +1,3998 @@
+{
+  "version": 2,
+  "source_sha256": "176c1f450f1747fa8984a06bdef1c773a00190f3a485a8669061098ba0297953",
+  "resolved_sha256": "63a48fd209e7500d4ba0efffb9f778d8e87babbecc5facd2f6f7db43aa0504f3",
+  "machine_sha256": "f35a97bec8adf50733590b69fa05c5d1bbe57c42d54f9ed805da7da53d57139c",
+  "production_ELF_sha256": "48f0c50c48e5e9a60297e1eb5aa92abedd0ffb8c2506ed70fa3b6bcdc9847244",
+  "instrumented_ELF_identical": true,
+  "pack_sha256": "d12d0c2ee91395aed36437eb3332ce65bf1f7837d7f25d02de0d0f4b03c6ee81",
+  "root": "3982addd00c78b969a9eae6195cec6d7aaa2cb0f7846ce8ca25c6bc068be2c78",
+  "file_bytes": 81056,
+  "arena_budget": 53792,
+  "function_count": 154,
+  "leaves": 256,
+  "proof_depth": 8,
+  "bottom_proof_depth": 2,
+  "upper_proof_depth": 6,
+  "shared_proof_groups": 39,
+  "shared_proof_offset": 9920,
+  "proof_scratch_bytes": 64,
+  "mapping_bytes": 57344,
+  "entries": [
+    {
+      "id": 0,
+      "name": "__panic",
+      "file_offset": 17408,
+      "block_bytes": 147,
+      "code_bytes": 67,
+      "code_offset": 16,
+      "relocations": [],
+      "argc": 0,
+      "low": 0,
+      "high": 0
+    },
+    {
+      "id": 1,
+      "name": "main",
+      "file_offset": 17568,
+      "block_bytes": 545,
+      "code_bytes": 345,
+      "code_offset": 136,
+      "relocations": [
+        [
+          17,
+          148
+        ],
+        [
+          56,
+          0
+        ],
+        [
+          72,
+          0
+        ],
+        [
+          80,
+          149
+        ],
+        [
+          119,
+          0
+        ],
+        [
+          135,
+          0
+        ],
+        [
+          143,
+          150
+        ],
+        [
+          182,
+          0
+        ],
+        [
+          198,
+          0
+        ],
+        [
+          206,
+          151
+        ],
+        [
+          245,
+          0
+        ],
+        [
+          261,
+          0
+        ],
+        [
+          269,
+          152
+        ],
+        [
+          308,
+          0
+        ],
+        [
+          324,
+          0
+        ]
+      ],
+      "argc": 0,
+      "low": 1,
+      "high": 0
+    },
+    {
+      "id": 2,
+      "name": "math::real160::bits::neg",
+      "file_offset": 18128,
+      "block_bytes": 105,
+      "code_bytes": 25,
+      "code_offset": 16,
+      "relocations": [],
+      "argc": 1,
+      "low": 3,
+      "high": 0
+    },
+    {
+      "id": 3,
+      "name": "math::real160::bits::copysign",
+      "file_offset": 18240,
+      "block_bytes": 132,
+      "code_bytes": 52,
+      "code_offset": 16,
+      "relocations": [],
+      "argc": 2,
+      "low": 3,
+      "high": 0
+    },
+    {
+      "id": 4,
+      "name": "math::real160::bits::is_nan",
+      "file_offset": 18384,
+      "block_bytes": 150,
+      "code_bytes": 70,
+      "code_offset": 16,
+      "relocations": [],
+      "argc": 1,
+      "low": 3,
+      "high": 0
+    },
+    {
+      "id": 5,
+      "name": "math::real160::bits::is_inf",
+      "file_offset": 18544,
+      "block_bytes": 150,
+      "code_bytes": 70,
+      "code_offset": 16,
+      "relocations": [],
+      "argc": 1,
+      "low": 3,
+      "high": 0
+    },
+    {
+      "id": 6,
+      "name": "math::real160::bits::is_finite",
+      "file_offset": 18704,
+      "block_bytes": 150,
+      "code_bytes": 70,
+      "code_offset": 16,
+      "relocations": [],
+      "argc": 1,
+      "low": 3,
+      "high": 0
+    },
+    {
+      "id": 7,
+      "name": "math::real160::bits::is_zero",
+      "file_offset": 18864,
+      "block_bytes": 127,
+      "code_bytes": 47,
+      "code_offset": 16,
+      "relocations": [],
+      "argc": 1,
+      "low": 3,
+      "high": 0
+    },
+    {
+      "id": 8,
+      "name": "math::real160::bits::signbit",
+      "file_offset": 18992,
+      "block_bytes": 88,
+      "code_bytes": 8,
+      "code_offset": 16,
+      "relocations": [],
+      "argc": 1,
+      "low": 3,
+      "high": 0
+    },
+    {
+      "id": 9,
+      "name": "math::real160::bits::ordered_key",
+      "file_offset": 19088,
+      "block_bytes": 159,
+      "code_bytes": 79,
+      "code_offset": 16,
+      "relocations": [],
+      "argc": 1,
+      "low": 3,
+      "high": 0
+    },
+    {
+      "id": 10,
+      "name": "math::real160::bits::minimum",
+      "file_offset": 19248,
+      "block_bytes": 409,
+      "code_bytes": 297,
+      "code_offset": 48,
+      "relocations": [
+        [
+          62,
+          4
+        ],
+        [
+          148,
+          4
+        ],
+        [
+          234,
+          9
+        ],
+        [
+          251,
+          9
+        ]
+      ],
+      "argc": 2,
+      "low": 3,
+      "high": 0
+    },
+    {
+      "id": 11,
+      "name": "math::real160::bits::maximum",
+      "file_offset": 19664,
+      "block_bytes": 406,
+      "code_bytes": 294,
+      "code_offset": 48,
+      "relocations": [
+        [
+          62,
+          4
+        ],
+        [
+          148,
+          4
+        ],
+        [
+          234,
+          9
+        ],
+        [
+          251,
+          9
+        ]
+      ],
+      "argc": 2,
+      "low": 3,
+      "high": 0
+    },
+    {
+      "id": 12,
+      "name": "math::real160::compact::exp",
+      "file_offset": 20080,
+      "block_bytes": 1780,
+      "code_bytes": 1700,
+      "code_offset": 16,
+      "relocations": [],
+      "argc": 1,
+      "low": 3,
+      "high": 0
+    },
+    {
+      "id": 13,
+      "name": "math::real160::cvt::from_small",
+      "file_offset": 21872,
+      "block_bytes": 643,
+      "code_bytes": 523,
+      "code_offset": 56,
+      "relocations": [
+        [
+          175,
+          0
+        ],
+        [
+          200,
+          0
+        ],
+        [
+          271,
+          0
+        ],
+        [
+          296,
+          0
+        ],
+        [
+          447,
+          0
+        ]
+      ],
+      "argc": 1,
+      "low": 3,
+      "high": 0
+    },
+    {
+      "id": 14,
+      "name": "math::real160::cvt::to_small",
+      "file_offset": 22528,
+      "block_bytes": 570,
+      "code_bytes": 466,
+      "code_offset": 40,
+      "relocations": [
+        [
+          250,
+          0
+        ],
+        [
+          361,
+          0
+        ],
+        [
+          446,
+          0
+        ]
+      ],
+      "argc": 1,
+      "low": 2,
+      "high": 0
+    },
+    {
+      "id": 15,
+      "name": "math::real160::reduce::from_int",
+      "file_offset": 23104,
+      "block_bytes": 252,
+      "code_bytes": 156,
+      "code_offset": 32,
+      "relocations": [
+        [
+          50,
+          0
+        ],
+        [
+          75,
+          0
+        ]
+      ],
+      "argc": 1,
+      "low": 3,
+      "high": 0
+    },
+    {
+      "id": 16,
+      "name": "math::real160::reduce::nearest",
+      "file_offset": 23360,
+      "block_bytes": 397,
+      "code_bytes": 301,
+      "code_offset": 32,
+      "relocations": [
+        [
+          181,
+          0
+        ],
+        [
+          271,
+          0
+        ]
+      ],
+      "argc": 1,
+      "low": 2,
+      "high": 0
+    },
+    {
+      "id": 17,
+      "name": "math::real160::scaling::scalbn",
+      "file_offset": 23760,
+      "block_bytes": 602,
+      "code_bytes": 506,
+      "code_offset": 32,
+      "relocations": [
+        [
+          391,
+          0
+        ],
+        [
+          416,
+          0
+        ]
+      ],
+      "argc": 2,
+      "low": 3,
+      "high": 0
+    },
+    {
+      "id": 18,
+      "name": "math::real160::scaling::ilogb",
+      "file_offset": 24368,
+      "block_bytes": 329,
+      "code_bytes": 241,
+      "code_offset": 24,
+      "relocations": [
+        [
+          217,
+          0
+        ]
+      ],
+      "argc": 1,
+      "low": 2,
+      "high": 0
+    },
+    {
+      "id": 19,
+      "name": "math::real160::exp::exp",
+      "file_offset": 24704,
+      "block_bytes": 737,
+      "code_bytes": 625,
+      "code_offset": 48,
+      "relocations": [
+        [
+          344,
+          16
+        ],
+        [
+          361,
+          15
+        ],
+        [
+          550,
+          21
+        ],
+        [
+          609,
+          17
+        ]
+      ],
+      "argc": 1,
+      "low": 3,
+      "high": 0
+    },
+    {
+      "id": 20,
+      "name": "math::real160::exp::expm1",
+      "file_offset": 25456,
+      "block_bytes": 317,
+      "code_bytes": 221,
+      "code_offset": 32,
+      "relocations": [
+        [
+          122,
+          19
+        ],
+        [
+          203,
+          21
+        ]
+      ],
+      "argc": 1,
+      "low": 3,
+      "high": 0
+    },
+    {
+      "id": 21,
+      "name": "math::real160::exp::series",
+      "file_offset": 25776,
+      "block_bytes": 1181,
+      "code_bytes": 1101,
+      "code_offset": 16,
+      "relocations": [],
+      "argc": 1,
+      "low": 3,
+      "high": 0
+    },
+    {
+      "id": 22,
+      "name": "math::real160::hyperbolic::sinh",
+      "file_offset": 26960,
+      "block_bytes": 1064,
+      "code_bytes": 968,
+      "code_offset": 32,
+      "relocations": [
+        [
+          810,
+          12
+        ],
+        [
+          897,
+          12
+        ]
+      ],
+      "argc": 1,
+      "low": 3,
+      "high": 0
+    },
+    {
+      "id": 23,
+      "name": "math::real160::hyperbolic::cosh",
+      "file_offset": 28032,
+      "block_bytes": 414,
+      "code_bytes": 318,
+      "code_offset": 32,
+      "relocations": [
+        [
+          185,
+          12
+        ],
+        [
+          272,
+          12
+        ]
+      ],
+      "argc": 1,
+      "low": 3,
+      "high": 0
+    },
+    {
+      "id": 24,
+      "name": "math::real160::hyperbolic::tanh",
+      "file_offset": 28448,
+      "block_bytes": 716,
+      "code_bytes": 612,
+      "code_offset": 40,
+      "relocations": [
+        [
+          216,
+          22
+        ],
+        [
+          233,
+          23
+        ],
+        [
+          449,
+          12
+        ]
+      ],
+      "argc": 1,
+      "low": 3,
+      "high": 0
+    },
+    {
+      "id": 25,
+      "name": "math::real160::ipow::powi",
+      "file_offset": 29168,
+      "block_bytes": 622,
+      "code_bytes": 510,
+      "code_offset": 48,
+      "relocations": [
+        [
+          111,
+          0
+        ],
+        [
+          136,
+          0
+        ],
+        [
+          199,
+          0
+        ],
+        [
+          224,
+          0
+        ]
+      ],
+      "argc": 2,
+      "low": 3,
+      "high": 0
+    },
+    {
+      "id": 26,
+      "name": "math::real160::log::series",
+      "file_offset": 29792,
+      "block_bytes": 409,
+      "code_bytes": 329,
+      "code_offset": 16,
+      "relocations": [],
+      "argc": 1,
+      "low": 3,
+      "high": 0
+    },
+    {
+      "id": 27,
+      "name": "math::real160::log::log",
+      "file_offset": 30208,
+      "block_bytes": 1102,
+      "code_bytes": 998,
+      "code_offset": 40,
+      "relocations": [
+        [
+          455,
+          0
+        ],
+        [
+          758,
+          15
+        ],
+        [
+          824,
+          26
+        ]
+      ],
+      "argc": 1,
+      "low": 3,
+      "high": 0
+    },
+    {
+      "id": 28,
+      "name": "math::real160::log::log1p",
+      "file_offset": 31312,
+      "block_bytes": 833,
+      "code_bytes": 737,
+      "code_offset": 32,
+      "relocations": [
+        [
+          524,
+          26
+        ],
+        [
+          694,
+          27
+        ]
+      ],
+      "argc": 1,
+      "low": 3,
+      "high": 0
+    },
+    {
+      "id": 29,
+      "name": "math::real160::log::log2",
+      "file_offset": 32160,
+      "block_bytes": 187,
+      "code_bytes": 99,
+      "code_offset": 24,
+      "relocations": [
+        [
+          38,
+          27
+        ]
+      ],
+      "argc": 1,
+      "low": 3,
+      "high": 0
+    },
+    {
+      "id": 30,
+      "name": "math::real160::log::log10",
+      "file_offset": 32352,
+      "block_bytes": 187,
+      "code_bytes": 99,
+      "code_offset": 24,
+      "relocations": [
+        [
+          38,
+          27
+        ]
+      ],
+      "argc": 1,
+      "low": 3,
+      "high": 0
+    },
+    {
+      "id": 31,
+      "name": "math::real160::mix::nan",
+      "file_offset": 32544,
+      "block_bytes": 150,
+      "code_bytes": 70,
+      "code_offset": 16,
+      "relocations": [],
+      "argc": 1,
+      "low": 3,
+      "high": 0
+    },
+    {
+      "id": 32,
+      "name": "math::real160::mix::finite",
+      "file_offset": 32704,
+      "block_bytes": 150,
+      "code_bytes": 70,
+      "code_offset": 16,
+      "relocations": [],
+      "argc": 1,
+      "low": 3,
+      "high": 0
+    },
+    {
+      "id": 33,
+      "name": "math::real160::mix::key",
+      "file_offset": 32864,
+      "block_bytes": 159,
+      "code_bytes": 79,
+      "code_offset": 16,
+      "relocations": [],
+      "argc": 1,
+      "low": 3,
+      "high": 0
+    },
+    {
+      "id": 34,
+      "name": "math::real160::mix::clamp",
+      "file_offset": 33024,
+      "block_bytes": 708,
+      "code_bytes": 580,
+      "code_offset": 64,
+      "relocations": [
+        [
+          89,
+          31
+        ],
+        [
+          185,
+          31
+        ],
+        [
+          281,
+          31
+        ],
+        [
+          377,
+          33
+        ],
+        [
+          398,
+          33
+        ],
+        [
+          419,
+          33
+        ]
+      ],
+      "argc": 3,
+      "low": 3,
+      "high": 0
+    },
+    {
+      "id": 35,
+      "name": "math::real160::mix::lerp",
+      "file_offset": 33744,
+      "block_bytes": 765,
+      "code_bytes": 669,
+      "code_offset": 32,
+      "relocations": [
+        [
+          85,
+          32
+        ],
+        [
+          148,
+          32
+        ]
+      ],
+      "argc": 3,
+      "low": 3,
+      "high": 0
+    },
+    {
+      "id": 36,
+      "name": "math::real160::mix::smoothstep",
+      "file_offset": 34512,
+      "block_bytes": 425,
+      "code_bytes": 345,
+      "code_offset": 16,
+      "relocations": [],
+      "argc": 1,
+      "low": 3,
+      "high": 0
+    },
+    {
+      "id": 37,
+      "name": "math::real160::mix::inverse_lerp",
+      "file_offset": 34944,
+      "block_bytes": 1304,
+      "code_bytes": 1200,
+      "code_offset": 40,
+      "relocations": [
+        [
+          85,
+          32
+        ],
+        [
+          148,
+          32
+        ],
+        [
+          211,
+          32
+        ]
+      ],
+      "argc": 3,
+      "low": 3,
+      "high": 0
+    },
+    {
+      "id": 38,
+      "name": "math::real160::next::next_up",
+      "file_offset": 36256,
+      "block_bytes": 276,
+      "code_bytes": 196,
+      "code_offset": 16,
+      "relocations": [],
+      "argc": 1,
+      "low": 3,
+      "high": 0
+    },
+    {
+      "id": 39,
+      "name": "math::real160::next::next_down",
+      "file_offset": 36544,
+      "block_bytes": 183,
+      "code_bytes": 95,
+      "code_offset": 24,
+      "relocations": [
+        [
+          59,
+          38
+        ]
+      ],
+      "argc": 1,
+      "low": 3,
+      "high": 0
+    },
+    {
+      "id": 40,
+      "name": "math::real160::next::next_after",
+      "file_offset": 36736,
+      "block_bytes": 870,
+      "code_bytes": 734,
+      "code_offset": 72,
+      "relocations": [
+        [
+          334,
+          0
+        ],
+        [
+          446,
+          39
+        ],
+        [
+          475,
+          38
+        ],
+        [
+          565,
+          39
+        ],
+        [
+          594,
+          38
+        ],
+        [
+          669,
+          38
+        ],
+        [
+          712,
+          39
+        ]
+      ],
+      "argc": 2,
+      "low": 3,
+      "high": 0
+    },
+    {
+      "id": 41,
+      "name": "math::real160::power::ln",
+      "file_offset": 37616,
+      "block_bytes": 1188,
+      "code_bytes": 1084,
+      "code_offset": 40,
+      "relocations": [
+        [
+          231,
+          0
+        ],
+        [
+          829,
+          0
+        ],
+        [
+          854,
+          0
+        ]
+      ],
+      "argc": 1,
+      "low": 3,
+      "high": 0
+    },
+    {
+      "id": 42,
+      "name": "math::real160::power::pow",
+      "file_offset": 38816,
+      "block_bytes": 825,
+      "code_bytes": 729,
+      "code_offset": 32,
+      "relocations": [
+        [
+          651,
+          41
+        ],
+        [
+          707,
+          12
+        ]
+      ],
+      "argc": 2,
+      "low": 3,
+      "high": 0
+    },
+    {
+      "id": 43,
+      "name": "math::real160::roots::sqrt",
+      "file_offset": 39648,
+      "block_bytes": 638,
+      "code_bytes": 558,
+      "code_offset": 16,
+      "relocations": [],
+      "argc": 1,
+      "low": 3,
+      "high": 0
+    },
+    {
+      "id": 44,
+      "name": "math::real160::roots::hypot",
+      "file_offset": 40288,
+      "block_bytes": 635,
+      "code_bytes": 547,
+      "code_offset": 24,
+      "relocations": [
+        [
+          476,
+          43
+        ]
+      ],
+      "argc": 2,
+      "low": 3,
+      "high": 0
+    },
+    {
+      "id": 45,
+      "name": "math::real160::round::trunc",
+      "file_offset": 40928,
+      "block_bytes": 289,
+      "code_bytes": 201,
+      "code_offset": 24,
+      "relocations": [
+        [
+          176,
+          0
+        ]
+      ],
+      "argc": 1,
+      "low": 3,
+      "high": 0
+    },
+    {
+      "id": 46,
+      "name": "math::real160::round::floor",
+      "file_offset": 41232,
+      "block_bytes": 431,
+      "code_bytes": 343,
+      "code_offset": 24,
+      "relocations": [
+        [
+          173,
+          45
+        ]
+      ],
+      "argc": 1,
+      "low": 3,
+      "high": 0
+    },
+    {
+      "id": 47,
+      "name": "math::real160::round::ceil",
+      "file_offset": 41664,
+      "block_bytes": 183,
+      "code_bytes": 95,
+      "code_offset": 24,
+      "relocations": [
+        [
+          59,
+          46
+        ]
+      ],
+      "argc": 1,
+      "low": 3,
+      "high": 0
+    },
+    {
+      "id": 48,
+      "name": "math::real160::round::round_away",
+      "file_offset": 41856,
+      "block_bytes": 562,
+      "code_bytes": 474,
+      "code_offset": 24,
+      "relocations": [
+        [
+          301,
+          45
+        ]
+      ],
+      "argc": 1,
+      "low": 3,
+      "high": 0
+    },
+    {
+      "id": 49,
+      "name": "math::real160::round::round_even",
+      "file_offset": 42432,
+      "block_bytes": 800,
+      "code_bytes": 704,
+      "code_offset": 32,
+      "relocations": [
+        [
+          354,
+          45
+        ],
+        [
+          425,
+          0
+        ]
+      ],
+      "argc": 1,
+      "low": 3,
+      "high": 0
+    },
+    {
+      "id": 50,
+      "name": "math::real160::spec::tail",
+      "file_offset": 43232,
+      "block_bytes": 718,
+      "code_bytes": 630,
+      "code_offset": 24,
+      "relocations": [
+        [
+          561,
+          12
+        ]
+      ],
+      "argc": 1,
+      "low": 3,
+      "high": 0
+    },
+    {
+      "id": 51,
+      "name": "math::real160::spec::erf",
+      "file_offset": 43952,
+      "block_bytes": 336,
+      "code_bytes": 248,
+      "code_offset": 24,
+      "relocations": [
+        [
+          175,
+          50
+        ]
+      ],
+      "argc": 1,
+      "low": 3,
+      "high": 0
+    },
+    {
+      "id": 52,
+      "name": "math::real160::spec::erfc",
+      "file_offset": 44288,
+      "block_bytes": 384,
+      "code_bytes": 296,
+      "code_offset": 24,
+      "relocations": [
+        [
+          175,
+          50
+        ]
+      ],
+      "argc": 1,
+      "low": 3,
+      "high": 0
+    },
+    {
+      "id": 53,
+      "name": "math::real160::spec::normal_cdf",
+      "file_offset": 44672,
+      "block_bytes": 245,
+      "code_bytes": 157,
+      "code_offset": 24,
+      "relocations": [
+        [
+          111,
+          52
+        ]
+      ],
+      "argc": 1,
+      "low": 3,
+      "high": 0
+    },
+    {
+      "id": 54,
+      "name": "math::real160::spec::normal_pdf",
+      "file_offset": 44928,
+      "block_bytes": 261,
+      "code_bytes": 173,
+      "code_offset": 24,
+      "relocations": [
+        [
+          133,
+          12
+        ]
+      ],
+      "argc": 1,
+      "low": 3,
+      "high": 0
+    },
+    {
+      "id": 55,
+      "name": "math::real160::trig::kernel",
+      "file_offset": 45200,
+      "block_bytes": 2066,
+      "code_bytes": 1962,
+      "code_offset": 40,
+      "relocations": [
+        [
+          310,
+          16
+        ],
+        [
+          327,
+          15
+        ],
+        [
+          605,
+          0
+        ]
+      ],
+      "argc": 2,
+      "low": 3,
+      "high": 0
+    },
+    {
+      "id": 56,
+      "name": "math::real160::trig::sin",
+      "file_offset": 47280,
+      "block_bytes": 158,
+      "code_bytes": 70,
+      "code_offset": 24,
+      "relocations": [
+        [
+          58,
+          55
+        ]
+      ],
+      "argc": 1,
+      "low": 3,
+      "high": 0
+    },
+    {
+      "id": 57,
+      "name": "math::real160::trig::cos",
+      "file_offset": 47440,
+      "block_bytes": 158,
+      "code_bytes": 70,
+      "code_offset": 24,
+      "relocations": [
+        [
+          58,
+          55
+        ]
+      ],
+      "argc": 1,
+      "low": 3,
+      "high": 0
+    },
+    {
+      "id": 58,
+      "name": "math::real160::trig::tan",
+      "file_offset": 47600,
+      "block_bytes": 237,
+      "code_bytes": 141,
+      "code_offset": 32,
+      "relocations": [
+        [
+          64,
+          55
+        ],
+        [
+          97,
+          55
+        ]
+      ],
+      "argc": 1,
+      "low": 3,
+      "high": 0
+    },
+    {
+      "id": 59,
+      "name": "math::disc160::mod::add",
+      "file_offset": 47840,
+      "block_bytes": 239,
+      "code_bytes": 143,
+      "code_offset": 32,
+      "relocations": [
+        [
+          35,
+          0
+        ],
+        [
+          61,
+          0
+        ]
+      ],
+      "argc": 3,
+      "low": 3,
+      "high": 0
+    },
+    {
+      "id": 60,
+      "name": "math::disc160::mod::sub",
+      "file_offset": 48080,
+      "block_bytes": 233,
+      "code_bytes": 137,
+      "code_offset": 32,
+      "relocations": [
+        [
+          35,
+          0
+        ],
+        [
+          61,
+          0
+        ]
+      ],
+      "argc": 3,
+      "low": 3,
+      "high": 0
+    },
+    {
+      "id": 61,
+      "name": "math::disc160::mod::mul",
+      "file_offset": 48320,
+      "block_bytes": 705,
+      "code_bytes": 593,
+      "code_offset": 48,
+      "relocations": [
+        [
+          92,
+          0
+        ],
+        [
+          118,
+          0
+        ],
+        [
+          177,
+          0
+        ],
+        [
+          245,
+          0
+        ]
+      ],
+      "argc": 3,
+      "low": 3,
+      "high": 0
+    },
+    {
+      "id": 62,
+      "name": "math::disc160::mod::pow",
+      "file_offset": 49040,
+      "block_bytes": 764,
+      "code_bytes": 652,
+      "code_offset": 48,
+      "relocations": [
+        [
+          122,
+          0
+        ],
+        [
+          148,
+          0
+        ],
+        [
+          364,
+          61
+        ],
+        [
+          505,
+          61
+        ]
+      ],
+      "argc": 3,
+      "low": 3,
+      "high": 0
+    },
+    {
+      "id": 63,
+      "name": "math::disc160::mod::inverse",
+      "file_offset": 49808,
+      "block_bytes": 714,
+      "code_bytes": 594,
+      "code_offset": 56,
+      "relocations": [
+        [
+          104,
+          0
+        ],
+        [
+          269,
+          0
+        ],
+        [
+          296,
+          0
+        ],
+        [
+          374,
+          61
+        ],
+        [
+          441,
+          60
+        ]
+      ],
+      "argc": 2,
+      "low": 3,
+      "high": 0
+    },
+    {
+      "id": 64,
+      "name": "math::disc160::int::gcd",
+      "file_offset": 50528,
+      "block_bytes": 372,
+      "code_bytes": 268,
+      "code_offset": 40,
+      "relocations": [
+        [
+          80,
+          0
+        ],
+        [
+          161,
+          0
+        ],
+        [
+          235,
+          0
+        ]
+      ],
+      "argc": 2,
+      "low": 3,
+      "high": 0
+    },
+    {
+      "id": 65,
+      "name": "math::disc160::int::lcm",
+      "file_offset": 50912,
+      "block_bytes": 302,
+      "code_bytes": 198,
+      "code_offset": 40,
+      "relocations": [
+        [
+          97,
+          64
+        ],
+        [
+          115,
+          0
+        ],
+        [
+          142,
+          0
+        ]
+      ],
+      "argc": 2,
+      "low": 3,
+      "high": 0
+    },
+    {
+      "id": 66,
+      "name": "math::disc160::int::ceil_div",
+      "file_offset": 51216,
+      "block_bytes": 217,
+      "code_bytes": 121,
+      "code_offset": 32,
+      "relocations": [
+        [
+          32,
+          0
+        ],
+        [
+          55,
+          0
+        ]
+      ],
+      "argc": 2,
+      "low": 3,
+      "high": 0
+    },
+    {
+      "id": 67,
+      "name": "math::disc160::int::floor_log2",
+      "file_offset": 51440,
+      "block_bytes": 137,
+      "code_bytes": 57,
+      "code_offset": 16,
+      "relocations": [],
+      "argc": 1,
+      "low": 3,
+      "high": 0
+    },
+    {
+      "id": 68,
+      "name": "math::disc160::int::isqrt",
+      "file_offset": 51584,
+      "block_bytes": 302,
+      "code_bytes": 206,
+      "code_offset": 32,
+      "relocations": [
+        [
+          75,
+          0
+        ],
+        [
+          118,
+          0
+        ]
+      ],
+      "argc": 1,
+      "low": 3,
+      "high": 0
+    },
+    {
+      "id": 69,
+      "name": "math::disc160::int::is_square",
+      "file_offset": 51888,
+      "block_bytes": 179,
+      "code_bytes": 91,
+      "code_offset": 24,
+      "relocations": [
+        [
+          41,
+          68
+        ]
+      ],
+      "argc": 1,
+      "low": 3,
+      "high": 0
+    },
+    {
+      "id": 70,
+      "name": "math::disc160::comb::factorial",
+      "file_offset": 52080,
+      "block_bytes": 197,
+      "code_bytes": 117,
+      "code_offset": 16,
+      "relocations": [],
+      "argc": 1,
+      "low": 3,
+      "high": 0
+    },
+    {
+      "id": 71,
+      "name": "math::disc160::comb::fibonacci",
+      "file_offset": 52288,
+      "block_bytes": 195,
+      "code_bytes": 115,
+      "code_offset": 16,
+      "relocations": [],
+      "argc": 1,
+      "low": 3,
+      "high": 0
+    },
+    {
+      "id": 72,
+      "name": "math::disc160::comb::binomial",
+      "file_offset": 52496,
+      "block_bytes": 798,
+      "code_bytes": 662,
+      "code_offset": 72,
+      "relocations": [
+        [
+          293,
+          64
+        ],
+        [
+          311,
+          0
+        ],
+        [
+          334,
+          0
+        ],
+        [
+          372,
+          64
+        ],
+        [
+          394,
+          0
+        ],
+        [
+          417,
+          0
+        ],
+        [
+          505,
+          0
+        ]
+      ],
+      "argc": 2,
+      "low": 3,
+      "high": 0
+    },
+    {
+      "id": 73,
+      "name": "math::disc160::comb::permute",
+      "file_offset": 53296,
+      "block_bytes": 314,
+      "code_bytes": 226,
+      "code_offset": 24,
+      "relocations": [
+        [
+          138,
+          0
+        ]
+      ],
+      "argc": 2,
+      "low": 3,
+      "high": 0
+    },
+    {
+      "id": 74,
+      "name": "math::disc160::comb::catalan",
+      "file_offset": 53616,
+      "block_bytes": 491,
+      "code_bytes": 379,
+      "code_offset": 48,
+      "relocations": [
+        [
+          228,
+          64
+        ],
+        [
+          246,
+          0
+        ],
+        [
+          269,
+          0
+        ],
+        [
+          296,
+          0
+        ]
+      ],
+      "argc": 1,
+      "low": 3,
+      "high": 0
+    },
+    {
+      "id": 75,
+      "name": "math::disc160::prime::witness",
+      "file_offset": 54112,
+      "block_bytes": 556,
+      "code_bytes": 452,
+      "code_offset": 40,
+      "relocations": [
+        [
+          103,
+          0
+        ],
+        [
+          179,
+          62
+        ],
+        [
+          340,
+          61
+        ]
+      ],
+      "argc": 4,
+      "low": 3,
+      "high": 0
+    },
+    {
+      "id": 76,
+      "name": "math::disc160::prime::is_prime",
+      "file_offset": 54672,
+      "block_bytes": 1367,
+      "code_bytes": 1223,
+      "code_offset": 80,
+      "relocations": [
+        [
+          298,
+          0
+        ],
+        [
+          402,
+          75
+        ],
+        [
+          538,
+          75
+        ],
+        [
+          674,
+          75
+        ],
+        [
+          810,
+          75
+        ],
+        [
+          946,
+          75
+        ],
+        [
+          1082,
+          75
+        ],
+        [
+          1201,
+          75
+        ]
+      ],
+      "argc": 1,
+      "low": 3,
+      "high": 0
+    },
+    {
+      "id": 77,
+      "name": "math::disc160::factor::count",
+      "file_offset": 56048,
+      "block_bytes": 569,
+      "code_bytes": 465,
+      "code_offset": 40,
+      "relocations": [
+        [
+          121,
+          0
+        ],
+        [
+          235,
+          0
+        ],
+        [
+          271,
+          0
+        ]
+      ],
+      "argc": 1,
+      "low": 3,
+      "high": 0
+    },
+    {
+      "id": 78,
+      "name": "math::disc160::factor::totient",
+      "file_offset": 56624,
+      "block_bytes": 609,
+      "code_bytes": 481,
+      "code_offset": 64,
+      "relocations": [
+        [
+          90,
+          0
+        ],
+        [
+          154,
+          0
+        ],
+        [
+          190,
+          0
+        ],
+        [
+          231,
+          0
+        ],
+        [
+          267,
+          0
+        ],
+        [
+          406,
+          0
+        ]
+      ],
+      "argc": 1,
+      "low": 3,
+      "high": 0
+    },
+    {
+      "id": 79,
+      "name": "math::disc160::factor::mobius",
+      "file_offset": 57248,
+      "block_bytes": 488,
+      "code_bytes": 376,
+      "code_offset": 48,
+      "relocations": [
+        [
+          64,
+          0
+        ],
+        [
+          128,
+          0
+        ],
+        [
+          164,
+          0
+        ],
+        [
+          203,
+          0
+        ]
+      ],
+      "argc": 1,
+      "low": 3,
+      "high": 0
+    },
+    {
+      "id": 80,
+      "name": "checked_key",
+      "file_offset": 57744,
+      "block_bytes": 173,
+      "code_bytes": 93,
+      "code_offset": 16,
+      "relocations": [],
+      "argc": 1,
+      "low": 3,
+      "high": 0
+    },
+    {
+      "id": 81,
+      "name": "check_0",
+      "file_offset": 57920,
+      "block_bytes": 192,
+      "code_bytes": 104,
+      "code_offset": 24,
+      "relocations": [
+        [
+          30,
+          153
+        ]
+      ],
+      "argc": 0,
+      "low": 1,
+      "high": 0
+    },
+    {
+      "id": 82,
+      "name": "check_1",
+      "file_offset": 58112,
+      "block_bytes": 236,
+      "code_bytes": 148,
+      "code_offset": 24,
+      "relocations": [
+        [
+          55,
+          3
+        ]
+      ],
+      "argc": 0,
+      "low": 1,
+      "high": 0
+    },
+    {
+      "id": 83,
+      "name": "check_2",
+      "file_offset": 58352,
+      "block_bytes": 203,
+      "code_bytes": 115,
+      "code_offset": 24,
+      "relocations": [
+        [
+          41,
+          6
+        ]
+      ],
+      "argc": 0,
+      "low": 1,
+      "high": 0
+    },
+    {
+      "id": 84,
+      "name": "check_3",
+      "file_offset": 58560,
+      "block_bytes": 203,
+      "code_bytes": 115,
+      "code_offset": 24,
+      "relocations": [
+        [
+          41,
+          5
+        ]
+      ],
+      "argc": 0,
+      "low": 1,
+      "high": 0
+    },
+    {
+      "id": 85,
+      "name": "check_4",
+      "file_offset": 58768,
+      "block_bytes": 203,
+      "code_bytes": 115,
+      "code_offset": 24,
+      "relocations": [
+        [
+          41,
+          4
+        ]
+      ],
+      "argc": 0,
+      "low": 1,
+      "high": 0
+    },
+    {
+      "id": 86,
+      "name": "check_5",
+      "file_offset": 58976,
+      "block_bytes": 203,
+      "code_bytes": 115,
+      "code_offset": 24,
+      "relocations": [
+        [
+          41,
+          7
+        ]
+      ],
+      "argc": 0,
+      "low": 1,
+      "high": 0
+    },
+    {
+      "id": 87,
+      "name": "check_6",
+      "file_offset": 59184,
+      "block_bytes": 244,
+      "code_bytes": 156,
+      "code_offset": 24,
+      "relocations": [
+        [
+          63,
+          11
+        ]
+      ],
+      "argc": 0,
+      "low": 1,
+      "high": 0
+    },
+    {
+      "id": 88,
+      "name": "check_7",
+      "file_offset": 59440,
+      "block_bytes": 244,
+      "code_bytes": 156,
+      "code_offset": 24,
+      "relocations": [
+        [
+          63,
+          10
+        ]
+      ],
+      "argc": 0,
+      "low": 1,
+      "high": 0
+    },
+    {
+      "id": 89,
+      "name": "check_8",
+      "file_offset": 59696,
+      "block_bytes": 209,
+      "code_bytes": 121,
+      "code_offset": 24,
+      "relocations": [
+        [
+          28,
+          2
+        ]
+      ],
+      "argc": 0,
+      "low": 1,
+      "high": 0
+    },
+    {
+      "id": 90,
+      "name": "check_9",
+      "file_offset": 59920,
+      "block_bytes": 220,
+      "code_bytes": 132,
+      "code_offset": 24,
+      "relocations": [
+        [
+          39,
+          9
+        ]
+      ],
+      "argc": 0,
+      "low": 1,
+      "high": 0
+    },
+    {
+      "id": 91,
+      "name": "check_10",
+      "file_offset": 60144,
+      "block_bytes": 203,
+      "code_bytes": 115,
+      "code_offset": 24,
+      "relocations": [
+        [
+          41,
+          8
+        ]
+      ],
+      "argc": 0,
+      "low": 1,
+      "high": 0
+    },
+    {
+      "id": 92,
+      "name": "check_11",
+      "file_offset": 60352,
+      "block_bytes": 209,
+      "code_bytes": 121,
+      "code_offset": 24,
+      "relocations": [
+        [
+          28,
+          13
+        ]
+      ],
+      "argc": 0,
+      "low": 1,
+      "high": 0
+    },
+    {
+      "id": 93,
+      "name": "check_12",
+      "file_offset": 60576,
+      "block_bytes": 220,
+      "code_bytes": 132,
+      "code_offset": 24,
+      "relocations": [
+        [
+          39,
+          14
+        ]
+      ],
+      "argc": 0,
+      "low": 1,
+      "high": 0
+    },
+    {
+      "id": 94,
+      "name": "check_13",
+      "file_offset": 60800,
+      "block_bytes": 264,
+      "code_bytes": 168,
+      "code_offset": 32,
+      "relocations": [
+        [
+          39,
+          19
+        ],
+        [
+          53,
+          80
+        ]
+      ],
+      "argc": 0,
+      "low": 1,
+      "high": 0
+    },
+    {
+      "id": 95,
+      "name": "check_14",
+      "file_offset": 61072,
+      "block_bytes": 264,
+      "code_bytes": 168,
+      "code_offset": 32,
+      "relocations": [
+        [
+          39,
+          20
+        ],
+        [
+          53,
+          80
+        ]
+      ],
+      "argc": 0,
+      "low": 1,
+      "high": 0
+    },
+    {
+      "id": 96,
+      "name": "check_15",
+      "file_offset": 61344,
+      "block_bytes": 264,
+      "code_bytes": 168,
+      "code_offset": 32,
+      "relocations": [
+        [
+          39,
+          23
+        ],
+        [
+          53,
+          80
+        ]
+      ],
+      "argc": 0,
+      "low": 1,
+      "high": 0
+    },
+    {
+      "id": 97,
+      "name": "check_16",
+      "file_offset": 61616,
+      "block_bytes": 264,
+      "code_bytes": 168,
+      "code_offset": 32,
+      "relocations": [
+        [
+          39,
+          22
+        ],
+        [
+          53,
+          80
+        ]
+      ],
+      "argc": 0,
+      "low": 1,
+      "high": 0
+    },
+    {
+      "id": 98,
+      "name": "check_17",
+      "file_offset": 61888,
+      "block_bytes": 264,
+      "code_bytes": 168,
+      "code_offset": 32,
+      "relocations": [
+        [
+          39,
+          24
+        ],
+        [
+          53,
+          80
+        ]
+      ],
+      "argc": 0,
+      "low": 1,
+      "high": 0
+    },
+    {
+      "id": 99,
+      "name": "check_18",
+      "file_offset": 62160,
+      "block_bytes": 277,
+      "code_bytes": 181,
+      "code_offset": 32,
+      "relocations": [
+        [
+          55,
+          25
+        ],
+        [
+          69,
+          80
+        ]
+      ],
+      "argc": 0,
+      "low": 1,
+      "high": 0
+    },
+    {
+      "id": 100,
+      "name": "check_19",
+      "file_offset": 62448,
+      "block_bytes": 264,
+      "code_bytes": 168,
+      "code_offset": 32,
+      "relocations": [
+        [
+          39,
+          27
+        ],
+        [
+          53,
+          80
+        ]
+      ],
+      "argc": 0,
+      "low": 1,
+      "high": 0
+    },
+    {
+      "id": 101,
+      "name": "check_20",
+      "file_offset": 62720,
+      "block_bytes": 264,
+      "code_bytes": 168,
+      "code_offset": 32,
+      "relocations": [
+        [
+          39,
+          30
+        ],
+        [
+          53,
+          80
+        ]
+      ],
+      "argc": 0,
+      "low": 1,
+      "high": 0
+    },
+    {
+      "id": 102,
+      "name": "check_21",
+      "file_offset": 62992,
+      "block_bytes": 267,
+      "code_bytes": 171,
+      "code_offset": 32,
+      "relocations": [
+        [
+          42,
+          28
+        ],
+        [
+          56,
+          80
+        ]
+      ],
+      "argc": 0,
+      "low": 1,
+      "high": 0
+    },
+    {
+      "id": 103,
+      "name": "check_22",
+      "file_offset": 63264,
+      "block_bytes": 258,
+      "code_bytes": 162,
+      "code_offset": 32,
+      "relocations": [
+        [
+          39,
+          29
+        ],
+        [
+          53,
+          80
+        ]
+      ],
+      "argc": 0,
+      "low": 1,
+      "high": 0
+    },
+    {
+      "id": 104,
+      "name": "check_23",
+      "file_offset": 63536,
+      "block_bytes": 278,
+      "code_bytes": 190,
+      "code_offset": 24,
+      "relocations": [
+        [
+          85,
+          34
+        ]
+      ],
+      "argc": 0,
+      "low": 1,
+      "high": 0
+    },
+    {
+      "id": 105,
+      "name": "check_24",
+      "file_offset": 63824,
+      "block_bytes": 330,
+      "code_bytes": 234,
+      "code_offset": 32,
+      "relocations": [
+        [
+          93,
+          37
+        ],
+        [
+          107,
+          80
+        ]
+      ],
+      "argc": 0,
+      "low": 1,
+      "high": 0
+    },
+    {
+      "id": 106,
+      "name": "check_25",
+      "file_offset": 64160,
+      "block_bytes": 330,
+      "code_bytes": 234,
+      "code_offset": 32,
+      "relocations": [
+        [
+          93,
+          35
+        ],
+        [
+          107,
+          80
+        ]
+      ],
+      "argc": 0,
+      "low": 1,
+      "high": 0
+    },
+    {
+      "id": 107,
+      "name": "check_26",
+      "file_offset": 64496,
+      "block_bytes": 220,
+      "code_bytes": 132,
+      "code_offset": 24,
+      "relocations": [
+        [
+          39,
+          36
+        ]
+      ],
+      "argc": 0,
+      "low": 1,
+      "high": 0
+    },
+    {
+      "id": 108,
+      "name": "check_27",
+      "file_offset": 64720,
+      "block_bytes": 244,
+      "code_bytes": 156,
+      "code_offset": 24,
+      "relocations": [
+        [
+          63,
+          40
+        ]
+      ],
+      "argc": 0,
+      "low": 1,
+      "high": 0
+    },
+    {
+      "id": 109,
+      "name": "check_28",
+      "file_offset": 64976,
+      "block_bytes": 220,
+      "code_bytes": 132,
+      "code_offset": 24,
+      "relocations": [
+        [
+          39,
+          39
+        ]
+      ],
+      "argc": 0,
+      "low": 1,
+      "high": 0
+    },
+    {
+      "id": 110,
+      "name": "check_29",
+      "file_offset": 65200,
+      "block_bytes": 220,
+      "code_bytes": 132,
+      "code_offset": 24,
+      "relocations": [
+        [
+          39,
+          38
+        ]
+      ],
+      "argc": 0,
+      "low": 1,
+      "high": 0
+    },
+    {
+      "id": 111,
+      "name": "check_30",
+      "file_offset": 65424,
+      "block_bytes": 288,
+      "code_bytes": 192,
+      "code_offset": 32,
+      "relocations": [
+        [
+          63,
+          42
+        ],
+        [
+          77,
+          80
+        ]
+      ],
+      "argc": 0,
+      "low": 1,
+      "high": 0
+    },
+    {
+      "id": 112,
+      "name": "check_31",
+      "file_offset": 65712,
+      "block_bytes": 282,
+      "code_bytes": 186,
+      "code_offset": 32,
+      "relocations": [
+        [
+          63,
+          44
+        ],
+        [
+          77,
+          80
+        ]
+      ],
+      "argc": 0,
+      "low": 1,
+      "high": 0
+    },
+    {
+      "id": 113,
+      "name": "check_32",
+      "file_offset": 66000,
+      "block_bytes": 264,
+      "code_bytes": 168,
+      "code_offset": 32,
+      "relocations": [
+        [
+          39,
+          43
+        ],
+        [
+          53,
+          80
+        ]
+      ],
+      "argc": 0,
+      "low": 1,
+      "high": 0
+    },
+    {
+      "id": 114,
+      "name": "check_33",
+      "file_offset": 66272,
+      "block_bytes": 209,
+      "code_bytes": 121,
+      "code_offset": 24,
+      "relocations": [
+        [
+          28,
+          47
+        ]
+      ],
+      "argc": 0,
+      "low": 1,
+      "high": 0
+    },
+    {
+      "id": 115,
+      "name": "check_34",
+      "file_offset": 66496,
+      "block_bytes": 220,
+      "code_bytes": 132,
+      "code_offset": 24,
+      "relocations": [
+        [
+          39,
+          46
+        ]
+      ],
+      "argc": 0,
+      "low": 1,
+      "high": 0
+    },
+    {
+      "id": 116,
+      "name": "check_35",
+      "file_offset": 66720,
+      "block_bytes": 220,
+      "code_bytes": 132,
+      "code_offset": 24,
+      "relocations": [
+        [
+          39,
+          48
+        ]
+      ],
+      "argc": 0,
+      "low": 1,
+      "high": 0
+    },
+    {
+      "id": 117,
+      "name": "check_36",
+      "file_offset": 66944,
+      "block_bytes": 220,
+      "code_bytes": 132,
+      "code_offset": 24,
+      "relocations": [
+        [
+          39,
+          49
+        ]
+      ],
+      "argc": 0,
+      "low": 1,
+      "high": 0
+    },
+    {
+      "id": 118,
+      "name": "check_37",
+      "file_offset": 67168,
+      "block_bytes": 220,
+      "code_bytes": 132,
+      "code_offset": 24,
+      "relocations": [
+        [
+          39,
+          45
+        ]
+      ],
+      "argc": 0,
+      "low": 1,
+      "high": 0
+    },
+    {
+      "id": 119,
+      "name": "check_38",
+      "file_offset": 67392,
+      "block_bytes": 206,
+      "code_bytes": 118,
+      "code_offset": 24,
+      "relocations": [
+        [
+          41,
+          18
+        ]
+      ],
+      "argc": 0,
+      "low": 1,
+      "high": 0
+    },
+    {
+      "id": 120,
+      "name": "check_39",
+      "file_offset": 67600,
+      "block_bytes": 236,
+      "code_bytes": 148,
+      "code_offset": 24,
+      "relocations": [
+        [
+          55,
+          17
+        ]
+      ],
+      "argc": 0,
+      "low": 1,
+      "high": 0
+    },
+    {
+      "id": 121,
+      "name": "check_40",
+      "file_offset": 67840,
+      "block_bytes": 264,
+      "code_bytes": 168,
+      "code_offset": 32,
+      "relocations": [
+        [
+          39,
+          51
+        ],
+        [
+          53,
+          80
+        ]
+      ],
+      "argc": 0,
+      "low": 1,
+      "high": 0
+    },
+    {
+      "id": 122,
+      "name": "check_41",
+      "file_offset": 68112,
+      "block_bytes": 264,
+      "code_bytes": 168,
+      "code_offset": 32,
+      "relocations": [
+        [
+          39,
+          52
+        ],
+        [
+          53,
+          80
+        ]
+      ],
+      "argc": 0,
+      "low": 1,
+      "high": 0
+    },
+    {
+      "id": 123,
+      "name": "check_42",
+      "file_offset": 68384,
+      "block_bytes": 264,
+      "code_bytes": 168,
+      "code_offset": 32,
+      "relocations": [
+        [
+          39,
+          53
+        ],
+        [
+          53,
+          80
+        ]
+      ],
+      "argc": 0,
+      "low": 1,
+      "high": 0
+    },
+    {
+      "id": 124,
+      "name": "check_43",
+      "file_offset": 68656,
+      "block_bytes": 264,
+      "code_bytes": 168,
+      "code_offset": 32,
+      "relocations": [
+        [
+          39,
+          54
+        ],
+        [
+          53,
+          80
+        ]
+      ],
+      "argc": 0,
+      "low": 1,
+      "high": 0
+    },
+    {
+      "id": 125,
+      "name": "check_44",
+      "file_offset": 68928,
+      "block_bytes": 264,
+      "code_bytes": 168,
+      "code_offset": 32,
+      "relocations": [
+        [
+          39,
+          57
+        ],
+        [
+          53,
+          80
+        ]
+      ],
+      "argc": 0,
+      "low": 1,
+      "high": 0
+    },
+    {
+      "id": 126,
+      "name": "check_45",
+      "file_offset": 69200,
+      "block_bytes": 264,
+      "code_bytes": 168,
+      "code_offset": 32,
+      "relocations": [
+        [
+          39,
+          56
+        ],
+        [
+          53,
+          80
+        ]
+      ],
+      "argc": 0,
+      "low": 1,
+      "high": 0
+    },
+    {
+      "id": 127,
+      "name": "check_46",
+      "file_offset": 69472,
+      "block_bytes": 264,
+      "code_bytes": 168,
+      "code_offset": 32,
+      "relocations": [
+        [
+          39,
+          58
+        ],
+        [
+          53,
+          80
+        ]
+      ],
+      "argc": 0,
+      "low": 1,
+      "high": 0
+    },
+    {
+      "id": 128,
+      "name": "check_47",
+      "file_offset": 69744,
+      "block_bytes": 254,
+      "code_bytes": 150,
+      "code_offset": 40,
+      "relocations": [
+        [
+          69,
+          59
+        ],
+        [
+          109,
+          0
+        ],
+        [
+          125,
+          0
+        ]
+      ],
+      "argc": 0,
+      "low": 1,
+      "high": 0
+    },
+    {
+      "id": 129,
+      "name": "check_48",
+      "file_offset": 70000,
+      "block_bytes": 254,
+      "code_bytes": 150,
+      "code_offset": 40,
+      "relocations": [
+        [
+          69,
+          60
+        ],
+        [
+          109,
+          0
+        ],
+        [
+          125,
+          0
+        ]
+      ],
+      "argc": 0,
+      "low": 1,
+      "high": 0
+    },
+    {
+      "id": 130,
+      "name": "check_49",
+      "file_offset": 70256,
+      "block_bytes": 254,
+      "code_bytes": 150,
+      "code_offset": 40,
+      "relocations": [
+        [
+          69,
+          61
+        ],
+        [
+          109,
+          0
+        ],
+        [
+          125,
+          0
+        ]
+      ],
+      "argc": 0,
+      "low": 1,
+      "high": 0
+    },
+    {
+      "id": 131,
+      "name": "check_50",
+      "file_offset": 70512,
+      "block_bytes": 254,
+      "code_bytes": 150,
+      "code_offset": 40,
+      "relocations": [
+        [
+          69,
+          62
+        ],
+        [
+          109,
+          0
+        ],
+        [
+          125,
+          0
+        ]
+      ],
+      "argc": 0,
+      "low": 1,
+      "high": 0
+    },
+    {
+      "id": 132,
+      "name": "check_51",
+      "file_offset": 70768,
+      "block_bytes": 226,
+      "code_bytes": 122,
+      "code_offset": 40,
+      "relocations": [
+        [
+          47,
+          63
+        ],
+        [
+          87,
+          0
+        ],
+        [
+          103,
+          0
+        ]
+      ],
+      "argc": 0,
+      "low": 1,
+      "high": 0
+    },
+    {
+      "id": 133,
+      "name": "check_52",
+      "file_offset": 71008,
+      "block_bytes": 226,
+      "code_bytes": 122,
+      "code_offset": 40,
+      "relocations": [
+        [
+          47,
+          64
+        ],
+        [
+          87,
+          0
+        ],
+        [
+          103,
+          0
+        ]
+      ],
+      "argc": 0,
+      "low": 1,
+      "high": 0
+    },
+    {
+      "id": 134,
+      "name": "check_53",
+      "file_offset": 71248,
+      "block_bytes": 226,
+      "code_bytes": 122,
+      "code_offset": 40,
+      "relocations": [
+        [
+          47,
+          65
+        ],
+        [
+          87,
+          0
+        ],
+        [
+          103,
+          0
+        ]
+      ],
+      "argc": 0,
+      "low": 1,
+      "high": 0
+    },
+    {
+      "id": 135,
+      "name": "check_54",
+      "file_offset": 71488,
+      "block_bytes": 252,
+      "code_bytes": 148,
+      "code_offset": 40,
+      "relocations": [
+        [
+          47,
+          66
+        ],
+        [
+          113,
+          0
+        ],
+        [
+          129,
+          0
+        ]
+      ],
+      "argc": 0,
+      "low": 1,
+      "high": 0
+    },
+    {
+      "id": 136,
+      "name": "check_55",
+      "file_offset": 71744,
+      "block_bytes": 222,
+      "code_bytes": 118,
+      "code_offset": 40,
+      "relocations": [
+        [
+          41,
+          67
+        ],
+        [
+          81,
+          0
+        ],
+        [
+          97,
+          0
+        ]
+      ],
+      "argc": 0,
+      "low": 1,
+      "high": 0
+    },
+    {
+      "id": 137,
+      "name": "check_56",
+      "file_offset": 71968,
+      "block_bytes": 230,
+      "code_bytes": 126,
+      "code_offset": 40,
+      "relocations": [
+        [
+          28,
+          68
+        ],
+        [
+          91,
+          0
+        ],
+        [
+          107,
+          0
+        ]
+      ],
+      "argc": 0,
+      "low": 1,
+      "high": 0
+    },
+    {
+      "id": 138,
+      "name": "check_57",
+      "file_offset": 72208,
+      "block_bytes": 222,
+      "code_bytes": 118,
+      "code_offset": 40,
+      "relocations": [
+        [
+          41,
+          69
+        ],
+        [
+          81,
+          0
+        ],
+        [
+          97,
+          0
+        ]
+      ],
+      "argc": 0,
+      "low": 1,
+      "high": 0
+    },
+    {
+      "id": 139,
+      "name": "check_58",
+      "file_offset": 72432,
+      "block_bytes": 233,
+      "code_bytes": 129,
+      "code_offset": 40,
+      "relocations": [
+        [
+          28,
+          70
+        ],
+        [
+          94,
+          0
+        ],
+        [
+          110,
+          0
+        ]
+      ],
+      "argc": 0,
+      "low": 1,
+      "high": 0
+    },
+    {
+      "id": 140,
+      "name": "check_59",
+      "file_offset": 72672,
+      "block_bytes": 233,
+      "code_bytes": 129,
+      "code_offset": 40,
+      "relocations": [
+        [
+          28,
+          71
+        ],
+        [
+          94,
+          0
+        ],
+        [
+          110,
+          0
+        ]
+      ],
+      "argc": 0,
+      "low": 1,
+      "high": 0
+    },
+    {
+      "id": 141,
+      "name": "check_60",
+      "file_offset": 72912,
+      "block_bytes": 252,
+      "code_bytes": 148,
+      "code_offset": 40,
+      "relocations": [
+        [
+          47,
+          72
+        ],
+        [
+          113,
+          0
+        ],
+        [
+          129,
+          0
+        ]
+      ],
+      "argc": 0,
+      "low": 1,
+      "high": 0
+    },
+    {
+      "id": 142,
+      "name": "check_61",
+      "file_offset": 73168,
+      "block_bytes": 229,
+      "code_bytes": 125,
+      "code_offset": 40,
+      "relocations": [
+        [
+          47,
+          73
+        ],
+        [
+          90,
+          0
+        ],
+        [
+          106,
+          0
+        ]
+      ],
+      "argc": 0,
+      "low": 1,
+      "high": 0
+    },
+    {
+      "id": 143,
+      "name": "check_62",
+      "file_offset": 73408,
+      "block_bytes": 233,
+      "code_bytes": 129,
+      "code_offset": 40,
+      "relocations": [
+        [
+          28,
+          74
+        ],
+        [
+          94,
+          0
+        ],
+        [
+          110,
+          0
+        ]
+      ],
+      "argc": 0,
+      "low": 1,
+      "high": 0
+    },
+    {
+      "id": 144,
+      "name": "check_63",
+      "file_offset": 73648,
+      "block_bytes": 211,
+      "code_bytes": 107,
+      "code_offset": 40,
+      "relocations": [
+        [
+          30,
+          76
+        ],
+        [
+          70,
+          0
+        ],
+        [
+          86,
+          0
+        ]
+      ],
+      "argc": 0,
+      "low": 1,
+      "high": 0
+    },
+    {
+      "id": 145,
+      "name": "check_64",
+      "file_offset": 73872,
+      "block_bytes": 211,
+      "code_bytes": 107,
+      "code_offset": 40,
+      "relocations": [
+        [
+          30,
+          77
+        ],
+        [
+          70,
+          0
+        ],
+        [
+          86,
+          0
+        ]
+      ],
+      "argc": 0,
+      "low": 1,
+      "high": 0
+    },
+    {
+      "id": 146,
+      "name": "check_65",
+      "file_offset": 74096,
+      "block_bytes": 211,
+      "code_bytes": 107,
+      "code_offset": 40,
+      "relocations": [
+        [
+          30,
+          78
+        ],
+        [
+          70,
+          0
+        ],
+        [
+          86,
+          0
+        ]
+      ],
+      "argc": 0,
+      "low": 1,
+      "high": 0
+    },
+    {
+      "id": 147,
+      "name": "check_66",
+      "file_offset": 74320,
+      "block_bytes": 211,
+      "code_bytes": 107,
+      "code_offset": 40,
+      "relocations": [
+        [
+          30,
+          79
+        ],
+        [
+          70,
+          0
+        ],
+        [
+          86,
+          0
+        ]
+      ],
+      "argc": 0,
+      "low": 1,
+      "high": 0
+    },
+    {
+      "id": 148,
+      "name": "group_0",
+      "file_offset": 74544,
+      "block_bytes": 1502,
+      "code_bytes": 1038,
+      "code_offset": 400,
+      "relocations": [
+        [
+          17,
+          81
+        ],
+        [
+          56,
+          0
+        ],
+        [
+          72,
+          0
+        ],
+        [
+          80,
+          82
+        ],
+        [
+          119,
+          0
+        ],
+        [
+          135,
+          0
+        ],
+        [
+          143,
+          83
+        ],
+        [
+          182,
+          0
+        ],
+        [
+          198,
+          0
+        ],
+        [
+          206,
+          84
+        ],
+        [
+          245,
+          0
+        ],
+        [
+          261,
+          0
+        ],
+        [
+          269,
+          85
+        ],
+        [
+          308,
+          0
+        ],
+        [
+          324,
+          0
+        ],
+        [
+          332,
+          86
+        ],
+        [
+          371,
+          0
+        ],
+        [
+          387,
+          0
+        ],
+        [
+          395,
+          87
+        ],
+        [
+          434,
+          0
+        ],
+        [
+          450,
+          0
+        ],
+        [
+          458,
+          88
+        ],
+        [
+          497,
+          0
+        ],
+        [
+          513,
+          0
+        ],
+        [
+          521,
+          89
+        ],
+        [
+          560,
+          0
+        ],
+        [
+          576,
+          0
+        ],
+        [
+          584,
+          90
+        ],
+        [
+          623,
+          0
+        ],
+        [
+          639,
+          0
+        ],
+        [
+          647,
+          91
+        ],
+        [
+          686,
+          0
+        ],
+        [
+          702,
+          0
+        ],
+        [
+          710,
+          92
+        ],
+        [
+          749,
+          0
+        ],
+        [
+          765,
+          0
+        ],
+        [
+          773,
+          93
+        ],
+        [
+          812,
+          0
+        ],
+        [
+          828,
+          0
+        ],
+        [
+          836,
+          94
+        ],
+        [
+          875,
+          0
+        ],
+        [
+          891,
+          0
+        ],
+        [
+          899,
+          95
+        ],
+        [
+          938,
+          0
+        ],
+        [
+          954,
+          0
+        ],
+        [
+          962,
+          96
+        ],
+        [
+          1001,
+          0
+        ],
+        [
+          1017,
+          0
+        ]
+      ],
+      "argc": 0,
+      "low": 1,
+      "high": 0
+    },
+    {
+      "id": 149,
+      "name": "group_1",
+      "file_offset": 76048,
+      "block_bytes": 1502,
+      "code_bytes": 1038,
+      "code_offset": 400,
+      "relocations": [
+        [
+          17,
+          97
+        ],
+        [
+          56,
+          0
+        ],
+        [
+          72,
+          0
+        ],
+        [
+          80,
+          98
+        ],
+        [
+          119,
+          0
+        ],
+        [
+          135,
+          0
+        ],
+        [
+          143,
+          99
+        ],
+        [
+          182,
+          0
+        ],
+        [
+          198,
+          0
+        ],
+        [
+          206,
+          100
+        ],
+        [
+          245,
+          0
+        ],
+        [
+          261,
+          0
+        ],
+        [
+          269,
+          101
+        ],
+        [
+          308,
+          0
+        ],
+        [
+          324,
+          0
+        ],
+        [
+          332,
+          102
+        ],
+        [
+          371,
+          0
+        ],
+        [
+          387,
+          0
+        ],
+        [
+          395,
+          103
+        ],
+        [
+          434,
+          0
+        ],
+        [
+          450,
+          0
+        ],
+        [
+          458,
+          104
+        ],
+        [
+          497,
+          0
+        ],
+        [
+          513,
+          0
+        ],
+        [
+          521,
+          105
+        ],
+        [
+          560,
+          0
+        ],
+        [
+          576,
+          0
+        ],
+        [
+          584,
+          106
+        ],
+        [
+          623,
+          0
+        ],
+        [
+          639,
+          0
+        ],
+        [
+          647,
+          107
+        ],
+        [
+          686,
+          0
+        ],
+        [
+          702,
+          0
+        ],
+        [
+          710,
+          108
+        ],
+        [
+          749,
+          0
+        ],
+        [
+          765,
+          0
+        ],
+        [
+          773,
+          109
+        ],
+        [
+          812,
+          0
+        ],
+        [
+          828,
+          0
+        ],
+        [
+          836,
+          110
+        ],
+        [
+          875,
+          0
+        ],
+        [
+          891,
+          0
+        ],
+        [
+          899,
+          111
+        ],
+        [
+          938,
+          0
+        ],
+        [
+          954,
+          0
+        ],
+        [
+          962,
+          112
+        ],
+        [
+          1001,
+          0
+        ],
+        [
+          1017,
+          0
+        ]
+      ],
+      "argc": 0,
+      "low": 1,
+      "high": 0
+    },
+    {
+      "id": 150,
+      "name": "group_2",
+      "file_offset": 77552,
+      "block_bytes": 1502,
+      "code_bytes": 1038,
+      "code_offset": 400,
+      "relocations": [
+        [
+          17,
+          113
+        ],
+        [
+          56,
+          0
+        ],
+        [
+          72,
+          0
+        ],
+        [
+          80,
+          114
+        ],
+        [
+          119,
+          0
+        ],
+        [
+          135,
+          0
+        ],
+        [
+          143,
+          115
+        ],
+        [
+          182,
+          0
+        ],
+        [
+          198,
+          0
+        ],
+        [
+          206,
+          116
+        ],
+        [
+          245,
+          0
+        ],
+        [
+          261,
+          0
+        ],
+        [
+          269,
+          117
+        ],
+        [
+          308,
+          0
+        ],
+        [
+          324,
+          0
+        ],
+        [
+          332,
+          118
+        ],
+        [
+          371,
+          0
+        ],
+        [
+          387,
+          0
+        ],
+        [
+          395,
+          119
+        ],
+        [
+          434,
+          0
+        ],
+        [
+          450,
+          0
+        ],
+        [
+          458,
+          120
+        ],
+        [
+          497,
+          0
+        ],
+        [
+          513,
+          0
+        ],
+        [
+          521,
+          121
+        ],
+        [
+          560,
+          0
+        ],
+        [
+          576,
+          0
+        ],
+        [
+          584,
+          122
+        ],
+        [
+          623,
+          0
+        ],
+        [
+          639,
+          0
+        ],
+        [
+          647,
+          123
+        ],
+        [
+          686,
+          0
+        ],
+        [
+          702,
+          0
+        ],
+        [
+          710,
+          124
+        ],
+        [
+          749,
+          0
+        ],
+        [
+          765,
+          0
+        ],
+        [
+          773,
+          125
+        ],
+        [
+          812,
+          0
+        ],
+        [
+          828,
+          0
+        ],
+        [
+          836,
+          126
+        ],
+        [
+          875,
+          0
+        ],
+        [
+          891,
+          0
+        ],
+        [
+          899,
+          127
+        ],
+        [
+          938,
+          0
+        ],
+        [
+          954,
+          0
+        ],
+        [
+          962,
+          128
+        ],
+        [
+          1001,
+          0
+        ],
+        [
+          1017,
+          0
+        ]
+      ],
+      "argc": 0,
+      "low": 1,
+      "high": 0
+    },
+    {
+      "id": 151,
+      "name": "group_3",
+      "file_offset": 79056,
+      "block_bytes": 1502,
+      "code_bytes": 1038,
+      "code_offset": 400,
+      "relocations": [
+        [
+          17,
+          129
+        ],
+        [
+          56,
+          0
+        ],
+        [
+          72,
+          0
+        ],
+        [
+          80,
+          130
+        ],
+        [
+          119,
+          0
+        ],
+        [
+          135,
+          0
+        ],
+        [
+          143,
+          131
+        ],
+        [
+          182,
+          0
+        ],
+        [
+          198,
+          0
+        ],
+        [
+          206,
+          132
+        ],
+        [
+          245,
+          0
+        ],
+        [
+          261,
+          0
+        ],
+        [
+          269,
+          133
+        ],
+        [
+          308,
+          0
+        ],
+        [
+          324,
+          0
+        ],
+        [
+          332,
+          134
+        ],
+        [
+          371,
+          0
+        ],
+        [
+          387,
+          0
+        ],
+        [
+          395,
+          135
+        ],
+        [
+          434,
+          0
+        ],
+        [
+          450,
+          0
+        ],
+        [
+          458,
+          136
+        ],
+        [
+          497,
+          0
+        ],
+        [
+          513,
+          0
+        ],
+        [
+          521,
+          137
+        ],
+        [
+          560,
+          0
+        ],
+        [
+          576,
+          0
+        ],
+        [
+          584,
+          138
+        ],
+        [
+          623,
+          0
+        ],
+        [
+          639,
+          0
+        ],
+        [
+          647,
+          139
+        ],
+        [
+          686,
+          0
+        ],
+        [
+          702,
+          0
+        ],
+        [
+          710,
+          140
+        ],
+        [
+          749,
+          0
+        ],
+        [
+          765,
+          0
+        ],
+        [
+          773,
+          141
+        ],
+        [
+          812,
+          0
+        ],
+        [
+          828,
+          0
+        ],
+        [
+          836,
+          142
+        ],
+        [
+          875,
+          0
+        ],
+        [
+          891,
+          0
+        ],
+        [
+          899,
+          143
+        ],
+        [
+          938,
+          0
+        ],
+        [
+          954,
+          0
+        ],
+        [
+          962,
+          144
+        ],
+        [
+          1001,
+          0
+        ],
+        [
+          1017,
+          0
+        ]
+      ],
+      "argc": 0,
+      "low": 1,
+      "high": 0
+    },
+    {
+      "id": 152,
+      "name": "group_4",
+      "file_offset": 80560,
+      "block_bytes": 371,
+      "code_bytes": 219,
+      "code_offset": 88,
+      "relocations": [
+        [
+          17,
+          145
+        ],
+        [
+          56,
+          0
+        ],
+        [
+          72,
+          0
+        ],
+        [
+          80,
+          146
+        ],
+        [
+          119,
+          0
+        ],
+        [
+          135,
+          0
+        ],
+        [
+          143,
+          147
+        ],
+        [
+          182,
+          0
+        ],
+        [
+          198,
+          0
+        ]
+      ],
+      "argc": 0,
+      "low": 1,
+      "high": 0
+    },
+    {
+      "id": 153,
+      "name": "math::real160::bits::abs",
+      "file_offset": 80944,
+      "block_bytes": 105,
+      "code_bytes": 25,
+      "code_offset": 16,
+      "relocations": [],
+      "argc": 1,
+      "low": 3,
+      "high": 0
+    }
+  ]
+}

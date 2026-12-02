@@ -1,0 +1,7 @@
+struct Pair { a:i64, b:u64 }
+fn last(a0:i64, a1:i64, a2:i64, a3:i64, a4:i64, a5:i64, p:Pair) -> u64 { ret p.b }
+pub fn main() -> i32 {
+ let p := Pair { a: -9223372036854775807i64, b: 18446744073709551615u64 }
+ assert_equal(last(1i64, 2i64, 3i64, 4i64, 5i64, 6i64,p),18446744073709551615u64)
+ ret 0
+}

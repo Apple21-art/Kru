@@ -1,0 +1,27 @@
+{
+  "seed": 1600160,
+  "cases": 113,
+  "passed": 113,
+  "builds": 113,
+  "api_count": 8,
+  "modes": [
+    "fast-build"
+  ],
+  "failures": [],
+  "elf_bytes": {
+    "hyperbolic": {
+      "min": 4105,
+      "max": 4144
+    },
+    "power": {
+      "min": 4421,
+      "max": 4468
+    },
+    "spec": {
+      "min": 3732,
+      "max": 3750
+    }
+  },
+  "oracle": "Python standard-library math / exact bit and integer expectations",
+  "note": "Actual compiled Kru executables; finite comparisons use independently computed intervals."
+}

@@ -1,0 +1,3 @@
+trait Double { fn double(self) -> i32 }
+impl Double for i32 { fn double(self) -> i32 { ret self + self } }
+pub fn main() -> i32 { ret 21.double() }

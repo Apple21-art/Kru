@@ -1,0 +1,52 @@
+{"phase": "candidate", "status": "PASS", "functions": 53, "records": 2820, "bytes": 36690}
+PASS SSA: 560 records / 80 functions, independent SHA256, replay, global calls, atomic rejection
+PASS SSA semantics: alternating PHIs/reset, late three-arg calls, global branch rebasing, dual returns, late semantic faults
+{"hir_mutations_accepted_as_valid": 74, "hir_mutations_no_crash_or_partial_rejection": 192, "inclusive_functions": 256, "inclusive_global_hir_and_machine_records": 65535, "inclusive_per_function_hir_and_machine_records": 511, "late_callee": 255, "local_and_global_machine_expansion_rejected_atomically": true, "max_machine_bytes": 560690, "max_receipt_bytes": 562786, "onepass_parity_and_rejections_checked": false, "receipt_single_bit_mutations_rejected": 192, "scope": "native boundary tests; Python only generates packets and checks results; no production dependency", "stage_sha256": "0ecf7c5f9aba2f0f661960e85dd8ea150b879a07832aa7e9eef8e8c7935c551a"}
+test_256_function_tail_call_chain (__main__.Capacity.test_256_function_tail_call_chain) ... ok
+test_allocation_failure_is_checked_and_atomic (__main__.Capacity.test_allocation_failure_is_checked_and_atomic) ... ok
+test_bad_directory_partition_and_parameters_rejected (__main__.Capacity.test_bad_directory_partition_and_parameters_rejected) ... ok
+test_cross_function_branch_rejected (__main__.Capacity.test_cross_function_branch_rejected) ... ok
+test_f64_bits_and_pair_return_in_function_255 (__main__.Capacity.test_f64_bits_and_pair_return_in_function_255) ... ok
+test_global_record_65535 (__main__.Capacity.test_global_record_65535) ... ok
+test_header_global_bounds_rejected (__main__.Capacity.test_header_global_bounds_rejected) ... ok
+test_independent_large_elf_object_and_link (__main__.Capacity.test_independent_large_elf_object_and_link) ... ok
+test_large_wire_calls_last_callee_255 (__main__.Capacity.test_large_wire_calls_last_callee_255) ... ok
+test_late_bad_body_publishes_no_output (__main__.Capacity.test_late_bad_body_publishes_no_output) ... ok
+test_late_bad_return_type_rejected (__main__.Capacity.test_late_bad_return_type_rejected) ... ok
+test_late_callee_255_staged_argument_fast_path (__main__.Capacity.test_late_callee_255_staged_argument_fast_path) ... ok
+test_late_callee_argument_type_mismatch_rejected (__main__.Capacity.test_late_callee_argument_type_mismatch_rejected) ... ok
+test_late_function_branches_use_global_indices (__main__.Capacity.test_late_function_branches_use_global_indices) ... ok
+test_late_undefined_use_rejected (__main__.Capacity.test_late_undefined_use_rejected) ... ok
+test_legacy_large_counts_stay_rejected (__main__.Capacity.test_legacy_large_counts_stay_rejected) ... ok
+test_link_bss_memory_boundary (__main__.Capacity.test_link_bss_memory_boundary) ... ok
+test_link_initialized_image_boundary (__main__.Capacity.test_link_initialized_image_boundary) ... ok
+test_link_object_size_and_count_boundaries (__main__.Capacity.test_link_object_size_and_count_boundaries) ... ok
+test_link_relocation_extent_and_last_object_fault_are_atomic (__main__.Capacity.test_link_relocation_extent_and_last_object_fault_are_atomic) ... ok
+test_local_record_511 (__main__.Capacity.test_local_record_511) ... ok
+test_local_record_512_rejected (__main__.Capacity.test_local_record_512_rejected) ... ok
+test_new_and_legacy_small_generated_bytes_match (__main__.Capacity.test_new_and_legacy_small_generated_bytes_match) ... ok
+test_object_writer_input_boundary_and_atomic_rejection (__main__.Capacity.test_object_writer_input_boundary_and_atomic_rejection) ... ok
+test_recursion_in_function_255 (__main__.Capacity.test_recursion_in_function_255) ... ok
+test_small_object_and_link_outputs_match_released_images (__main__.Capacity.test_small_object_and_link_outputs_match_released_images) ... ok
+test_truncated_and_trailing_wire_rejected (__main__.Capacity.test_truncated_and_trailing_wire_rejected) ... ok
+test_two_panic_relocations_per_instruction_and_large_object (__main__.Capacity.test_two_panic_relocations_per_instruction_and_large_object) ... ok
+
+----------------------------------------------------------------------
+Ran 28 tests in 2.392s
+
+OK
+[{"name": "global_records", "functions": 53, "HIR_records": 2820, "Machine_records": 2766, "HIR_bytes": 36690, "SSA_bytes": 38418, "ELF_bytes": 4600, "object_bytes": 4648, "linked_bytes": 4600, "native_exit": 0, "linked_exit": 0}, {"name": "math_all67", "functions": 161, "HIR_records": 6392, "Machine_records": 6702, "HIR_bytes": 93994, "SSA_bytes": 99178, "ELF_bytes": 51556, "object_bytes": 51608, "linked_bytes": 51556, "native_exit": 0, "linked_exit": 0}, {"name": "function255", "functions": 256, "HIR_records": 2307, "Machine_records": 2050, "HIR_bytes": 86584, "SSA_bytes": 94808, "ELF_bytes": 4525, "object_bytes": 4576, "linked_bytes": 4525, "native_exit": 0, "linked_exit": 0}]
+test_all_67_public_apis_across_cli_paths (__main__.CLI.test_all_67_public_apis_across_cli_paths) ... ok
+test_callee_255_and_function_limit (__main__.CLI.test_callee_255_and_function_limit) ... ok
+test_exact_source_wire_boundary (__main__.CLI.test_exact_source_wire_boundary) ... ok
+test_exports_and_replay (__main__.CLI.test_exports_and_replay) ... ok
+test_large_object_and_shell_link (__main__.CLI.test_large_object_and_shell_link) ... ok
+test_local_limit_and_receipt_failure_preserve_output (__main__.CLI.test_local_limit_and_receipt_failure_preserve_output) ... ok
+test_math_with_host_toolchain_blocked (__main__.CLI.test_math_with_host_toolchain_blocked) ... ok
+test_resolver_module_boundary (__main__.CLI.test_resolver_module_boundary) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 1.573s
+
+OK
+R161 PASS: large source/math composition, replay, native backend/link bounds and atomic rejection

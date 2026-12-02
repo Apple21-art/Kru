@@ -1,0 +1,17 @@
+R228 raw CFG oracle: 2,500 Machine programs matched the interpreter and R226
+R228 memory oracle: 2,800 owned-buffer and overlapping-view executions matched R226
+R228 target corruption, memory-token corruption and cyclic parallel-copy tests passed
+R223 typed SSA graph, PHI-loop oracle, CLI and compatibility: 315 checks passed
+R223 native typed SSA graph: 166 checks passed
+R223 deterministic generated CFG SSA: 96 checks passed
+R213 revocable buffers, stale view guards, ABA and raw verifier: 192 checks passed
+R214 lexical cleanup and escape guards: 364 checks passed
+R215 native owned return contracts, borrow escape guards and live-owner traps: 264 checks passed
+R216 all-path owned-return CFG: 280 checks passed
+R217 owned parameter native ABI, moves, cleanup and rejects: 272 checks passed
+R218 multi-track native F64/XMM/syscall/IR/CLI: 423 checks passed
+R219 checked FD ABI, optimizer effects, ownership and driver fallback: 236 checks passed
+R220 native compiler/console/IR integration: 52 checks passed
+R220 bitset allocator differential: 480 checks; 96 ELF comparisons
+R221 postoptimization proof, fault injection, publication and differential: 140 checks passed
+TEST_SEQUENCE_RC=0

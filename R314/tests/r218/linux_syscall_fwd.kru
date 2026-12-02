@@ -1,0 +1,6 @@
+fn use_sys(n:i64)->i64 {ret linux_syscall(n);}
+fn main()->i32 {
+  let p:i64=use_sys(39);
+  if p>0 {ret 85;}
+  ret 1;
+}

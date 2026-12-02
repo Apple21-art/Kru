@@ -1,0 +1,12 @@
+fn sample(xs:[i32;4],n:i32)->i32 {
+    var copy:[i32;4] := xs;
+    copy[2] += n;
+    ret xs[2] + copy[2] + copy.len;
+}
+fn main()->i32 {
+    var data:[i32;4] := [10,11,12];
+    data[1] = 30;
+    let result:i32=sample(data,data[1]);
+    if result==58 {ret 19;}
+    ret 7;
+}

@@ -1,0 +1,6 @@
+fn drop(a:buffer)->i32 {ret releasebuf(a);}
+fn main()->i32 {
+ let a:buffer=buf(8);
+ defer drop(a);
+ ret 0;
+}

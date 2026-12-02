@@ -1,0 +1,10 @@
+{
+  "status": "PASS",
+  "instructions": 4174,
+  "text_bytes": 17879,
+  "object_sha256": "68700ecfa22663a46d200b8f487bbb6a1a6f06d998d9d24fb39d864129d89149",
+  "text_sha256": "e551dd8d6b7d0d4233f7ab70c6cb6dc4a2702bd9fbd9a19ae9fe09cb5a0e9cbc",
+  "scope": "GNU/LLVM object .text byte/boundary agreement. Relocation fields are placeholders;not a proof of instruction intent,ABI or linked semantics.",
+  "gnu": "GNU objdump (GNU Binutils for Debian) 2.44",
+  "llvm": "Ubuntu LLVM version 18.1.3"
+}

@@ -1,0 +1,6 @@
+{
+  "phase": "baseline",
+  "status": "EXPECTED_REJECTION",
+  "stderr": "kru: source error at 178:1 (compiler capacity: maximum 511 IR instructions)\n",
+  "functions": 53
+}

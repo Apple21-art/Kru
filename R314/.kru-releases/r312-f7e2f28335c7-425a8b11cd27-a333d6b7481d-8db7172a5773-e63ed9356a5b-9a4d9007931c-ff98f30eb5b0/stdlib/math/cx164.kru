@@ -1,0 +1,203 @@
+// Binary64 bits carried by the existing two-GPR source struct ABI.
+// Arithmetic has a finite-input profile; see docs/evidence/r164/complex/README.md.
+use std::math::real160::scaling;
+use std::math::real160::roots;
+struct Complex164 {re:u64,im:u64}
+struct CxScale164 {val:u64,exp:i64}
+fn math::cx164::new(re:u64,im:u64)->Complex164 {
+    let out := Complex164{re:re,im:im}; ret out
+}
+fn math::cx164::from_real(re:u64)->Complex164 {
+    let out := Complex164{re:re,im:0u64}; ret out
+}
+fn math::cx164::is_finite(z:Complex164)->u64 {
+    if (z.re & 9223372036854775807u64) >= 9218868437227405312u64 { ret 0u64 }
+    if (z.im & 9223372036854775807u64) >= 9218868437227405312u64 { ret 0u64 }
+    ret 1u64
+}
+fn math::cx164::is_zero(z:Complex164)->u64 {
+    if ((z.re | z.im) & 9223372036854775807u64) == 0u64 { ret 1u64 }
+    ret 0u64
+}
+fn math::cx164::nan()->Complex164 {
+    let out := Complex164{re:9221120237041090560u64,im:9221120237041090560u64}; ret out
+}
+fn math::cx164::neg(z:Complex164)->Complex164 {
+    let out := Complex164{re:z.re ^ 9223372036854775808u64,im:z.im ^ 9223372036854775808u64}; ret out
+}
+fn math::cx164::conj(z:Complex164)->Complex164 {
+    let out := Complex164{re:z.re,im:z.im ^ 9223372036854775808u64}; ret out
+}
+fn math::cx164::add(a:Complex164,b:Complex164)->Complex164 {
+    if math::cx164::is_finite(a) == 0u64 { ret math::cx164::nan() }
+    if math::cx164::is_finite(b) == 0u64 { ret math::cx164::nan() }
+    let out := Complex164{re:f64_add_bits(a.re,b.re),im:f64_add_bits(a.im,b.im)}; ret out
+}
+fn math::cx164::sub(a:Complex164,b:Complex164)->Complex164 {
+    if math::cx164::is_finite(a) == 0u64 { ret math::cx164::nan() }
+    if math::cx164::is_finite(b) == 0u64 { ret math::cx164::nan() }
+    let out := Complex164{re:f64_sub_bits(a.re,b.re),im:f64_sub_bits(a.im,b.im)}; ret out
+}
+fn math::cx164::scale(z:Complex164,x:u64)->Complex164 {
+    if math::cx164::is_finite(z) == 0u64 { ret math::cx164::nan() }
+    if (x & 9223372036854775807u64) >= 9218868437227405312u64 { ret math::cx164::nan() }
+    let out := Complex164{re:f64_mul_bits(z.re,x),im:f64_mul_bits(z.im,x)}; ret out
+}
+// Dekker TwoProduct for normalized values, signed zeros, or the bounded
+// normal exponents checked below. Integer rounding creates a 26-bit high
+// part (ties upward in magnitude) and the exact low part has at most 27 bits.
+fn math::cx164::prod(x:u64,y:u64)->Complex164 {
+    let hx := (x+67108864u64) & 18446744073575333888u64
+    let lx := f64_sub_bits(x,hx)
+    let hy := (y+67108864u64) & 18446744073575333888u64
+    let ly := f64_sub_bits(y,hy)
+    let p := f64_mul_bits(x,y)
+    let e1 := f64_sub_bits(p,f64_mul_bits(hx,hy))
+    let e2 := f64_sub_bits(e1,f64_mul_bits(lx,hy))
+    let e3 := f64_sub_bits(e2,f64_mul_bits(hx,ly))
+    let out := Complex164{re:p,im:f64_sub_bits(f64_mul_bits(lx,ly),e3)}; ret out
+}
+fn math::cx164::exponent(x:u64)->i64 {
+    let a := x & 9223372036854775807u64
+    if a == 0u64 { ret 0i64 }
+    let e := a >> 52u64
+    if e != 0u64 { ret cast<i64>(e)-1023i64 }
+    ret math::real160::scaling::ilogb(x)
+}
+// Exact exponent removal, including all 52 subnormal leading-bit positions.
+// e must be exponent(x), and x must be finite. No rounded float operation.
+fn math::cx164::unit(x:u64,e:i64)->u64 {
+    let a := x & 9223372036854775807u64
+    if a == 0u64 { ret x }
+    if e >= -1022i64 { ret (x & 9227875636482146303u64) | 4607182418800017408u64 }
+    let m := a << cast<u64>(-1022i64-e)
+    ret (x & 9223372036854775808u64) | (m & 4503599627370495u64) | 4607182418800017408u64
+}
+fn math::cx164::pick(x:u64,e:i64,y:u64,f:i64)->i64 {
+    if (x & 9223372036854775807u64) == 0u64 { ret f }
+    if (y & 9223372036854775807u64) == 0u64 { ret e }
+    if f > e { ret f }
+    ret e
+}
+// Internal scaled sum a*b+c*d. The exponent is an INTEGER, never float bits.
+// Per-operand normalization retains products when a common component scale
+// would discard a tiny operand which is multiplied by a huge other operand.
+fn math::cx164::dot(a:u64,b:u64,c:u64,d:u64)->CxScale164 {
+    let ea := math::cx164::exponent(a)
+    let eb := math::cx164::exponent(b)
+    let ec := math::cx164::exponent(c)
+    let ed := math::cx164::exponent(d)
+    let x := math::cx164::prod(math::cx164::unit(a,ea),math::cx164::unit(b,eb))
+    let y := math::cx164::prod(math::cx164::unit(c,ec),math::cx164::unit(d,ed))
+    ret math::cx164::dot2(x,ea+eb,y,ec+ed)
+}
+// Reusable exact normalization. Public kernels prepare each component once.
+fn math::cx164::prepare(x:u64)->CxScale164 {
+    let e := math::cx164::exponent(x)
+    if (x & 9223372036854775807u64) >= 4503599627370496u64 {
+        let out := CxScale164{val:(x & 9227875636482146303u64) | 4607182418800017408u64,exp:e}; ret out
+    }
+    let out := CxScale164{val:math::cx164::unit(x,e),exp:e}; ret out
+}
+// Compensated alignment/sum of two product/residual pairs. No reassociation.
+fn math::cx164::dot2(x:Complex164,xe:i64,y:Complex164,f:i64)->CxScale164 {
+    let e := math::cx164::pick(x.re,xe,y.re,f)
+    let p := math::real160::scaling::scalbn(x.re,xe-e)
+    let q := math::real160::scaling::scalbn(y.re,f-e)
+    let s := f64_add_bits(p,q)
+    let v := f64_sub_bits(s,p)
+    let t := f64_add_bits(f64_sub_bits(p,f64_sub_bits(s,v)),f64_sub_bits(q,v))
+    let lo := f64_add_bits(math::real160::scaling::scalbn(x.im,xe-e),math::real160::scaling::scalbn(y.im,f-e))
+    let z := f64_add_bits(s,f64_add_bits(t,lo))
+    if (z & 9223372036854775807u64) == 0u64 { let out := CxScale164{val:0u64,exp:0i64}; ret out }
+    let out := CxScale164{val:z,exp:e}; ret out
+}
+// Power-of-two alignment is implicit in binary64 addition. Products,
+// residuals and all nonzero intermediates here stay well inside the normal
+// exponent range, so the compensated sum gives the same bits as dot2
+// followed by scalbn. The bounded quotient stays normal as well.
+fn math::cx164::dot_direct(a:u64,b:u64,c:u64,d:u64)->u64 {
+    let x := math::cx164::prod(a,b)
+    let y := math::cx164::prod(c,d)
+    var large := x.re
+    var small := y.re
+    if (x.re & 9223372036854775807u64) < (y.re & 9223372036854775807u64) {
+        large = y.re
+        small = x.re
+    }
+    // FastTwoSum recovers the exact rounding error when |large| >= |small|.
+    let s := f64_add_bits(x.re,y.re)
+    let t := f64_sub_bits(small,f64_sub_bits(s,large))
+    let z := f64_add_bits(s,f64_add_bits(t,f64_add_bits(x.im,y.im)))
+    if (z & 9223372036854775807u64) == 0u64 { ret 0u64 }
+    ret z
+}
+fn math::cx164::mul(a:Complex164,b:Complex164)->Complex164 {
+    // Each biased exponent must be in [896,1151]. OR also rejects any
+    // unsigned offset that wrapped below the lower bound.
+    let ea := ((a.re >> 52u64) & 2047u64)-896u64
+    let eb := ((a.im >> 52u64) & 2047u64)-896u64
+    let ec := ((b.re >> 52u64) & 2047u64)-896u64
+    let ed := ((b.im >> 52u64) & 2047u64)-896u64
+    let offsets := ea | eb | ec | ed
+    if offsets < 256u64 {
+        let r := math::cx164::dot_direct(a.re,b.re,a.im ^ 9223372036854775808u64,b.im)
+        let i := math::cx164::dot_direct(a.re,b.im,a.im,b.re)
+        let out := Complex164{re:r,im:i}; ret out
+    }
+    if math::cx164::is_finite(a) == 0u64 { ret math::cx164::nan() }
+    if math::cx164::is_finite(b) == 0u64 { ret math::cx164::nan() }
+    let ar := math::cx164::prepare(a.re)
+    let ai := math::cx164::prepare(a.im)
+    let br := math::cx164::prepare(b.re)
+    let bi := math::cx164::prepare(b.im)
+    let r := math::cx164::dot2(math::cx164::prod(ar.val,br.val),ar.exp+br.exp,math::cx164::prod(ai.val ^ 9223372036854775808u64,bi.val),ai.exp+bi.exp)
+    let i := math::cx164::dot2(math::cx164::prod(ar.val,bi.val),ar.exp+bi.exp,math::cx164::prod(ai.val,br.val),ai.exp+br.exp)
+    let out := Complex164{re:math::real160::scaling::scalbn(r.val,r.exp),im:math::real160::scaling::scalbn(i.val,i.exp)}; ret out
+}
+fn math::cx164::div(a:Complex164,b:Complex164)->Complex164 {
+    let ea := ((a.re >> 52u64) & 2047u64)-896u64
+    let eb := ((a.im >> 52u64) & 2047u64)-896u64
+    let ec := ((b.re >> 52u64) & 2047u64)-896u64
+    let ed := ((b.im >> 52u64) & 2047u64)-896u64
+    let offsets := ea | eb | ec | ed
+    if offsets < 256u64 {
+        let n := math::cx164::dot_direct(b.re,b.re,b.im,b.im)
+        let r := math::cx164::dot_direct(a.re,b.re,a.im,b.im)
+        let i := math::cx164::dot_direct(a.im,b.re,a.re ^ 9223372036854775808u64,b.im)
+        let out := Complex164{re:f64_div_bits(r,n),im:f64_div_bits(i,n)}; ret out
+    }
+    if math::cx164::is_finite(a) == 0u64 { ret math::cx164::nan() }
+    if math::cx164::is_finite(b) == 0u64 { ret math::cx164::nan() }
+    if math::cx164::is_zero(b) != 0u64 { ret math::cx164::nan() }
+    let ar := math::cx164::prepare(a.re)
+    let ai := math::cx164::prepare(a.im)
+    let br := math::cx164::prepare(b.re)
+    let bi := math::cx164::prepare(b.im)
+    let n := math::cx164::dot2(math::cx164::prod(br.val,br.val),br.exp+br.exp,math::cx164::prod(bi.val,bi.val),bi.exp+bi.exp)
+    let r := math::cx164::dot2(math::cx164::prod(ar.val,br.val),ar.exp+br.exp,math::cx164::prod(ai.val,bi.val),ai.exp+bi.exp)
+    let i := math::cx164::dot2(math::cx164::prod(ai.val,br.val),ai.exp+br.exp,math::cx164::prod(ar.val ^ 9223372036854775808u64,bi.val),ar.exp+bi.exp)
+    let out := Complex164{re:math::real160::scaling::scalbn(f64_div_bits(r.val,n.val),r.exp-n.exp),im:math::real160::scaling::scalbn(f64_div_bits(i.val,n.val),i.exp-n.exp)}; ret out
+}
+fn math::cx164::square(z:Complex164)->Complex164 { ret math::cx164::mul(z,z) }
+fn math::cx164::reciprocal(z:Complex164)->Complex164 {
+    ret math::cx164::div(math::cx164::from_real(4607182418800017408u64),z)
+}
+fn math::cx164::norm(z:Complex164)->u64 {
+    let re := ((z.re >> 52u64) & 2047u64)-896u64
+    let im := ((z.im >> 52u64) & 2047u64)-896u64
+    // Both squares and their sum are normal in this exponent interval.
+    if (re | im) < 256u64 {
+        ret f64_sqrt_bits(f64_add_bits(f64_mul_bits(z.re,z.re),f64_mul_bits(z.im,z.im)))
+    }
+    if math::cx164::is_finite(z) == 0u64 { ret 9221120237041090560u64 }
+    ret math::real160::roots::hypot(z.re,z.im)
+}
+fn math::cx164::abs(z:Complex164)->u64 { ret math::cx164::norm(z) }
+fn math::cx164::abs2(z:Complex164)->u64 {
+    if math::cx164::is_finite(z) == 0u64 { ret 9221120237041090560u64 }
+    let re := math::cx164::prepare(z.re)
+    let im := math::cx164::prepare(z.im)
+    let n := math::cx164::dot2(math::cx164::prod(re.val,re.val),re.exp+re.exp,math::cx164::prod(im.val,im.val),im.exp+im.exp)
+    ret math::real160::scaling::scalbn(n.val,n.exp)
+}

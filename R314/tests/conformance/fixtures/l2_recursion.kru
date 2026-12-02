@@ -1,0 +1,10 @@
+// L2: stack-frame reuse, multi-call values across recursive CFG edges.
+fn fib(n: i32) -> i32 {
+    if n <= 1 {ret n}
+    ret fib(n - 1) + fib(n - 2)
+}
+pub fn main() -> i32 {
+    assert_equal(fib(10),55)
+    assert_equal(fib(12),144)
+    ret 0
+}

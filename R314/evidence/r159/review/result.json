@@ -1,0 +1,16 @@
+{
+  "source_assembly_equal": true,
+  "source_pin_equal": true,
+  "pin_sha256": "1c4fc676daef636393b7ef8060c19dbfc981784190117a8082ae03263eddfb4e",
+  "pin_bytes": 48064,
+  "bundle_payload_equal": true,
+  "private_strict_exact_divisions": {
+    "2": 168,
+    "3": 1008
+  },
+  "nested_parent_scratch_input_checks": 588,
+  "independent_query_comparisons": 25524,
+  "literal_W2_64": 355,
+  "literal_W3_32": 259,
+  "scope": "One CPU; no benchmark or full-project gate judgment."
+}

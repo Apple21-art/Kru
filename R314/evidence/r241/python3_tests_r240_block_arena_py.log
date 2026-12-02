@@ -1,0 +1,5 @@
+PASS: 7 input lengths across 1/2/4 MiB boundaries, exact per-block accounting
+PASS: 14 normal/forced-fallback compilations and correct executable behavior
+PASS: budget exceeded cleanly without creating an output file
+PASS: report opt-in, raw Machine IR resource summary and replay
+PASS: exhaustion names the offending function and publishes no ELF

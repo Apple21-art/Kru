@@ -1,0 +1,508 @@
+{
+  "cases": [
+    {
+      "kind": "hilbert",
+      "n": 2,
+      "variant": 0,
+      "factor_status": 0,
+      "solve_status": 0,
+      "normalized_backward_error": 0.0
+    },
+    {
+      "kind": "hilbert",
+      "n": 2,
+      "variant": 1,
+      "factor_status": 0,
+      "solve_status": 0,
+      "normalized_backward_error": 0.0
+    },
+    {
+      "kind": "hilbert",
+      "n": 2,
+      "variant": 2,
+      "factor_status": 0,
+      "solve_status": 0,
+      "normalized_backward_error": 2.7210610100956934e-17
+    },
+    {
+      "kind": "hilbert",
+      "n": 2,
+      "variant": 3,
+      "factor_status": 0,
+      "solve_status": 0,
+      "normalized_backward_error": 2.227718263077422e-17
+    },
+    {
+      "kind": "hilbert",
+      "n": 3,
+      "variant": 0,
+      "factor_status": 0,
+      "solve_status": 0,
+      "normalized_backward_error": 6.89836599899441e-17
+    },
+    {
+      "kind": "hilbert",
+      "n": 3,
+      "variant": 1,
+      "factor_status": 0,
+      "solve_status": 0,
+      "normalized_backward_error": 7.447571376966709e-17
+    },
+    {
+      "kind": "hilbert",
+      "n": 3,
+      "variant": 2,
+      "factor_status": 0,
+      "solve_status": 0,
+      "normalized_backward_error": 2.5769135649908057e-17
+    },
+    {
+      "kind": "hilbert",
+      "n": 3,
+      "variant": 3,
+      "factor_status": 0,
+      "solve_status": 0,
+      "normalized_backward_error": 5.4952020789227576e-17
+    },
+    {
+      "kind": "hilbert",
+      "n": 6,
+      "variant": 0,
+      "factor_status": 0,
+      "solve_status": 0,
+      "normalized_backward_error": 4.263326038403426e-17
+    },
+    {
+      "kind": "hilbert",
+      "n": 6,
+      "variant": 1,
+      "factor_status": 0,
+      "solve_status": 0,
+      "normalized_backward_error": 1.4192204197761015e-17
+    },
+    {
+      "kind": "hilbert",
+      "n": 6,
+      "variant": 2,
+      "factor_status": 0,
+      "solve_status": 0,
+      "normalized_backward_error": 3.190545739638464e-17
+    },
+    {
+      "kind": "hilbert",
+      "n": 6,
+      "variant": 3,
+      "factor_status": 0,
+      "solve_status": 0,
+      "normalized_backward_error": 7.170678529513375e-17
+    },
+    {
+      "kind": "hilbert",
+      "n": 10,
+      "variant": 0,
+      "factor_status": 0,
+      "solve_status": 0,
+      "normalized_backward_error": 1.2871379489342021e-17
+    },
+    {
+      "kind": "hilbert",
+      "n": 10,
+      "variant": 1,
+      "factor_status": 0,
+      "solve_status": 0,
+      "normalized_backward_error": 1.1165038084568123e-17
+    },
+    {
+      "kind": "hilbert",
+      "n": 10,
+      "variant": 2,
+      "factor_status": 0,
+      "solve_status": 0,
+      "normalized_backward_error": 6.589832494664598e-18
+    },
+    {
+      "kind": "hilbert",
+      "n": 10,
+      "variant": 3,
+      "factor_status": 0,
+      "solve_status": 0,
+      "normalized_backward_error": 3.1137652886536164e-17
+    },
+    {
+      "kind": "hilbert",
+      "n": 16,
+      "variant": 0,
+      "factor_status": 0,
+      "solve_status": 0,
+      "normalized_backward_error": 1.9472935581845007e-17
+    },
+    {
+      "kind": "hilbert",
+      "n": 16,
+      "variant": 1,
+      "factor_status": 0,
+      "solve_status": 0,
+      "normalized_backward_error": 1.1709942939081838e-17
+    },
+    {
+      "kind": "hilbert",
+      "n": 16,
+      "variant": 2,
+      "factor_status": 0,
+      "solve_status": 0,
+      "normalized_backward_error": 3.202367394853292e-17
+    },
+    {
+      "kind": "hilbert",
+      "n": 16,
+      "variant": 3,
+      "factor_status": 0,
+      "solve_status": 0,
+      "normalized_backward_error": 4.5412372483885494e-17
+    },
+    {
+      "kind": "conditioned",
+      "n": 2,
+      "variant": 0,
+      "factor_status": 0,
+      "solve_status": 0,
+      "normalized_backward_error": 0.0
+    },
+    {
+      "kind": "conditioned",
+      "n": 2,
+      "variant": 1,
+      "factor_status": 0,
+      "solve_status": 0,
+      "normalized_backward_error": 5.042019025598131e-17
+    },
+    {
+      "kind": "conditioned",
+      "n": 2,
+      "variant": 2,
+      "factor_status": 0,
+      "solve_status": 0,
+      "normalized_backward_error": 1.705623889423982e-17
+    },
+    {
+      "kind": "conditioned",
+      "n": 2,
+      "variant": 3,
+      "factor_status": 0,
+      "solve_status": 0,
+      "normalized_backward_error": 0.0
+    },
+    {
+      "kind": "conditioned",
+      "n": 3,
+      "variant": 0,
+      "factor_status": 0,
+      "solve_status": 0,
+      "normalized_backward_error": 1.3641346534023272e-17
+    },
+    {
+      "kind": "conditioned",
+      "n": 3,
+      "variant": 1,
+      "factor_status": 0,
+      "solve_status": 0,
+      "normalized_backward_error": 2.7676120834806195e-17
+    },
+    {
+      "kind": "conditioned",
+      "n": 3,
+      "variant": 2,
+      "factor_status": 0,
+      "solve_status": 0,
+      "normalized_backward_error": 6.58895002058438e-17
+    },
+    {
+      "kind": "conditioned",
+      "n": 3,
+      "variant": 3,
+      "factor_status": 0,
+      "solve_status": 0,
+      "normalized_backward_error": 4.7282781678787767e-17
+    },
+    {
+      "kind": "conditioned",
+      "n": 6,
+      "variant": 0,
+      "factor_status": 0,
+      "solve_status": 0,
+      "normalized_backward_error": 3.041064385637183e-17
+    },
+    {
+      "kind": "conditioned",
+      "n": 6,
+      "variant": 1,
+      "factor_status": 0,
+      "solve_status": 0,
+      "normalized_backward_error": 7.964694581741572e-18
+    },
+    {
+      "kind": "conditioned",
+      "n": 6,
+      "variant": 2,
+      "factor_status": 0,
+      "solve_status": 0,
+      "normalized_backward_error": 2.7422329926185305e-17
+    },
+    {
+      "kind": "conditioned",
+      "n": 6,
+      "variant": 3,
+      "factor_status": 0,
+      "solve_status": 0,
+      "normalized_backward_error": 2.30076490195161e-17
+    },
+    {
+      "kind": "conditioned",
+      "n": 10,
+      "variant": 0,
+      "factor_status": 0,
+      "solve_status": 0,
+      "normalized_backward_error": 4.099034354167374e-17
+    },
+    {
+      "kind": "conditioned",
+      "n": 10,
+      "variant": 1,
+      "factor_status": 0,
+      "solve_status": 0,
+      "normalized_backward_error": 2.7289322574521558e-17
+    },
+    {
+      "kind": "conditioned",
+      "n": 10,
+      "variant": 2,
+      "factor_status": 0,
+      "solve_status": 0,
+      "normalized_backward_error": 1.7104001629522735e-17
+    },
+    {
+      "kind": "conditioned",
+      "n": 10,
+      "variant": 3,
+      "factor_status": 0,
+      "solve_status": 0,
+      "normalized_backward_error": 3.699366112151681e-17
+    },
+    {
+      "kind": "conditioned",
+      "n": 16,
+      "variant": 0,
+      "factor_status": 0,
+      "solve_status": 0,
+      "normalized_backward_error": 3.5312987762324027e-17
+    },
+    {
+      "kind": "conditioned",
+      "n": 16,
+      "variant": 1,
+      "factor_status": 0,
+      "solve_status": 0,
+      "normalized_backward_error": 3.534505526983155e-17
+    },
+    {
+      "kind": "conditioned",
+      "n": 16,
+      "variant": 2,
+      "factor_status": 0,
+      "solve_status": 0,
+      "normalized_backward_error": 1.6920543457768542e-17
+    },
+    {
+      "kind": "conditioned",
+      "n": 16,
+      "variant": 3,
+      "factor_status": 0,
+      "solve_status": 0,
+      "normalized_backward_error": 1.8730826049229027e-17
+    },
+    {
+      "kind": "scaled",
+      "n": 2,
+      "variant": 0,
+      "factor_status": 0,
+      "solve_status": 0,
+      "normalized_backward_error": 4.8349004704111136e-17
+    },
+    {
+      "kind": "scaled",
+      "n": 2,
+      "variant": 1,
+      "factor_status": 0,
+      "solve_status": 0,
+      "normalized_backward_error": 8.965289840806021e-17
+    },
+    {
+      "kind": "scaled",
+      "n": 2,
+      "variant": 2,
+      "factor_status": 0,
+      "solve_status": 0,
+      "normalized_backward_error": 1.1766418573333968e-17
+    },
+    {
+      "kind": "scaled",
+      "n": 2,
+      "variant": 3,
+      "factor_status": 0,
+      "solve_status": 0,
+      "normalized_backward_error": 0.0
+    },
+    {
+      "kind": "scaled",
+      "n": 3,
+      "variant": 0,
+      "factor_status": 0,
+      "solve_status": 0,
+      "normalized_backward_error": 6.479498028737478e-17
+    },
+    {
+      "kind": "scaled",
+      "n": 3,
+      "variant": 1,
+      "factor_status": 0,
+      "solve_status": 0,
+      "normalized_backward_error": 0.0
+    },
+    {
+      "kind": "scaled",
+      "n": 3,
+      "variant": 2,
+      "factor_status": 0,
+      "solve_status": 0,
+      "normalized_backward_error": 8.261069540188526e-17
+    },
+    {
+      "kind": "scaled",
+      "n": 3,
+      "variant": 3,
+      "factor_status": 0,
+      "solve_status": 0,
+      "normalized_backward_error": 4.964295177978044e-17
+    },
+    {
+      "kind": "scaled",
+      "n": 6,
+      "variant": 0,
+      "factor_status": 0,
+      "solve_status": 0,
+      "normalized_backward_error": 6.87373752660436e-17
+    },
+    {
+      "kind": "scaled",
+      "n": 6,
+      "variant": 1,
+      "factor_status": 0,
+      "solve_status": 0,
+      "normalized_backward_error": 5.732787125868618e-17
+    },
+    {
+      "kind": "scaled",
+      "n": 6,
+      "variant": 2,
+      "factor_status": 0,
+      "solve_status": 0,
+      "normalized_backward_error": 1.098983848335643e-16
+    },
+    {
+      "kind": "scaled",
+      "n": 6,
+      "variant": 3,
+      "factor_status": 0,
+      "solve_status": 0,
+      "normalized_backward_error": 5.1167728667567897e-17
+    },
+    {
+      "kind": "scaled",
+      "n": 10,
+      "variant": 0,
+      "factor_status": 0,
+      "solve_status": 0,
+      "normalized_backward_error": 8.777967531585929e-17
+    },
+    {
+      "kind": "scaled",
+      "n": 10,
+      "variant": 1,
+      "factor_status": 0,
+      "solve_status": 0,
+      "normalized_backward_error": 4.864247104569783e-17
+    },
+    {
+      "kind": "scaled",
+      "n": 10,
+      "variant": 2,
+      "factor_status": 0,
+      "solve_status": 0,
+      "normalized_backward_error": 6.20268560436672e-17
+    },
+    {
+      "kind": "scaled",
+      "n": 10,
+      "variant": 3,
+      "factor_status": 0,
+      "solve_status": 0,
+      "normalized_backward_error": 5.237886608956375e-17
+    },
+    {
+      "kind": "scaled",
+      "n": 16,
+      "variant": 0,
+      "factor_status": 0,
+      "solve_status": 0,
+      "normalized_backward_error": 8.351622149363167e-17
+    },
+    {
+      "kind": "scaled",
+      "n": 16,
+      "variant": 1,
+      "factor_status": 0,
+      "solve_status": 0,
+      "normalized_backward_error": 5.721804456597179e-17
+    },
+    {
+      "kind": "scaled",
+      "n": 16,
+      "variant": 2,
+      "factor_status": 0,
+      "solve_status": 0,
+      "normalized_backward_error": 9.705742480891274e-17
+    },
+    {
+      "kind": "scaled",
+      "n": 16,
+      "variant": 3,
+      "factor_status": 0,
+      "solve_status": 0,
+      "normalized_backward_error": 1.4771585168449512e-16
+    }
+  ],
+  "span_checks": [
+    {
+      "name": "sum",
+      "status": -1
+    },
+    {
+      "name": "norm2",
+      "status": -1
+    },
+    {
+      "name": "moments",
+      "status": -1
+    },
+    {
+      "name": "axpy",
+      "status": -2
+    },
+    {
+      "name": "sum-full-tail-alias",
+      "status": -2
+    }
+  ],
+  "failures": [],
+  "limits": "Backward-error checks do not promise forward accuracy for ill-conditioned matrices; no performance claims. Pinned existing science160.so tested."
+}

@@ -1,0 +1,10 @@
+test_combinatorics_exact_or_overflow (tests.r160.test_discrete.Discrete.test_combinatorics_exact_or_overflow) ... ok
+test_deterministic_u64_primality (tests.r160.test_discrete.Discrete.test_deterministic_u64_primality) ... ok
+test_divisor_functions (tests.r160.test_discrete.Discrete.test_divisor_functions) ... ok
+test_integer_algorithms_edges (tests.r160.test_discrete.Discrete.test_integer_algorithms_edges) ... ok
+test_modular_full_width_and_nonunits (tests.r160.test_discrete.Discrete.test_modular_full_width_and_nonunits) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 32.855s
+
+OK

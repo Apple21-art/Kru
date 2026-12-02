@@ -1,0 +1,512 @@
+[
+  {
+    "fixture": "scalar_cfg",
+    "command": "build",
+    "expected_exit": 21,
+    "results": {
+      "R302": {
+        "source": "fn main()->i32{var x:i32=0;for i in 0..7{x=x+i;}ret x;}\n",
+        "compile_exit": 0,
+        "diagnostic": "",
+        "published": true,
+        "runtime_exit": 21,
+        "elf_sha256": "382be33fcb01311df9a04522e3c5f869a256c0cd8f8c4f470dd54a8b480abb8c"
+      },
+      "R303": {
+        "source": "fn main()->i32{var x:i32=0;for i in 0..7{x=x+i;}ret x;}\n",
+        "compile_exit": 0,
+        "diagnostic": "",
+        "published": true,
+        "runtime_exit": 21,
+        "elf_sha256": "382be33fcb01311df9a04522e3c5f869a256c0cd8f8c4f470dd54a8b480abb8c"
+      }
+    }
+  },
+  {
+    "fixture": "scalar_cfg",
+    "command": "unified-build",
+    "expected_exit": 21,
+    "results": {
+      "R302": {
+        "source": "fn main()->i32{var x:i32=0;for i in 0..7{x=x+i;}ret x;}\n",
+        "compile_exit": 0,
+        "diagnostic": "",
+        "published": true,
+        "runtime_exit": 21,
+        "elf_sha256": "382be33fcb01311df9a04522e3c5f869a256c0cd8f8c4f470dd54a8b480abb8c"
+      },
+      "R303": {
+        "source": "fn main()->i32{var x:i32=0;for i in 0..7{x=x+i;}ret x;}\n",
+        "compile_exit": 0,
+        "diagnostic": "",
+        "published": true,
+        "runtime_exit": 21,
+        "elf_sha256": "382be33fcb01311df9a04522e3c5f869a256c0cd8f8c4f470dd54a8b480abb8c"
+      }
+    }
+  },
+  {
+    "fixture": "scalar_cfg",
+    "command": "wide-native",
+    "expected_exit": 21,
+    "results": {
+      "R302": {
+        "source": "fn main()->i32{var x:i32=0;for i in 0..7{x=x+i;}ret x;}\n",
+        "compile_exit": 0,
+        "diagnostic": "",
+        "published": true,
+        "runtime_exit": 21,
+        "elf_sha256": "cf96331db0790af30681f31f8638351943ff418fc69cae0afa95edb05fd7226d"
+      },
+      "R303": {
+        "source": "fn main()->i32{var x:i32=0;for i in 0..7{x=x+i;}ret x;}\n",
+        "compile_exit": 0,
+        "diagnostic": "",
+        "published": true,
+        "runtime_exit": 21,
+        "elf_sha256": "cf96331db0790af30681f31f8638351943ff418fc69cae0afa95edb05fd7226d"
+      }
+    }
+  },
+  {
+    "fixture": "scalar_cfg",
+    "command": "cfg-native",
+    "expected_exit": 21,
+    "results": {
+      "R302": {
+        "source": "fn main()->i32{var x:i32=0;for i in 0..7{x=x+i;}ret x;}\n",
+        "compile_exit": 0,
+        "diagnostic": "",
+        "published": true,
+        "runtime_exit": 21,
+        "elf_sha256": "3df788589834bc9cc78c63508093a73b9fa78822d4c7c8ec8b1d6db5fcb64066"
+      },
+      "R303": {
+        "source": "fn main()->i32{var x:i32=0;for i in 0..7{x=x+i;}ret x;}\n",
+        "compile_exit": 0,
+        "diagnostic": "",
+        "published": true,
+        "runtime_exit": 21,
+        "elf_sha256": "3df788589834bc9cc78c63508093a73b9fa78822d4c7c8ec8b1d6db5fcb64066"
+      }
+    }
+  },
+  {
+    "fixture": "ordinary_call",
+    "command": "build",
+    "expected_exit": 10,
+    "results": {
+      "R302": {
+        "source": "fn f(x:i32)->i32{ret x+3;}\nfn main()->i32{ret f(7);}\n",
+        "compile_exit": 0,
+        "diagnostic": "",
+        "published": true,
+        "runtime_exit": 10,
+        "elf_sha256": "c28b2e30222f83fbc1ef92c507fb3ae39aac91d2877228fc7fcc321112cde952"
+      },
+      "R303": {
+        "source": "fn f(x:i32)->i32{ret x+3;}\nfn main()->i32{ret f(7);}\n",
+        "compile_exit": 0,
+        "diagnostic": "",
+        "published": true,
+        "runtime_exit": 10,
+        "elf_sha256": "c28b2e30222f83fbc1ef92c507fb3ae39aac91d2877228fc7fcc321112cde952"
+      }
+    }
+  },
+  {
+    "fixture": "ordinary_call",
+    "command": "unified-build",
+    "expected_exit": 10,
+    "results": {
+      "R302": {
+        "source": "fn f(x:i32)->i32{ret x+3;}\nfn main()->i32{ret f(7);}\n",
+        "compile_exit": 0,
+        "diagnostic": "",
+        "published": true,
+        "runtime_exit": 10,
+        "elf_sha256": "c28b2e30222f83fbc1ef92c507fb3ae39aac91d2877228fc7fcc321112cde952"
+      },
+      "R303": {
+        "source": "fn f(x:i32)->i32{ret x+3;}\nfn main()->i32{ret f(7);}\n",
+        "compile_exit": 0,
+        "diagnostic": "",
+        "published": true,
+        "runtime_exit": 10,
+        "elf_sha256": "c28b2e30222f83fbc1ef92c507fb3ae39aac91d2877228fc7fcc321112cde952"
+      }
+    }
+  },
+  {
+    "fixture": "ordinary_call",
+    "command": "wide-native",
+    "expected_exit": 10,
+    "results": {
+      "R302": {
+        "source": "fn f(x:i32)->i32{ret x+3;}\nfn main()->i32{ret f(7);}\n",
+        "compile_exit": 0,
+        "diagnostic": "",
+        "published": true,
+        "runtime_exit": 10,
+        "elf_sha256": "a4408c0924d2ae955fb8116e1c20f90e7e77822d559bbfbb6d9e5caf3d753b26"
+      },
+      "R303": {
+        "source": "fn f(x:i32)->i32{ret x+3;}\nfn main()->i32{ret f(7);}\n",
+        "compile_exit": 0,
+        "diagnostic": "",
+        "published": true,
+        "runtime_exit": 10,
+        "elf_sha256": "a4408c0924d2ae955fb8116e1c20f90e7e77822d559bbfbb6d9e5caf3d753b26"
+      }
+    }
+  },
+  {
+    "fixture": "ordinary_call",
+    "command": "cfg-native",
+    "expected_exit": 10,
+    "results": {
+      "R302": {
+        "source": "fn f(x:i32)->i32{ret x+3;}\nfn main()->i32{ret f(7);}\n",
+        "compile_exit": 2,
+        "diagnostic": "kru-wide179: invalid or unsupported wide Machine program\n",
+        "published": false
+      },
+      "R303": {
+        "source": "fn f(x:i32)->i32{ret x+3;}\nfn main()->i32{ret f(7);}\n",
+        "compile_exit": 0,
+        "diagnostic": "",
+        "published": true,
+        "runtime_exit": 10,
+        "elf_sha256": "a94cb8517195f427c1e49e9fe2ca50369dc3ddbd9e0614d84270c287c33d9e56"
+      }
+    }
+  },
+  {
+    "fixture": "pair_recursion",
+    "command": "build",
+    "expected_exit": 24,
+    "results": {
+      "R302": {
+        "source": "struct P{x:i32,y:i32}\nfn f(n:i32)->P{if n==0{ret P{x:11,y:13};}ret f(n-1);}\nfn main()->i32{let p:=f(5);ret p.x+p.y;}\n",
+        "compile_exit": 1,
+        "diagnostic": "kru: source error at 2:29 (invalid or unsupported syntax)\n",
+        "published": false
+      },
+      "R303": {
+        "source": "struct P{x:i32,y:i32}\nfn f(n:i32)->P{if n==0{ret P{x:11,y:13};}ret f(n-1);}\nfn main()->i32{let p:=f(5);ret p.x+p.y;}\n",
+        "compile_exit": 1,
+        "diagnostic": "kru: source error at 2:29 (invalid or unsupported syntax)\n",
+        "published": false
+      }
+    }
+  },
+  {
+    "fixture": "pair_recursion",
+    "command": "unified-build",
+    "expected_exit": 24,
+    "results": {
+      "R302": {
+        "source": "struct P{x:i32,y:i32}\nfn f(n:i32)->P{if n==0{ret P{x:11,y:13};}ret f(n-1);}\nfn main()->i32{let p:=f(5);ret p.x+p.y;}\n",
+        "compile_exit": 0,
+        "diagnostic": "Kru unified-build: verified wide-native IR32 source route selected (not full SSA replacement)\n",
+        "published": true,
+        "runtime_exit": 24,
+        "elf_sha256": "9855dd3b0e70195a0738e9b090eb54a861b3765b0f57100164cbb4e30d59e8bb"
+      },
+      "R303": {
+        "source": "struct P{x:i32,y:i32}\nfn f(n:i32)->P{if n==0{ret P{x:11,y:13};}ret f(n-1);}\nfn main()->i32{let p:=f(5);ret p.x+p.y;}\n",
+        "compile_exit": 0,
+        "diagnostic": "Kru unified-build: verified wide-native IR32 source route selected (not full SSA replacement)\n",
+        "published": true,
+        "runtime_exit": 24,
+        "elf_sha256": "9855dd3b0e70195a0738e9b090eb54a861b3765b0f57100164cbb4e30d59e8bb"
+      }
+    }
+  },
+  {
+    "fixture": "pair_recursion",
+    "command": "wide-native",
+    "expected_exit": 24,
+    "results": {
+      "R302": {
+        "source": "struct P{x:i32,y:i32}\nfn f(n:i32)->P{if n==0{ret P{x:11,y:13};}ret f(n-1);}\nfn main()->i32{let p:=f(5);ret p.x+p.y;}\n",
+        "compile_exit": 0,
+        "diagnostic": "",
+        "published": true,
+        "runtime_exit": 24,
+        "elf_sha256": "9855dd3b0e70195a0738e9b090eb54a861b3765b0f57100164cbb4e30d59e8bb"
+      },
+      "R303": {
+        "source": "struct P{x:i32,y:i32}\nfn f(n:i32)->P{if n==0{ret P{x:11,y:13};}ret f(n-1);}\nfn main()->i32{let p:=f(5);ret p.x+p.y;}\n",
+        "compile_exit": 0,
+        "diagnostic": "",
+        "published": true,
+        "runtime_exit": 24,
+        "elf_sha256": "9855dd3b0e70195a0738e9b090eb54a861b3765b0f57100164cbb4e30d59e8bb"
+      }
+    }
+  },
+  {
+    "fixture": "pair_recursion",
+    "command": "cfg-native",
+    "expected_exit": 24,
+    "results": {
+      "R302": {
+        "source": "struct P{x:i32,y:i32}\nfn f(n:i32)->P{if n==0{ret P{x:11,y:13};}ret f(n-1);}\nfn main()->i32{let p:=f(5);ret p.x+p.y;}\n",
+        "compile_exit": 2,
+        "diagnostic": "kru-wide180: invalid or unsupported source near line 1, column 76\n",
+        "published": false
+      },
+      "R303": {
+        "source": "struct P{x:i32,y:i32}\nfn f(n:i32)->P{if n==0{ret P{x:11,y:13};}ret f(n-1);}\nfn main()->i32{let p:=f(5);ret p.x+p.y;}\n",
+        "compile_exit": 2,
+        "diagnostic": "kru-wide180: invalid or unsupported source near line 1, column 76\n",
+        "published": false
+      }
+    }
+  },
+  {
+    "fixture": "mixed_fp_pair",
+    "command": "build",
+    "expected_exit": 9,
+    "results": {
+      "R302": {
+        "source": "struct P{x:f64,y:i32}\nfn f()->P{ret P{x:float64(12),y:9};}\nfn main()->i32{let p:=f();if(p.x>float64(11)){ret p.y;}ret 0;}\n",
+        "compile_exit": 1,
+        "diagnostic": "kru: source error at 2:10 (invalid or unsupported syntax)\n",
+        "published": false
+      },
+      "R303": {
+        "source": "struct P{x:f64,y:i32}\nfn f()->P{ret P{x:float64(12),y:9};}\nfn main()->i32{let p:=f();if(p.x>float64(11)){ret p.y;}ret 0;}\n",
+        "compile_exit": 1,
+        "diagnostic": "kru: source error at 2:10 (invalid or unsupported syntax)\n",
+        "published": false
+      }
+    }
+  },
+  {
+    "fixture": "mixed_fp_pair",
+    "command": "unified-build",
+    "expected_exit": 9,
+    "results": {
+      "R302": {
+        "source": "struct P{x:f64,y:i32}\nfn f()->P{ret P{x:float64(12),y:9};}\nfn main()->i32{let p:=f();if(p.x>float64(11)){ret p.y;}ret 0;}\n",
+        "compile_exit": 0,
+        "diagnostic": "Kru unified-build: verified wide-native IR32 source route selected (not full SSA replacement)\n",
+        "published": true,
+        "runtime_exit": 9,
+        "elf_sha256": "ace420b3942316dec16b4a4595c6f1392106e396d7a97d02b0aff9d495e85d6f"
+      },
+      "R303": {
+        "source": "struct P{x:f64,y:i32}\nfn f()->P{ret P{x:float64(12),y:9};}\nfn main()->i32{let p:=f();if(p.x>float64(11)){ret p.y;}ret 0;}\n",
+        "compile_exit": 0,
+        "diagnostic": "Kru unified-build: verified wide-native IR32 source route selected (not full SSA replacement)\n",
+        "published": true,
+        "runtime_exit": 9,
+        "elf_sha256": "ace420b3942316dec16b4a4595c6f1392106e396d7a97d02b0aff9d495e85d6f"
+      }
+    }
+  },
+  {
+    "fixture": "mixed_fp_pair",
+    "command": "wide-native",
+    "expected_exit": 9,
+    "results": {
+      "R302": {
+        "source": "struct P{x:f64,y:i32}\nfn f()->P{ret P{x:float64(12),y:9};}\nfn main()->i32{let p:=f();if(p.x>float64(11)){ret p.y;}ret 0;}\n",
+        "compile_exit": 0,
+        "diagnostic": "",
+        "published": true,
+        "runtime_exit": 9,
+        "elf_sha256": "ace420b3942316dec16b4a4595c6f1392106e396d7a97d02b0aff9d495e85d6f"
+      },
+      "R303": {
+        "source": "struct P{x:f64,y:i32}\nfn f()->P{ret P{x:float64(12),y:9};}\nfn main()->i32{let p:=f();if(p.x>float64(11)){ret p.y;}ret 0;}\n",
+        "compile_exit": 0,
+        "diagnostic": "",
+        "published": true,
+        "runtime_exit": 9,
+        "elf_sha256": "ace420b3942316dec16b4a4595c6f1392106e396d7a97d02b0aff9d495e85d6f"
+      }
+    }
+  },
+  {
+    "fixture": "mixed_fp_pair",
+    "command": "cfg-native",
+    "expected_exit": 9,
+    "results": {
+      "R302": {
+        "source": "struct P{x:f64,y:i32}\nfn f()->P{ret P{x:float64(12),y:9};}\nfn main()->i32{let p:=f();if(p.x>float64(11)){ret p.y;}ret 0;}\n",
+        "compile_exit": 2,
+        "diagnostic": "kru-wide180: invalid or unsupported source near line 1, column 59\n",
+        "published": false
+      },
+      "R303": {
+        "source": "struct P{x:f64,y:i32}\nfn f()->P{ret P{x:float64(12),y:9};}\nfn main()->i32{let p:=f();if(p.x>float64(11)){ret p.y;}ret 0;}\n",
+        "compile_exit": 2,
+        "diagnostic": "kru-wide180: invalid or unsupported source near line 1, column 59\n",
+        "published": false
+      }
+    }
+  },
+  {
+    "fixture": "ownership_transfer",
+    "command": "build",
+    "expected_exit": 73,
+    "results": {
+      "R302": {
+        "source": "fn make(n:i32)->own buffer{own b:buffer=buf(n);b[0]=73;ret moveown(b);}\nfn main()->i32{own v:buffer=make(1024);ret v[0];}\n",
+        "compile_exit": 0,
+        "diagnostic": "",
+        "published": true,
+        "runtime_exit": 73,
+        "elf_sha256": "b5473386332e94554bbae89a2342e3cfe45898e26ae0756d8009446f2ae22ee3"
+      },
+      "R303": {
+        "source": "fn make(n:i32)->own buffer{own b:buffer=buf(n);b[0]=73;ret moveown(b);}\nfn main()->i32{own v:buffer=make(1024);ret v[0];}\n",
+        "compile_exit": 0,
+        "diagnostic": "",
+        "published": true,
+        "runtime_exit": 73,
+        "elf_sha256": "b5473386332e94554bbae89a2342e3cfe45898e26ae0756d8009446f2ae22ee3"
+      }
+    }
+  },
+  {
+    "fixture": "ownership_transfer",
+    "command": "unified-build",
+    "expected_exit": 73,
+    "results": {
+      "R302": {
+        "source": "fn make(n:i32)->own buffer{own b:buffer=buf(n);b[0]=73;ret moveown(b);}\nfn main()->i32{own v:buffer=make(1024);ret v[0];}\n",
+        "compile_exit": 0,
+        "diagnostic": "",
+        "published": true,
+        "runtime_exit": 73,
+        "elf_sha256": "b5473386332e94554bbae89a2342e3cfe45898e26ae0756d8009446f2ae22ee3"
+      },
+      "R303": {
+        "source": "fn make(n:i32)->own buffer{own b:buffer=buf(n);b[0]=73;ret moveown(b);}\nfn main()->i32{own v:buffer=make(1024);ret v[0];}\n",
+        "compile_exit": 0,
+        "diagnostic": "",
+        "published": true,
+        "runtime_exit": 73,
+        "elf_sha256": "b5473386332e94554bbae89a2342e3cfe45898e26ae0756d8009446f2ae22ee3"
+      }
+    }
+  },
+  {
+    "fixture": "ownership_transfer",
+    "command": "wide-native",
+    "expected_exit": 73,
+    "results": {
+      "R302": {
+        "source": "fn make(n:i32)->own buffer{own b:buffer=buf(n);b[0]=73;ret moveown(b);}\nfn main()->i32{own v:buffer=make(1024);ret v[0];}\n",
+        "compile_exit": 2,
+        "diagnostic": "kru IR32: unsupported wide operation, malformed packet, or unsafe call/CFG; no executable published\n",
+        "published": false
+      },
+      "R303": {
+        "source": "fn make(n:i32)->own buffer{own b:buffer=buf(n);b[0]=73;ret moveown(b);}\nfn main()->i32{own v:buffer=make(1024);ret v[0];}\n",
+        "compile_exit": 2,
+        "diagnostic": "kru IR32: unsupported wide operation, malformed packet, or unsafe call/CFG; no executable published\n",
+        "published": false
+      }
+    }
+  },
+  {
+    "fixture": "ownership_transfer",
+    "command": "cfg-native",
+    "expected_exit": 73,
+    "results": {
+      "R302": {
+        "source": "fn make(n:i32)->own buffer{own b:buffer=buf(n);b[0]=73;ret moveown(b);}\nfn main()->i32{own v:buffer=make(1024);ret v[0];}\n",
+        "compile_exit": 2,
+        "diagnostic": "kru-wide179: invalid or unsupported wide Machine program\n",
+        "published": false
+      },
+      "R303": {
+        "source": "fn make(n:i32)->own buffer{own b:buffer=buf(n);b[0]=73;ret moveown(b);}\nfn main()->i32{own v:buffer=make(1024);ret v[0];}\n",
+        "compile_exit": 2,
+        "diagnostic": "kru-wide179: invalid or unsupported wide Machine program\n",
+        "published": false
+      }
+    }
+  },
+  {
+    "fixture": "invalid_use_after_move",
+    "command": "build",
+    "expected_exit": null,
+    "results": {
+      "R302": {
+        "source": "fn main()->i32{own b:buffer=buf(4);own c:buffer=moveown(b);own d:buffer=moveown(b);ret 0;}\n",
+        "compile_exit": 1,
+        "diagnostic": "kru: source error at 1:16 (undefined variable)\n",
+        "published": false
+      },
+      "R303": {
+        "source": "fn main()->i32{own b:buffer=buf(4);own c:buffer=moveown(b);own d:buffer=moveown(b);ret 0;}\n",
+        "compile_exit": 1,
+        "diagnostic": "kru: source error at 1:16 (undefined variable)\n",
+        "published": false
+      }
+    }
+  },
+  {
+    "fixture": "invalid_use_after_move",
+    "command": "unified-build",
+    "expected_exit": null,
+    "results": {
+      "R302": {
+        "source": "fn main()->i32{own b:buffer=buf(4);own c:buffer=moveown(b);own d:buffer=moveown(b);ret 0;}\n",
+        "compile_exit": 1,
+        "diagnostic": "kru: source error at 1:16 (undefined variable)\n",
+        "published": false
+      },
+      "R303": {
+        "source": "fn main()->i32{own b:buffer=buf(4);own c:buffer=moveown(b);own d:buffer=moveown(b);ret 0;}\n",
+        "compile_exit": 1,
+        "diagnostic": "kru: source error at 1:16 (undefined variable)\n",
+        "published": false
+      }
+    }
+  },
+  {
+    "fixture": "invalid_use_after_move",
+    "command": "wide-native",
+    "expected_exit": null,
+    "results": {
+      "R302": {
+        "source": "fn main()->i32{own b:buffer=buf(4);own c:buffer=moveown(b);own d:buffer=moveown(b);ret 0;}\n",
+        "compile_exit": 2,
+        "diagnostic": "kru-wide180: invalid or unsupported source near line 1, column 82\n",
+        "published": false
+      },
+      "R303": {
+        "source": "fn main()->i32{own b:buffer=buf(4);own c:buffer=moveown(b);own d:buffer=moveown(b);ret 0;}\n",
+        "compile_exit": 2,
+        "diagnostic": "kru-wide180: invalid or unsupported source near line 1, column 82\n",
+        "published": false
+      }
+    }
+  },
+  {
+    "fixture": "invalid_use_after_move",
+    "command": "cfg-native",
+    "expected_exit": null,
+    "results": {
+      "R302": {
+        "source": "fn main()->i32{own b:buffer=buf(4);own c:buffer=moveown(b);own d:buffer=moveown(b);ret 0;}\n",
+        "compile_exit": 2,
+        "diagnostic": "kru-wide180: invalid or unsupported source near line 1, column 82\n",
+        "published": false
+      },
+      "R303": {
+        "source": "fn main()->i32{own b:buffer=buf(4);own c:buffer=moveown(b);own d:buffer=moveown(b);ret 0;}\n",
+        "compile_exit": 2,
+        "diagnostic": "kru-wide180: invalid or unsupported source near line 1, column 82\n",
+        "published": false
+      }
+    }
+  }
+]

@@ -1,0 +1,56 @@
+use std::math::nt164::reduce;
+// Established single-word Montgomery REDC; radix R=2^64. Variable time.
+// Context requires odd m>1. Six Newton doublings give -m^-1 modulo R.
+fn math::nt164::mont::nprime(m:u64)->u64 {
+    var x := 1u64
+    var k := 0u64
+    while k < 6u64 { x = x * (2u64 - m * x); k = k + 1u64 }
+    ret 0u64 - x
+}
+// Preconditions a<m, b<m, odd m>1, np=nprime(m).
+// Subtractive REDC uses q = low * m^-1 mod 2^64, so q*m has exactly the
+// same low word as a*b. The quotient (a*b-q*m)/2^64 is high-qh in (-m,m).
+// A masked addition corrects the single borrow without a 129-bit sum.
+fn math::nt164::mont::mul(a:u64,b:u64,m:u64,np:u64)->u64 {
+    let low := a * b
+    let high := mul_hi_u64(a,b)
+    let q := 0u64 - low * np
+    let qh := mul_hi_u64(q,m)
+    let borrow := cast<u64>(high < qh)
+    ret high - qh + (m & (0u64 - borrow))
+}
+fn math::nt164::mont::pow(a:u64,e:u64,m:u64)->u64 {
+    if e == 0u64 { ret 1u64 }
+    let np := math::nt164::mont::nprime(m)
+    let x := math::nt164::reduce::normalized(a % m,0u64,m,clz64(m))
+    // The highest set bit supplies the accumulator without a multiplication.
+    var r := x
+    var bit := (1u64 << (63u64-clz64(e))) >> 1u64
+    // Dense words often contain runs of three set bits. One odd power
+    // replaces three multiplies within each such window.
+    if popcount64(e) >= 48u64 {
+        let x2 := math::nt164::mont::mul(x,x,m,np)
+        let x3 := math::nt164::mont::mul(x2,x,m,np)
+        let x6 := math::nt164::mont::mul(x3,x3,m,np)
+        let x7 := math::nt164::mont::mul(x6,x,m,np)
+        while bit >= 4u64 {
+            let group := bit | (bit >> 1u64) | (bit >> 2u64)
+            r = math::nt164::mont::mul(r,r,m,np)
+            if (e & group) == group {
+                r = math::nt164::mont::mul(r,r,m,np)
+                r = math::nt164::mont::mul(r,r,m,np)
+                r = math::nt164::mont::mul(r,x7,m,np)
+                bit = bit >> 3u64
+            } else {
+                if (e & bit) != 0u64 { r = math::nt164::mont::mul(r,x,m,np) }
+                bit = bit >> 1u64
+            }
+        }
+    }
+    while bit != 0u64 {
+        r = math::nt164::mont::mul(r,r,m,np)
+        if (e & bit) != 0u64 { r = math::nt164::mont::mul(r,x,m,np) }
+        bit = bit >> 1u64
+    }
+    ret math::nt164::mont::mul(r,1u64,m,np)
+}

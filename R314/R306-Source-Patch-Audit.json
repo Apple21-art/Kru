@@ -1,0 +1,19 @@
+{
+  "release": "R306",
+  "baseline_archive_sha256": "6490fc630584c6010a556eb26af26bc8b46dc49090b359ec8f55e4b475782517",
+  "patch_sha256": "052c7cce921f27be11dd8010bc552ab5a9cf6e00e8c00888014702e3f9480acf",
+  "dry_run": "passed",
+  "apply": "passed",
+  "native_rebuild": "all seven executables byte-identical to final R306 generation",
+  "selected_generation": "r306-b3b535c43538-73ee4ea0db24-a333d6b7481d-8db7172a5773-e63ed9356a5b-9a4d9007931c-ff98f30eb5b0",
+  "executables": {
+    "kru": "73ee4ea0db240b73400d35b9bdad1b774f51d94d10ee0c7f8c8bc4ec73e66ed4",
+    "kru-wide180": "b3b535c435389c38d4647db94d6bcb17dae530dcbc98e81ebb5a0a8a055e481f",
+    "kru-phi-copies": "a333d6b7481d95c40f240b4ffb00836b49e41ac5914bed874f0621ce641ef5a8",
+    "kru-phi-edge-lower": "8db7172a5773ddb8127ab1cdfcf984d15e48a585d214648ad64a6434064b6ce1",
+    "kru-phi-machine": "e63ed9356a5bf50088575cca8eb68e4c1f7ff9b792e47644e30e4ce9bd6543c4",
+    "kru-phi-cfg-link": "9a4d9007931cb643e1808f73d88547fe383e82655aa8c81910f596f156f22953",
+    "kru-ssa-machine": "ff98f30eb5b0d3fdf8c49c75ecb84ebf3d13f9bc973a1a03340722c53677dcf8"
+  },
+  "scope": "text-source patch; generated release evidence/manifests are distributed separately in the kit"
+}

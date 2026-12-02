@@ -1,0 +1,79 @@
+{
+  "oracle": "mpmath 110 decimal digits, rounded to binary64",
+  "seed": 168,
+  "pack_bit_parity_cases": 174,
+  "functions": {
+    "sin": {
+      "samples": 12304,
+      "maximum_ulp": 2,
+      "above_target": 0,
+      "target_ulp": 2,
+      "worst": {
+        "input": "0xc0e26fea60db4760",
+        "actual": "0x3fdfec6d1b101304",
+        "reference": "0x3fdfec6d1b101302"
+      },
+      "elf_bytes": 11441
+    },
+    "cos": {
+      "samples": 12304,
+      "maximum_ulp": 2,
+      "above_target": 0,
+      "target_ulp": 2,
+      "worst": {
+        "input": "0x412c1f6f266789a8",
+        "actual": "0xbfdf44d758aa160b",
+        "reference": "0xbfdf44d758aa1609"
+      },
+      "elf_bytes": 11441
+    },
+    "tan": {
+      "samples": 12304,
+      "maximum_ulp": 3,
+      "above_target": 0,
+      "target_ulp": 4,
+      "worst": {
+        "input": "0x4127e71fbddab41c",
+        "actual": "0xc01f2e8b237ccbfc",
+        "reference": "0xc01f2e8b237ccbff"
+      },
+      "elf_bytes": 11441
+    },
+    "sinh": {
+      "samples": 14762,
+      "maximum_ulp": 2,
+      "above_target": 0,
+      "target_ulp": 4,
+      "worst": {
+        "input": "0xbfe808f91795b74c",
+        "actual": "0xbfea5c0a388d10f2",
+        "reference": "0xbfea5c0a388d10f0"
+      },
+      "elf_bytes": 10167
+    },
+    "cosh": {
+      "samples": 14762,
+      "maximum_ulp": 1,
+      "above_target": 0,
+      "target_ulp": 3,
+      "worst": {
+        "input": "0xc0834c024eaa42bb",
+        "actual": "0x778d2869ba0c16b4",
+        "reference": "0x778d2869ba0c16b3"
+      },
+      "elf_bytes": 10167
+    },
+    "tanh": {
+      "samples": 14762,
+      "maximum_ulp": 2,
+      "above_target": 0,
+      "target_ulp": 4,
+      "worst": {
+        "input": "0x3fdb5f0e401f30c8",
+        "actual": "0x3fd9d0f18786e879",
+        "reference": "0x3fd9d0f18786e87b"
+      },
+      "elf_bytes": 10167
+    }
+  }
+}

@@ -1,0 +1,101 @@
+{
+  "status": "PASS",
+  "mode": "verification_only",
+  "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+  "affinity": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "objects": {
+    "r165": {
+      "bytes": 3976,
+      "sha256": "9a17b737ec3a0fe8de4037b2142fccd253aa18316449dd66a6888bab844da08f"
+    },
+    "r164": {
+      "bytes": 3744,
+      "sha256": "79eaafaaaec2ad4813b3be4b89b08b6d87eed6498de6acb9e0ba1f62b457f4f6"
+    }
+  },
+  "observer_sha256": "663f777d90bd945644a548fb65ab4f98c44648d5d6ee545ffd17b3ce685f7999",
+  "compiler": "cc (Debian 14.2.0-19) 14.2.0",
+  "libraries": {
+    "liblapack.so.3": {
+      "path": "/usr/lib/x86_64-linux-gnu/lapack/liblapack.so.3.12.1",
+      "sha256": "7efae004d2cafae3d37c7690bbf3c1ad9e4cd01db01c125755d2db74f7a565b1"
+    },
+    "libblas.so.3": {
+      "path": "/usr/lib/x86_64-linux-gnu/blas/libblas.so.3.12.1",
+      "sha256": "2b3fdbf8e9daa85ce62e449b9738cad4c8b50ba220342f51501c9ade19670895"
+    }
+  },
+  "threads": {
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "BLIS_NUM_THREADS": "1"
+  },
+  "method": "Rotating four-way native batches R164/R165/R165 A-A/reference LAPACK; indirect ABI dispatch matched for both Kru releases. Exactly same row-major inputs and baseline compact factors; preallocated work. LAPACK destructive-input copy included, layout packing outside timing. Both Kru APIs include validation, finite scans, workspace and atomic commit. Native CLOCK_MONOTONIC_RAW; Python not in kernel loop. Single host, descriptive medians, no confidence interval or energy claim.",
+  "results": [
+    {
+      "m": 8,
+      "n": 4,
+      "dtype": "binary64",
+      "iterations": 0,
+      "samples": 7,
+      "max_lapack_difference": 2.220446049250313e-16,
+      "results": []
+    },
+    {
+      "m": 17,
+      "n": 9,
+      "dtype": "binary64",
+      "iterations": 0,
+      "samples": 7,
+      "max_lapack_difference": 2.220446049250313e-16,
+      "results": []
+    },
+    {
+      "m": 32,
+      "n": 16,
+      "dtype": "binary64",
+      "iterations": 0,
+      "samples": 7,
+      "max_lapack_difference": 4.440892098500626e-16,
+      "results": []
+    },
+    {
+      "m": 64,
+      "n": 32,
+      "dtype": "binary64",
+      "iterations": 0,
+      "samples": 7,
+      "max_lapack_difference": 8.881784197001252e-16,
+      "results": []
+    },
+    {
+      "m": 65,
+      "n": 33,
+      "dtype": "binary64",
+      "iterations": 0,
+      "samples": 7,
+      "max_lapack_difference": 1.2212453270876722e-15,
+      "results": []
+    },
+    {
+      "m": 128,
+      "n": 32,
+      "dtype": "binary64",
+      "iterations": 0,
+      "samples": 7,
+      "max_lapack_difference": 1.141448047192739e-15,
+      "results": []
+    }
+  ]
+}

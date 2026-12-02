@@ -1,0 +1,9 @@
+R43_ELF_CONTENT_PASS (machine bytes, symbols, relocations; layout independent)
+R43_ELF_NEGATIVE_PASS (code, relocations, data mutations rejected)
+R44_ALIAS_PASS checks=2543 maps_tasks=(60, 1) affinity=9
+R44_VIEW_PASS cases=648 affinity=9
+R48_VIEW_ORACLE_PASS 778 lifetime_calls=2000 maps_tasks (153, 9) (151, 9)
+R43_PARALLEL_PASS checks=1837 affinity=9 cpus maps_before=155 maps_after=209 tids_before=9 tids_after=9
+R43_FIXED_BUFFER_LEAK_PASS calls=2000 maps=61->61 tasks=1->1 affinity=9
+R44_C_ABI_PASS
+R48 SIMD broadcast + row splitting + leak checks PASS

@@ -1,0 +1,11 @@
+cc1: fatal error: /workspace/scratch/b6c22ab17477/work/Kru-R159/runtime/science160/kru_science160.c: No such file or directory
+compilation terminated.
+Traceback (most recent call last):
+  File "/workspace/scratch/b6c22ab17477/work/Kru-R159/tests/r160/test_science.py", line 317, in <module>
+    LIB=load_library(options.library)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/b6c22ab17477/work/Kru-R159/tests/r160/test_science.py", line 303, in load_library
+    subprocess.run(['gcc','-O2','-std=c11','-fPIC','-shared','-ffreestanding',
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['gcc', '-O2', '-std=c11', '-fPIC', '-shared', '-ffreestanding', '-fno-builtin', '-ffp-contract=off', '-mno-avx', '-mno-fma', '-fno-stack-protector', '-Wl,--no-undefined', '/workspace/scratch/b6c22ab17477/work/Kru-R159/runtime/science160/kru_science160.c', '-o', '/tmp/kru-science160-q2eqtzde/science160.so']' returned non-zero exit status 1.

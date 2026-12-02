@@ -1,0 +1,126 @@
+{
+  "release": "R274",
+  "date": "2026-11-17",
+  "build_status": "opt-in native SSA32 pair proof + versioned generation publisher; not Kru v1",
+  "architecture": {
+    "native_compiler": "GNU x86-64 assembly",
+    "machine_emission": "existing checked IR32 emitter unchanged",
+    "ssa32": "opt-in straight-line, multi-result typed/use-def/liveness proof",
+    "full_multi_result_ssa": false,
+    "wide_source_parser": false,
+    "retirement_gate": "blocked"
+  },
+  "suites": [
+    {
+      "suite": "R274_native_pair_ssa",
+      "command": "python3 tests/r274/test_native_pair_ssa.py",
+      "passed": true,
+      "checks": 634
+    },
+    {
+      "suite": "R274_generation_publication",
+      "command": "python3 tests/r274/test_generation_publisher.py",
+      "passed": true,
+      "checks": 34
+    },
+    {
+      "suite": "R273_rebuild_transaction",
+      "command": "python3 tests/r273/test_rebuild_transaction.py",
+      "passed": true,
+      "rollback_injections": 4,
+      "writer_contention": true
+    },
+    {
+      "suite": "R273_cross_generation_lock",
+      "command": "python3 tests/r273/test_cross_generation_lock.py",
+      "passed": true,
+      "protected_entrypoints": 83
+    },
+    {
+      "suite": "R242_to_R271_regressions",
+      "passed": true,
+      "scripts_passed": 35,
+      "scripts": [
+        "tests/r242/test_ir32_arenas.py",
+        "tests/r243/test_wide_native.py",
+        "tests/r244/test_allocator_parity.py",
+        "tests/r244/test_wide_cfg.py",
+        "tests/r245/test_native_ir32_inspect.py",
+        "tests/r246/test_wide_native.py",
+        "tests/r247/test_wide_calls.py",
+        "tests/r248/test_recursive_float.py",
+        "tests/r249/test_ssa_wide_native.py",
+        "tests/r250/test_cfg_wide_parity.py",
+        "tests/r251/test_feature_migration.py",
+        "tests/r252/test_shared_codegen.py",
+        "tests/r252/test_wide_hardening.py",
+        "tests/r253/test_ir32_mutation_fuzz.py",
+        "tests/r253/test_ssa_identity_cache.py",
+        "tests/r254/test_ieee_migration.py",
+        "tests/r255/test_adaptive_cpu.py",
+        "tests/r256/test_avx_bulk.py",
+        "tests/r257/test_cpu_probe_and_byte_outlining.py",
+        "tests/r258/test_arithmetic_oracles.py",
+        "tests/r258/test_capacity_profiles.py",
+        "tests/r259/test_ssa_remap_profiles.py",
+        "tests/r260/test_local_index.py",
+        "tests/r260/test_symbol_index.py",
+        "tests/r261/test_hash_hardening.py",
+        "tests/r262/test_ir32_import_preflight.py",
+        "tests/r263/test_native_encoding.py",
+        "tests/r264/test_sparse_relocations.py",
+        "tests/r265/test_flat_aggregates.py",
+        "tests/r266/test_aggregate_parameters.py",
+        "tests/r267/test_scalar_nominal_returns.py",
+        "tests/r268/test_nominal_composition.py",
+        "tests/r269/test_aggregate_literal_args.py",
+        "tests/r270/test_pair_return_ir32.py",
+        "tests/r271/test_pair_source.py"
+      ],
+      "notes": "Completed in two batches after first sweep hit overall execution limit; only fully passing tests counted"
+    },
+    {
+      "suite": "R249_strict_SSA",
+      "checks": 67,
+      "passed": true
+    },
+    {
+      "suite": "R270_IR32_pair",
+      "checks": 1291,
+      "passed": true
+    },
+    {
+      "suite": "R271_source_pair",
+      "checks": 2255,
+      "passed": true
+    },
+    {
+      "suite": "R272_adapter",
+      "checks": 605,
+      "passed": true
+    },
+    {
+      "suite": "R253_fuzz",
+      "inputs_tested": 3200,
+      "observed_crashes": 0,
+      "observed_timeouts": 0,
+      "passed": true
+    },
+    {
+      "suite": "straight_line_stress",
+      "assignments": 10000,
+      "exit_code": 18,
+      "passed": true
+    }
+  ],
+  "limitations": [
+    "No general CFG PHI joins in opt-in SSA path",
+    "No SSA32-to-Machine lowering",
+    "Legacy parser operand identities remain 16-bit",
+    "No full register allocator/ownership/aggregate FFI/floating-point/DWARF/bootstrap parity",
+    "No QEMU cross-CPU validation",
+    "Symlink rename not equivalent to crash durability",
+    "Root launcher migration offline-only",
+    "Manifests unsigned; not an authenticity guarantee"
+  ]
+}

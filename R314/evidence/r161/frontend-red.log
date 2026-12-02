@@ -1,0 +1,9 @@
+Traceback (most recent call last):
+  File "/workspace/scratch/b6c22ab17477/work/Kru-R161/tests/r161/frontend_capacity.py", line 33, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "/workspace/scratch/b6c22ab17477/work/Kru-R161/tests/r161/frontend_capacity.py", line 22, in main
+    assert q.returncode==0,q.stderr.decode()
+           ^^^^^^^^^^^^^^^
+AssertionError: kru: source error at 178:1 (compiler capacity: maximum 511 IR instructions)
+

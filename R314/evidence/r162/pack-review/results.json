@@ -1,0 +1,21 @@
+{
+  "loader_sha256": "a4a0882f61f83a905555fdca13b05404f919303b272b77758fa0bb456cf40f9f",
+  "loader_source_sha256": "3aeb15e9b3ddc94f9810be33ba097cb5f93244d7b96cb6aa56c64f1c0df88e80",
+  "pack": {
+    "authenticated_blocks": 154,
+    "canonical_stencils_reconstructed": 154,
+    "root": "9c8240199ada71e755bed8603257c64be525b1ddc237b79114ad28f27c4a0df8"
+  },
+  "emitted_roots_exact_independent_layout": 130,
+  "adversarial": {
+    "bit_mutations_rejected_empty_stdout": 256,
+    "mutual_recursion_1000_calls": true,
+    "maximum_count_255_call_chain": true,
+    "large_overlap_exact_code": true,
+    "emitted_fixture_bytes": [
+      576,
+      4592,
+      60528
+    ]
+  }
+}

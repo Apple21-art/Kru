@@ -1,0 +1,7 @@
+fn kinetic_energy(mass: i32, speed: i32) -> i32 {
+    ret mass * speed * speed / 2
+}
+
+fn amplified_energy(mass: i32, speed: i32) -> i32 {
+    ret self.kinetic_energy(mass, speed) * 4
+}

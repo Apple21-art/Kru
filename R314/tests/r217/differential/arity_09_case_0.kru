@@ -1,0 +1,9 @@
+fn test(p0:f64,p1:i32,p2:i32,p3:f64,own p4:buffer,p5:i32,p6:f64,p7:i32,p8:i32)->i32 {
+    ret p4[0]+p1+p2+p5+p7+p8;
+}
+fn main()->i32 {
+    let one:f64=f64bits(4607182418800017408);
+    own data:buffer=buf64(64);
+    data[0]=42;
+    ret test(one,10,0,one,moveown(data),3,one,5,6);
+}

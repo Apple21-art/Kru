@@ -1,0 +1,42 @@
+[
+  {
+    "path": "compiler/native_driver/driver75.S",
+    "diff": "--- R159/compiler/native_driver/driver75.S\n+++ R160/compiler/native_driver/driver75.S\n@@ -1363,9 +1363,9 @@\n cmd_dash_version: .asciz \"--version\"\n version_text:\n .ifdef KRU_IMAGE_ONLY\n- .ascii \"Kru R159 (image-only deployment; first-party machine-code toolchain)\\n\"\n+ .ascii \"Kru R160 (image-only deployment; first-party machine-code toolchain)\\n\"\n .else\n- .ascii \"Kru R159 (compact scalar verification; first-party machine-code toolchain)\\n\"\n+ .ascii \"Kru R160 (compact scalar verification; first-party machine-code toolchain)\\n\"\n .endif\n version_text_end:\n .ifndef KRU_IMAGE_ONLY\n"
+  },
+  {
+    "path": "runtime/objects.tsv",
+    "diff": "--- R159/runtime/objects.tsv\n+++ R160/runtime/objects.tsv\n@@ -12,3 +12,4 @@\n bigint53 runtime/bigint53/libkru_bigint53.o.hex runtime/bigint53/libkru_bigint53.bundle.hex 7a89a0130dcf2926054285f7d1be987b1c96567de7c76e040cdc232ab83c9c8c edd29a21e9e4862f6285c29ef0302d595d14bcce39529185c9401f4c3e3f0944 1c4fc676daef636393b7ef8060c19dbfc981784190117a8082ae03263eddfb4e\n lowmul109 runtime/lowmul109/libkru_lowmul109.o.hex runtime/lowmul109/libkru_lowmul109.bundle.hex 19466ebda535048c8dd7d1f63043582d33a22785a4796ec0e8b2698bb6252d49 7973c236138647b7b0e350b3de2d293acd0bd97a3915703bd4fb51eb559e6cf5 316f06e1f4f3a39235955348b07e8fdd1ef6de177980b856b225ae5ea2d71241\n linalg152 runtime/linalg152/libkru_linalg152.o.hex runtime/linalg152/libkru_linalg152.bundle.hex a776fa7ecc23a153e3f46c11253345454a28290f4459f1b663d299c9de47363d 49ca1fe63e50dcfb8722482ed7442ee132c6a01f3277af5a889172822a44fe32 c42438c06a36b62bbf5e87f2cfec3655f7f3ac6fe7f536774e77bc4b58411ea9\n+science160 runtime/science160/libkru_science160.o.hex runtime/science160/libkru_science160.bundle.hex 012f1f88ee4d1537ee6a577b98859eec6c58ecb00edea4adb50f02ba7c3a89c0 fa136b008dc0e6af0216c93bb8ba5a72deda3dc753c6230c9e715a904b75e252 887522badd92954b02c49280b8365574b25fdb587122512ea6d191d7c8d0a649\n"
+  },
+  {
+    "path": "tests/cli/run.sh",
+    "diff": "--- R159/tests/cli/run.sh\n+++ R160/tests/cli/run.sh\n@@ -38,6 +38,7 @@\n ln -s \"$work/a\" \"$work/link\"\n if ./kru build \"$work/ok.kru\" \"$work/link\" >/dev/null 2>&1; then exit 1; fi\n ./kru runtime list > \"$work/libraries\"\n-[[ $(wc -l < \"$work/libraries\") == 13 ]]  # R152 adds the checked native matrix object\n+[[ $(wc -l < \"$work/libraries\") == 14 ]]  # R160 adds the checked scientific runtime\n grep -qx linalg152 \"$work/libraries\"\n+grep -qx science160 \"$work/libraries\"\n printf 'CLI PASS: cold check, version, atomic publication, deterministic output, corrupt cache recovery, bundle integrity, symlinks\\n'\n"
+  },
+  {
+    "path": "tests/run.sh",
+    "diff": "--- R159/tests/run.sh\n+++ R160/tests/run.sh\n@@ -10,9 +10,9 @@\n ./kru native-bootstrap\n suites=()\n if [[ $mode == --full ]];then\n-  suites=(cli source37 ssa37 mach37 link37 unified37 r38 r39 r46 r57 r58 r58_1 r58_2 r58_3 r58_4 r58_5 r58_6 r58_7 r58_8 r58_9 r58_10 r58_11 r58_12 r58_13 r58_14 math54 libs55 libs56 r60 r61 r62 r63 r64 r65 r66 r67 r68 r69 r70 r71 r72 r72_1 r73 r74 r75 r76 r77 r78 r79 r80 r81 r82 r83 r84 r85 r86 r87 r88 r89 r90 r91 r92 r93 r94 r95 r96 r97 r107 r109 r110 r111 r112 r113 r114 r115 r116 r117 r118 r119 r120 r121 r122 r123 r124 r125 r126 r127 r128 r129 r130 r131 r132 r133 r134 r135 r136 r137 r138 r139 r140 r141 r143 r144 r145 r146 r147 r148 r149 r150 r151 r152 r153 r154 r155 r156 r157 r158 r159)\n+  suites=(cli source37 ssa37 mach37 link37 unified37 r38 r39 r46 r57 r58 r58_1 r58_2 r58_3 r58_4 r58_5 r58_6 r58_7 r58_8 r58_9 r58_10 r58_11 r58_12 r58_13 r58_14 math54 libs55 libs56 r60 r61 r62 r63 r64 r65 r66 r67 r68 r69 r70 r71 r72 r72_1 r73 r74 r75 r76 r77 r78 r79 r80 r81 r82 r83 r84 r85 r86 r87 r88 r89 r90 r91 r92 r93 r94 r95 r96 r97 r107 r109 r110 r111 r112 r113 r114 r115 r116 r117 r118 r119 r120 r121 r122 r123 r124 r125 r126 r127 r128 r129 r130 r131 r132 r133 r134 r135 r136 r137 r138 r139 r140 r141 r143 r144 r145 r146 r147 r148 r149 r150 r151 r152 r153 r154 r155 r156 r157 r158 r159 r160)\n elif [[ $mode == --runtime ]];then\n-  suites=(numeric41 numeric42 numeric43 numeric44 numeric45 numeric48 numeric49 math50 math51 math52 bigint53 r107 r109 r152 r153 r154 r155 r156 r157 r158 r159)\n+  suites=(numeric41 numeric42 numeric43 numeric44 numeric45 numeric48 numeric49 math50 math51 math52 bigint53 r107 r109 r152 r153 r154 r155 r156 r157 r158 r159 r160)\n else\n   # Independent developer oracles, intentionally separate from native-only tests.\n   python3 tests/conformance/run.py --strict-gaps --json build/test-logs/conformance.json\n"
+  },
+  {
+    "path": "examples/showcase/run.sh",
+    "diff": "--- R159/examples/showcase/run.sh\n+++ R160/examples/showcase/run.sh\n@@ -24,6 +24,8 @@\n   15_native_rotates.kru\n   16_native_bit_operations.kru\n   17_bounded_count_casts.kru\n+  18_real_math.kru\n+  19_discrete_math.kru\n )\n for source in \"${programs[@]}\"; do\n   \"$compiler\" build \"$here/$source\" \"$work/program.elf\"\n"
+  },
+  {
+    "path": "compiler/frontend/source37.bundle.hex",
+    "unchanged_from_original": true
+  },
+  {
+    "path": "compiler/ssa/ssa37.bundle.hex",
+    "unchanged_from_original": true
+  },
+  {
+    "path": "compiler/machine/machine37.bundle.hex",
+    "unchanged_from_original": true
+  },
+  {
+    "path": "compiler/object/elf-object34.bundle.hex",
+    "unchanged_from_original": true
+  },
+  {
+    "path": "compiler/link/elf-link37.bundle.hex",
+    "unchanged_from_original": true
+  }
+]

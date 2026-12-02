@@ -1,0 +1,12 @@
+// Signed typed constants are checked at compile time and inlined at use.
+const BASE: i64 := comptime { -5_000_000_000 }
+const DELTA: i64 := comptime { -(BASE + 4_999_999_832) >> 2 }
+const MASK: u32 := comptime { (1 << 16) - 1 }
+
+pub fn main() -> i32 {
+    assert_equal(BASE + 5_000_000_042i64, 42i64)
+    assert_equal(DELTA, 42i64)
+    assert_equal(MASK, 65535u32)
+    assert_equal(cast<i32>(DELTA), 42)
+    ret 0
+}

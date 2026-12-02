@@ -1,0 +1,11 @@
+fn transform(dst:buffer,src:buffer,n:i32,mask1:i32,mask2:i32)->i32 {
+ for i in 0..n {dst[i]=(src[i]^mask1)&mask2;}
+ ret n;
+}
+fn main()->i32 {
+ let src:buffer=buf(4000000);
+ let dst:buffer=buf(4000000);
+ let filled:i32=fillbuf(src,85,4000000);
+ let done:i32=transform(dst,src,4000000,127,63);
+ ret dst[3999999];
+}

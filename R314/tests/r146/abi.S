@@ -1,0 +1,54 @@
+.intel_syntax noprefix
+.text
+.globl test_speed146_abi
+.type test_speed146_abi,@function
+test_speed146_abi:
+ push rbx
+ push rbp
+ push r12
+ push r13
+ push r14
+ push r15
+ sub rsp,24
+ mov rax,[rsp+80]
+ mov [rsp],rax
+ mov rax,[rsp+88]
+ mov [rsp+8],rax
+ movabs rbx,0x123456789abcdef0
+ mov rbp,rbx
+ mov r12,rbx
+ mov r13,rbx
+ mov r14,rbx
+ mov r15,rbx
+ call kru_mp52_mul_speed
+ mov r11d,eax
+ movabs r10,0x123456789abcdef0
+ cmp rbx,r10
+ jne 1f
+ cmp rbp,r10
+ jne 1f
+ cmp r12,r10
+ jne 1f
+ cmp r13,r10
+ jne 1f
+ cmp r14,r10
+ jne 1f
+ cmp r15,r10
+ jne 1f
+ pushfq
+ pop rax
+ test eax,1024
+ jnz 1f
+ mov eax,r11d
+ jmp 2f
+1:mov eax,99
+2:add rsp,24
+ pop r15
+ pop r14
+ pop r13
+ pop r12
+ pop rbp
+ pop rbx
+ ret
+.size test_speed146_abi,.-test_speed146_abi
+.section .note.GNU-stack,"",@progbits

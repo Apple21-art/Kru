@@ -1,0 +1,2 @@
+use std::math::real160::scaling as lib;
+pub fn main()->u64{ret math::real160::scaling::scalbn(0u64,0i64)}

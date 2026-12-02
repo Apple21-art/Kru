@@ -1,0 +1,13 @@
+// Select families explicitly: all helpers are ordinary editable Kru source.
+use std::math::i64::saturating as sat;
+use std::math::i64::division as div;
+use std::math::u64::isqrt as root;
+
+pub fn main()->i32 {
+    assert_equal(sat.add(9223372036854775807i64,1i64),9223372036854775807i64)
+    assert_equal(sat.mul(-7000000000i64,7000000000i64),(-9223372036854775807i64-1i64))
+    assert_equal(div.div_floor(-7i64,3i64),-3i64)
+    assert_equal(div.rem_euclid(-7i64,-3i64),2i64)
+    assert_equal(root(18446744073709551615u64),4294967295u64)
+    ret 0
+}

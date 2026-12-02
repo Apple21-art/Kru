@@ -1,0 +1,7 @@
+R52 exact full-width oracle PASS: 1444 cases
+262144 bits exact, scratch 0.18 MiB, 0.013s
+524352 bits exact, scratch 0.37 MiB, 0.034s
+1048576 bits exact, scratch 0.75 MiB, 0.098s
+R52 2000-call resource PASS: maps 23 -> 23 threads 1 -> 1
+SKIP optional GMP C benchmark: disabled or GMP development files unavailable
+R52 PASS: full-width products, million-bit stress, memory checks, frozen native image

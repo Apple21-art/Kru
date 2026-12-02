@@ -1,0 +1,14 @@
+{
+  "scope": "R291 dual-getc source-to-ELF shell pipeline, Linux x86-64, includes process start, frontend, bridge, emitter, and output publication; no whole-program runtime claim",
+  "host_machine": "x86_64",
+  "samples": 100,
+  "warmup": 10,
+  "median_ms": 10.3632,
+  "p95_ms": 14.5844,
+  "min_ms": 8.6903,
+  "max_ms": 20.87,
+  "elf_bytes": 698,
+  "mature_elf_bytes": 591,
+  "single_read_r291_elf_bytes": 638,
+  "note": "Different CLI output ABI: experimental ELF writes raw 8-byte return value to stdout, production ELF exits with low byte."
+}

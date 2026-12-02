@@ -1,0 +1,6 @@
+fn main()->i32 {
+  own a:buffer=buf(128);
+  let view:buffer=subbuf(a,0,20);
+  own b:buffer=moveown(view);
+  ret 0;
+}

@@ -1,0 +1,7 @@
+fn main()->i32 {
+  own a:buffer=buf64(1024);
+  a[0]=42;
+  if a[0]==100 {ret 99;}
+  own b:buffer=moveown(a);
+  ret b[0];
+}

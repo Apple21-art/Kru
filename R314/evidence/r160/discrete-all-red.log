@@ -1,0 +1,65 @@
+test_combinatorics_exact_or_overflow (tests.r160.test_discrete.Discrete.test_combinatorics_exact_or_overflow) ... FAIL
+test_deterministic_u64_primality (tests.r160.test_discrete.Discrete.test_deterministic_u64_primality) ... FAIL
+test_divisor_functions (tests.r160.test_discrete.Discrete.test_divisor_functions) ... FAIL
+test_integer_algorithms_edges (tests.r160.test_discrete.Discrete.test_integer_algorithms_edges) ... FAIL
+test_modular_full_width_and_nonunits (tests.r160.test_discrete.Discrete.test_modular_full_width_and_nonunits) ... FAIL
+
+======================================================================
+FAIL: test_combinatorics_exact_or_overflow (tests.r160.test_discrete.Discrete.test_combinatorics_exact_or_overflow)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/b6c22ab17477/work/Kru-R159/tests/r160/test_discrete.py", line 71, in test_combinatorics_exact_or_overflow
+    compiled_checks('combinatorics',cases,batch=5)
+  File "/workspace/scratch/b6c22ab17477/work/Kru-R159/tests/r160/test_discrete.py", line 12, in compiled_checks
+    assert src.is_file(), f'missing first-party Kru module: {src}'
+           ^^^^^^^^^^^^^
+AssertionError: missing first-party Kru module: /workspace/scratch/b6c22ab17477/work/Kru-R159/stdlib/math/discrete160/combinatorics.kru
+
+======================================================================
+FAIL: test_deterministic_u64_primality (tests.r160.test_discrete.Discrete.test_deterministic_u64_primality)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/b6c22ab17477/work/Kru-R159/tests/r160/test_discrete.py", line 78, in test_deterministic_u64_primality
+    compiled_checks('primes',cases,batch=4)
+  File "/workspace/scratch/b6c22ab17477/work/Kru-R159/tests/r160/test_discrete.py", line 12, in compiled_checks
+    assert src.is_file(), f'missing first-party Kru module: {src}'
+           ^^^^^^^^^^^^^
+AssertionError: missing first-party Kru module: /workspace/scratch/b6c22ab17477/work/Kru-R159/stdlib/math/discrete160/primes.kru
+
+======================================================================
+FAIL: test_divisor_functions (tests.r160.test_discrete.Discrete.test_divisor_functions)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/b6c22ab17477/work/Kru-R159/tests/r160/test_discrete.py", line 84, in test_divisor_functions
+    compiled_checks('divisors',cases)
+  File "/workspace/scratch/b6c22ab17477/work/Kru-R159/tests/r160/test_discrete.py", line 12, in compiled_checks
+    assert src.is_file(), f'missing first-party Kru module: {src}'
+           ^^^^^^^^^^^^^
+AssertionError: missing first-party Kru module: /workspace/scratch/b6c22ab17477/work/Kru-R159/stdlib/math/discrete160/divisors.kru
+
+======================================================================
+FAIL: test_integer_algorithms_edges (tests.r160.test_discrete.Discrete.test_integer_algorithms_edges)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/b6c22ab17477/work/Kru-R159/tests/r160/test_discrete.py", line 55, in test_integer_algorithms_edges
+    compiled_checks('number',cases)
+  File "/workspace/scratch/b6c22ab17477/work/Kru-R159/tests/r160/test_discrete.py", line 12, in compiled_checks
+    assert src.is_file(), f'missing first-party Kru module: {src}'
+           ^^^^^^^^^^^^^
+AssertionError: missing first-party Kru module: /workspace/scratch/b6c22ab17477/work/Kru-R159/stdlib/math/discrete160/number.kru
+
+======================================================================
+FAIL: test_modular_full_width_and_nonunits (tests.r160.test_discrete.Discrete.test_modular_full_width_and_nonunits)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/b6c22ab17477/work/Kru-R159/tests/r160/test_discrete.py", line 45, in test_modular_full_width_and_nonunits
+    compiled_checks('modular',cases)
+  File "/workspace/scratch/b6c22ab17477/work/Kru-R159/tests/r160/test_discrete.py", line 12, in compiled_checks
+    assert src.is_file(), f'missing first-party Kru module: {src}'
+           ^^^^^^^^^^^^^
+AssertionError: missing first-party Kru module: /workspace/scratch/b6c22ab17477/work/Kru-R159/stdlib/math/discrete160/modular.kru
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.030s
+
+FAILED (failures=5)

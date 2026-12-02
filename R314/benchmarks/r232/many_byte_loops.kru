@@ -1,0 +1,21 @@
+/* 19 independent backedges: R231 disables all vectorization, R232 schedules all. */
+fn main()->i32 { own a:buffer=buf(2097165); let val:i32=113;
+for i in 0..2097165 { a[i]=val; }
+for i in 0..2097165 { a[i]=val; }
+for i in 0..2097165 { a[i]=val; }
+for i in 0..2097165 { a[i]=val; }
+for i in 0..2097165 { a[i]=val; }
+for i in 0..2097165 { a[i]=val; }
+for i in 0..2097165 { a[i]=val; }
+for i in 0..2097165 { a[i]=val; }
+for i in 0..2097165 { a[i]=val; }
+for i in 0..2097165 { a[i]=val; }
+for i in 0..2097165 { a[i]=val; }
+for i in 0..2097165 { a[i]=val; }
+for i in 0..2097165 { a[i]=val; }
+for i in 0..2097165 { a[i]=val; }
+for i in 0..2097165 { a[i]=val; }
+for i in 0..2097165 { a[i]=val; }
+for i in 0..2097165 { a[i]=val; }
+for i in 0..2097165 { a[i]=val; }
+var sum:i32=7; for j in 0..2097165 { sum+=a[j]; } ret sum; }

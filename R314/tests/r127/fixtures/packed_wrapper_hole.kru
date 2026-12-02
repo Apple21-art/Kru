@@ -1,0 +1,11 @@
+struct Large{x:i32,y:u64}
+struct Packed{low:i32,high:u32}
+fn inspect(a:i64,b:i64,c:i64,d:i64,e:i64,p:Large,q:Packed)->u32 {
+ ret q.high
+}
+pub fn main()->i32{
+ let p:=Large{x:-1717,y:18446744073709551615u64}
+ let q:=Packed{low:-13,high:4294967295u32}
+ assert_equal(inspect(1i64,2i64,3i64,4i64,5i64,p,q),4294967295u32)
+ ret 0
+}

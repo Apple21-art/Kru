@@ -1,0 +1,64 @@
+$ patch --dry-run -p1 -i /workspace/scratch/48d29da47244/work/Kru-R306-Scalar-Working-Kit/R306-Native-Scalar.patch
+checking file R306-Coverage-Matrix.json
+checking file R306-README.md
+checking file README.md
+checking file VERSION
+checking file benchmarks/r305/scaling.py
+checking file benchmarks/r306/calls.py
+checking file benchmarks/r306/scaling.py
+checking file compiler/machine/WIDE306.md
+checking file compiler/machine/wide294_cfg_ssa.S
+checking file compiler/machine/wide295_regalloc.S
+checking file compiler/machine/wide303_calls.S
+checking file compiler/machine/wide306_return.S
+checking file compiler/native_driver/commands165.S
+checking file tests/r298/test_contracts_and_proofs.py
+checking file tests/r298/test_publication_adversarial.py
+checking file tests/r305/test_scaling_source.py
+checking file tests/r306/affine_leaf.kru
+checking file tests/r306/test_coverage_contract.py
+checking file tests/r306/test_qemu.py
+checking file tests/r306/test_returns.py
+checking file tools/development/audit_r306.py
+checking file tools/development/check_r306_patch.py
+checking file tools/development/generate_r306_manifest.py
+checking file tools/development/make_r306_patch.py
+checking file tools/development/package_r306.py
+checking file tools/development/rebuild_r306.sh
+checking file tools/development/run_r306_checks.sh
+checking file tools/development/verify_tree.py
+
+
+$ patch -p1 -i /workspace/scratch/48d29da47244/work/Kru-R306-Scalar-Working-Kit/R306-Native-Scalar.patch
+patching file R306-Coverage-Matrix.json
+patching file R306-README.md
+patching file README.md
+patching file VERSION
+patching file benchmarks/r305/scaling.py
+patching file benchmarks/r306/calls.py
+patching file benchmarks/r306/scaling.py
+patching file compiler/machine/WIDE306.md
+patching file compiler/machine/wide294_cfg_ssa.S
+patching file compiler/machine/wide295_regalloc.S
+patching file compiler/machine/wide303_calls.S
+patching file compiler/machine/wide306_return.S
+patching file compiler/native_driver/commands165.S
+patching file tests/r298/test_contracts_and_proofs.py
+patching file tests/r298/test_publication_adversarial.py
+patching file tests/r305/test_scaling_source.py
+patching file tests/r306/affine_leaf.kru
+patching file tests/r306/test_coverage_contract.py
+patching file tests/r306/test_qemu.py
+patching file tests/r306/test_returns.py
+patching file tools/development/audit_r306.py
+patching file tools/development/check_r306_patch.py
+patching file tools/development/generate_r306_manifest.py
+patching file tools/development/make_r306_patch.py
+patching file tools/development/package_r306.py
+patching file tools/development/rebuild_r306.sh
+patching file tools/development/run_r306_checks.sh
+patching file tools/development/verify_tree.py
+
+
+$ sh tools/development/rebuild_r306.sh
+R306 versioned generation: r306-b3b535c43538-73ee4ea0db24-a333d6b7481d-8db7172a5773-e63ed9356a5b-9a4d9007931c-ff98f30eb5b0; binary septet verified; pointer switched atomically.

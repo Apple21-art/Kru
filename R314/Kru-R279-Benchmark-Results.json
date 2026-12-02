@@ -1,0 +1,29 @@
+{
+  "date": "2026-11-18",
+  "platform": "Linux x86-64 local environment",
+  "metric": "median elapsed milliseconds for Python subprocess + pipes + native scheduler (not in-process scheduling time)",
+  "warm_repetitions": 40,
+  "results": {
+    "4096_cycle": {
+      "before_ms": 36.2027,
+      "after_ms": 0.5197,
+      "speedup_ratio": 69.66,
+      "before_output_bytes": 49180,
+      "after_output_bytes": 49180
+    },
+    "4096_chain": {
+      "before_ms": 34.2213,
+      "after_ms": 0.5174,
+      "speedup_ratio": 66.14,
+      "before_output_bytes": 49168,
+      "after_output_bytes": 49168
+    },
+    "2048_mixed_swaps": {
+      "before_ms": 54.581,
+      "after_ms": 0.5082,
+      "speedup_ratio": 107.4,
+      "before_output_bytes": 73744,
+      "after_output_bytes": 73744
+    }
+  }
+}

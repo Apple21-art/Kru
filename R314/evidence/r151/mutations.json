@@ -1,0 +1,72 @@
+[
+  {
+    "mutant": "sigma1 rotation",
+    "change": [
+      "ror edx,14",
+      "ror edx,13"
+    ],
+    "exit": 1,
+    "killed": true,
+    "reason": "AssertionError"
+  },
+  {
+    "mutant": "ring half wrap",
+    "change": [
+      "xor edi,8",
+      "xor edi,0"
+    ],
+    "exit": 1,
+    "killed": true,
+    "reason": "AssertionError"
+  },
+  {
+    "mutant": "state output register",
+    "change": [
+      "mov \\h,eax",
+      "mov \\a,eax"
+    ],
+    "exit": 1,
+    "killed": true,
+    "reason": "AssertionError"
+  },
+  {
+    "mutant": "e feed",
+    "change": [
+      "add \\d,eax",
+      "sub \\d,eax"
+    ],
+    "exit": 1,
+    "killed": true,
+    "reason": "AssertionError"
+  },
+  {
+    "mutant": "round count",
+    "change": [
+      "cmp ecx,64",
+      "cmp ecx,56"
+    ],
+    "exit": 1,
+    "killed": true,
+    "reason": "AssertionError"
+  },
+  {
+    "mutant": "schedule sigma0",
+    "change": [
+      "ror eax,7",
+      "ror eax,8"
+    ],
+    "exit": 1,
+    "killed": true,
+    "reason": "AssertionError"
+  },
+  {
+    "mutant": "schedule store",
+    "change": [
+      "mov [rsp+rdi*4+4*\\j],eax",
+      "mov [rsp+rdi*4+4*\\j],edx"
+    ],
+    "exit": 1,
+    "killed": true,
+    "reason": "AssertionError"
+  }
+]

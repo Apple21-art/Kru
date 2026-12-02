@@ -1,0 +1,5 @@
+{
+  "fail_closed_checks": 424,
+  "failures": [],
+  "scope": "source arity/types/reservation and preserved previous CLI output; independently forged HIR/Machine tags, canonical source identity, zero immediate, definition/dominance and unsupported contract probes"
+}

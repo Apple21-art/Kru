@@ -1,0 +1,99 @@
+use std::math::discrete160::number;
+// Exact combinatorics with zero on overflow/out-of-domain. factorial accepts
+// n<=20, fibonacci n<=93, catalan n<=36. Binomial cancels before multiplying.
+fn math::discrete160::combinatorics::factorial(n:u64)->u64 {
+    if n > 20u64 { ret 0u64 }
+    var r := 1u64
+    var i := 2u64
+    while i <= n { r = r * i; i = i + 1u64 }
+    ret r
+}
+// Exact bounded Fibonacci. Seed F(q) and F(q+1) from packed byte
+// constants for q=floor(n/8), then consume the three remaining index bits.
+fn math::discrete160::combinatorics::fibonacci(n:u64)->u64 {
+    if n > 93u64 { ret 0u64 }
+    // The low sixteen exact values fit in three packed immediates.
+    if n < 8u64 { ret (939006032783409408u64 >> (n << 3u64)) & 255u64 }
+    if n < 12u64 { ret (1496785429u64 >> ((n-8u64) << 3u64)) & 255u64 }
+    if n < 16u64 { ret (171701355011440784u64 >> ((n-12u64) << 4u64)) & 65535u64 }
+    let q := n >> 3u64
+    let shift := (q & 7u64) << 3u64
+    var pa := 939006032783409408u64
+    var pb := 1516877467112046849u64
+    if q >= 8u64 { pa = 1496785429u64; pb = 2421765922u64 }
+    var a := (pa >> shift) & 255u64
+    var b := (pb >> shift) & 255u64
+    var bit := 4u64
+    while bit != 0u64 {
+        let even := a * (b + b - a)
+        let odd := a*a + b*b
+        if (n & bit) == 0u64 { a = even; b = odd } else { a = odd; b = even + odd }
+        bit = bit >> 1u64
+    }
+    ret a
+}
+// Fibonacci modulo 2^64 for any u64 index. Each iteration consumes one bit.
+fn math::discrete160::combinatorics::fibonacci_wrapping(n:u64)->u64 {
+    if n == 0u64 { ret 0u64 }
+    var bit := (1u64 << (63u64 - clz64(n))) >> 1u64
+    var a := 1u64
+    var b := 1u64
+    while bit != 0u64 {
+        let even := a * (b + b - a)
+        let odd := a*a + b*b
+        if (n & bit) == 0u64 { a = even; b = odd } else { a = odd; b = even + odd }
+        bit = bit >> 1u64
+    }
+    ret a
+}
+fn math::discrete160::combinatorics::binomial(n:u64,k:u64)->u64 {
+    if k > n { ret 0u64 }
+    var count := k
+    if count > n - count { count = n - count }
+    var r := 1u64
+    var i := 1u64
+    while i <= count {
+        var num := n - count + i
+        var den := i
+        let g := math::discrete160::number::gcd(num,den)
+        num = num / g
+        den = den / g
+        let h := math::discrete160::number::gcd(r,den)
+        r = r / h
+        den = den / h
+        if den != 1u64 { ret 0u64 }
+        if r > 18446744073709551615u64 / num { ret 0u64 }
+        r = r * num
+        i = i + 1u64
+    }
+    ret r
+}
+fn math::discrete160::combinatorics::permutations(n:u64,k:u64)->u64 {
+    if k > n { ret 0u64 }
+    var r := 1u64
+    var i := 0u64
+    while i < k {
+        let f := n - i
+        if r > 18446744073709551615u64 / f { ret 0u64 }
+        r = r * f
+        i = i + 1u64
+    }
+    ret r
+}
+fn math::discrete160::combinatorics::catalan(n:u64)->u64 {
+    if n > 36u64 { ret 0u64 }
+    // C(72,36) overflows although Catalan(36) fits. Cancel n+1 in
+    // each exact Catalan recurrence instead of forming that binomial.
+    var r := 1u64
+    var i := 1u64
+    while i <= n {
+        var a := 4u64 * i - 2u64
+        var b := i + 1u64
+        let g := math::discrete160::number::gcd(a,b)
+        a = a / g
+        b = b / g
+        r = (r / b) * a
+        i = i + 1u64
+    }
+    ret r
+}

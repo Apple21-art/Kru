@@ -1,0 +1,1129 @@
+/* R44 checked first-party Linux x86-64 multicore array kernels.
+ * No libc, pthreads, compiler/runtime thread pool, malloc, or host compiler.
+ * Uses clone + kernel clear_child_tid futex join, mmap/munmap. Every spawned
+ * worker exits before stack unmapping; failure to spawn falls back to serial
+ * completion. Array arguments must remain live and must not partially alias.
+ */
+.intel_syntax noprefix
+.text
+.equ STACK_BYTES, 65536
+.equ KRU43_CLONE, 0x350f00 /* VM FS FILES SIGHAND THREAD SYSVSEM PARENT_SETTID CHILD_CLEARTID */
+
+/* int kru_f64_add_mt(double*out,const double*a,const double*b,size_t n,unsigned threads) */
+.global kru_f64_add_mt
+.type kru_f64_add_mt,@function
+kru_f64_add_mt:
+ mov r9,r8
+ mov r8,rcx
+ mov rcx,rdx
+ mov rdx,rsi
+ mov rsi,rdi
+ mov edi,1
+ jmp kru_numeric43_parallel_binary
+.size kru_f64_add_mt,.-kru_f64_add_mt
+.global kru_f64_mul_mt
+.type kru_f64_mul_mt,@function
+kru_f64_mul_mt:
+ mov r9,r8
+ mov r8,rcx
+ mov rcx,rdx
+ mov rdx,rsi
+ mov rsi,rdi
+ mov edi,2
+ jmp kru_numeric43_parallel_binary
+.size kru_f64_mul_mt,.-kru_f64_mul_mt
+.global kru_i32_add_mt
+.type kru_i32_add_mt,@function
+kru_i32_add_mt:
+ mov r9,r8
+ mov r8,rcx
+ mov rcx,rdx
+ mov rdx,rsi
+ mov rsi,rdi
+ mov edi,3
+ jmp kru_numeric43_parallel_binary
+.size kru_i32_add_mt,.-kru_i32_add_mt
+
+
+/* Reductions write a scalar to *result only after ALL input reads complete.
+ * Floating reductions use deterministic (slot-order) partial combination;
+ * as in NumPy, addition order and final low bits may differ from sequential.
+ */
+.global kru_f64_sum_mt
+.type kru_f64_sum_mt,@function
+kru_f64_sum_mt:
+ mov r9,rcx
+ mov r8,rdx
+ xor ecx,ecx
+ mov rdx,rsi
+ mov rsi,rdi
+ mov edi,4
+ jmp kru_numeric43_parallel_binary
+.size kru_f64_sum_mt,.-kru_f64_sum_mt
+.global kru_f64_dot_mt
+.type kru_f64_dot_mt,@function
+kru_f64_dot_mt:
+ mov r9,r8
+ mov r8,rcx
+ mov rcx,rdx
+ mov rdx,rsi
+ mov rsi,rdi
+ mov edi,5
+ jmp kru_numeric43_parallel_binary
+.size kru_f64_dot_mt,.-kru_f64_dot_mt
+.global kru_i32_sum_mt
+.type kru_i32_sum_mt,@function
+kru_i32_sum_mt:
+ mov r9,rcx
+ mov r8,rdx
+ xor ecx,ecx
+ mov rdx,rsi
+ mov rsi,rdi
+ mov edi,6
+ jmp kru_numeric43_parallel_binary
+.size kru_i32_sum_mt,.-kru_i32_sum_mt
+
+/* int kru_numeric43_parallel_binary(int op,void*out,const void*a,
+ *                                   const void*b,size_t n,unsigned threads)
+ * op: 1=f64_add, 2=f64_mul, 3=i32_add, 4=f64_sum, 5=f64_dot,
+ *     6=i32_sum_wrap; threads=0 affinity-aware automatic.
+ * Return: 0 successful, -1 invalid argument; resource shortages -> safe
+ * single-threaded fallback (still 0). No other worker must mutate a/b/out. Partial overlaps fail closed.
+ */
+.global kru_numeric43_parallel_binary
+.type kru_numeric43_parallel_binary,@function
+kru_numeric43_parallel_binary:
+ cmp edi,1
+ jb .Linvalid
+ cmp edi,6
+ ja .Linvalid
+ test r8,r8
+ jz .Lsuccess_empty
+ test rsi,rsi
+ jz .Linvalid
+ test rdx,rdx
+ jz .Linvalid
+ cmp edi,4
+ je .Lno_b_required
+ cmp edi,6
+ je .Lno_b_required
+ test rcx,rcx
+ jz .Linvalid
+.Lno_b_required:
+ mov rax,-1
+ cmp edi,3
+ je .Lcheck_i32
+ cmp edi,6
+ je .Lcheck_i32
+ shr rax,3
+ jmp .Lcheck_n
+.Lcheck_i32:
+ shr rax,2
+.Lcheck_n:
+ cmp r8,rax
+ ja .Linvalid
+ /* R44: checked pointer spans and destructive-alias protection.
+  * A caller still must provide accessible memory of the promised sizes,
+  * but wrapped pointers and partially overlapping elementwise outputs are
+  * rejected BEFORE launching workers or touching output.
+  * src A always consumes n elements; src B except for unary reductions.
+  */
+ mov r10,r8
+ cmp edi,3
+ je .Lr44_scale_i32
+ cmp edi,6
+ je .Lr44_scale_i32
+ shl r10,3
+ jmp .Lr44_checked_len
+.Lr44_scale_i32:
+ shl r10,2
+.Lr44_checked_len:
+ mov r11,rdx
+ add r11,r10
+ jc .Linvalid
+ cmp edi,4
+ je .Lr44_reduction_f64
+ cmp edi,6
+ je .Lr44_reduction_i32
+ mov r11,rcx
+ add r11,r10
+ jc .Linvalid
+ mov r11,rsi
+ add r11,r10
+ jc .Linvalid
+ /* For elementwise operations, exact in-place aliases are valid.
+  * All other dst/input span intersections are rejected atomically.
+  * Input A and input B may overlap: both are read-only. */
+ cmp rsi,rdx
+ je .Lr44_check_b_overlap
+ mov rax,rdx
+ add rax,r10
+ cmp rsi,rax
+ jae .Lr44_check_b_overlap
+ cmp rdx,r11
+ jb .Linvalid
+.Lr44_check_b_overlap:
+ cmp rsi,rcx
+ je .Lr44_span_valid
+ mov rax,rcx
+ add rax,r10
+ cmp rsi,rax
+ jae .Lr44_span_valid
+ cmp rcx,r11
+ jb .Linvalid
+ jmp .Lr44_span_valid
+.Lr44_reduction_f64:
+ mov r11,rsi
+ add r11,8
+ jc .Linvalid
+ jmp .Lr44_span_valid
+.Lr44_reduction_i32:
+ mov r11,rsi
+ add r11,4
+ jc .Linvalid
+.Lr44_span_valid:
+ push rbx
+ push rbp
+ push r12
+ push r13
+ push r14
+ push r15
+ sub rsp,248 /* ABI alignment, stack locals and affinity set */
+ mov [rsp],rsi             /* dst */
+ mov [rsp+8],rdx           /* a */
+ mov [rsp+16],rcx          /* b */
+ mov [rsp+24],r8           /* count */
+ mov [rsp+32],rdi          /* op */
+ mov [rsp+40],r9           /* requested workers */
+ mov qword ptr [rsp+48],0  /* mmap base */
+ mov qword ptr [rsp+56],0  /* mmap len */
+ /* Count available logical CPUs in the current Linux affinity mask. Unlike
+  * sysconf's online CPU count, this respects cgroup/cpuset affinity masks. */
+ mov eax,204       /* sched_getaffinity(0,128,mask) */
+ xor edi,edi
+ mov esi,128
+ lea rdx,[rsp+96]
+ syscall
+ mov ebx,1        /* fallback when too many CPUs for 1024-bit mask */
+ test rax,rax
+ jle .Lgot_cpus
+ xor ebx,ebx
+ xor ecx,ecx
+.Lcpu_byte:
+ cmp rcx,rax
+ jae .Lcpu_done
+ movzx edx,byte ptr [rsp+96+rcx]
+.Lcpu_bits:
+ test edx,edx
+ jz .Lnext_byte
+ lea edi,[rdx-1]
+ and edx,edi
+ inc ebx
+ jmp .Lcpu_bits
+.Lnext_byte:
+ inc rcx
+ jmp .Lcpu_byte
+.Lcpu_done:
+ test ebx,ebx
+ jnz .Lgot_cpus
+ mov ebx,1
+.Lgot_cpus:
+ cmp ebx,32
+ jbe .Lcpu_cap
+ mov ebx,32
+.Lcpu_cap:
+ mov rax,[rsp+40]
+ test rax,rax
+ jz .Lchosen
+ cmp rax,rbx
+ jae .Lchosen
+ mov ebx,eax
+.Lchosen:
+ /* Each thread gets at least 262144 elements. Tiny tasks stay serial. */
+ mov rax,[rsp+24]
+ shr rax,18
+ test rax,rax
+ jnz .Lthreshold
+ mov eax,1
+.Lthreshold:
+ cmp rax,rbx
+ jae .Lthread_count
+ mov ebx,eax
+.Lthread_count:
+ cmp ebx,1
+ jbe .Lserial
+ /* Use one contiguous mapping for private 64 KiB worker stacks/tasks.
+  * The mmap region is unmapped ONLY after clear_child_tid futex joins. */
+ mov eax,ebx
+ dec eax
+ shl rax,16
+ mov [rsp+56],rax
+ xor edi,edi
+ mov rsi,rax
+ mov edx,3
+ mov r10d,34
+ mov r8,-1
+ xor r9d,r9d
+ mov eax,9 /* mmap */
+ syscall
+ cmp rax,-4095
+ jae .Lserial
+ mov [rsp+48],rax
+ mov r13,rax
+ mov r14d,ebx
+ dec r14d
+ xor r15d,r15d
+ /* Chunk size = floor(n / selected worker count), last chunk gets rem. */
+ mov rax,[rsp+24]
+ xor edx,edx
+ div rbx
+ mov [rsp+80],rax
+ /* Prime dispatch in parent, never race CPUID initialization. */
+ call kru_numeric42_isa
+.Lspawn:
+ cmp r15,r14
+ jae .Lmain_work
+ mov rax,r15
+ shl rax,16
+ lea r12,[r13+rax]
+ mov dword ptr [r12],0
+ mov rax,r15
+ imul rax,[rsp+80]
+ mov r11,rax
+ cmp qword ptr [rsp+32],3
+ je .Loffset_i32
+ cmp qword ptr [rsp+32],6
+ je .Loffset_i32
+ shl rax,3
+ jmp .Loffset_done
+.Loffset_i32:
+ shl rax,2
+.Loffset_done:
+ mov rcx,[rsp]
+ add rcx,rax
+ mov [r12+8],rcx
+ mov rcx,[rsp+8]
+ add rcx,rax
+ mov [r12+16],rcx
+ mov rcx,[rsp+16]
+ add rcx,rax
+ mov [r12+24],rcx
+ mov rcx,[rsp+80]
+ mov [r12+32],rcx
+ mov qword ptr [r12+48],0 /* worker reduction partial */
+ mov rcx,[rsp+32]
+ mov [r12+40],rcx
+ lea rsi,[r12+STACK_BYTES-16]
+ mov [rsi],r12 /* child reads its task pointer directly off its stack */
+ mov eax,56    /* clone(flags, child_stack, ptid, ctid, tls) */
+ mov edi,KRU43_CLONE
+ lea rdx,[r12] /* CLONE_PARENT_SETTID */
+ mov r10,rdx   /* CLONE_CHILD_CLEARTID */
+ xor r8d,r8d
+ syscall
+ test rax,rax
+ jz .Lchild
+ js .Lmain_work /* remaining partitions computed in current thread */
+ inc r15
+ jmp .Lspawn
+.Lchild:
+ mov rdi,[rsp]
+ call .Lworker
+ mov eax,60  /* sys_exit; must NEVER return on cloned stack */
+ xor edi,edi
+ syscall
+ ud2
+.Lmain_work:
+ /* Parent finishes all unspawned partitions in one sequential call. */
+ mov rax,r15
+ imul rax,[rsp+80]
+ mov rbp,rax
+ cmp qword ptr [rsp+32],3
+ je .Lmain_i32
+ cmp qword ptr [rsp+32],6
+ je .Lmain_i32
+ shl rax,3
+ jmp .Lmain_offsets
+.Lmain_i32:
+ shl rax,2
+.Lmain_offsets:
+ mov rdi,[rsp]
+ add rdi,rax
+ mov rsi,[rsp+8]
+ add rsi,rax
+ mov rdx,[rsp+16]
+ add rdx,rax
+ mov rcx,[rsp+24]
+ sub rcx,rbp
+ mov eax,dword ptr [rsp+32]
+ cmp eax,1
+ je .Lcall_add
+ cmp eax,2
+ je .Lcall_mul
+ cmp eax,3
+ je .Lcall_iadd
+ cmp eax,4
+ je .Lcall_sum
+ cmp eax,5
+ je .Lcall_dot
+ /* i32 sum, rsi points to input in elementwise convention */
+ mov rdi,rsi
+ mov rsi,rcx
+ call kru_i32_sum_wrap
+ mov [rsp+72],eax
+ jmp .Ljoin
+.Lcall_iadd:
+ call kru_i32_add
+ jmp .Ljoin
+.Lcall_sum:
+ mov rdi,rsi
+ mov rsi,rcx
+ call kru_f64_sum
+ movsd qword ptr [rsp+72],xmm0
+ jmp .Ljoin
+.Lcall_dot:
+ mov rdi,rsi
+ mov rsi,rdx
+ mov rdx,rcx
+ call kru_f64_dot
+ movsd qword ptr [rsp+72],xmm0
+ jmp .Ljoin
+.Lcall_add:
+ call kru_f64_add
+ jmp .Ljoin
+.Lcall_mul:
+ call kru_f64_mul
+.Ljoin:
+ xor ebp,ebp
+.Ljoin_next:
+ cmp rbp,r15
+ jae .Lfree_mapping
+ mov rax,rbp
+ shl rax,16
+ lea r12,[r13+rax]
+.Lwait_one:
+ mov edx,dword ptr [r12]
+ test edx,edx
+ jz .Ljoined
+ mov eax,202 /* futex(&child_tid, FUTEX_WAIT, observed_tid) */
+ mov rdi,r12
+ xor esi,esi
+ xor r10d,r10d
+ xor r8d,r8d
+ xor r9d,r9d
+ syscall
+ jmp .Lwait_one /* handle EINTR and EAGAIN by rechecking tid */
+.Ljoined:
+ inc rbp
+ jmp .Ljoin_next
+/* All worker partials are now stable; fold them in logical slot order.
+ * No write is made to a user's scalar output until after the joins. */
+.Lfree_mapping:
+ cmp qword ptr [rsp+32],4
+ jb .Lrelease_map
+ mov rax,[rsp+72]
+ cmp qword ptr [rsp+32],6
+ je .Lfold_int
+ movq xmm0,rax
+ xor rbp,rbp
+.Lfold_f64_loop:
+ cmp rbp,r15
+ jae .Lfold_f64_done
+ mov rdx,rbp
+ shl rdx,16
+ addsd xmm0,qword ptr [r13+rdx+48]
+ inc rbp
+ jmp .Lfold_f64_loop
+.Lfold_f64_done:
+ mov rdi,[rsp]
+ movsd qword ptr [rdi],xmm0
+ jmp .Lrelease_map
+.Lfold_int:
+ xor ebp,ebp
+.Lfold_int_loop:
+ cmp rbp,r15
+ jae .Lfold_int_done
+ mov rdx,rbp
+ shl rdx,16
+ add eax,dword ptr [r13+rdx+48]
+ inc rbp
+ jmp .Lfold_int_loop
+.Lfold_int_done:
+ mov rdi,[rsp]
+ mov dword ptr [rdi],eax
+.Lrelease_map:
+ mov eax,11 /* munmap only after ALL workers exited */
+ mov rdi,[rsp+48]
+ mov rsi,[rsp+56]
+ syscall
+ /* This mapping was valid and owned; kernel should not fail unmapping. */
+ test rax,rax
+ js .Lbad_after_join
+ xor eax,eax
+ jmp .Lreturn
+.Lserial:
+ mov rdi,[rsp]
+ mov rsi,[rsp+8]
+ mov rdx,[rsp+16]
+ mov rcx,[rsp+24]
+ mov eax,dword ptr [rsp+32]
+ cmp eax,1
+ je .Lserial_add
+ cmp eax,2
+ je .Lserial_mul
+ cmp eax,3
+ je .Lserial_iadd
+ cmp eax,4
+ je .Lserial_sum
+ cmp eax,5
+ je .Lserial_dot
+ mov rdi,rsi
+ mov rsi,rcx
+ call kru_i32_sum_wrap
+ mov rdi,[rsp]
+ mov [rdi],eax
+ jmp .Lserial_done
+.Lserial_iadd:
+ call kru_i32_add
+ jmp .Lserial_done
+.Lserial_sum:
+ mov rdi,rsi
+ mov rsi,rcx
+ call kru_f64_sum
+ mov rdi,[rsp]
+ movsd qword ptr [rdi],xmm0
+ jmp .Lserial_done
+.Lserial_dot:
+ mov rdi,rsi
+ mov rsi,rdx
+ mov rdx,rcx
+ call kru_f64_dot
+ mov rdi,[rsp]
+ movsd qword ptr [rdi],xmm0
+ jmp .Lserial_done
+.Lserial_add:
+ call kru_f64_add
+ jmp .Lserial_done
+.Lserial_mul:
+ call kru_f64_mul
+.Lserial_done:
+ xor eax,eax
+ jmp .Lreturn
+.Lbad_after_join:
+ mov eax,-1
+.Lreturn:
+ add rsp,248
+ pop r15
+ pop r14
+ pop r13
+ pop r12
+ pop rbp
+ pop rbx
+ ret
+/* Empty arrays: reductions return identity (0); other ops are no-op. */
+.Lsuccess_empty:
+ cmp edi,4
+ jb .Lempty_ok
+ test rsi,rsi
+ jz .Linvalid
+ cmp edi,6
+ je .Lempty_int
+ mov qword ptr [rsi],0
+ jmp .Lempty_ok
+.Lempty_int:
+ mov dword ptr [rsi],0
+.Lempty_ok:
+ xor eax,eax
+ ret
+.Linvalid:
+ mov eax,-1
+ ret
+.size kru_numeric43_parallel_binary,.-kru_numeric43_parallel_binary
+
+/* Worker executed on private clone stack; task is in a disjoint mapped slot.
+ * Normal SysV ABI, worker never uses libc/glibc's TLS or malloc.
+ */
+.Lworker:
+ push rbx
+ mov rbx,rdi
+ mov rdi,[rbx+8]
+ mov rsi,[rbx+16]
+ mov rdx,[rbx+24]
+ mov rcx,[rbx+32]
+ mov eax,dword ptr [rbx+40]
+ cmp eax,1
+ je .Lworker_add
+ cmp eax,2
+ je .Lworker_mul
+ cmp eax,3
+ je .Lworker_iadd
+ cmp eax,4
+ je .Lworker_sum
+ cmp eax,5
+ je .Lworker_dot
+ mov rdi,rsi
+ mov rsi,rcx
+ call kru_i32_sum_wrap
+ mov dword ptr [rbx+48],eax
+ jmp .Lworker_done
+.Lworker_iadd:
+ call kru_i32_add
+ jmp .Lworker_done
+.Lworker_sum:
+ mov rdi,rsi
+ mov rsi,rcx
+ call kru_f64_sum
+ movsd qword ptr [rbx+48],xmm0
+ jmp .Lworker_done
+.Lworker_dot:
+ mov rdi,rsi
+ mov rsi,rdx
+ mov rdx,rcx
+ call kru_f64_dot
+ movsd qword ptr [rbx+48],xmm0
+ jmp .Lworker_done
+.Lworker_add:
+ call kru_f64_add
+ jmp .Lworker_done
+.Lworker_mul:
+ call kru_f64_mul
+.Lworker_done:
+ pop rbx
+ ret
+/* R44_NUMERIC_VIEW_BEGIN: generated and frozen developer ledger */
+.global kru_f64_add_broadcast2_mt
+.type kru_f64_add_broadcast2_mt,@function
+kru_f64_add_broadcast2_mt:
+ test rdi,rdi
+ jz .Lr44vadd_null
+ test rsi,rsi
+ jz .Lr44vadd_null
+ test rdx,rdx
+ jz .Lr44vadd_null
+ push rbx
+ push r12
+ push r13
+ push r14
+ push r15
+ sub rsp,16
+ mov [rsp],rcx /* preserve requested thread count */
+ mov r12,rdi
+ mov r13,rsi
+ mov r14,rdx
+ mov rbx,qword ptr [r12+16]   /* output rows */
+ mov r15,qword ptr [r12+24]   /* output cols */
+ test rbx,rbx
+ jz .Lr44vadd_badshape
+ test r15,r15
+ jz .Lr44vadd_badshape
+ mov rax,rbx
+ mul r15
+ test rdx,rdx
+ jnz .Lr44vadd_badbounds
+ mov r10,0x0fffffffffffffff /* PTRDIFF_MAX / 8 */
+ cmp rax,r10
+ ja .Lr44vadd_badbounds
+ cmp rax,qword ptr [r12+8]
+ ja .Lr44vadd_badbounds
+ cmp qword ptr [r12+40],1
+ jne .Lr44vadd_badshape
+ cmp qword ptr [r12+32],r15
+ jne .Lr44vadd_badshape
+ cmp qword ptr [r12],0
+ je .Lr44vadd_badbounds
+ mov rdi,r13
+ mov rsi,rbx
+ mov rdx,r15
+ call .Lr44vadd_validate_input
+ test eax,eax
+ jnz .Lr44vadd_done
+ mov rdi,r14
+ mov rsi,rbx
+ mov rdx,r15
+ call .Lr44vadd_validate_input
+ test eax,eax
+ jnz .Lr44vadd_done
+ /* R44: validate pointer extents and output-vs-input overlap,
+  * before doing even a single element store. Input views are read-only. */
+ mov rdi,r12
+ mov rsi,r13
+ call .Lr44_check_view_overlap
+ test eax,eax
+ jnz .Lr44vadd_badbounds
+ mov rdi,r12
+ mov rsi,r14
+ call .Lr44_check_view_overlap
+ test eax,eax
+ jnz .Lr44vadd_badbounds
+ /* A singleton broadcasting in-place would feed back into later elements. */
+ mov rax,qword ptr [r12]
+ cmp rax,qword ptr [r13]
+ jne .Lr44vadd_alias_b
+ cmp qword ptr [r13+16],rbx
+ jne .Lr44vadd_badbounds
+ cmp qword ptr [r13+24],r15
+ jne .Lr44vadd_badbounds
+ cmp qword ptr [r13+32],r15
+ jne .Lr44vadd_badbounds
+ cmp qword ptr [r13+40],1
+ jne .Lr44vadd_badbounds
+.Lr44vadd_alias_b:
+ cmp rax,qword ptr [r14]
+ jne .Lr44vadd_start
+ cmp qword ptr [r14+16],rbx
+ jne .Lr44vadd_badbounds
+ cmp qword ptr [r14+24],r15
+ jne .Lr44vadd_badbounds
+ cmp qword ptr [r14+32],r15
+ jne .Lr44vadd_badbounds
+ cmp qword ptr [r14+40],1
+ jne .Lr44vadd_badbounds
+/* Common NumPy case: dense same-shape arrays. Use packed SSE2 path. */
+.Lr44vadd_start:
+ cmp qword ptr [r13+16],rbx
+ jne .Lr44vadd_strided
+ cmp qword ptr [r14+16],rbx
+ jne .Lr44vadd_strided
+ cmp qword ptr [r13+24],r15
+ jne .Lr44vadd_strided
+ cmp qword ptr [r14+24],r15
+ jne .Lr44vadd_strided
+ cmp qword ptr [r13+32],r15
+ jne .Lr44vadd_strided
+ cmp qword ptr [r14+32],r15
+ jne .Lr44vadd_strided
+ cmp qword ptr [r13+40],1
+ jne .Lr44vadd_strided
+ cmp qword ptr [r14+40],1
+ jne .Lr44vadd_strided
+ mov rdi,qword ptr [r12]
+ mov rsi,qword ptr [r13]
+ mov rdx,qword ptr [r14]
+ mov rcx,rbx
+ imul rcx,r15
+ mov r8,[rsp] /* worker limit, 0 = automatic */
+ call kru_f64_add_mt
+ test eax,eax
+ jnz .Lr44vadd_badbounds
+ jmp .Lr44vadd_ok
+.Lr44vadd_strided:
+ mov r12,qword ptr [r12]
+ xor r8d,r8d
+.Lr44vadd_row:
+ cmp r8,rbx
+ jae .Lr44vadd_ok
+ mov r10,qword ptr [r13]
+ cmp qword ptr [r13+16],1
+ je .Lr44vadd_a_row_done
+ mov rax,r8
+ imul rax,qword ptr [r13+32]
+ lea r10,[r10+rax*8]
+.Lr44vadd_a_row_done:
+ mov r11,qword ptr [r14]
+ cmp qword ptr [r14+16],1
+ je .Lr44vadd_b_row_done
+ mov rax,r8
+ imul rax,qword ptr [r14+32]
+ lea r11,[r11+rax*8]
+.Lr44vadd_b_row_done:
+ mov rcx,qword ptr [r13+40]
+ cmp qword ptr [r13+24],1
+ jne .Lr44vadd_a_col_step
+ xor ecx,ecx
+.Lr44vadd_a_col_step:
+ shl rcx,3
+ mov rdi,qword ptr [r14+40]
+ cmp qword ptr [r14+24],1
+ jne .Lr44vadd_b_col_step
+ xor edi,edi
+.Lr44vadd_b_col_step:
+ shl rdi,3
+ xor r9d,r9d
+.Lr44vadd_col:
+ cmp r9,r15
+ jae .Lr44vadd_nextrow
+ movsd xmm0,qword ptr [r10]
+ addsd xmm0,qword ptr [r11]
+ movsd qword ptr [r12],xmm0
+ add r12,8
+ add r10,rcx
+ add r11,rdi
+ inc r9
+ jmp .Lr44vadd_col
+.Lr44vadd_nextrow:
+ inc r8
+ jmp .Lr44vadd_row
+.Lr44vadd_ok:
+ xor eax,eax
+ jmp .Lr44vadd_done
+.Lr44vadd_badshape:
+ mov eax,-1
+ jmp .Lr44vadd_done
+.Lr44vadd_badbounds:
+ mov eax,-2
+.Lr44vadd_done:
+ add rsp,16
+ pop r15
+ pop r14
+ pop r13
+ pop r12
+ pop rbx
+ ret
+.Lr44vadd_null:
+ mov eax,-3
+ ret
+
+/* caller-save only. rdi=view, rsi=expected rows, rdx=expected cols */
+.Lr44vadd_validate_input:
+ test qword ptr [rdi],-1
+ jz .Lr44vadd_vi_null
+ mov r8,qword ptr [rdi+16]
+ mov r9,qword ptr [rdi+24]
+ test r8,r8
+ jz .Lr44vadd_vi_shape
+ test r9,r9
+ jz .Lr44vadd_vi_shape
+ cmp r8,1
+ je .Lr44vadd_vi_row
+ cmp r8,rsi
+ jne .Lr44vadd_vi_shape
+.Lr44vadd_vi_row:
+ cmp r9,1
+ je .Lr44vadd_vi_col
+ cmp r9,rdx
+ jne .Lr44vadd_vi_shape
+.Lr44vadd_vi_col:
+ mov r10,qword ptr [rdi+32]
+ mov r11,qword ptr [rdi+40]
+ test r10,r10
+ js .Lr44vadd_vi_bounds
+ test r11,r11
+ js .Lr44vadd_vi_bounds
+ mov rax,r8
+ dec rax
+ mul r10
+ test rdx,rdx
+ jnz .Lr44vadd_vi_bounds
+ mov rcx,rax
+ mov rax,r9
+ dec rax
+ mul r11
+ test rdx,rdx
+ jnz .Lr44vadd_vi_bounds
+ add rax,rcx
+ jc .Lr44vadd_vi_bounds
+ cmp rax,qword ptr [rdi+8]
+ jae .Lr44vadd_vi_bounds
+ xor eax,eax
+ ret
+.Lr44vadd_vi_shape:
+ mov eax,-1
+ ret
+.Lr44vadd_vi_bounds:
+ mov eax,-2
+ ret
+.Lr44vadd_vi_null:
+ mov eax,-3
+ ret
+.size kru_f64_add_broadcast2_mt,.-kru_f64_add_broadcast2_mt
+.global kru_f64_mul_broadcast2_mt
+.type kru_f64_mul_broadcast2_mt,@function
+kru_f64_mul_broadcast2_mt:
+ test rdi,rdi
+ jz .Lr44vmul_null
+ test rsi,rsi
+ jz .Lr44vmul_null
+ test rdx,rdx
+ jz .Lr44vmul_null
+ push rbx
+ push r12
+ push r13
+ push r14
+ push r15
+ sub rsp,16
+ mov [rsp],rcx /* preserve requested thread count */
+ mov r12,rdi
+ mov r13,rsi
+ mov r14,rdx
+ mov rbx,qword ptr [r12+16]   /* output rows */
+ mov r15,qword ptr [r12+24]   /* output cols */
+ test rbx,rbx
+ jz .Lr44vmul_badshape
+ test r15,r15
+ jz .Lr44vmul_badshape
+ mov rax,rbx
+ mul r15
+ test rdx,rdx
+ jnz .Lr44vmul_badbounds
+ mov r10,0x0fffffffffffffff /* PTRDIFF_MAX / 8 */
+ cmp rax,r10
+ ja .Lr44vmul_badbounds
+ cmp rax,qword ptr [r12+8]
+ ja .Lr44vmul_badbounds
+ cmp qword ptr [r12+40],1
+ jne .Lr44vmul_badshape
+ cmp qword ptr [r12+32],r15
+ jne .Lr44vmul_badshape
+ cmp qword ptr [r12],0
+ je .Lr44vmul_badbounds
+ mov rdi,r13
+ mov rsi,rbx
+ mov rdx,r15
+ call .Lr44vmul_validate_input
+ test eax,eax
+ jnz .Lr44vmul_done
+ mov rdi,r14
+ mov rsi,rbx
+ mov rdx,r15
+ call .Lr44vmul_validate_input
+ test eax,eax
+ jnz .Lr44vmul_done
+ /* R44: validate pointer extents and output-vs-input overlap,
+  * before doing even a single element store. Input views are read-only. */
+ mov rdi,r12
+ mov rsi,r13
+ call .Lr44_check_view_overlap
+ test eax,eax
+ jnz .Lr44vmul_badbounds
+ mov rdi,r12
+ mov rsi,r14
+ call .Lr44_check_view_overlap
+ test eax,eax
+ jnz .Lr44vmul_badbounds
+ /* A singleton broadcasting in-place would feed back into later elements. */
+ mov rax,qword ptr [r12]
+ cmp rax,qword ptr [r13]
+ jne .Lr44vmul_alias_b
+ cmp qword ptr [r13+16],rbx
+ jne .Lr44vmul_badbounds
+ cmp qword ptr [r13+24],r15
+ jne .Lr44vmul_badbounds
+ cmp qword ptr [r13+32],r15
+ jne .Lr44vmul_badbounds
+ cmp qword ptr [r13+40],1
+ jne .Lr44vmul_badbounds
+.Lr44vmul_alias_b:
+ cmp rax,qword ptr [r14]
+ jne .Lr44vmul_start
+ cmp qword ptr [r14+16],rbx
+ jne .Lr44vmul_badbounds
+ cmp qword ptr [r14+24],r15
+ jne .Lr44vmul_badbounds
+ cmp qword ptr [r14+32],r15
+ jne .Lr44vmul_badbounds
+ cmp qword ptr [r14+40],1
+ jne .Lr44vmul_badbounds
+/* Common NumPy case: dense same-shape arrays. Use packed SSE2 path. */
+.Lr44vmul_start:
+ cmp qword ptr [r13+16],rbx
+ jne .Lr44vmul_strided
+ cmp qword ptr [r14+16],rbx
+ jne .Lr44vmul_strided
+ cmp qword ptr [r13+24],r15
+ jne .Lr44vmul_strided
+ cmp qword ptr [r14+24],r15
+ jne .Lr44vmul_strided
+ cmp qword ptr [r13+32],r15
+ jne .Lr44vmul_strided
+ cmp qword ptr [r14+32],r15
+ jne .Lr44vmul_strided
+ cmp qword ptr [r13+40],1
+ jne .Lr44vmul_strided
+ cmp qword ptr [r14+40],1
+ jne .Lr44vmul_strided
+ mov rdi,qword ptr [r12]
+ mov rsi,qword ptr [r13]
+ mov rdx,qword ptr [r14]
+ mov rcx,rbx
+ imul rcx,r15
+ mov r8,[rsp] /* worker limit, 0 = automatic */
+ call kru_f64_mul_mt
+ test eax,eax
+ jnz .Lr44vmul_badbounds
+ jmp .Lr44vmul_ok
+.Lr44vmul_strided:
+ mov r12,qword ptr [r12]
+ xor r8d,r8d
+.Lr44vmul_row:
+ cmp r8,rbx
+ jae .Lr44vmul_ok
+ mov r10,qword ptr [r13]
+ cmp qword ptr [r13+16],1
+ je .Lr44vmul_a_row_done
+ mov rax,r8
+ imul rax,qword ptr [r13+32]
+ lea r10,[r10+rax*8]
+.Lr44vmul_a_row_done:
+ mov r11,qword ptr [r14]
+ cmp qword ptr [r14+16],1
+ je .Lr44vmul_b_row_done
+ mov rax,r8
+ imul rax,qword ptr [r14+32]
+ lea r11,[r11+rax*8]
+.Lr44vmul_b_row_done:
+ mov rcx,qword ptr [r13+40]
+ cmp qword ptr [r13+24],1
+ jne .Lr44vmul_a_col_step
+ xor ecx,ecx
+.Lr44vmul_a_col_step:
+ shl rcx,3
+ mov rdi,qword ptr [r14+40]
+ cmp qword ptr [r14+24],1
+ jne .Lr44vmul_b_col_step
+ xor edi,edi
+.Lr44vmul_b_col_step:
+ shl rdi,3
+ xor r9d,r9d
+.Lr44vmul_col:
+ cmp r9,r15
+ jae .Lr44vmul_nextrow
+ movsd xmm0,qword ptr [r10]
+ mulsd xmm0,qword ptr [r11]
+ movsd qword ptr [r12],xmm0
+ add r12,8
+ add r10,rcx
+ add r11,rdi
+ inc r9
+ jmp .Lr44vmul_col
+.Lr44vmul_nextrow:
+ inc r8
+ jmp .Lr44vmul_row
+.Lr44vmul_ok:
+ xor eax,eax
+ jmp .Lr44vmul_done
+.Lr44vmul_badshape:
+ mov eax,-1
+ jmp .Lr44vmul_done
+.Lr44vmul_badbounds:
+ mov eax,-2
+.Lr44vmul_done:
+ add rsp,16
+ pop r15
+ pop r14
+ pop r13
+ pop r12
+ pop rbx
+ ret
+.Lr44vmul_null:
+ mov eax,-3
+ ret
+
+/* caller-save only. rdi=view, rsi=expected rows, rdx=expected cols */
+.Lr44vmul_validate_input:
+ test qword ptr [rdi],-1
+ jz .Lr44vmul_vi_null
+ mov r8,qword ptr [rdi+16]
+ mov r9,qword ptr [rdi+24]
+ test r8,r8
+ jz .Lr44vmul_vi_shape
+ test r9,r9
+ jz .Lr44vmul_vi_shape
+ cmp r8,1
+ je .Lr44vmul_vi_row
+ cmp r8,rsi
+ jne .Lr44vmul_vi_shape
+.Lr44vmul_vi_row:
+ cmp r9,1
+ je .Lr44vmul_vi_col
+ cmp r9,rdx
+ jne .Lr44vmul_vi_shape
+.Lr44vmul_vi_col:
+ mov r10,qword ptr [rdi+32]
+ mov r11,qword ptr [rdi+40]
+ test r10,r10
+ js .Lr44vmul_vi_bounds
+ test r11,r11
+ js .Lr44vmul_vi_bounds
+ mov rax,r8
+ dec rax
+ mul r10
+ test rdx,rdx
+ jnz .Lr44vmul_vi_bounds
+ mov rcx,rax
+ mov rax,r9
+ dec rax
+ mul r11
+ test rdx,rdx
+ jnz .Lr44vmul_vi_bounds
+ add rax,rcx
+ jc .Lr44vmul_vi_bounds
+ cmp rax,qword ptr [rdi+8]
+ jae .Lr44vmul_vi_bounds
+ xor eax,eax
+ ret
+.Lr44vmul_vi_shape:
+ mov eax,-1
+ ret
+.Lr44vmul_vi_bounds:
+ mov eax,-2
+ ret
+.Lr44vmul_vi_null:
+ mov eax,-3
+ ret
+.size kru_f64_mul_broadcast2_mt,.-kru_f64_mul_broadcast2_mt
+
+/* int check_view_overlap(KruF64View2 *dst, KruF64View2 *input).
+ * Descriptors have already passed R42 shape/stride/capacity checks.
+ * Conservative interval validation: a sparse view may be rejected if its
+ * covering address interval overlaps output even when logical elements do not.
+ * The pointer/offset arithmetic is checked against 64-bit wraparound.
+ */
+.Lr44_check_view_overlap:
+ mov r8,[rdi]                   /* dst pointer */
+ mov r9,[rdi+16]                /* dst rows */
+ imul r9,[rdi+24]               /* validated rows*cols */
+ shl r9,3
+ mov r10,r8                    /* dst end exclusive */
+ add r10,r9
+ jc .Lr44_overlap_bad
+ mov r11,[rsi]                  /* input start */
+ mov rax,[rsi+16]
+ dec rax
+ mul qword ptr [rsi+32]
+ test rdx,rdx
+ jnz .Lr44_overlap_bad
+ mov rcx,rax
+ mov rax,[rsi+24]
+ dec rax
+ mul qword ptr [rsi+40]
+ test rdx,rdx
+ jnz .Lr44_overlap_bad
+ add rcx,rax
+ jc .Lr44_overlap_bad
+ inc rcx
+ jz .Lr44_overlap_bad
+ mov rax,0x1fffffffffffffff
+ cmp rcx,rax
+ ja .Lr44_overlap_bad
+ shl rcx,3
+ mov rax,r11
+ add rax,rcx
+ jc .Lr44_overlap_bad
+ /* Exact in-place output allowed ONLY for identically dense layouts. */
+ cmp r8,r11
+ je .Lr44_overlap_exact
+ cmp r8,rax
+ jae .Lr44_overlap_ok
+ cmp r11,r10
+ jb .Lr44_overlap_bad
+ jmp .Lr44_overlap_ok
+.Lr44_overlap_exact:
+ mov rcx,[rsi+16]
+ cmp rcx,[rdi+16]
+ jne .Lr44_overlap_bad
+ mov rcx,[rsi+24]
+ cmp rcx,[rdi+24]
+ jne .Lr44_overlap_bad
+ cmp qword ptr [rsi+40],1
+ jne .Lr44_overlap_bad
+ cmp rcx,[rsi+32]
+ jne .Lr44_overlap_bad
+.Lr44_overlap_ok:
+ xor eax,eax
+ ret
+.Lr44_overlap_bad:
+ mov eax,-1
+ ret
+
+/* R44_NUMERIC_VIEW_END */
+.section .note.GNU-stack,"",@progbits

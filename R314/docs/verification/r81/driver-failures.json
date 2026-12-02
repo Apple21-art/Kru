@@ -1,0 +1,7 @@
+{
+  "read_EIO": true,
+  "file_kind_rejections": 6,
+  "digest_mismatch": true,
+  "EINTR_retry": "blocked: sandbox denies ptrace; retry branch reviewed, not fault-injected",
+  "short_reads": "fragmented-input SHA oracle; no syscall-byte rewriting claimed"
+}

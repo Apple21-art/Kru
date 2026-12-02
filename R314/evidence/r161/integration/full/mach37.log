@@ -1,0 +1,5 @@
+R37 identical-location moves: same-color register copy and spilled self-copy elided
+Current global assignment: across-call/CFG frame loads=1
+R37 reviewer overflow-227: status=2 stdout-bytes=0
+R37 source differential executions: 48
+R37 PASS: R0/R2 parity; global values across CFG/calls; mutable loop; 24-value spills; recursion; 0..7/15/16 SysV arguments; i32/i64; deterministic output; malformed/oversized rejection

@@ -1,0 +1,1278 @@
+{
+  "scope": "Compatibility/executable-byte identity only.7distinct direct sources,70compilations and70executions;10additional host-resolved showcases,100CPU-model executions.17distinct programs total,not170distinct programs or physical timing. Explicit emulation at both native stages avoids child-exec escape. Full language/i586/ARM support not implied.",
+  "fused_sha256": "9200487e85db5074a8ebd71b6b94721b147fdcd9d21c90ebb8758517f68194e5",
+  "rows": [
+    {
+      "source": "01_mixed_integers",
+      "cpu_model": "qemu64",
+      "compile_exit": 0,
+      "run_exit": 0,
+      "elf_sha256": "456e375532c23c3d6bc06655c05b4918f35f8d647d850563fe74da6e87195cc1"
+    },
+    {
+      "source": "01_mixed_integers",
+      "cpu_model": "core2duo",
+      "compile_exit": 0,
+      "run_exit": 0,
+      "elf_sha256": "456e375532c23c3d6bc06655c05b4918f35f8d647d850563fe74da6e87195cc1"
+    },
+    {
+      "source": "01_mixed_integers",
+      "cpu_model": "Nehalem",
+      "compile_exit": 0,
+      "run_exit": 0,
+      "elf_sha256": "456e375532c23c3d6bc06655c05b4918f35f8d647d850563fe74da6e87195cc1"
+    },
+    {
+      "source": "01_mixed_integers",
+      "cpu_model": "SandyBridge",
+      "compile_exit": 0,
+      "run_exit": 0,
+      "elf_sha256": "456e375532c23c3d6bc06655c05b4918f35f8d647d850563fe74da6e87195cc1"
+    },
+    {
+      "source": "01_mixed_integers",
+      "cpu_model": "Haswell",
+      "compile_exit": 0,
+      "run_exit": 0,
+      "elf_sha256": "456e375532c23c3d6bc06655c05b4918f35f8d647d850563fe74da6e87195cc1"
+    },
+    {
+      "source": "01_mixed_integers",
+      "cpu_model": "Broadwell",
+      "compile_exit": 0,
+      "run_exit": 0,
+      "elf_sha256": "456e375532c23c3d6bc06655c05b4918f35f8d647d850563fe74da6e87195cc1"
+    },
+    {
+      "source": "01_mixed_integers",
+      "cpu_model": "Skylake-Client",
+      "compile_exit": 0,
+      "run_exit": 0,
+      "elf_sha256": "456e375532c23c3d6bc06655c05b4918f35f8d647d850563fe74da6e87195cc1"
+    },
+    {
+      "source": "01_mixed_integers",
+      "cpu_model": "EPYC",
+      "compile_exit": 0,
+      "run_exit": 0,
+      "elf_sha256": "456e375532c23c3d6bc06655c05b4918f35f8d647d850563fe74da6e87195cc1"
+    },
+    {
+      "source": "01_mixed_integers",
+      "cpu_model": "EPYC-v3",
+      "compile_exit": 0,
+      "run_exit": 0,
+      "elf_sha256": "456e375532c23c3d6bc06655c05b4918f35f8d647d850563fe74da6e87195cc1"
+    },
+    {
+      "source": "01_mixed_integers",
+      "cpu_model": "Skylake-Server",
+      "compile_exit": 0,
+      "run_exit": 0,
+      "elf_sha256": "456e375532c23c3d6bc06655c05b4918f35f8d647d850563fe74da6e87195cc1"
+    },
+    {
+      "source": "02_recursion",
+      "cpu_model": "qemu64",
+      "compile_exit": 0,
+      "run_exit": 0,
+      "elf_sha256": "4581e794bc23abef1fb6281049d5516aa2f797b3d1a4875326d4472c2787224c"
+    },
+    {
+      "source": "02_recursion",
+      "cpu_model": "core2duo",
+      "compile_exit": 0,
+      "run_exit": 0,
+      "elf_sha256": "4581e794bc23abef1fb6281049d5516aa2f797b3d1a4875326d4472c2787224c"
+    },
+    {
+      "source": "02_recursion",
+      "cpu_model": "Nehalem",
+      "compile_exit": 0,
+      "run_exit": 0,
+      "elf_sha256": "4581e794bc23abef1fb6281049d5516aa2f797b3d1a4875326d4472c2787224c"
+    },
+    {
+      "source": "02_recursion",
+      "cpu_model": "SandyBridge",
+      "compile_exit": 0,
+      "run_exit": 0,
+      "elf_sha256": "4581e794bc23abef1fb6281049d5516aa2f797b3d1a4875326d4472c2787224c"
+    },
+    {
+      "source": "02_recursion",
+      "cpu_model": "Haswell",
+      "compile_exit": 0,
+      "run_exit": 0,
+      "elf_sha256": "4581e794bc23abef1fb6281049d5516aa2f797b3d1a4875326d4472c2787224c"
+    },
+    {
+      "source": "02_recursion",
+      "cpu_model": "Broadwell",
+      "compile_exit": 0,
+      "run_exit": 0,
+      "elf_sha256": "4581e794bc23abef1fb6281049d5516aa2f797b3d1a4875326d4472c2787224c"
+    },
+    {
+      "source": "02_recursion",
+      "cpu_model": "Skylake-Client",
+      "compile_exit": 0,
+      "run_exit": 0,
+      "elf_sha256": "4581e794bc23abef1fb6281049d5516aa2f797b3d1a4875326d4472c2787224c"
+    },
+    {
+      "source": "02_recursion",
+      "cpu_model": "EPYC",
+      "compile_exit": 0,
+      "run_exit": 0,
+      "elf_sha256": "4581e794bc23abef1fb6281049d5516aa2f797b3d1a4875326d4472c2787224c"
+    },
+    {
+      "source": "02_recursion",
+      "cpu_model": "EPYC-v3",
+      "compile_exit": 0,
+      "run_exit": 0,
+      "elf_sha256": "4581e794bc23abef1fb6281049d5516aa2f797b3d1a4875326d4472c2787224c"
+    },
+    {
+      "source": "02_recursion",
+      "cpu_model": "Skylake-Server",
+      "compile_exit": 0,
+      "run_exit": 0,
+      "elf_sha256": "4581e794bc23abef1fb6281049d5516aa2f797b3d1a4875326d4472c2787224c"
+    },
+    {
+      "source": "04_control_flow",
+      "cpu_model": "qemu64",
+      "compile_exit": 0,
+      "run_exit": 0,
+      "elf_sha256": "eeff5af3072a33cf79dec6bd46f2fa340095a05202c52838c492cd146a65f7b5"
+    },
+    {
+      "source": "04_control_flow",
+      "cpu_model": "core2duo",
+      "compile_exit": 0,
+      "run_exit": 0,
+      "elf_sha256": "eeff5af3072a33cf79dec6bd46f2fa340095a05202c52838c492cd146a65f7b5"
+    },
+    {
+      "source": "04_control_flow",
+      "cpu_model": "Nehalem",
+      "compile_exit": 0,
+      "run_exit": 0,
+      "elf_sha256": "eeff5af3072a33cf79dec6bd46f2fa340095a05202c52838c492cd146a65f7b5"
+    },
+    {
+      "source": "04_control_flow",
+      "cpu_model": "SandyBridge",
+      "compile_exit": 0,
+      "run_exit": 0,
+      "elf_sha256": "eeff5af3072a33cf79dec6bd46f2fa340095a05202c52838c492cd146a65f7b5"
+    },
+    {
+      "source": "04_control_flow",
+      "cpu_model": "Haswell",
+      "compile_exit": 0,
+      "run_exit": 0,
+      "elf_sha256": "eeff5af3072a33cf79dec6bd46f2fa340095a05202c52838c492cd146a65f7b5"
+    },
+    {
+      "source": "04_control_flow",
+      "cpu_model": "Broadwell",
+      "compile_exit": 0,
+      "run_exit": 0,
+      "elf_sha256": "eeff5af3072a33cf79dec6bd46f2fa340095a05202c52838c492cd146a65f7b5"
+    },
+    {
+      "source": "04_control_flow",
+      "cpu_model": "Skylake-Client",
+      "compile_exit": 0,
+      "run_exit": 0,
+      "elf_sha256": "eeff5af3072a33cf79dec6bd46f2fa340095a05202c52838c492cd146a65f7b5"
+    },
+    {
+      "source": "04_control_flow",
+      "cpu_model": "EPYC",
+      "compile_exit": 0,
+      "run_exit": 0,
+      "elf_sha256": "eeff5af3072a33cf79dec6bd46f2fa340095a05202c52838c492cd146a65f7b5"
+    },
+    {
+      "source": "04_control_flow",
+      "cpu_model": "EPYC-v3",
+      "compile_exit": 0,
+      "run_exit": 0,
+      "elf_sha256": "eeff5af3072a33cf79dec6bd46f2fa340095a05202c52838c492cd146a65f7b5"
+    },
+    {
+      "source": "04_control_flow",
+      "cpu_model": "Skylake-Server",
+      "compile_exit": 0,
+      "run_exit": 0,
+      "elf_sha256": "eeff5af3072a33cf79dec6bd46f2fa340095a05202c52838c492cd146a65f7b5"
+    },
+    {
+      "source": "07_signed_constants",
+      "cpu_model": "qemu64",
+      "compile_exit": 0,
+      "run_exit": 0,
+      "elf_sha256": "7c7c46acd7f37f7110c85027ed31803ea9917c9991cacd5844aa2f9590047f02"
+    },
+    {
+      "source": "07_signed_constants",
+      "cpu_model": "core2duo",
+      "compile_exit": 0,
+      "run_exit": 0,
+      "elf_sha256": "7c7c46acd7f37f7110c85027ed31803ea9917c9991cacd5844aa2f9590047f02"
+    },
+    {
+      "source": "07_signed_constants",
+      "cpu_model": "Nehalem",
+      "compile_exit": 0,
+      "run_exit": 0,
+      "elf_sha256": "7c7c46acd7f37f7110c85027ed31803ea9917c9991cacd5844aa2f9590047f02"
+    },
+    {
+      "source": "07_signed_constants",
+      "cpu_model": "SandyBridge",
+      "compile_exit": 0,
+      "run_exit": 0,
+      "elf_sha256": "7c7c46acd7f37f7110c85027ed31803ea9917c9991cacd5844aa2f9590047f02"
+    },
+    {
+      "source": "07_signed_constants",
+      "cpu_model": "Haswell",
+      "compile_exit": 0,
+      "run_exit": 0,
+      "elf_sha256": "7c7c46acd7f37f7110c85027ed31803ea9917c9991cacd5844aa2f9590047f02"
+    },
+    {
+      "source": "07_signed_constants",
+      "cpu_model": "Broadwell",
+      "compile_exit": 0,
+      "run_exit": 0,
+      "elf_sha256": "7c7c46acd7f37f7110c85027ed31803ea9917c9991cacd5844aa2f9590047f02"
+    },
+    {
+      "source": "07_signed_constants",
+      "cpu_model": "Skylake-Client",
+      "compile_exit": 0,
+      "run_exit": 0,
+      "elf_sha256": "7c7c46acd7f37f7110c85027ed31803ea9917c9991cacd5844aa2f9590047f02"
+    },
+    {
+      "source": "07_signed_constants",
+      "cpu_model": "EPYC",
+      "compile_exit": 0,
+      "run_exit": 0,
+      "elf_sha256": "7c7c46acd7f37f7110c85027ed31803ea9917c9991cacd5844aa2f9590047f02"
+    },
+    {
+      "source": "07_signed_constants",
+      "cpu_model": "EPYC-v3",
+      "compile_exit": 0,
+      "run_exit": 0,
+      "elf_sha256": "7c7c46acd7f37f7110c85027ed31803ea9917c9991cacd5844aa2f9590047f02"
+    },
+    {
+      "source": "07_signed_constants",
+      "cpu_model": "Skylake-Server",
+      "compile_exit": 0,
+      "run_exit": 0,
+      "elf_sha256": "7c7c46acd7f37f7110c85027ed31803ea9917c9991cacd5844aa2f9590047f02"
+    },
+    {
+      "source": "10_constant_division",
+      "cpu_model": "qemu64",
+      "compile_exit": 0,
+      "run_exit": 0,
+      "elf_sha256": "7679dbf39ec8b24831880af8b6a2e7cd32138fc4e300d0ae2d0d281267896325"
+    },
+    {
+      "source": "10_constant_division",
+      "cpu_model": "core2duo",
+      "compile_exit": 0,
+      "run_exit": 0,
+      "elf_sha256": "7679dbf39ec8b24831880af8b6a2e7cd32138fc4e300d0ae2d0d281267896325"
+    },
+    {
+      "source": "10_constant_division",
+      "cpu_model": "Nehalem",
+      "compile_exit": 0,
+      "run_exit": 0,
+      "elf_sha256": "7679dbf39ec8b24831880af8b6a2e7cd32138fc4e300d0ae2d0d281267896325"
+    },
+    {
+      "source": "10_constant_division",
+      "cpu_model": "SandyBridge",
+      "compile_exit": 0,
+      "run_exit": 0,
+      "elf_sha256": "7679dbf39ec8b24831880af8b6a2e7cd32138fc4e300d0ae2d0d281267896325"
+    },
+    {
+      "source": "10_constant_division",
+      "cpu_model": "Haswell",
+      "compile_exit": 0,
+      "run_exit": 0,
+      "elf_sha256": "7679dbf39ec8b24831880af8b6a2e7cd32138fc4e300d0ae2d0d281267896325"
+    },
+    {
+      "source": "10_constant_division",
+      "cpu_model": "Broadwell",
+      "compile_exit": 0,
+      "run_exit": 0,
+      "elf_sha256": "7679dbf39ec8b24831880af8b6a2e7cd32138fc4e300d0ae2d0d281267896325"
+    },
+    {
+      "source": "10_constant_division",
+      "cpu_model": "Skylake-Client",
+      "compile_exit": 0,
+      "run_exit": 0,
+      "elf_sha256": "7679dbf39ec8b24831880af8b6a2e7cd32138fc4e300d0ae2d0d281267896325"
+    },
+    {
+      "source": "10_constant_division",
+      "cpu_model": "EPYC",
+      "compile_exit": 0,
+      "run_exit": 0,
+      "elf_sha256": "7679dbf39ec8b24831880af8b6a2e7cd32138fc4e300d0ae2d0d281267896325"
+    },
+    {
+      "source": "10_constant_division",
+      "cpu_model": "EPYC-v3",
+      "compile_exit": 0,
+      "run_exit": 0,
+      "elf_sha256": "7679dbf39ec8b24831880af8b6a2e7cd32138fc4e300d0ae2d0d281267896325"
+    },
+    {
+      "source": "10_constant_division",
+      "cpu_model": "Skylake-Server",
+      "compile_exit": 0,
+      "run_exit": 0,
+      "elf_sha256": "7679dbf39ec8b24831880af8b6a2e7cd32138fc4e300d0ae2d0d281267896325"
+    },
+    {
+      "source": "12_cfg_integer_facts",
+      "cpu_model": "qemu64",
+      "compile_exit": 0,
+      "run_exit": 0,
+      "elf_sha256": "f303f2a5d21f654422da27f8280756238109c14b627273bdfdee212b565797f4"
+    },
+    {
+      "source": "12_cfg_integer_facts",
+      "cpu_model": "core2duo",
+      "compile_exit": 0,
+      "run_exit": 0,
+      "elf_sha256": "f303f2a5d21f654422da27f8280756238109c14b627273bdfdee212b565797f4"
+    },
+    {
+      "source": "12_cfg_integer_facts",
+      "cpu_model": "Nehalem",
+      "compile_exit": 0,
+      "run_exit": 0,
+      "elf_sha256": "f303f2a5d21f654422da27f8280756238109c14b627273bdfdee212b565797f4"
+    },
+    {
+      "source": "12_cfg_integer_facts",
+      "cpu_model": "SandyBridge",
+      "compile_exit": 0,
+      "run_exit": 0,
+      "elf_sha256": "f303f2a5d21f654422da27f8280756238109c14b627273bdfdee212b565797f4"
+    },
+    {
+      "source": "12_cfg_integer_facts",
+      "cpu_model": "Haswell",
+      "compile_exit": 0,
+      "run_exit": 0,
+      "elf_sha256": "f303f2a5d21f654422da27f8280756238109c14b627273bdfdee212b565797f4"
+    },
+    {
+      "source": "12_cfg_integer_facts",
+      "cpu_model": "Broadwell",
+      "compile_exit": 0,
+      "run_exit": 0,
+      "elf_sha256": "f303f2a5d21f654422da27f8280756238109c14b627273bdfdee212b565797f4"
+    },
+    {
+      "source": "12_cfg_integer_facts",
+      "cpu_model": "Skylake-Client",
+      "compile_exit": 0,
+      "run_exit": 0,
+      "elf_sha256": "f303f2a5d21f654422da27f8280756238109c14b627273bdfdee212b565797f4"
+    },
+    {
+      "source": "12_cfg_integer_facts",
+      "cpu_model": "EPYC",
+      "compile_exit": 0,
+      "run_exit": 0,
+      "elf_sha256": "f303f2a5d21f654422da27f8280756238109c14b627273bdfdee212b565797f4"
+    },
+    {
+      "source": "12_cfg_integer_facts",
+      "cpu_model": "EPYC-v3",
+      "compile_exit": 0,
+      "run_exit": 0,
+      "elf_sha256": "f303f2a5d21f654422da27f8280756238109c14b627273bdfdee212b565797f4"
+    },
+    {
+      "source": "12_cfg_integer_facts",
+      "cpu_model": "Skylake-Server",
+      "compile_exit": 0,
+      "run_exit": 0,
+      "elf_sha256": "f303f2a5d21f654422da27f8280756238109c14b627273bdfdee212b565797f4"
+    },
+    {
+      "source": "15_native_rotates",
+      "cpu_model": "qemu64",
+      "compile_exit": 0,
+      "run_exit": 0,
+      "elf_sha256": "a288904d86ef1957c4eae4b84c2754ae61cb50b16a1d07c51c25ef22dbeb5ebd"
+    },
+    {
+      "source": "15_native_rotates",
+      "cpu_model": "core2duo",
+      "compile_exit": 0,
+      "run_exit": 0,
+      "elf_sha256": "a288904d86ef1957c4eae4b84c2754ae61cb50b16a1d07c51c25ef22dbeb5ebd"
+    },
+    {
+      "source": "15_native_rotates",
+      "cpu_model": "Nehalem",
+      "compile_exit": 0,
+      "run_exit": 0,
+      "elf_sha256": "a288904d86ef1957c4eae4b84c2754ae61cb50b16a1d07c51c25ef22dbeb5ebd"
+    },
+    {
+      "source": "15_native_rotates",
+      "cpu_model": "SandyBridge",
+      "compile_exit": 0,
+      "run_exit": 0,
+      "elf_sha256": "a288904d86ef1957c4eae4b84c2754ae61cb50b16a1d07c51c25ef22dbeb5ebd"
+    },
+    {
+      "source": "15_native_rotates",
+      "cpu_model": "Haswell",
+      "compile_exit": 0,
+      "run_exit": 0,
+      "elf_sha256": "a288904d86ef1957c4eae4b84c2754ae61cb50b16a1d07c51c25ef22dbeb5ebd"
+    },
+    {
+      "source": "15_native_rotates",
+      "cpu_model": "Broadwell",
+      "compile_exit": 0,
+      "run_exit": 0,
+      "elf_sha256": "a288904d86ef1957c4eae4b84c2754ae61cb50b16a1d07c51c25ef22dbeb5ebd"
+    },
+    {
+      "source": "15_native_rotates",
+      "cpu_model": "Skylake-Client",
+      "compile_exit": 0,
+      "run_exit": 0,
+      "elf_sha256": "a288904d86ef1957c4eae4b84c2754ae61cb50b16a1d07c51c25ef22dbeb5ebd"
+    },
+    {
+      "source": "15_native_rotates",
+      "cpu_model": "EPYC",
+      "compile_exit": 0,
+      "run_exit": 0,
+      "elf_sha256": "a288904d86ef1957c4eae4b84c2754ae61cb50b16a1d07c51c25ef22dbeb5ebd"
+    },
+    {
+      "source": "15_native_rotates",
+      "cpu_model": "EPYC-v3",
+      "compile_exit": 0,
+      "run_exit": 0,
+      "elf_sha256": "a288904d86ef1957c4eae4b84c2754ae61cb50b16a1d07c51c25ef22dbeb5ebd"
+    },
+    {
+      "source": "15_native_rotates",
+      "cpu_model": "Skylake-Server",
+      "compile_exit": 0,
+      "run_exit": 0,
+      "elf_sha256": "a288904d86ef1957c4eae4b84c2754ae61cb50b16a1d07c51c25ef22dbeb5ebd"
+    }
+  ],
+  "extra": [
+    {
+      "source": "03_compile_time_layout.kru",
+      "cpu_model": "qemu64",
+      "run_exit": 0,
+      "elf_sha256": "7fc5736e10476e756d9e6faf3b572ef7cd25096eba039c7e250527ecaa051d1e"
+    },
+    {
+      "source": "03_compile_time_layout.kru",
+      "cpu_model": "core2duo",
+      "run_exit": 0,
+      "elf_sha256": "7fc5736e10476e756d9e6faf3b572ef7cd25096eba039c7e250527ecaa051d1e"
+    },
+    {
+      "source": "03_compile_time_layout.kru",
+      "cpu_model": "Nehalem",
+      "run_exit": 0,
+      "elf_sha256": "7fc5736e10476e756d9e6faf3b572ef7cd25096eba039c7e250527ecaa051d1e"
+    },
+    {
+      "source": "03_compile_time_layout.kru",
+      "cpu_model": "SandyBridge",
+      "run_exit": 0,
+      "elf_sha256": "7fc5736e10476e756d9e6faf3b572ef7cd25096eba039c7e250527ecaa051d1e"
+    },
+    {
+      "source": "03_compile_time_layout.kru",
+      "cpu_model": "Haswell",
+      "run_exit": 0,
+      "elf_sha256": "7fc5736e10476e756d9e6faf3b572ef7cd25096eba039c7e250527ecaa051d1e"
+    },
+    {
+      "source": "03_compile_time_layout.kru",
+      "cpu_model": "Broadwell",
+      "run_exit": 0,
+      "elf_sha256": "7fc5736e10476e756d9e6faf3b572ef7cd25096eba039c7e250527ecaa051d1e"
+    },
+    {
+      "source": "03_compile_time_layout.kru",
+      "cpu_model": "Skylake-Client",
+      "run_exit": 0,
+      "elf_sha256": "7fc5736e10476e756d9e6faf3b572ef7cd25096eba039c7e250527ecaa051d1e"
+    },
+    {
+      "source": "03_compile_time_layout.kru",
+      "cpu_model": "EPYC",
+      "run_exit": 0,
+      "elf_sha256": "7fc5736e10476e756d9e6faf3b572ef7cd25096eba039c7e250527ecaa051d1e"
+    },
+    {
+      "source": "03_compile_time_layout.kru",
+      "cpu_model": "EPYC-v3",
+      "run_exit": 0,
+      "elf_sha256": "7fc5736e10476e756d9e6faf3b572ef7cd25096eba039c7e250527ecaa051d1e"
+    },
+    {
+      "source": "03_compile_time_layout.kru",
+      "cpu_model": "Skylake-Server",
+      "run_exit": 0,
+      "elf_sha256": "7fc5736e10476e756d9e6faf3b572ef7cd25096eba039c7e250527ecaa051d1e"
+    },
+    {
+      "source": "05_standard_library.kru",
+      "cpu_model": "qemu64",
+      "run_exit": 0,
+      "elf_sha256": "2bc836182f18e382e50f00bed9965bcf733f28e29ed0180b80f74cc10d01df21"
+    },
+    {
+      "source": "05_standard_library.kru",
+      "cpu_model": "core2duo",
+      "run_exit": 0,
+      "elf_sha256": "2bc836182f18e382e50f00bed9965bcf733f28e29ed0180b80f74cc10d01df21"
+    },
+    {
+      "source": "05_standard_library.kru",
+      "cpu_model": "Nehalem",
+      "run_exit": 0,
+      "elf_sha256": "2bc836182f18e382e50f00bed9965bcf733f28e29ed0180b80f74cc10d01df21"
+    },
+    {
+      "source": "05_standard_library.kru",
+      "cpu_model": "SandyBridge",
+      "run_exit": 0,
+      "elf_sha256": "2bc836182f18e382e50f00bed9965bcf733f28e29ed0180b80f74cc10d01df21"
+    },
+    {
+      "source": "05_standard_library.kru",
+      "cpu_model": "Haswell",
+      "run_exit": 0,
+      "elf_sha256": "2bc836182f18e382e50f00bed9965bcf733f28e29ed0180b80f74cc10d01df21"
+    },
+    {
+      "source": "05_standard_library.kru",
+      "cpu_model": "Broadwell",
+      "run_exit": 0,
+      "elf_sha256": "2bc836182f18e382e50f00bed9965bcf733f28e29ed0180b80f74cc10d01df21"
+    },
+    {
+      "source": "05_standard_library.kru",
+      "cpu_model": "Skylake-Client",
+      "run_exit": 0,
+      "elf_sha256": "2bc836182f18e382e50f00bed9965bcf733f28e29ed0180b80f74cc10d01df21"
+    },
+    {
+      "source": "05_standard_library.kru",
+      "cpu_model": "EPYC",
+      "run_exit": 0,
+      "elf_sha256": "2bc836182f18e382e50f00bed9965bcf733f28e29ed0180b80f74cc10d01df21"
+    },
+    {
+      "source": "05_standard_library.kru",
+      "cpu_model": "EPYC-v3",
+      "run_exit": 0,
+      "elf_sha256": "2bc836182f18e382e50f00bed9965bcf733f28e29ed0180b80f74cc10d01df21"
+    },
+    {
+      "source": "05_standard_library.kru",
+      "cpu_model": "Skylake-Server",
+      "run_exit": 0,
+      "elf_sha256": "2bc836182f18e382e50f00bed9965bcf733f28e29ed0180b80f74cc10d01df21"
+    },
+    {
+      "source": "06_local_library/main.kru",
+      "cpu_model": "qemu64",
+      "run_exit": 0,
+      "elf_sha256": "7f4447b35ebf520e7642b6f7ade59972bbe7f0067729b6d7372b2cc2f35990d8"
+    },
+    {
+      "source": "06_local_library/main.kru",
+      "cpu_model": "core2duo",
+      "run_exit": 0,
+      "elf_sha256": "7f4447b35ebf520e7642b6f7ade59972bbe7f0067729b6d7372b2cc2f35990d8"
+    },
+    {
+      "source": "06_local_library/main.kru",
+      "cpu_model": "Nehalem",
+      "run_exit": 0,
+      "elf_sha256": "7f4447b35ebf520e7642b6f7ade59972bbe7f0067729b6d7372b2cc2f35990d8"
+    },
+    {
+      "source": "06_local_library/main.kru",
+      "cpu_model": "SandyBridge",
+      "run_exit": 0,
+      "elf_sha256": "7f4447b35ebf520e7642b6f7ade59972bbe7f0067729b6d7372b2cc2f35990d8"
+    },
+    {
+      "source": "06_local_library/main.kru",
+      "cpu_model": "Haswell",
+      "run_exit": 0,
+      "elf_sha256": "7f4447b35ebf520e7642b6f7ade59972bbe7f0067729b6d7372b2cc2f35990d8"
+    },
+    {
+      "source": "06_local_library/main.kru",
+      "cpu_model": "Broadwell",
+      "run_exit": 0,
+      "elf_sha256": "7f4447b35ebf520e7642b6f7ade59972bbe7f0067729b6d7372b2cc2f35990d8"
+    },
+    {
+      "source": "06_local_library/main.kru",
+      "cpu_model": "Skylake-Client",
+      "run_exit": 0,
+      "elf_sha256": "7f4447b35ebf520e7642b6f7ade59972bbe7f0067729b6d7372b2cc2f35990d8"
+    },
+    {
+      "source": "06_local_library/main.kru",
+      "cpu_model": "EPYC",
+      "run_exit": 0,
+      "elf_sha256": "7f4447b35ebf520e7642b6f7ade59972bbe7f0067729b6d7372b2cc2f35990d8"
+    },
+    {
+      "source": "06_local_library/main.kru",
+      "cpu_model": "EPYC-v3",
+      "run_exit": 0,
+      "elf_sha256": "7f4447b35ebf520e7642b6f7ade59972bbe7f0067729b6d7372b2cc2f35990d8"
+    },
+    {
+      "source": "06_local_library/main.kru",
+      "cpu_model": "Skylake-Server",
+      "run_exit": 0,
+      "elf_sha256": "7f4447b35ebf520e7642b6f7ade59972bbe7f0067729b6d7372b2cc2f35990d8"
+    },
+    {
+      "source": "08_function_composition.kru",
+      "cpu_model": "qemu64",
+      "run_exit": 0,
+      "elf_sha256": "3e16e1fbdc8620a1eb80adb0868823db483838f5379bdf400e673b7a97cfffcc"
+    },
+    {
+      "source": "08_function_composition.kru",
+      "cpu_model": "core2duo",
+      "run_exit": 0,
+      "elf_sha256": "3e16e1fbdc8620a1eb80adb0868823db483838f5379bdf400e673b7a97cfffcc"
+    },
+    {
+      "source": "08_function_composition.kru",
+      "cpu_model": "Nehalem",
+      "run_exit": 0,
+      "elf_sha256": "3e16e1fbdc8620a1eb80adb0868823db483838f5379bdf400e673b7a97cfffcc"
+    },
+    {
+      "source": "08_function_composition.kru",
+      "cpu_model": "SandyBridge",
+      "run_exit": 0,
+      "elf_sha256": "3e16e1fbdc8620a1eb80adb0868823db483838f5379bdf400e673b7a97cfffcc"
+    },
+    {
+      "source": "08_function_composition.kru",
+      "cpu_model": "Haswell",
+      "run_exit": 0,
+      "elf_sha256": "3e16e1fbdc8620a1eb80adb0868823db483838f5379bdf400e673b7a97cfffcc"
+    },
+    {
+      "source": "08_function_composition.kru",
+      "cpu_model": "Broadwell",
+      "run_exit": 0,
+      "elf_sha256": "3e16e1fbdc8620a1eb80adb0868823db483838f5379bdf400e673b7a97cfffcc"
+    },
+    {
+      "source": "08_function_composition.kru",
+      "cpu_model": "Skylake-Client",
+      "run_exit": 0,
+      "elf_sha256": "3e16e1fbdc8620a1eb80adb0868823db483838f5379bdf400e673b7a97cfffcc"
+    },
+    {
+      "source": "08_function_composition.kru",
+      "cpu_model": "EPYC",
+      "run_exit": 0,
+      "elf_sha256": "3e16e1fbdc8620a1eb80adb0868823db483838f5379bdf400e673b7a97cfffcc"
+    },
+    {
+      "source": "08_function_composition.kru",
+      "cpu_model": "EPYC-v3",
+      "run_exit": 0,
+      "elf_sha256": "3e16e1fbdc8620a1eb80adb0868823db483838f5379bdf400e673b7a97cfffcc"
+    },
+    {
+      "source": "08_function_composition.kru",
+      "cpu_model": "Skylake-Server",
+      "run_exit": 0,
+      "elf_sha256": "3e16e1fbdc8620a1eb80adb0868823db483838f5379bdf400e673b7a97cfffcc"
+    },
+    {
+      "source": "09_power_of_two_math.kru",
+      "cpu_model": "qemu64",
+      "run_exit": 0,
+      "elf_sha256": "8086d32ff54b47e34ba8bf1616ff21db1dd91d8a64b776007580787700003343"
+    },
+    {
+      "source": "09_power_of_two_math.kru",
+      "cpu_model": "core2duo",
+      "run_exit": 0,
+      "elf_sha256": "8086d32ff54b47e34ba8bf1616ff21db1dd91d8a64b776007580787700003343"
+    },
+    {
+      "source": "09_power_of_two_math.kru",
+      "cpu_model": "Nehalem",
+      "run_exit": 0,
+      "elf_sha256": "8086d32ff54b47e34ba8bf1616ff21db1dd91d8a64b776007580787700003343"
+    },
+    {
+      "source": "09_power_of_two_math.kru",
+      "cpu_model": "SandyBridge",
+      "run_exit": 0,
+      "elf_sha256": "8086d32ff54b47e34ba8bf1616ff21db1dd91d8a64b776007580787700003343"
+    },
+    {
+      "source": "09_power_of_two_math.kru",
+      "cpu_model": "Haswell",
+      "run_exit": 0,
+      "elf_sha256": "8086d32ff54b47e34ba8bf1616ff21db1dd91d8a64b776007580787700003343"
+    },
+    {
+      "source": "09_power_of_two_math.kru",
+      "cpu_model": "Broadwell",
+      "run_exit": 0,
+      "elf_sha256": "8086d32ff54b47e34ba8bf1616ff21db1dd91d8a64b776007580787700003343"
+    },
+    {
+      "source": "09_power_of_two_math.kru",
+      "cpu_model": "Skylake-Client",
+      "run_exit": 0,
+      "elf_sha256": "8086d32ff54b47e34ba8bf1616ff21db1dd91d8a64b776007580787700003343"
+    },
+    {
+      "source": "09_power_of_two_math.kru",
+      "cpu_model": "EPYC",
+      "run_exit": 0,
+      "elf_sha256": "8086d32ff54b47e34ba8bf1616ff21db1dd91d8a64b776007580787700003343"
+    },
+    {
+      "source": "09_power_of_two_math.kru",
+      "cpu_model": "EPYC-v3",
+      "run_exit": 0,
+      "elf_sha256": "8086d32ff54b47e34ba8bf1616ff21db1dd91d8a64b776007580787700003343"
+    },
+    {
+      "source": "09_power_of_two_math.kru",
+      "cpu_model": "Skylake-Server",
+      "run_exit": 0,
+      "elf_sha256": "8086d32ff54b47e34ba8bf1616ff21db1dd91d8a64b776007580787700003343"
+    },
+    {
+      "source": "11_integer_library.kru",
+      "cpu_model": "qemu64",
+      "run_exit": 0,
+      "elf_sha256": "7a7fed29a9c0c08ae67504c467e21f0d0ae9e79c610af9066876aed3008c172d"
+    },
+    {
+      "source": "11_integer_library.kru",
+      "cpu_model": "core2duo",
+      "run_exit": 0,
+      "elf_sha256": "7a7fed29a9c0c08ae67504c467e21f0d0ae9e79c610af9066876aed3008c172d"
+    },
+    {
+      "source": "11_integer_library.kru",
+      "cpu_model": "Nehalem",
+      "run_exit": 0,
+      "elf_sha256": "7a7fed29a9c0c08ae67504c467e21f0d0ae9e79c610af9066876aed3008c172d"
+    },
+    {
+      "source": "11_integer_library.kru",
+      "cpu_model": "SandyBridge",
+      "run_exit": 0,
+      "elf_sha256": "7a7fed29a9c0c08ae67504c467e21f0d0ae9e79c610af9066876aed3008c172d"
+    },
+    {
+      "source": "11_integer_library.kru",
+      "cpu_model": "Haswell",
+      "run_exit": 0,
+      "elf_sha256": "7a7fed29a9c0c08ae67504c467e21f0d0ae9e79c610af9066876aed3008c172d"
+    },
+    {
+      "source": "11_integer_library.kru",
+      "cpu_model": "Broadwell",
+      "run_exit": 0,
+      "elf_sha256": "7a7fed29a9c0c08ae67504c467e21f0d0ae9e79c610af9066876aed3008c172d"
+    },
+    {
+      "source": "11_integer_library.kru",
+      "cpu_model": "Skylake-Client",
+      "run_exit": 0,
+      "elf_sha256": "7a7fed29a9c0c08ae67504c467e21f0d0ae9e79c610af9066876aed3008c172d"
+    },
+    {
+      "source": "11_integer_library.kru",
+      "cpu_model": "EPYC",
+      "run_exit": 0,
+      "elf_sha256": "7a7fed29a9c0c08ae67504c467e21f0d0ae9e79c610af9066876aed3008c172d"
+    },
+    {
+      "source": "11_integer_library.kru",
+      "cpu_model": "EPYC-v3",
+      "run_exit": 0,
+      "elf_sha256": "7a7fed29a9c0c08ae67504c467e21f0d0ae9e79c610af9066876aed3008c172d"
+    },
+    {
+      "source": "11_integer_library.kru",
+      "cpu_model": "Skylake-Server",
+      "run_exit": 0,
+      "elf_sha256": "7a7fed29a9c0c08ae67504c467e21f0d0ae9e79c610af9066876aed3008c172d"
+    },
+    {
+      "source": "13_bit_operations.kru",
+      "cpu_model": "qemu64",
+      "run_exit": 0,
+      "elf_sha256": "171f5238459c97684be57ee11dbb67850371f4689a22ef9d9dc48404fe544b5d"
+    },
+    {
+      "source": "13_bit_operations.kru",
+      "cpu_model": "core2duo",
+      "run_exit": 0,
+      "elf_sha256": "171f5238459c97684be57ee11dbb67850371f4689a22ef9d9dc48404fe544b5d"
+    },
+    {
+      "source": "13_bit_operations.kru",
+      "cpu_model": "Nehalem",
+      "run_exit": 0,
+      "elf_sha256": "171f5238459c97684be57ee11dbb67850371f4689a22ef9d9dc48404fe544b5d"
+    },
+    {
+      "source": "13_bit_operations.kru",
+      "cpu_model": "SandyBridge",
+      "run_exit": 0,
+      "elf_sha256": "171f5238459c97684be57ee11dbb67850371f4689a22ef9d9dc48404fe544b5d"
+    },
+    {
+      "source": "13_bit_operations.kru",
+      "cpu_model": "Haswell",
+      "run_exit": 0,
+      "elf_sha256": "171f5238459c97684be57ee11dbb67850371f4689a22ef9d9dc48404fe544b5d"
+    },
+    {
+      "source": "13_bit_operations.kru",
+      "cpu_model": "Broadwell",
+      "run_exit": 0,
+      "elf_sha256": "171f5238459c97684be57ee11dbb67850371f4689a22ef9d9dc48404fe544b5d"
+    },
+    {
+      "source": "13_bit_operations.kru",
+      "cpu_model": "Skylake-Client",
+      "run_exit": 0,
+      "elf_sha256": "171f5238459c97684be57ee11dbb67850371f4689a22ef9d9dc48404fe544b5d"
+    },
+    {
+      "source": "13_bit_operations.kru",
+      "cpu_model": "EPYC",
+      "run_exit": 0,
+      "elf_sha256": "171f5238459c97684be57ee11dbb67850371f4689a22ef9d9dc48404fe544b5d"
+    },
+    {
+      "source": "13_bit_operations.kru",
+      "cpu_model": "EPYC-v3",
+      "run_exit": 0,
+      "elf_sha256": "171f5238459c97684be57ee11dbb67850371f4689a22ef9d9dc48404fe544b5d"
+    },
+    {
+      "source": "13_bit_operations.kru",
+      "cpu_model": "Skylake-Server",
+      "run_exit": 0,
+      "elf_sha256": "171f5238459c97684be57ee11dbb67850371f4689a22ef9d9dc48404fe544b5d"
+    },
+    {
+      "source": "14_affine_recurrence.kru",
+      "cpu_model": "qemu64",
+      "run_exit": 0,
+      "elf_sha256": "f140e76e5815d5b7859232957246f9f145ee436ded393f1c2ca7e764568c3dac"
+    },
+    {
+      "source": "14_affine_recurrence.kru",
+      "cpu_model": "core2duo",
+      "run_exit": 0,
+      "elf_sha256": "f140e76e5815d5b7859232957246f9f145ee436ded393f1c2ca7e764568c3dac"
+    },
+    {
+      "source": "14_affine_recurrence.kru",
+      "cpu_model": "Nehalem",
+      "run_exit": 0,
+      "elf_sha256": "f140e76e5815d5b7859232957246f9f145ee436ded393f1c2ca7e764568c3dac"
+    },
+    {
+      "source": "14_affine_recurrence.kru",
+      "cpu_model": "SandyBridge",
+      "run_exit": 0,
+      "elf_sha256": "f140e76e5815d5b7859232957246f9f145ee436ded393f1c2ca7e764568c3dac"
+    },
+    {
+      "source": "14_affine_recurrence.kru",
+      "cpu_model": "Haswell",
+      "run_exit": 0,
+      "elf_sha256": "f140e76e5815d5b7859232957246f9f145ee436ded393f1c2ca7e764568c3dac"
+    },
+    {
+      "source": "14_affine_recurrence.kru",
+      "cpu_model": "Broadwell",
+      "run_exit": 0,
+      "elf_sha256": "f140e76e5815d5b7859232957246f9f145ee436ded393f1c2ca7e764568c3dac"
+    },
+    {
+      "source": "14_affine_recurrence.kru",
+      "cpu_model": "Skylake-Client",
+      "run_exit": 0,
+      "elf_sha256": "f140e76e5815d5b7859232957246f9f145ee436ded393f1c2ca7e764568c3dac"
+    },
+    {
+      "source": "14_affine_recurrence.kru",
+      "cpu_model": "EPYC",
+      "run_exit": 0,
+      "elf_sha256": "f140e76e5815d5b7859232957246f9f145ee436ded393f1c2ca7e764568c3dac"
+    },
+    {
+      "source": "14_affine_recurrence.kru",
+      "cpu_model": "EPYC-v3",
+      "run_exit": 0,
+      "elf_sha256": "f140e76e5815d5b7859232957246f9f145ee436ded393f1c2ca7e764568c3dac"
+    },
+    {
+      "source": "14_affine_recurrence.kru",
+      "cpu_model": "Skylake-Server",
+      "run_exit": 0,
+      "elf_sha256": "f140e76e5815d5b7859232957246f9f145ee436ded393f1c2ca7e764568c3dac"
+    },
+    {
+      "source": "16_native_bit_operations.kru",
+      "cpu_model": "qemu64",
+      "run_exit": 0,
+      "elf_sha256": "7ac3ae111457e86d38303efd5cf3a9bbd36f0e27882af29b276884ee4099d2a8"
+    },
+    {
+      "source": "16_native_bit_operations.kru",
+      "cpu_model": "core2duo",
+      "run_exit": 0,
+      "elf_sha256": "7ac3ae111457e86d38303efd5cf3a9bbd36f0e27882af29b276884ee4099d2a8"
+    },
+    {
+      "source": "16_native_bit_operations.kru",
+      "cpu_model": "Nehalem",
+      "run_exit": 0,
+      "elf_sha256": "7ac3ae111457e86d38303efd5cf3a9bbd36f0e27882af29b276884ee4099d2a8"
+    },
+    {
+      "source": "16_native_bit_operations.kru",
+      "cpu_model": "SandyBridge",
+      "run_exit": 0,
+      "elf_sha256": "7ac3ae111457e86d38303efd5cf3a9bbd36f0e27882af29b276884ee4099d2a8"
+    },
+    {
+      "source": "16_native_bit_operations.kru",
+      "cpu_model": "Haswell",
+      "run_exit": 0,
+      "elf_sha256": "7ac3ae111457e86d38303efd5cf3a9bbd36f0e27882af29b276884ee4099d2a8"
+    },
+    {
+      "source": "16_native_bit_operations.kru",
+      "cpu_model": "Broadwell",
+      "run_exit": 0,
+      "elf_sha256": "7ac3ae111457e86d38303efd5cf3a9bbd36f0e27882af29b276884ee4099d2a8"
+    },
+    {
+      "source": "16_native_bit_operations.kru",
+      "cpu_model": "Skylake-Client",
+      "run_exit": 0,
+      "elf_sha256": "7ac3ae111457e86d38303efd5cf3a9bbd36f0e27882af29b276884ee4099d2a8"
+    },
+    {
+      "source": "16_native_bit_operations.kru",
+      "cpu_model": "EPYC",
+      "run_exit": 0,
+      "elf_sha256": "7ac3ae111457e86d38303efd5cf3a9bbd36f0e27882af29b276884ee4099d2a8"
+    },
+    {
+      "source": "16_native_bit_operations.kru",
+      "cpu_model": "EPYC-v3",
+      "run_exit": 0,
+      "elf_sha256": "7ac3ae111457e86d38303efd5cf3a9bbd36f0e27882af29b276884ee4099d2a8"
+    },
+    {
+      "source": "16_native_bit_operations.kru",
+      "cpu_model": "Skylake-Server",
+      "run_exit": 0,
+      "elf_sha256": "7ac3ae111457e86d38303efd5cf3a9bbd36f0e27882af29b276884ee4099d2a8"
+    },
+    {
+      "source": "17_bounded_count_casts.kru",
+      "cpu_model": "qemu64",
+      "run_exit": 0,
+      "elf_sha256": "b5cb90ba3bfef78b7e322d1da5e0aacd5c9ae08e3958ead27d99308b1f934cf0"
+    },
+    {
+      "source": "17_bounded_count_casts.kru",
+      "cpu_model": "core2duo",
+      "run_exit": 0,
+      "elf_sha256": "b5cb90ba3bfef78b7e322d1da5e0aacd5c9ae08e3958ead27d99308b1f934cf0"
+    },
+    {
+      "source": "17_bounded_count_casts.kru",
+      "cpu_model": "Nehalem",
+      "run_exit": 0,
+      "elf_sha256": "b5cb90ba3bfef78b7e322d1da5e0aacd5c9ae08e3958ead27d99308b1f934cf0"
+    },
+    {
+      "source": "17_bounded_count_casts.kru",
+      "cpu_model": "SandyBridge",
+      "run_exit": 0,
+      "elf_sha256": "b5cb90ba3bfef78b7e322d1da5e0aacd5c9ae08e3958ead27d99308b1f934cf0"
+    },
+    {
+      "source": "17_bounded_count_casts.kru",
+      "cpu_model": "Haswell",
+      "run_exit": 0,
+      "elf_sha256": "b5cb90ba3bfef78b7e322d1da5e0aacd5c9ae08e3958ead27d99308b1f934cf0"
+    },
+    {
+      "source": "17_bounded_count_casts.kru",
+      "cpu_model": "Broadwell",
+      "run_exit": 0,
+      "elf_sha256": "b5cb90ba3bfef78b7e322d1da5e0aacd5c9ae08e3958ead27d99308b1f934cf0"
+    },
+    {
+      "source": "17_bounded_count_casts.kru",
+      "cpu_model": "Skylake-Client",
+      "run_exit": 0,
+      "elf_sha256": "b5cb90ba3bfef78b7e322d1da5e0aacd5c9ae08e3958ead27d99308b1f934cf0"
+    },
+    {
+      "source": "17_bounded_count_casts.kru",
+      "cpu_model": "EPYC",
+      "run_exit": 0,
+      "elf_sha256": "b5cb90ba3bfef78b7e322d1da5e0aacd5c9ae08e3958ead27d99308b1f934cf0"
+    },
+    {
+      "source": "17_bounded_count_casts.kru",
+      "cpu_model": "EPYC-v3",
+      "run_exit": 0,
+      "elf_sha256": "b5cb90ba3bfef78b7e322d1da5e0aacd5c9ae08e3958ead27d99308b1f934cf0"
+    },
+    {
+      "source": "17_bounded_count_casts.kru",
+      "cpu_model": "Skylake-Server",
+      "run_exit": 0,
+      "elf_sha256": "b5cb90ba3bfef78b7e322d1da5e0aacd5c9ae08e3958ead27d99308b1f934cf0"
+    },
+    {
+      "source": "18_real_math.kru",
+      "cpu_model": "qemu64",
+      "run_exit": 0,
+      "elf_sha256": "7da1b00bee12490f36b68358653ef708b18ab4d57c8c8080ff86854b5be0e7ff"
+    },
+    {
+      "source": "18_real_math.kru",
+      "cpu_model": "core2duo",
+      "run_exit": 0,
+      "elf_sha256": "7da1b00bee12490f36b68358653ef708b18ab4d57c8c8080ff86854b5be0e7ff"
+    },
+    {
+      "source": "18_real_math.kru",
+      "cpu_model": "Nehalem",
+      "run_exit": 0,
+      "elf_sha256": "7da1b00bee12490f36b68358653ef708b18ab4d57c8c8080ff86854b5be0e7ff"
+    },
+    {
+      "source": "18_real_math.kru",
+      "cpu_model": "SandyBridge",
+      "run_exit": 0,
+      "elf_sha256": "7da1b00bee12490f36b68358653ef708b18ab4d57c8c8080ff86854b5be0e7ff"
+    },
+    {
+      "source": "18_real_math.kru",
+      "cpu_model": "Haswell",
+      "run_exit": 0,
+      "elf_sha256": "7da1b00bee12490f36b68358653ef708b18ab4d57c8c8080ff86854b5be0e7ff"
+    },
+    {
+      "source": "18_real_math.kru",
+      "cpu_model": "Broadwell",
+      "run_exit": 0,
+      "elf_sha256": "7da1b00bee12490f36b68358653ef708b18ab4d57c8c8080ff86854b5be0e7ff"
+    },
+    {
+      "source": "18_real_math.kru",
+      "cpu_model": "Skylake-Client",
+      "run_exit": 0,
+      "elf_sha256": "7da1b00bee12490f36b68358653ef708b18ab4d57c8c8080ff86854b5be0e7ff"
+    },
+    {
+      "source": "18_real_math.kru",
+      "cpu_model": "EPYC",
+      "run_exit": 0,
+      "elf_sha256": "7da1b00bee12490f36b68358653ef708b18ab4d57c8c8080ff86854b5be0e7ff"
+    },
+    {
+      "source": "18_real_math.kru",
+      "cpu_model": "EPYC-v3",
+      "run_exit": 0,
+      "elf_sha256": "7da1b00bee12490f36b68358653ef708b18ab4d57c8c8080ff86854b5be0e7ff"
+    },
+    {
+      "source": "18_real_math.kru",
+      "cpu_model": "Skylake-Server",
+      "run_exit": 0,
+      "elf_sha256": "7da1b00bee12490f36b68358653ef708b18ab4d57c8c8080ff86854b5be0e7ff"
+    },
+    {
+      "source": "19_discrete_math.kru",
+      "cpu_model": "qemu64",
+      "run_exit": 0,
+      "elf_sha256": "283ff295594a7ad12f04e7cafa24c2ce47e08c10491ff28d417285faf2542999"
+    },
+    {
+      "source": "19_discrete_math.kru",
+      "cpu_model": "core2duo",
+      "run_exit": 0,
+      "elf_sha256": "283ff295594a7ad12f04e7cafa24c2ce47e08c10491ff28d417285faf2542999"
+    },
+    {
+      "source": "19_discrete_math.kru",
+      "cpu_model": "Nehalem",
+      "run_exit": 0,
+      "elf_sha256": "283ff295594a7ad12f04e7cafa24c2ce47e08c10491ff28d417285faf2542999"
+    },
+    {
+      "source": "19_discrete_math.kru",
+      "cpu_model": "SandyBridge",
+      "run_exit": 0,
+      "elf_sha256": "283ff295594a7ad12f04e7cafa24c2ce47e08c10491ff28d417285faf2542999"
+    },
+    {
+      "source": "19_discrete_math.kru",
+      "cpu_model": "Haswell",
+      "run_exit": 0,
+      "elf_sha256": "283ff295594a7ad12f04e7cafa24c2ce47e08c10491ff28d417285faf2542999"
+    },
+    {
+      "source": "19_discrete_math.kru",
+      "cpu_model": "Broadwell",
+      "run_exit": 0,
+      "elf_sha256": "283ff295594a7ad12f04e7cafa24c2ce47e08c10491ff28d417285faf2542999"
+    },
+    {
+      "source": "19_discrete_math.kru",
+      "cpu_model": "Skylake-Client",
+      "run_exit": 0,
+      "elf_sha256": "283ff295594a7ad12f04e7cafa24c2ce47e08c10491ff28d417285faf2542999"
+    },
+    {
+      "source": "19_discrete_math.kru",
+      "cpu_model": "EPYC",
+      "run_exit": 0,
+      "elf_sha256": "283ff295594a7ad12f04e7cafa24c2ce47e08c10491ff28d417285faf2542999"
+    },
+    {
+      "source": "19_discrete_math.kru",
+      "cpu_model": "EPYC-v3",
+      "run_exit": 0,
+      "elf_sha256": "283ff295594a7ad12f04e7cafa24c2ce47e08c10491ff28d417285faf2542999"
+    },
+    {
+      "source": "19_discrete_math.kru",
+      "cpu_model": "Skylake-Server",
+      "run_exit": 0,
+      "elf_sha256": "283ff295594a7ad12f04e7cafa24c2ce47e08c10491ff28d417285faf2542999"
+    },
+    {
+      "source": "20_library_composition.kru",
+      "cpu_model": "qemu64",
+      "run_exit": 0,
+      "elf_sha256": "f3c771dff72f8366acfbb9bea282cf1420aa98f8e51a0063baa0f476f31fb169"
+    },
+    {
+      "source": "20_library_composition.kru",
+      "cpu_model": "core2duo",
+      "run_exit": 0,
+      "elf_sha256": "f3c771dff72f8366acfbb9bea282cf1420aa98f8e51a0063baa0f476f31fb169"
+    },
+    {
+      "source": "20_library_composition.kru",
+      "cpu_model": "Nehalem",
+      "run_exit": 0,
+      "elf_sha256": "f3c771dff72f8366acfbb9bea282cf1420aa98f8e51a0063baa0f476f31fb169"
+    },
+    {
+      "source": "20_library_composition.kru",
+      "cpu_model": "SandyBridge",
+      "run_exit": 0,
+      "elf_sha256": "f3c771dff72f8366acfbb9bea282cf1420aa98f8e51a0063baa0f476f31fb169"
+    },
+    {
+      "source": "20_library_composition.kru",
+      "cpu_model": "Haswell",
+      "run_exit": 0,
+      "elf_sha256": "f3c771dff72f8366acfbb9bea282cf1420aa98f8e51a0063baa0f476f31fb169"
+    },
+    {
+      "source": "20_library_composition.kru",
+      "cpu_model": "Broadwell",
+      "run_exit": 0,
+      "elf_sha256": "f3c771dff72f8366acfbb9bea282cf1420aa98f8e51a0063baa0f476f31fb169"
+    },
+    {
+      "source": "20_library_composition.kru",
+      "cpu_model": "Skylake-Client",
+      "run_exit": 0,
+      "elf_sha256": "f3c771dff72f8366acfbb9bea282cf1420aa98f8e51a0063baa0f476f31fb169"
+    },
+    {
+      "source": "20_library_composition.kru",
+      "cpu_model": "EPYC",
+      "run_exit": 0,
+      "elf_sha256": "f3c771dff72f8366acfbb9bea282cf1420aa98f8e51a0063baa0f476f31fb169"
+    },
+    {
+      "source": "20_library_composition.kru",
+      "cpu_model": "EPYC-v3",
+      "run_exit": 0,
+      "elf_sha256": "f3c771dff72f8366acfbb9bea282cf1420aa98f8e51a0063baa0f476f31fb169"
+    },
+    {
+      "source": "20_library_composition.kru",
+      "cpu_model": "Skylake-Server",
+      "run_exit": 0,
+      "elf_sha256": "f3c771dff72f8366acfbb9bea282cf1420aa98f8e51a0063baa0f476f31fb169"
+    }
+  ]
+}

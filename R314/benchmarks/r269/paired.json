@@ -1,0 +1,54 @@
+{
+  "description": "Five warmups + 25 paired wall-clock runs per compiler, interleaved by order. Subprocess overhead included.",
+  "host": "current CI/runtime environment; not a controlled CPU-speed benchmark",
+  "results": {
+    "scalar": {
+      "median_ms": {
+        "old": 1.3719,
+        "new": 1.4032
+      },
+      "byte_identical": true,
+      "elf_size": 347
+    },
+    "local": {
+      "median_ms": {
+        "old": 1.3143,
+        "new": 1.1952
+      },
+      "byte_identical": true,
+      "elf_size": 347
+    },
+    "parameter": {
+      "median_ms": {
+        "old": 1.2269,
+        "new": 1.284
+      },
+      "byte_identical": true,
+      "elf_size": 439
+    },
+    "nominal_return": {
+      "median_ms": {
+        "old": 1.1965,
+        "new": 1.1952
+      },
+      "byte_identical": true,
+      "elf_size": 387
+    },
+    "composition": {
+      "median_ms": {
+        "old": 1.2984,
+        "new": 1.2404
+      },
+      "byte_identical": true,
+      "elf_size": 469
+    },
+    "loop": {
+      "median_ms": {
+        "old": 1.3372,
+        "new": 1.3345
+      },
+      "byte_identical": true,
+      "elf_size": 451
+    }
+  }
+}

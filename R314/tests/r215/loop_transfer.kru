@@ -1,0 +1,15 @@
+fn make(which:i32)->own buffer {
+ own b:buffer=buf(128);
+ var i:i32=0;
+ while i<8 {
+  if i==which { b[0]=91; ret moveown(b); }
+  i+=1;
+ }
+ b[0]=33;
+ ret moveown(b);
+}
+fn main()->i32 {
+ own a:buffer=make(4);
+ own b:buffer=make(50);
+ ret a[0]+b[0];
+}

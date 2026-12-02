@@ -1,0 +1,94 @@
+{
+  "status": "PASS",
+  "method": "Preserved interrupted full-suite prefix plus sequential tail in same frozen workspace; not an uninterrupted full command exit",
+  "suite_groups": 121,
+  "prefix_groups": 116,
+  "prefix_sha256": "d4e3d1304fd0a43feaed5d8c9f22811f03a7f9a407073eb20cf155b92b499ec4",
+  "pins": {
+    "compiler/pins.sh": "4f6362e942050d7d5717baa49139d166e1e3908738a0cb87b28455b72684dfd8",
+    "compiler/fused/pins.sh": "397f0251bf8cb6334a4b182099bb1d05f539576fca1e02d5ea492e1f4083ac6d",
+    "compiler/native_driver/pins.sh": "5ebd79d5ecba892f67c63435a20f9c58f0f2dbe066642d2724f1a31864d0a7c9",
+    "kru": "497c5f9c5c7560da7fc8edb04a23da03d91383ca19360a6e379bfa51916a2ff7",
+    "tests/run.sh": "3be76524c4ac74aa6042b8cc37f85966ef1cf6be9228882672e149a2ac13a448"
+  },
+  "tail": [
+    {
+      "name": "r158",
+      "command": [
+        "bash",
+        "tests/r158/run.sh"
+      ],
+      "exit": 0,
+      "log": "regression-tail-r158.log",
+      "sha256": "28e56db30d47f50f1961b3483bf8261d4ba4775f510b0efb4674da9fb6a93907"
+    },
+    {
+      "name": "r159",
+      "command": [
+        "bash",
+        "tests/r159/run.sh"
+      ],
+      "exit": 0,
+      "log": "regression-tail-r159.log",
+      "sha256": "7b6269cdec601d7428df523b4bc184b2b4d7fc40d321e48a0b9bf5e5c7f175f6"
+    },
+    {
+      "name": "r160",
+      "command": [
+        "bash",
+        "tests/r160/run.sh"
+      ],
+      "exit": 0,
+      "log": "regression-tail-r160.log",
+      "sha256": "02e4bccdb6aa0e3675742ebfafb1b66fac7bbf1c230d44ed3abda6b5b41de325"
+    },
+    {
+      "name": "r161",
+      "command": [
+        "bash",
+        "tests/r161/run.sh"
+      ],
+      "exit": 0,
+      "log": "regression-tail-r161.log",
+      "sha256": "8fd489306f5c6b1a8ecd0e1bf1d74a97adbcb243d21fa15fc138974e1d3a47a9"
+    },
+    {
+      "name": "r163",
+      "command": [
+        "bash",
+        "tests/r163/run.sh"
+      ],
+      "exit": 0,
+      "log": "regression-tail-r163.log",
+      "sha256": "d5d3c40dcf59e81b7a9f06e63b0be6b0d20c331a9a76e5c2f5eb0fb7704cf273"
+    },
+    {
+      "name": "no-host",
+      "command": [
+        "bash",
+        "tests/unified37/no_host_tools.sh"
+      ],
+      "exit": 0,
+      "log": "regression-tail-no-host.log",
+      "sha256": "07e1a7c056bfed6397a7abf428bb2f88a3706a08a165863582b1d03f972c314a"
+    },
+    {
+      "name": "showcases",
+      "command": [
+        "bash",
+        "examples/showcase/run.sh"
+      ],
+      "exit": 0,
+      "log": "regression-tail-showcases.log",
+      "sha256": "f4f5cbda3ba4cbc4fdaf4086d96767e0e327263ac50bd15361eab602673045cf"
+    }
+  ],
+  "registered_suite_groups_now": 122,
+  "new_group": {
+    "name": "r164",
+    "status": "PASS",
+    "log": "regression-r164.log",
+    "sha256": "401f862b31f2aad3d4cab731bfbb1a1222dec113dca8ddd9e988077aea1df128"
+  },
+  "current_test_runner_sha256": "0cde69d0f9e01e2361d466dacf90fb0ec14a728bf5ab9b6079eeb6aaa2b9ba4c"
+}

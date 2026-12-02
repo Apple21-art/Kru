@@ -1,0 +1,10 @@
+{
+  "source_programs": 72,
+  "compile_execute_checks": 216,
+  "paths": [
+    "fused",
+    "standalone",
+    "linked"
+  ],
+  "failures": []
+}

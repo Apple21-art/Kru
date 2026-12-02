@@ -1,0 +1,6 @@
+use std::math::real160::roots as roots;
+pub fn main()->i32 {
+    let five := roots::hypot(4613937818241073152u64,4616189618054758400u64)
+    assert_equal(five,4617315517961601024u64)
+    ret 0
+}

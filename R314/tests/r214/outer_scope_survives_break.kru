@@ -1,0 +1,14 @@
+fn main()->i32 {
+ let a:buffer=buf(8);
+ defer releasebuf(a);
+ a[0]=19;
+ var i:i32=0;
+ while i<10 {
+   let b:buffer=buf(8);
+   defer releasebuf(b);
+   b[0]=i;
+   if i==3 {break;}
+   i+=1;
+ }
+ ret a[0];
+}

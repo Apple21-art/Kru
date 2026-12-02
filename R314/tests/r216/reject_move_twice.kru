@@ -1,0 +1,6 @@
+fn main()->i32 {
+  own a:buffer=buf(128);
+  own b:buffer=moveown(a);
+  own c:buffer=moveown(a);
+  ret 0;
+}

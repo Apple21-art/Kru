@@ -1,0 +1,28 @@
+{
+  "case_groups": {
+    "diamond": 10,
+    "literal": 1,
+    "live": 1,
+    "loop": 9,
+    "pressure": 9,
+    "random": 125,
+    "wide": 112
+  },
+  "cases": 267,
+  "machine_oracle_matches": 267,
+  "max_call_depth": 3,
+  "max_live": 220,
+  "max_stack_reads": 52,
+  "max_stack_writes": 53,
+  "mutations": {
+    "branch_direction_corruption": "changed 42 to 21; oracle mismatch",
+    "call_alignment": "unaligned SysV call at pc 1aa",
+    "callee_saved_register_corruption": "callee-saved rbx corrupted at RET 0x1c7",
+    "stack_balance": "uninitialized stack/spill read at 0x7ffeff60 (width 64)",
+    "truncated_binary_rejected": "executable segment exceeds file",
+    "uninitialized_spill_read": "uninitialized stack/spill read at 0x7ffefbf0 (width 64)"
+  },
+  "native_matches": 267,
+  "physical_matches": 267,
+  "unsupported": []
+}

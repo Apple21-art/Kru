@@ -1,0 +1,2 @@
+Kru current native source/SSA/Machine/object/link and R75 CLI stages verified
+R55 PASS: 67 valid full-execution cases, 15 invalid import cases, reproducible native ELF

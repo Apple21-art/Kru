@@ -1,0 +1,12 @@
+fn worker(n:i32)->i32 {
+ own a:buffer=buf64(8388608);
+ a[0]=n&255;
+ if (n&1)==0 {ret a[0];}
+ ret 1;
+}
+fn main()->i32 {
+ var i:i32=0;
+ var total:i32=0;
+ while i<320 { total+=worker(i); i+=1; }
+ ret total&255;
+}

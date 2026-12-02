@@ -1,0 +1,1148 @@
+{
+  "status": "PASS",
+  "checks": 81,
+  "failures": 0,
+  "results": [
+    {
+      "case": "source-image-reproduction",
+      "passed": true,
+      "image_bytes": 12711,
+      "image_sha256": "5f02e7a656a4fbf506a358f972494f98085edc63508ea87cbeecf9065fa64469",
+      "rebuilt_sha256": "5f02e7a656a4fbf506a358f972494f98085edc63508ea87cbeecf9065fa64469",
+      "source_sha256": "3cc47bde7ad5a5f584af95a9476d4fd1a6d5187d4ffef6cfbe835ae7110d05fb"
+    },
+    {
+      "case": "lexical-20-0",
+      "passed": true,
+      "native": {
+        "status": 0,
+        "bytes": 33,
+        "sha256": "928a1d70baa8f5b43ad0f2b829b8b1f43789c8c288d85111fefcccb00a0c53cf"
+      },
+      "expected": {
+        "status": 0,
+        "bytes": 33,
+        "sha256": "928a1d70baa8f5b43ad0f2b829b8b1f43789c8c288d85111fefcccb00a0c53cf"
+      }
+    },
+    {
+      "case": "lexical-20-1",
+      "passed": true,
+      "native": {
+        "status": 0,
+        "bytes": 69,
+        "sha256": "2895152fcd8c8ad8af61e4f9c6e33b7230118a77b8e7331ef99a8712070207e0"
+      },
+      "expected": {
+        "status": 0,
+        "bytes": 69,
+        "sha256": "2895152fcd8c8ad8af61e4f9c6e33b7230118a77b8e7331ef99a8712070207e0"
+      }
+    },
+    {
+      "case": "lexical-20-2",
+      "passed": true,
+      "native": {
+        "status": 0,
+        "bytes": 74,
+        "sha256": "7a51425064e754660e975473a9a0a7dfeb66419e12d7fbfbc972a2040bf1f93c"
+      },
+      "expected": {
+        "status": 0,
+        "bytes": 74,
+        "sha256": "7a51425064e754660e975473a9a0a7dfeb66419e12d7fbfbc972a2040bf1f93c"
+      }
+    },
+    {
+      "case": "lexical-20-3",
+      "passed": true,
+      "native": {
+        "status": 0,
+        "bytes": 62,
+        "sha256": "f9c60fcad5bb60a3b399e28d193b4bd72bd52302184cae8604d5dfc1e488d55a"
+      },
+      "expected": {
+        "status": 0,
+        "bytes": 62,
+        "sha256": "f9c60fcad5bb60a3b399e28d193b4bd72bd52302184cae8604d5dfc1e488d55a"
+      }
+    },
+    {
+      "case": "lexical-20-4",
+      "passed": true,
+      "native": {
+        "status": 0,
+        "bytes": 48,
+        "sha256": "24d134121c7a0c3f04eb0fc7b787f722b8723f83796c410e9c8f8cf66f0e5f0b"
+      },
+      "expected": {
+        "status": 0,
+        "bytes": 48,
+        "sha256": "24d134121c7a0c3f04eb0fc7b787f722b8723f83796c410e9c8f8cf66f0e5f0b"
+      }
+    },
+    {
+      "case": "lexical-20-5",
+      "passed": true,
+      "native": {
+        "status": 2,
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "expected": {
+        "status": 2,
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "case": "lexical-20-6",
+      "passed": true,
+      "native": {
+        "status": 0,
+        "bytes": 30,
+        "sha256": "55607b0d219a3c6d146f13a8b753c45899bd3ed4ece2fb04a9b53cc63caae0bd"
+      },
+      "expected": {
+        "status": 0,
+        "bytes": 30,
+        "sha256": "55607b0d219a3c6d146f13a8b753c45899bd3ed4ece2fb04a9b53cc63caae0bd"
+      }
+    },
+    {
+      "case": "lexical-20-7",
+      "passed": true,
+      "native": {
+        "status": 2,
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "expected": {
+        "status": 2,
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "case": "lexical-09-0",
+      "passed": true,
+      "native": {
+        "status": 0,
+        "bytes": 33,
+        "sha256": "1ac7efcd20b2581b0c4724d43fd110df8472053e246a4cf57d5eb99e6ab9422f"
+      },
+      "expected": {
+        "status": 0,
+        "bytes": 33,
+        "sha256": "1ac7efcd20b2581b0c4724d43fd110df8472053e246a4cf57d5eb99e6ab9422f"
+      }
+    },
+    {
+      "case": "lexical-09-1",
+      "passed": true,
+      "native": {
+        "status": 0,
+        "bytes": 69,
+        "sha256": "6f791cd8f9cdefd9fe1c8b19f97196df644d37174e2db6f638d85d1645b91501"
+      },
+      "expected": {
+        "status": 0,
+        "bytes": 69,
+        "sha256": "6f791cd8f9cdefd9fe1c8b19f97196df644d37174e2db6f638d85d1645b91501"
+      }
+    },
+    {
+      "case": "lexical-09-2",
+      "passed": true,
+      "native": {
+        "status": 0,
+        "bytes": 74,
+        "sha256": "a5c7f1fa575bdc2818bac3e4cec5945ea6f116e2c2d64c37eb9111d939fc49be"
+      },
+      "expected": {
+        "status": 0,
+        "bytes": 74,
+        "sha256": "a5c7f1fa575bdc2818bac3e4cec5945ea6f116e2c2d64c37eb9111d939fc49be"
+      }
+    },
+    {
+      "case": "lexical-09-3",
+      "passed": true,
+      "native": {
+        "status": 0,
+        "bytes": 62,
+        "sha256": "fa3a86a80089d3b4ab63ca0d1b2edf7657b9eae9fd38da1a775dc8cad26792c0"
+      },
+      "expected": {
+        "status": 0,
+        "bytes": 62,
+        "sha256": "fa3a86a80089d3b4ab63ca0d1b2edf7657b9eae9fd38da1a775dc8cad26792c0"
+      }
+    },
+    {
+      "case": "lexical-09-4",
+      "passed": true,
+      "native": {
+        "status": 0,
+        "bytes": 48,
+        "sha256": "55649b3a0b7ed41fa0f3b6f7db0ba96ec19eb5fdef25145b152659bb95f3aaa7"
+      },
+      "expected": {
+        "status": 0,
+        "bytes": 48,
+        "sha256": "55649b3a0b7ed41fa0f3b6f7db0ba96ec19eb5fdef25145b152659bb95f3aaa7"
+      }
+    },
+    {
+      "case": "lexical-09-5",
+      "passed": true,
+      "native": {
+        "status": 2,
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "expected": {
+        "status": 2,
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "case": "lexical-09-6",
+      "passed": true,
+      "native": {
+        "status": 0,
+        "bytes": 30,
+        "sha256": "5610fd5db924d2f16165de65fbe1182179e8f9ff2bb4faab660a31ce8a7c3062"
+      },
+      "expected": {
+        "status": 0,
+        "bytes": 30,
+        "sha256": "5610fd5db924d2f16165de65fbe1182179e8f9ff2bb4faab660a31ce8a7c3062"
+      }
+    },
+    {
+      "case": "lexical-09-7",
+      "passed": true,
+      "native": {
+        "status": 2,
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "expected": {
+        "status": 2,
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "case": "lexical-0b-0",
+      "passed": true,
+      "native": {
+        "status": 0,
+        "bytes": 33,
+        "sha256": "3a535a1c0571167ead854850eac93ebe74a06bbd741ed26aaff65874596987ec"
+      },
+      "expected": {
+        "status": 0,
+        "bytes": 33,
+        "sha256": "3a535a1c0571167ead854850eac93ebe74a06bbd741ed26aaff65874596987ec"
+      }
+    },
+    {
+      "case": "lexical-0b-1",
+      "passed": true,
+      "native": {
+        "status": 0,
+        "bytes": 69,
+        "sha256": "ec9314e3e5a1e20fed53fcacb63209607d52f217404c7b590ddc5bc06b8977a6"
+      },
+      "expected": {
+        "status": 0,
+        "bytes": 69,
+        "sha256": "ec9314e3e5a1e20fed53fcacb63209607d52f217404c7b590ddc5bc06b8977a6"
+      }
+    },
+    {
+      "case": "lexical-0b-2",
+      "passed": true,
+      "native": {
+        "status": 0,
+        "bytes": 74,
+        "sha256": "6250022741fc6e35f7a25e457949509d83991b13a25fe5acf8f0c0e73582a4eb"
+      },
+      "expected": {
+        "status": 0,
+        "bytes": 74,
+        "sha256": "6250022741fc6e35f7a25e457949509d83991b13a25fe5acf8f0c0e73582a4eb"
+      }
+    },
+    {
+      "case": "lexical-0b-3",
+      "passed": true,
+      "native": {
+        "status": 0,
+        "bytes": 62,
+        "sha256": "d827583753131db7f3730e1ac4a6a20b2ead9e803e62121d7734577afde38e2b"
+      },
+      "expected": {
+        "status": 0,
+        "bytes": 62,
+        "sha256": "d827583753131db7f3730e1ac4a6a20b2ead9e803e62121d7734577afde38e2b"
+      }
+    },
+    {
+      "case": "lexical-0b-4",
+      "passed": true,
+      "native": {
+        "status": 0,
+        "bytes": 48,
+        "sha256": "fe69d40b8744ce0690585aeff0c854c747d2cda74dedbd1bb8a9db30202f919d"
+      },
+      "expected": {
+        "status": 0,
+        "bytes": 48,
+        "sha256": "fe69d40b8744ce0690585aeff0c854c747d2cda74dedbd1bb8a9db30202f919d"
+      }
+    },
+    {
+      "case": "lexical-0b-5",
+      "passed": true,
+      "native": {
+        "status": 2,
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "expected": {
+        "status": 2,
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "case": "lexical-0b-6",
+      "passed": true,
+      "native": {
+        "status": 0,
+        "bytes": 30,
+        "sha256": "4dd189ea467a4b4e0d7154379df8aabfbcf806c81c0500c617eeec3c5f9de706"
+      },
+      "expected": {
+        "status": 0,
+        "bytes": 30,
+        "sha256": "4dd189ea467a4b4e0d7154379df8aabfbcf806c81c0500c617eeec3c5f9de706"
+      }
+    },
+    {
+      "case": "lexical-0b-7",
+      "passed": true,
+      "native": {
+        "status": 2,
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "expected": {
+        "status": 2,
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "case": "lexical-0c-0",
+      "passed": true,
+      "native": {
+        "status": 0,
+        "bytes": 33,
+        "sha256": "38d0ee7518ebe36d0dd02511be1f6b4d778b0c199e69276d8ac092d66b8ca5d7"
+      },
+      "expected": {
+        "status": 0,
+        "bytes": 33,
+        "sha256": "38d0ee7518ebe36d0dd02511be1f6b4d778b0c199e69276d8ac092d66b8ca5d7"
+      }
+    },
+    {
+      "case": "lexical-0c-1",
+      "passed": true,
+      "native": {
+        "status": 0,
+        "bytes": 69,
+        "sha256": "cc74b1f2fc1d39b3337ab9d89f6ceeb2300a819c5a1e4c41ecd4df142fa4b460"
+      },
+      "expected": {
+        "status": 0,
+        "bytes": 69,
+        "sha256": "cc74b1f2fc1d39b3337ab9d89f6ceeb2300a819c5a1e4c41ecd4df142fa4b460"
+      }
+    },
+    {
+      "case": "lexical-0c-2",
+      "passed": true,
+      "native": {
+        "status": 0,
+        "bytes": 74,
+        "sha256": "9c28239133e07c09a296c6c9b2f01348f0e9e803ab202f4c472e81b460b54001"
+      },
+      "expected": {
+        "status": 0,
+        "bytes": 74,
+        "sha256": "9c28239133e07c09a296c6c9b2f01348f0e9e803ab202f4c472e81b460b54001"
+      }
+    },
+    {
+      "case": "lexical-0c-3",
+      "passed": true,
+      "native": {
+        "status": 0,
+        "bytes": 62,
+        "sha256": "da68077c32918656ffa8cf4089721766ebe803a4ad6364b317a02d7c9a2b0020"
+      },
+      "expected": {
+        "status": 0,
+        "bytes": 62,
+        "sha256": "da68077c32918656ffa8cf4089721766ebe803a4ad6364b317a02d7c9a2b0020"
+      }
+    },
+    {
+      "case": "lexical-0c-4",
+      "passed": true,
+      "native": {
+        "status": 0,
+        "bytes": 48,
+        "sha256": "21d6eff14ae61dd2a59ab84edac66e590f1d37b7ec0dc9cf0cda21c960ea9fa8"
+      },
+      "expected": {
+        "status": 0,
+        "bytes": 48,
+        "sha256": "21d6eff14ae61dd2a59ab84edac66e590f1d37b7ec0dc9cf0cda21c960ea9fa8"
+      }
+    },
+    {
+      "case": "lexical-0c-5",
+      "passed": true,
+      "native": {
+        "status": 2,
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "expected": {
+        "status": 2,
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "case": "lexical-0c-6",
+      "passed": true,
+      "native": {
+        "status": 0,
+        "bytes": 30,
+        "sha256": "3519ee04a2a32aef759192b7237a9e742c6115df12ae3b64d6fecd30b2581b64"
+      },
+      "expected": {
+        "status": 0,
+        "bytes": 30,
+        "sha256": "3519ee04a2a32aef759192b7237a9e742c6115df12ae3b64d6fecd30b2581b64"
+      }
+    },
+    {
+      "case": "lexical-0c-7",
+      "passed": true,
+      "native": {
+        "status": 2,
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "expected": {
+        "status": 2,
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "case": "lexical-0d-0",
+      "passed": true,
+      "native": {
+        "status": 0,
+        "bytes": 33,
+        "sha256": "68f75c18b3824a24f34301792f90a09bb9283b25485c4fa5ed938b7c929f05cb"
+      },
+      "expected": {
+        "status": 0,
+        "bytes": 33,
+        "sha256": "68f75c18b3824a24f34301792f90a09bb9283b25485c4fa5ed938b7c929f05cb"
+      }
+    },
+    {
+      "case": "lexical-0d-1",
+      "passed": true,
+      "native": {
+        "status": 0,
+        "bytes": 69,
+        "sha256": "9202ee725f3f1b3efd780475aed173bb1ccada5a0fd4bcaa0bb14755bf9b7660"
+      },
+      "expected": {
+        "status": 0,
+        "bytes": 69,
+        "sha256": "9202ee725f3f1b3efd780475aed173bb1ccada5a0fd4bcaa0bb14755bf9b7660"
+      }
+    },
+    {
+      "case": "lexical-0d-2",
+      "passed": true,
+      "native": {
+        "status": 0,
+        "bytes": 74,
+        "sha256": "fa2edb2c4a68935c1ccd06383d2720a2ee8f6b2142f95c8504399a434c5e686c"
+      },
+      "expected": {
+        "status": 0,
+        "bytes": 74,
+        "sha256": "fa2edb2c4a68935c1ccd06383d2720a2ee8f6b2142f95c8504399a434c5e686c"
+      }
+    },
+    {
+      "case": "lexical-0d-3",
+      "passed": true,
+      "native": {
+        "status": 0,
+        "bytes": 62,
+        "sha256": "d5a9b97d6c55a4e98ee46cb6148cd3b790089a969f45e22d5ccdf1dbb84c6068"
+      },
+      "expected": {
+        "status": 0,
+        "bytes": 62,
+        "sha256": "d5a9b97d6c55a4e98ee46cb6148cd3b790089a969f45e22d5ccdf1dbb84c6068"
+      }
+    },
+    {
+      "case": "lexical-0d-4",
+      "passed": true,
+      "native": {
+        "status": 0,
+        "bytes": 48,
+        "sha256": "ab30b8e173582e61126ab15436f65d6758631e6f2da15b53c77cb8a9b5c1bfc7"
+      },
+      "expected": {
+        "status": 0,
+        "bytes": 48,
+        "sha256": "ab30b8e173582e61126ab15436f65d6758631e6f2da15b53c77cb8a9b5c1bfc7"
+      }
+    },
+    {
+      "case": "lexical-0d-5",
+      "passed": true,
+      "native": {
+        "status": 2,
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "expected": {
+        "status": 2,
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "case": "lexical-0d-6",
+      "passed": true,
+      "native": {
+        "status": 0,
+        "bytes": 30,
+        "sha256": "36548afabec38efbad75b57912798bbcaff066cde7cc9a1c31bb875a23c1e664"
+      },
+      "expected": {
+        "status": 0,
+        "bytes": 30,
+        "sha256": "36548afabec38efbad75b57912798bbcaff066cde7cc9a1c31bb875a23c1e664"
+      }
+    },
+    {
+      "case": "lexical-0d-7",
+      "passed": true,
+      "native": {
+        "status": 2,
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "expected": {
+        "status": 2,
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "case": "prefix-std::kit",
+      "passed": true,
+      "native": {
+        "status": 0,
+        "bytes": 33,
+        "sha256": "a8db3ce190fc5d55db4dfde493158540bf0b019bd0514a4bcac753522226321c"
+      },
+      "expected": {
+        "status": 0,
+        "bytes": 33,
+        "sha256": "a8db3ce190fc5d55db4dfde493158540bf0b019bd0514a4bcac753522226321c"
+      }
+    },
+    {
+      "case": "prefix-kru::kit",
+      "passed": true,
+      "native": {
+        "status": 0,
+        "bytes": 33,
+        "sha256": "a8db3ce190fc5d55db4dfde493158540bf0b019bd0514a4bcac753522226321c"
+      },
+      "expected": {
+        "status": 0,
+        "bytes": 33,
+        "sha256": "a8db3ce190fc5d55db4dfde493158540bf0b019bd0514a4bcac753522226321c"
+      }
+    },
+    {
+      "case": "prefix-community::kit",
+      "passed": true,
+      "native": {
+        "status": 0,
+        "bytes": 33,
+        "sha256": "a8db3ce190fc5d55db4dfde493158540bf0b019bd0514a4bcac753522226321c"
+      },
+      "expected": {
+        "status": 0,
+        "bytes": 33,
+        "sha256": "a8db3ce190fc5d55db4dfde493158540bf0b019bd0514a4bcac753522226321c"
+      }
+    },
+    {
+      "case": "prefix-math::leaf",
+      "passed": true,
+      "native": {
+        "status": 0,
+        "bytes": 48,
+        "sha256": "3c0367f7338f42513ea7ac27d5683d57131545aad4d248dab044cacdb5a875b5"
+      },
+      "expected": {
+        "status": 0,
+        "bytes": 48,
+        "sha256": "3c0367f7338f42513ea7ac27d5683d57131545aad4d248dab044cacdb5a875b5"
+      }
+    },
+    {
+      "case": "folder-lib-priority",
+      "passed": true,
+      "native": {
+        "status": 0,
+        "bytes": 19,
+        "sha256": "d527d62ec20360521ccda7999fea94075d955fede867c790644bf654a66aed04"
+      },
+      "expected": {
+        "status": 0,
+        "bytes": 19,
+        "sha256": "d527d62ec20360521ccda7999fea94075d955fede867c790644bf654a66aed04"
+      }
+    },
+    {
+      "case": "folder-mod-priority-over-lib",
+      "passed": true,
+      "native": {
+        "status": 0,
+        "bytes": 19,
+        "sha256": "503a4e2011d293d7fb7d41dbde42138e8f6a99762963f0a1721fefaaa53d04ed"
+      },
+      "expected": {
+        "status": 0,
+        "bytes": 19,
+        "sha256": "503a4e2011d293d7fb7d41dbde42138e8f6a99762963f0a1721fefaaa53d04ed"
+      }
+    },
+    {
+      "case": "folder-bytewise-prefix-order-and-hidden",
+      "passed": true,
+      "native": {
+        "status": 0,
+        "bytes": 174,
+        "sha256": "c7c48f4d0aaf8e3e95d159b53913f0a0102240e1673e930d96dda282cc860d3a"
+      },
+      "expected": {
+        "status": 0,
+        "bytes": 174,
+        "sha256": "c7c48f4d0aaf8e3e95d159b53913f0a0102240e1673e930d96dda282cc860d3a"
+      }
+    },
+    {
+      "case": "file-before-rootless-directory",
+      "passed": true,
+      "native": {
+        "status": 0,
+        "bytes": 18,
+        "sha256": "7a85f2dd4b72c8fe7b8347e98a684a248a993ebe7506cc946cf67671db3337e0"
+      },
+      "expected": {
+        "status": 0,
+        "bytes": 18,
+        "sha256": "7a85f2dd4b72c8fe7b8347e98a684a248a993ebe7506cc946cf67671db3337e0"
+      }
+    },
+    {
+      "case": "file-versus-mod-ambiguity",
+      "passed": true,
+      "native": {
+        "status": 3,
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "expected": {
+        "status": 2,
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "case": "diamond-and-explicit-dedup",
+      "passed": true,
+      "native": {
+        "status": 0,
+        "bytes": 50,
+        "sha256": "15f89716adae00ff5d26e9ac3a0883926c21ca84e73a7e3bffd7be7d085046b4"
+      },
+      "expected": {
+        "status": 0,
+        "bytes": 50,
+        "sha256": "15f89716adae00ff5d26e9ac3a0883926c21ca84e73a7e3bffd7be7d085046b4"
+      }
+    },
+    {
+      "case": "active-cycle-after-emitted-dependency",
+      "passed": true,
+      "native": {
+        "status": 2,
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "expected": {
+        "status": 2,
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "case": "300-aliases-for-one-module",
+      "passed": true,
+      "native": {
+        "status": 0,
+        "bytes": 41,
+        "sha256": "c346969f497aced1905f4ec85397427140923102270576d9784da9a1b45f39ea"
+      },
+      "expected": {
+        "status": 0,
+        "bytes": 41,
+        "sha256": "c346969f497aced1905f4ec85397427140923102270576d9784da9a1b45f39ea"
+      }
+    },
+    {
+      "case": "three-level-later-nested-alias-and-private-scope",
+      "passed": true,
+      "native": {
+        "status": 0,
+        "bytes": 141,
+        "sha256": "a05c76ce4d6a315ebdfbe44b6ca379932d226e74628b954a17d27ccac5d072ff"
+      },
+      "expected": {
+        "status": 0,
+        "bytes": 141,
+        "sha256": "a05c76ce4d6a315ebdfbe44b6ca379932d226e74628b954a17d27ccac5d072ff"
+      }
+    },
+    {
+      "case": "declaration-fn outer::ok(){}",
+      "passed": true,
+      "native": {
+        "status": 0,
+        "bytes": 35,
+        "sha256": "49dec6845182bc4589644a8f2fdd354db941ad9058827e92208dcfebd4b2bafa"
+      },
+      "expected": {
+        "status": 0,
+        "bytes": 35,
+        "sha256": "49dec6845182bc4589644a8f2fdd354db941ad9058827e92208dcfebd4b2bafa"
+      }
+    },
+    {
+      "case": "declaration-fn outer(){}",
+      "passed": true,
+      "native": {
+        "status": 0,
+        "bytes": 38,
+        "sha256": "b09d17ccfdd2bf0d97de0476ab56559cbf2cac54d34deda0106b4d87a18a67c8"
+      },
+      "expected": {
+        "status": 0,
+        "bytes": 38,
+        "sha256": "b09d17ccfdd2bf0d97de0476ab56559cbf2cac54d34deda0106b4d87a18a67c8"
+      }
+    },
+    {
+      "case": "declaration-fn outerish::bad(){}",
+      "passed": true,
+      "native": {
+        "status": 2,
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "expected": {
+        "status": 2,
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "case": "declaration-fn other::bad(){}",
+      "passed": true,
+      "native": {
+        "status": 2,
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "expected": {
+        "status": 2,
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "case": "declaration-fn outer:bad(){}",
+      "passed": true,
+      "native": {
+        "status": 0,
+        "bytes": 42,
+        "sha256": "d40e3abba4c2d0f9780982266b198ccaa1719ccbe51ee13b48df46f53eb76d43"
+      },
+      "expected": {
+        "status": 0,
+        "bytes": 42,
+        "sha256": "d40e3abba4c2d0f9780982266b198ccaa1719ccbe51ee13b48df46f53eb76d43"
+      }
+    },
+    {
+      "case": "declaration-fn outer:::bad(){}",
+      "passed": true,
+      "native": {
+        "status": 0,
+        "bytes": 37,
+        "sha256": "08d11e007d80f63aea06231079c1fcbfe9b85adc21a6c706805d9c0abf7c3f66"
+      },
+      "expected": {
+        "status": 0,
+        "bytes": 37,
+        "sha256": "08d11e007d80f63aea06231079c1fcbfe9b85adc21a6c706805d9c0abf7c3f66"
+      }
+    },
+    {
+      "case": "root-symlinked-ancestor",
+      "passed": true,
+      "native": {
+        "status": 0,
+        "bytes": 12,
+        "sha256": "ff50344e3314611c8be99873a1d81c65cc124ed49d4f484eea6ae074d94f82d8"
+      },
+      "expected": {
+        "status": 0,
+        "bytes": 12,
+        "sha256": "ff50344e3314611c8be99873a1d81c65cc124ed49d4f484eea6ae074d94f82d8"
+      }
+    },
+    {
+      "case": "root-final-symlink",
+      "passed": true,
+      "native": {
+        "status": 3,
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "expected": {
+        "status": 3,
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "case": "import-intermediate-symlink",
+      "passed": true,
+      "native": {
+        "status": 3,
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "expected": {
+        "status": 2,
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "case": "src-layout-parent-libs-precedence",
+      "passed": true,
+      "native": {
+        "status": 0,
+        "bytes": 12,
+        "sha256": "ff50344e3314611c8be99873a1d81c65cc124ed49d4f484eea6ae074d94f82d8"
+      },
+      "expected": {
+        "status": 0,
+        "bytes": 12,
+        "sha256": "ff50344e3314611c8be99873a1d81c65cc124ed49d4f484eea6ae074d94f82d8"
+      }
+    },
+    {
+      "case": "malformed-p:",
+      "passed": true,
+      "native": {
+        "status": 2,
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "expected": {
+        "status": 2,
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "case": "malformed-p::",
+      "passed": true,
+      "native": {
+        "status": 2,
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "expected": {
+        "status": 2,
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "case": "malformed-p:::f",
+      "passed": true,
+      "native": {
+        "status": 2,
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "expected": {
+        "status": 2,
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "case": "malformed-p::::f",
+      "passed": true,
+      "native": {
+        "status": 2,
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "expected": {
+        "status": 2,
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "case": "malformed-p as",
+      "passed": true,
+      "native": {
+        "status": 2,
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "expected": {
+        "status": 2,
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "case": "malformed-p as q x",
+      "passed": true,
+      "native": {
+        "status": 2,
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "expected": {
+        "status": 2,
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "case": "malformed-p as q;;",
+      "passed": true,
+      "native": {
+        "status": 2,
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "expected": {
+        "status": 2,
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "case": "malformed-p; /comment",
+      "passed": true,
+      "native": {
+        "status": 2,
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "expected": {
+        "status": 2,
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "case": "malformed-p; fn x(){}",
+      "passed": true,
+      "native": {
+        "status": 2,
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "expected": {
+        "status": 2,
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "case": "malformed-1p",
+      "passed": true,
+      "native": {
+        "status": 2,
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "expected": {
+        "status": 2,
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "case": "malformed-p::1x",
+      "passed": true,
+      "native": {
+        "status": 2,
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "expected": {
+        "status": 2,
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "case": "documented-root-nul-rejection",
+      "passed": true,
+      "native": {
+        "status": 2,
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "expected": {
+        "status": 2,
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "case": "documented-nonregular-competing-root-rejection",
+      "passed": true,
+      "native": {
+        "status": 3,
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "expected": {
+        "status": 3,
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "case": "deterministic-import-inplace-mutation",
+      "passed": true,
+      "changed_at_read_entry": true,
+      "native": {
+        "status": 3,
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "case": "deterministic-root-inplace-mutation",
+      "passed": true,
+      "changed_at_read_entry": true,
+      "native": {
+        "status": 3,
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "case": "actual-exec-import-path",
+      "passed": true,
+      "observer": {
+        "supported": true,
+        "method": "actual execve/execveat seccomp notification with parent pathname reads; allowed-root ELF-only policy",
+        "execs": [
+          {
+            "pid": 4841,
+            "syscall": 59,
+            "requested": "/workspace/scratch/b6c22ab17477/work/Kru-R165/compiler/prebuilt/kru-resolver165.elf",
+            "canonical": "/workspace/scratch/b6c22ab17477/work/Kru-R165/compiler/prebuilt/kru-resolver165.elf",
+            "readable": true,
+            "elf": true,
+            "allowed": true
+          }
+        ],
+        "events": 1,
+        "denied": 0,
+        "exit_code": 0
+      },
+      "native": {
+        "status": 0,
+        "bytes": 20,
+        "sha256": "36b3db43f85aee153c023076206ee7260a3c31a979c7a33561276db1921f8d79"
+      }
+    },
+    {
+      "case": "transient-alias-expansion-cap",
+      "passed": true,
+      "native": {
+        "status": 0,
+        "bytes": 16776880,
+        "sha256": "c5fe2b35baef6fc89995a9aad3fbbf90c5a8e5f3c35c6561f813d6ea181dbbb5"
+      },
+      "expected": {
+        "status": 0,
+        "bytes": 16776880,
+        "sha256": "c5fe2b35baef6fc89995a9aad3fbbf90c5a8e5f3c35c6561f813d6ea181dbbb5"
+      },
+      "input_bytes": 16777119,
+      "transient_line_bytes": 16777334,
+      "small_oracle": {
+        "status": 0,
+        "bytes": 285,
+        "sha256": "4cca232147d454ac98dca750f4d45ae16320eaffee371ec8b0e3a55f8ab09969"
+      },
+      "small_oracle_exact": true
+    }
+  ]
+}

@@ -1,0 +1,259 @@
+.set stdlib_count,85
+.section .rodata
+.balign 8
+stdlib_table:
+ .quad stdlib_name_0, stdlib_digest_0
+ .quad stdlib_name_1, stdlib_digest_1
+ .quad stdlib_name_2, stdlib_digest_2
+ .quad stdlib_name_3, stdlib_digest_3
+ .quad stdlib_name_4, stdlib_digest_4
+ .quad stdlib_name_5, stdlib_digest_5
+ .quad stdlib_name_6, stdlib_digest_6
+ .quad stdlib_name_7, stdlib_digest_7
+ .quad stdlib_name_8, stdlib_digest_8
+ .quad stdlib_name_9, stdlib_digest_9
+ .quad stdlib_name_10, stdlib_digest_10
+ .quad stdlib_name_11, stdlib_digest_11
+ .quad stdlib_name_12, stdlib_digest_12
+ .quad stdlib_name_13, stdlib_digest_13
+ .quad stdlib_name_14, stdlib_digest_14
+ .quad stdlib_name_15, stdlib_digest_15
+ .quad stdlib_name_16, stdlib_digest_16
+ .quad stdlib_name_17, stdlib_digest_17
+ .quad stdlib_name_18, stdlib_digest_18
+ .quad stdlib_name_19, stdlib_digest_19
+ .quad stdlib_name_20, stdlib_digest_20
+ .quad stdlib_name_21, stdlib_digest_21
+ .quad stdlib_name_22, stdlib_digest_22
+ .quad stdlib_name_23, stdlib_digest_23
+ .quad stdlib_name_24, stdlib_digest_24
+ .quad stdlib_name_25, stdlib_digest_25
+ .quad stdlib_name_26, stdlib_digest_26
+ .quad stdlib_name_27, stdlib_digest_27
+ .quad stdlib_name_28, stdlib_digest_28
+ .quad stdlib_name_29, stdlib_digest_29
+ .quad stdlib_name_30, stdlib_digest_30
+ .quad stdlib_name_31, stdlib_digest_31
+ .quad stdlib_name_32, stdlib_digest_32
+ .quad stdlib_name_33, stdlib_digest_33
+ .quad stdlib_name_34, stdlib_digest_34
+ .quad stdlib_name_35, stdlib_digest_35
+ .quad stdlib_name_36, stdlib_digest_36
+ .quad stdlib_name_37, stdlib_digest_37
+ .quad stdlib_name_38, stdlib_digest_38
+ .quad stdlib_name_39, stdlib_digest_39
+ .quad stdlib_name_40, stdlib_digest_40
+ .quad stdlib_name_41, stdlib_digest_41
+ .quad stdlib_name_42, stdlib_digest_42
+ .quad stdlib_name_43, stdlib_digest_43
+ .quad stdlib_name_44, stdlib_digest_44
+ .quad stdlib_name_45, stdlib_digest_45
+ .quad stdlib_name_46, stdlib_digest_46
+ .quad stdlib_name_47, stdlib_digest_47
+ .quad stdlib_name_48, stdlib_digest_48
+ .quad stdlib_name_49, stdlib_digest_49
+ .quad stdlib_name_50, stdlib_digest_50
+ .quad stdlib_name_51, stdlib_digest_51
+ .quad stdlib_name_52, stdlib_digest_52
+ .quad stdlib_name_53, stdlib_digest_53
+ .quad stdlib_name_54, stdlib_digest_54
+ .quad stdlib_name_55, stdlib_digest_55
+ .quad stdlib_name_56, stdlib_digest_56
+ .quad stdlib_name_57, stdlib_digest_57
+ .quad stdlib_name_58, stdlib_digest_58
+ .quad stdlib_name_59, stdlib_digest_59
+ .quad stdlib_name_60, stdlib_digest_60
+ .quad stdlib_name_61, stdlib_digest_61
+ .quad stdlib_name_62, stdlib_digest_62
+ .quad stdlib_name_63, stdlib_digest_63
+ .quad stdlib_name_64, stdlib_digest_64
+ .quad stdlib_name_65, stdlib_digest_65
+ .quad stdlib_name_66, stdlib_digest_66
+ .quad stdlib_name_67, stdlib_digest_67
+ .quad stdlib_name_68, stdlib_digest_68
+ .quad stdlib_name_69, stdlib_digest_69
+ .quad stdlib_name_70, stdlib_digest_70
+ .quad stdlib_name_71, stdlib_digest_71
+ .quad stdlib_name_72, stdlib_digest_72
+ .quad stdlib_name_73, stdlib_digest_73
+ .quad stdlib_name_74, stdlib_digest_74
+ .quad stdlib_name_75, stdlib_digest_75
+ .quad stdlib_name_76, stdlib_digest_76
+ .quad stdlib_name_77, stdlib_digest_77
+ .quad stdlib_name_78, stdlib_digest_78
+ .quad stdlib_name_79, stdlib_digest_79
+ .quad stdlib_name_80, stdlib_digest_80
+ .quad stdlib_name_81, stdlib_digest_81
+ .quad stdlib_name_82, stdlib_digest_82
+ .quad stdlib_name_83, stdlib_digest_83
+ .quad stdlib_name_84, stdlib_digest_84
+stdlib_name_0: .asciz "math/bits.kru"
+stdlib_digest_0: .byte 240,86,4,200,95,53,166,175,132,160,101,47,201,189,32,231,122,62,54,212,103,194,106,250,142,19,0,141,107,48,119,208
+stdlib_name_1: .asciz "math/cx164.kru"
+stdlib_digest_1: .byte 173,20,234,72,51,188,34,217,160,35,239,183,66,180,77,151,247,113,171,231,225,94,125,120,237,149,126,53,61,255,165,30
+stdlib_name_2: .asciz "math/disc160/comb.kru"
+stdlib_digest_2: .byte 91,236,9,245,230,166,70,170,216,181,186,188,8,146,35,223,244,65,11,11,186,191,3,88,99,178,88,227,169,236,106,61
+stdlib_name_3: .asciz "math/disc160/factor.kru"
+stdlib_digest_3: .byte 179,41,152,5,14,20,143,67,163,134,100,40,244,225,8,15,252,180,93,76,195,38,77,38,252,181,165,160,178,34,92,81
+stdlib_name_4: .asciz "math/disc160/int.kru"
+stdlib_digest_4: .byte 148,27,128,242,139,7,106,144,177,5,55,160,121,112,194,161,99,0,131,6,1,90,12,74,196,7,200,145,92,37,50,67
+stdlib_name_5: .asciz "math/disc160/mod.kru"
+stdlib_digest_5: .byte 238,130,99,7,78,180,165,6,74,148,28,160,8,217,235,40,158,220,133,100,127,218,129,24,215,224,222,253,114,150,48,194
+stdlib_name_6: .asciz "math/disc160/prime.kru"
+stdlib_digest_6: .byte 163,28,223,232,78,15,10,165,91,249,93,109,158,249,81,216,191,146,14,223,95,174,69,79,179,163,23,219,148,65,87,52
+stdlib_name_7: .asciz "math/discrete160/combinatorics.kru"
+stdlib_digest_7: .byte 160,121,148,246,22,232,4,255,45,203,130,7,12,52,83,208,126,168,143,232,205,248,206,84,200,106,31,94,230,200,45,96
+stdlib_name_8: .asciz "math/discrete160/divisors.kru"
+stdlib_digest_8: .byte 36,42,7,239,30,255,66,14,72,53,115,11,35,161,138,222,67,205,252,108,150,10,85,207,245,211,114,207,103,209,214,18
+stdlib_name_9: .asciz "math/discrete160/modular.kru"
+stdlib_digest_9: .byte 224,139,56,76,216,103,226,16,78,106,141,9,158,229,222,46,158,158,68,132,161,204,111,68,46,97,103,99,65,147,92,58
+stdlib_name_10: .asciz "math/discrete160/number.kru"
+stdlib_digest_10: .byte 7,63,129,248,146,220,137,213,174,243,42,245,43,233,24,49,217,102,230,230,237,212,83,8,116,10,67,87,180,21,241,176
+stdlib_name_11: .asciz "math/discrete160/primes.kru"
+stdlib_digest_11: .byte 99,13,147,13,8,140,195,254,71,231,253,185,132,93,89,151,170,192,40,128,192,19,54,50,204,195,70,65,116,10,179,197
+stdlib_name_12: .asciz "math/i32/abs_diff.kru"
+stdlib_digest_12: .byte 222,30,113,181,252,242,94,144,243,51,31,93,254,124,21,197,188,9,159,15,144,233,104,157,94,57,194,23,231,19,163,247
+stdlib_name_13: .asciz "math/i32/division.kru"
+stdlib_digest_13: .byte 54,227,249,172,246,94,112,92,146,253,198,218,29,14,31,80,2,58,169,28,78,160,56,71,238,177,222,111,35,91,225,179
+stdlib_name_14: .asciz "math/i32/isqrt.kru"
+stdlib_digest_14: .byte 194,177,211,112,247,93,241,214,195,131,148,232,158,107,155,63,131,57,155,230,112,244,250,208,88,161,253,169,209,184,249,117
+stdlib_name_15: .asciz "math/i32/pow.kru"
+stdlib_digest_15: .byte 142,252,103,192,130,129,234,185,197,160,27,193,61,193,52,159,77,149,94,48,82,226,234,61,24,202,219,2,8,145,163,99
+stdlib_name_16: .asciz "math/i32/saturating.kru"
+stdlib_digest_16: .byte 176,44,175,234,75,150,215,195,171,182,125,187,50,245,132,106,166,191,72,110,27,140,228,243,107,95,22,4,31,180,243,0
+stdlib_name_17: .asciz "math/i32/widening.kru"
+stdlib_digest_17: .byte 195,30,229,59,146,244,183,222,249,99,142,52,181,94,177,11,197,103,106,113,243,72,19,209,12,252,96,177,29,91,103,34
+stdlib_name_18: .asciz "math/i32/wrapping.kru"
+stdlib_digest_18: .byte 128,139,250,64,118,193,123,137,31,131,56,166,219,83,216,88,162,86,90,218,55,209,141,59,204,227,248,63,173,164,204,167
+stdlib_name_19: .asciz "math/i64/abs_diff.kru"
+stdlib_digest_19: .byte 217,222,161,181,182,24,105,227,6,252,206,40,64,214,31,25,183,209,178,196,227,229,11,121,10,133,242,48,1,201,221,42
+stdlib_name_20: .asciz "math/i64/division.kru"
+stdlib_digest_20: .byte 109,45,148,100,181,170,74,246,237,169,237,131,88,155,152,185,152,173,162,232,33,179,66,71,202,135,208,52,95,132,55,119
+stdlib_name_21: .asciz "math/i64/isqrt.kru"
+stdlib_digest_21: .byte 236,93,67,49,203,215,123,198,153,186,41,75,70,93,152,121,66,91,21,85,39,28,218,22,232,249,174,118,241,125,221,86
+stdlib_name_22: .asciz "math/i64/pow.kru"
+stdlib_digest_22: .byte 91,113,136,10,241,226,242,46,216,52,158,110,231,9,195,145,64,155,55,81,127,44,165,27,95,204,55,222,69,245,156,186
+stdlib_name_23: .asciz "math/i64/saturating.kru"
+stdlib_digest_23: .byte 61,34,124,166,14,230,154,143,54,134,170,79,156,222,60,209,85,164,47,185,108,14,57,116,216,38,33,142,72,56,43,180
+stdlib_name_24: .asciz "math/i64/wrapping.kru"
+stdlib_digest_24: .byte 29,47,100,152,68,142,41,161,92,56,176,11,144,20,172,60,202,80,178,107,168,5,82,44,224,0,39,32,224,152,167,231
+stdlib_name_25: .asciz "math/int.kru"
+stdlib_digest_25: .byte 99,81,9,55,180,247,237,206,53,119,222,41,91,39,78,85,182,242,215,142,222,42,11,14,86,179,126,196,206,254,27,80
+stdlib_name_26: .asciz "math/int/abs_wrapping.kru"
+stdlib_digest_26: .byte 222,4,210,157,37,115,49,104,28,192,169,140,82,111,33,214,17,7,220,201,242,207,234,93,212,13,161,173,7,68,244,87
+stdlib_name_27: .asciz "math/int/clamp_ordered.kru"
+stdlib_digest_27: .byte 0,104,175,108,169,140,233,28,201,133,142,18,208,186,137,43,195,200,51,64,166,42,186,57,114,86,71,155,241,189,198,77
+stdlib_name_28: .asciz "math/int/max.kru"
+stdlib_digest_28: .byte 97,96,156,147,61,233,224,183,56,212,200,226,78,35,86,56,25,80,217,108,250,191,103,225,255,46,243,161,59,140,24,109
+stdlib_name_29: .asciz "math/int/min.kru"
+stdlib_digest_29: .byte 82,7,140,95,131,210,94,213,119,39,139,93,91,150,8,110,57,250,81,144,29,238,16,104,250,33,201,128,41,147,86,149
+stdlib_name_30: .asciz "math/int/pow_wrapping_nonneg.kru"
+stdlib_digest_30: .byte 184,158,168,213,60,96,91,26,74,185,20,221,80,238,172,141,211,188,90,60,122,252,140,112,38,145,227,171,186,148,192,177
+stdlib_name_31: .asciz "math/int/sign.kru"
+stdlib_digest_31: .byte 244,153,52,27,26,116,27,255,168,209,15,86,191,179,13,104,13,131,44,208,27,243,117,170,105,239,197,211,13,199,83,141
+stdlib_name_32: .asciz "math/int/square_wrapping.kru"
+stdlib_digest_32: .byte 48,42,92,213,116,22,200,192,172,170,76,190,82,198,154,34,123,15,32,70,158,50,168,57,227,152,38,71,255,16,19,57
+stdlib_name_33: .asciz "math/nt164/mont.kru"
+stdlib_digest_33: .byte 101,163,108,77,117,121,141,166,93,159,216,139,53,15,249,35,4,105,9,126,254,239,119,176,89,169,33,205,212,143,207,64
+stdlib_name_34: .asciz "math/nt164/reduce.kru"
+stdlib_digest_34: .byte 184,254,139,31,173,147,100,231,34,158,242,173,103,21,181,1,149,83,0,32,77,215,73,111,185,124,12,188,61,205,86,68
+stdlib_name_35: .asciz "math/nt164/rho.kru"
+stdlib_digest_35: .byte 138,110,178,201,145,112,93,13,224,252,58,202,120,211,159,86,222,163,196,21,207,110,133,174,78,159,207,184,47,162,119,205
+stdlib_name_36: .asciz "math/number_theory.kru"
+stdlib_digest_36: .byte 189,137,166,86,190,169,197,59,31,34,173,210,149,70,203,180,1,70,201,179,10,255,47,166,115,182,241,136,152,172,164,230
+stdlib_name_37: .asciz "math/real160/bits.kru"
+stdlib_digest_37: .byte 2,211,239,33,61,131,7,81,99,193,10,84,135,90,15,235,10,40,111,215,233,223,117,245,248,105,32,61,85,173,110,10
+stdlib_name_38: .asciz "math/real160/compact.kru"
+stdlib_digest_38: .byte 206,47,40,56,132,237,14,24,111,113,168,11,150,165,193,78,243,33,76,238,100,153,118,165,60,151,113,254,216,167,60,31
+stdlib_name_39: .asciz "math/real160/cvt.kru"
+stdlib_digest_39: .byte 15,105,112,245,83,125,42,17,242,192,30,185,243,112,114,202,193,177,32,66,159,195,199,220,178,180,220,134,24,222,148,5
+stdlib_name_40: .asciz "math/real160/exp.kru"
+stdlib_digest_40: .byte 166,51,240,185,90,218,125,20,86,65,195,8,227,118,136,238,63,182,147,221,134,91,64,18,123,220,116,166,97,178,172,80
+stdlib_name_41: .asciz "math/real160/hyperbolic.kru"
+stdlib_digest_41: .byte 58,187,134,17,220,17,136,247,27,223,102,215,200,36,176,1,55,125,89,207,32,110,75,108,221,191,208,227,42,84,37,42
+stdlib_name_42: .asciz "math/real160/ipow.kru"
+stdlib_digest_42: .byte 44,129,11,85,15,169,252,109,197,139,20,115,175,120,220,141,131,148,168,81,110,218,219,194,185,150,147,26,224,52,144,63
+stdlib_name_43: .asciz "math/real160/log.kru"
+stdlib_digest_43: .byte 188,92,209,221,144,54,251,97,165,8,237,247,163,171,82,79,212,163,145,116,47,239,158,29,138,93,134,243,250,211,252,246
+stdlib_name_44: .asciz "math/real160/mix.kru"
+stdlib_digest_44: .byte 58,121,112,173,164,151,69,233,72,241,85,28,137,114,88,119,5,118,235,21,79,61,58,225,27,212,32,252,210,222,72,149
+stdlib_name_45: .asciz "math/real160/next.kru"
+stdlib_digest_45: .byte 111,116,92,97,253,132,255,126,156,106,191,121,21,175,211,135,96,63,54,37,71,117,238,132,218,68,69,115,132,247,119,32
+stdlib_name_46: .asciz "math/real160/power.kru"
+stdlib_digest_46: .byte 209,75,66,199,181,132,225,98,141,38,208,162,233,82,20,51,152,162,107,67,216,177,211,214,134,173,24,101,233,31,92,184
+stdlib_name_47: .asciz "math/real160/reduce.kru"
+stdlib_digest_47: .byte 243,178,246,212,94,65,35,32,36,74,199,180,228,100,0,14,56,164,77,45,209,55,189,236,41,127,80,47,51,44,2,153
+stdlib_name_48: .asciz "math/real160/roots.kru"
+stdlib_digest_48: .byte 147,162,242,9,84,154,174,32,119,57,75,205,126,193,103,16,194,62,57,84,56,164,178,58,88,175,36,68,59,26,28,125
+stdlib_name_49: .asciz "math/real160/round.kru"
+stdlib_digest_49: .byte 58,48,217,189,227,190,232,21,209,237,194,1,253,10,11,50,190,159,26,149,9,197,110,103,170,84,214,158,21,111,107,98
+stdlib_name_50: .asciz "math/real160/scaling.kru"
+stdlib_digest_50: .byte 100,93,90,233,174,192,101,185,165,116,155,254,170,170,145,2,196,245,9,115,103,101,3,141,169,60,126,195,144,213,159,122
+stdlib_name_51: .asciz "math/real160/spec.kru"
+stdlib_digest_51: .byte 162,48,130,42,216,108,40,14,169,250,6,168,91,193,62,108,212,34,227,150,230,157,116,161,146,215,157,21,1,64,78,68
+stdlib_name_52: .asciz "math/real160/trig.kru"
+stdlib_digest_52: .byte 106,213,15,100,243,68,198,103,65,24,94,95,233,179,138,51,150,201,161,230,170,239,2,138,84,111,242,67,24,214,169,213
+stdlib_name_53: .asciz "math/real160/trigred.kru"
+stdlib_digest_53: .byte 122,135,90,82,135,175,178,0,105,149,23,236,14,240,14,63,53,81,204,0,4,118,169,171,139,15,233,185,160,201,191,140
+stdlib_name_54: .asciz "math/u32/abs_diff.kru"
+stdlib_digest_54: .byte 95,9,52,38,68,66,212,243,244,137,77,83,97,191,130,176,13,205,162,152,39,163,4,105,143,10,31,205,125,237,167,50
+stdlib_name_55: .asciz "math/u32/affine_advance.kru"
+stdlib_digest_55: .byte 213,147,117,25,101,63,160,191,129,207,99,221,188,98,18,27,177,60,225,11,138,100,211,134,252,234,40,42,121,21,99,82
+stdlib_name_56: .asciz "math/u32/bitops/bitlen.kru"
+stdlib_digest_56: .byte 89,95,161,180,102,30,23,247,220,57,213,225,119,27,204,91,119,23,55,163,248,84,39,64,196,224,115,44,32,172,45,252
+stdlib_name_57: .asciz "math/u32/bitops/bswap.kru"
+stdlib_digest_57: .byte 207,4,191,242,227,167,204,53,245,84,124,212,116,151,161,250,178,85,162,237,82,70,14,200,90,94,122,24,0,246,148,19
+stdlib_name_58: .asciz "math/u32/bitops/clz.kru"
+stdlib_digest_58: .byte 246,177,159,209,46,161,235,97,36,94,232,98,252,41,159,144,159,164,150,161,93,25,153,127,138,61,142,143,131,196,23,74
+stdlib_name_59: .asciz "math/u32/bitops/ctz.kru"
+stdlib_digest_59: .byte 108,5,235,37,6,72,152,237,28,250,60,165,117,203,77,132,247,219,12,179,126,72,38,55,206,200,230,162,103,71,90,84
+stdlib_name_60: .asciz "math/u32/bitops/popcount.kru"
+stdlib_digest_60: .byte 68,152,94,113,116,211,103,18,16,205,3,160,2,63,60,139,230,228,245,45,1,176,251,183,1,175,121,128,63,116,228,48
+stdlib_name_61: .asciz "math/u32/bitops/revbits.kru"
+stdlib_digest_61: .byte 201,29,202,14,209,131,155,119,44,134,98,122,10,226,250,175,27,187,3,174,243,249,30,13,235,39,17,33,132,181,106,38
+stdlib_name_62: .asciz "math/u32/bitops/rotl.kru"
+stdlib_digest_62: .byte 97,4,231,87,31,95,97,65,159,139,115,240,157,93,125,170,249,138,204,219,211,127,67,159,62,120,93,29,26,157,119,215
+stdlib_name_63: .asciz "math/u32/bitops/rotr.kru"
+stdlib_digest_63: .byte 216,160,80,144,40,142,224,122,174,161,69,92,114,234,48,63,125,208,199,202,149,38,145,241,150,235,28,72,35,250,160,59
+stdlib_name_64: .asciz "math/u32/division.kru"
+stdlib_digest_64: .byte 100,121,251,236,40,101,106,243,134,89,96,57,240,101,215,255,196,67,60,130,246,222,11,248,9,62,208,246,131,22,148,177
+stdlib_name_65: .asciz "math/u32/isqrt.kru"
+stdlib_digest_65: .byte 169,231,190,22,172,181,231,220,179,185,12,124,208,71,18,251,191,152,197,103,38,75,165,160,54,96,101,95,253,246,212,218
+stdlib_name_66: .asciz "math/u32/pow.kru"
+stdlib_digest_66: .byte 61,18,149,14,17,94,243,182,10,226,14,1,135,175,249,165,158,244,209,247,145,162,204,156,1,138,25,118,46,228,87,193
+stdlib_name_67: .asciz "math/u32/saturating.kru"
+stdlib_digest_67: .byte 164,4,133,162,254,37,187,32,216,132,22,21,56,166,148,231,63,110,231,180,23,226,180,8,138,197,200,238,24,136,78,188
+stdlib_name_68: .asciz "math/u32/widening.kru"
+stdlib_digest_68: .byte 65,37,162,16,0,192,166,52,201,143,79,83,10,44,121,54,41,18,94,13,51,86,166,225,42,242,111,20,32,45,109,63
+stdlib_name_69: .asciz "math/u32/wrapping.kru"
+stdlib_digest_69: .byte 138,0,78,80,216,124,170,115,185,145,214,243,8,152,121,220,141,178,90,199,90,21,213,102,218,135,24,186,226,177,130,76
+stdlib_name_70: .asciz "math/u64/abs_diff.kru"
+stdlib_digest_70: .byte 73,161,225,16,133,36,81,179,12,116,165,166,4,179,245,2,47,55,3,104,182,129,183,188,35,61,145,103,132,191,192,100
+stdlib_name_71: .asciz "math/u64/affine_advance.kru"
+stdlib_digest_71: .byte 100,68,219,63,218,252,151,228,127,228,232,253,107,218,243,227,74,15,23,65,187,178,195,53,217,228,160,159,155,161,163,38
+stdlib_name_72: .asciz "math/u64/bitops/bitlen.kru"
+stdlib_digest_72: .byte 167,164,71,22,127,235,237,168,107,68,214,197,245,47,103,239,35,127,110,157,3,242,214,167,139,103,151,75,244,73,42,218
+stdlib_name_73: .asciz "math/u64/bitops/bswap.kru"
+stdlib_digest_73: .byte 206,130,134,113,67,32,247,35,201,77,22,77,238,30,106,54,232,22,238,72,21,128,67,97,122,201,65,243,167,197,142,81
+stdlib_name_74: .asciz "math/u64/bitops/clz.kru"
+stdlib_digest_74: .byte 217,21,248,82,55,219,51,173,66,92,11,71,238,174,252,101,195,137,121,94,23,226,84,70,161,120,251,204,182,237,128,178
+stdlib_name_75: .asciz "math/u64/bitops/ctz.kru"
+stdlib_digest_75: .byte 51,154,237,180,208,183,31,97,221,200,76,48,59,253,238,111,177,184,31,217,10,130,77,253,201,172,229,104,23,139,194,244
+stdlib_name_76: .asciz "math/u64/bitops/popcount.kru"
+stdlib_digest_76: .byte 184,192,231,234,254,212,244,20,60,219,62,184,119,224,212,129,172,161,222,66,127,238,76,47,82,79,192,75,0,103,188,125
+stdlib_name_77: .asciz "math/u64/bitops/revbits.kru"
+stdlib_digest_77: .byte 0,159,212,11,116,8,110,181,119,102,252,191,22,139,45,36,194,158,131,134,219,141,241,84,165,228,170,205,49,82,109,176
+stdlib_name_78: .asciz "math/u64/bitops/rotl.kru"
+stdlib_digest_78: .byte 69,70,98,164,197,200,244,160,115,87,107,124,95,137,51,148,125,36,19,90,122,41,207,202,152,204,180,87,82,132,141,103
+stdlib_name_79: .asciz "math/u64/bitops/rotr.kru"
+stdlib_digest_79: .byte 48,75,73,211,105,126,155,156,1,179,223,35,63,151,230,58,112,107,217,188,74,89,242,222,30,245,186,6,249,102,47,189
+stdlib_name_80: .asciz "math/u64/division.kru"
+stdlib_digest_80: .byte 114,141,78,144,157,96,125,183,108,224,115,77,126,30,209,35,149,152,154,43,128,24,157,220,158,198,211,13,142,63,61,124
+stdlib_name_81: .asciz "math/u64/isqrt.kru"
+stdlib_digest_81: .byte 5,201,90,255,8,163,191,137,167,89,125,173,78,9,16,45,3,136,212,148,166,99,202,61,7,11,78,157,128,74,78,208
+stdlib_name_82: .asciz "math/u64/pow.kru"
+stdlib_digest_82: .byte 22,112,235,222,194,231,136,161,101,28,30,27,215,19,131,211,14,49,154,4,18,131,100,96,253,182,248,250,15,106,118,113
+stdlib_name_83: .asciz "math/u64/saturating.kru"
+stdlib_digest_83: .byte 235,37,42,130,157,13,217,33,116,167,167,164,253,26,244,66,48,80,255,169,246,185,175,97,1,208,247,100,19,132,68,140
+stdlib_name_84: .asciz "math/u64/wrapping.kru"
+stdlib_digest_84: .byte 61,178,13,247,115,182,34,203,35,89,124,53,246,67,155,236,213,27,170,78,137,3,172,71,118,59,189,222,245,126,54,215

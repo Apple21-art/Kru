@@ -1,0 +1,17 @@
+// Process entry supplies n in the first SysV argument register.
+// A forwarding function must preserve it even without an RAX mirror.
+fn half(x:i32)->i32 {
+  ret x/2
+}
+fn verify(n:i32)->i32 {
+  assert(n>=1)
+  let doubled:=n*2
+  assert_equal(half(doubled),n)
+  ret 0
+}
+fn forward(n:i32)->i32 {
+  ret verify(n)
+}
+pub fn main(n:i32)->i32 {
+  ret forward(n)
+}

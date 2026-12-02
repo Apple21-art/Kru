@@ -1,0 +1,39 @@
+{
+  "status": "PASS",
+  "archive_sha256": "5441a031f91c470cd672c22ad51f25b1f72a8e1bea17c15f9ac720a2ccb303aa",
+  "production_files": [
+    {
+      "path": "runtime/bigint53/kru_bigint53.c",
+      "unchanged": true,
+      "sha256": "d07144786c7d0fad1fc3244117d328f7cc34879219c838beb94179ff19027b5b"
+    },
+    {
+      "path": "runtime/bigint53/bz_div.c",
+      "unchanged": true,
+      "sha256": "d30ab59f2097b0205e36929d0b92a2fc39dc610d9c5d59f14926f78328c2796c"
+    },
+    {
+      "path": "runtime/bigint53/kru_bigint53.S",
+      "unchanged": true,
+      "sha256": "81fc4140eb598412142a9dfa06ebd06ce186a91d04e1c962d337d38e88ec6d05"
+    },
+    {
+      "path": "runtime/bigint53/libkru_bigint53.o.hex",
+      "unchanged": true,
+      "sha256": "7a89a0130dcf2926054285f7d1be987b1c96567de7c76e040cdc232ab83c9c8c"
+    },
+    {
+      "path": "runtime/bigint53/libkru_bigint53.bundle.hex",
+      "unchanged": true,
+      "sha256": "edd29a21e9e4862f6285c29ef0302d595d14bcce39529185c9401f4c3e3f0944"
+    },
+    {
+      "path": "include/kru_bigint53.h",
+      "unchanged": true,
+      "sha256": "430bf8a3ec3ea9f408b84d0dc8f04bef4b07ad5657d70a1926ab134cff864d12"
+    }
+  ],
+  "bigint_registry_row": "bigint53 runtime/bigint53/libkru_bigint53.o.hex runtime/bigint53/libkru_bigint53.bundle.hex 7a89a0130dcf2926054285f7d1be987b1c96567de7c76e040cdc232ab83c9c8c edd29a21e9e4862f6285c29ef0302d595d14bcce39529185c9401f4c3e3f0944 1c4fc676daef636393b7ef8060c19dbfc981784190117a8082ae03263eddfb4e",
+  "registry_row_unchanged": true,
+  "original_pinned_object_matches_rebuilt_baseline": true
+}

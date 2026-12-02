@@ -1,0 +1,5 @@
+use std::math::real160::cvt as lib;
+fn checked_key(x:u64)->u64{if (x & 9223372036854775808u64) != 0u64{ret x ^ 18446744073709551615u64}ret x | 9223372036854775808u64}
+pub fn main()->i32{if math::real160::cvt::from_small(-1i64) != 13830554455654793216u64 {ret 1i32}
+if math::real160::cvt::from_small(0i64) != 0u64 {ret 2i32}
+if math::real160::cvt::from_small(1i64) != 4607182418800017408u64 {ret 3i32}ret 0}

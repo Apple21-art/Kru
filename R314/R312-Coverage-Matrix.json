@@ -1,0 +1,12 @@
+{
+  "release": "R312",
+  "compiler": {
+    "machine": ["sparse and dense whole-function interference", "64-bit bitset word boundaries and virtual register 254", "1 to 240 simultaneous data values", "calls, copies, loops, branch joins, multiple integer widths", "previous stable and compact ELF identity", "independent complete 64-bit results", "invalid input diagnostics and emulated compiler reproduction"],
+    "ssa": ["scalar typed capacity fallback", "diamond, nested and swapping CFGs", "mixed-width loop-carried values, 64-bit expected returns and checked narrowing traps", "simultaneous edge transfers, cycles, fanout and multiple disjoint cycles", "retained small-program code and historical rejection references", "residual slot and record limits"],
+    "limits": ["paired result adjacency in the new capacity fallback", "permanent slots for cross-block values can exceed available namespace", "full SSA and self-hosting parity remain open"]
+  },
+  "library": ["all 256 single byte values and non-byte inputs", "both packed byte orders", "unsigned means near extrema and both operand orders", "carry and borrow inputs with high bits set", "64x64 product high compared with arbitrary precision", "composed two-limb arithmetic", "CRC streaming across 0, 1, 7, 8, 9, 255, 256, 257, 4095, 4096 and 4097 bytes", "zlib and independent polynomial oracle", "mutated full-width answers must trap", "installed import census and resolver digest checks"],
+  "guest_models": ["qemu64","Conroe","Nehalem","Haswell-noTSX","Opteron_G3,-misalignsse"],
+  "performance": ["matched GCC and Clang -O3 on four independent workloads", "R311 and R312 identical flat source and public R312 imports", "peak child compile RSS, ELF bytes, build and run times", "isolated Machine input timings at four graph shapes"],
+  "release": ["thirteen binaries rebuilt", "source delta against published R311", "file and symlink integrity", "full historical gate"]
+}

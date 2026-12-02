@@ -1,0 +1,148 @@
+use std::math::real160::compact as compact;
+use std::math::real160::exp as exp;
+use std::math::real160::scaling as scale;
+// Rational coefficients adapted from SunSoft fdlibm s_erf.c.
+// Copyright (C) 1993 by Sun Microsystems, Inc. All rights reserved.
+// Developed at SunSoft, a Sun Microsystems, Inc. business.
+// Permission to use, copy, modify, and distribute this
+// software is freely granted, provided that this notice
+// is preserved.
+fn math::real160::spec::small_ratio(z:u64)->u64 {
+    var p := 13761006866576447148u64
+    p = f64_add_bits(13796674727720675556u64,f64_mul_bits(z,p))
+    p = f64_add_bits(13807238563656833359u64,f64_mul_bits(z,p))
+    p = f64_add_bits(13822899094824990995u64,f64_mul_bits(z,p))
+    p = f64_add_bits(4593793367243283304u64,f64_mul_bits(z,p))
+    var q := 13749661475056804128u64
+    q = f64_add_bits(4549020217062988304u64,f64_mul_bits(z,q))
+    q = f64_add_bits(4572508369437551375u64,f64_mul_bits(z,q))
+    q = f64_add_bits(4589349767556288186u64,f64_mul_bits(z,q))
+    q = f64_add_bits(4600839859364092937u64,f64_mul_bits(z,q))
+    q = f64_add_bits(4607182418800017408u64,f64_mul_bits(z,q))
+    ret f64_div_bits(p,q)
+}
+fn math::real160::spec::mid_ratio(z:u64)->u64 {
+    var p := 13790513781401847615u64
+    p = f64_add_bits(4585273783536293355u64,f64_mul_bits(z,p))
+    p = f64_add_bits(13816027262379501804u64,f64_mul_bits(z,p))
+    p = f64_add_bits(4599406442792952036u64,f64_mul_bits(z,p))
+    p = f64_add_bits(13823748757779956721u64,f64_mul_bits(z,p))
+    p = f64_add_bits(4601145003363971917u64,f64_mul_bits(z,p))
+    p = f64_add_bits(13790965133951333688u64,f64_mul_bits(z,p))
+    var q := 4578062215578719517u64
+    q = f64_add_bits(4579014865432206620u64,f64_mul_bits(z,q))
+    q = f64_add_bits(4593713817558660383u64,f64_mul_bits(z,q))
+    q = f64_add_bits(4589840220683233703u64,f64_mul_bits(z,q))
+    q = f64_add_bits(4603042691266866995u64,f64_mul_bits(z,q))
+    q = f64_add_bits(4592332853260247843u64,f64_mul_bits(z,q))
+    q = f64_add_bits(4607182418800017408u64,f64_mul_bits(z,q))
+    ret f64_div_bits(p,q)
+}
+fn math::real160::spec::near_ratio(z:u64)->u64 {
+    var p := 13845086631156695644u64
+    p = f64_add_bits(13858792548545647346u64,f64_mul_bits(z,p))
+    p = f64_add_bits(13864071267697339314u64,f64_mul_bits(z,p))
+    p = f64_add_bits(13863289878263374438u64,f64_mul_bits(z,p))
+    p = f64_add_bits(13857347401788662669u64,f64_mul_bits(z,p))
+    p = f64_add_bits(13845505633051272998u64,f64_mul_bits(z,p))
+    p = f64_add_bits(13827796978819036000u64,f64_mul_bits(z,p))
+    p = f64_add_bits(13800212411695588405u64,f64_mul_bits(z,p))
+    var q := 13812240933853633122u64
+    q = f64_add_bits(4619083462031723155u64,f64_mul_bits(z,q))
+    q = f64_add_bits(4637344925850578476u64,f64_mul_bits(z,q))
+    q = f64_add_bits(4646254807205544724u64,f64_mul_bits(z,q))
+    q = f64_add_bits(4648888102296496232u64,f64_mul_bits(z,q))
+    q = f64_add_bits(4646352579956710001u64,f64_mul_bits(z,q))
+    q = f64_add_bits(4639047418206938913u64,f64_mul_bits(z,q))
+    q = f64_add_bits(4626224558917056135u64,f64_mul_bits(z,q))
+    q = f64_add_bits(4607182418800017408u64,f64_mul_bits(z,q))
+    ret f64_div_bits(p,q)
+}
+fn math::real160::spec::far_ratio(z:u64)->u64 {
+    var p := 13870585812621211711u64
+    p = f64_add_bits(13875595268368259474u64,f64_mul_bits(z,p))
+    p = f64_add_bits(13872191346417463848u64,f64_mul_bits(z,p))
+    p = f64_add_bits(13863227943754788248u64,f64_mul_bits(z,p))
+    p = f64_add_bits(13849063674483808602u64,f64_mul_bits(z,p))
+    p = f64_add_bits(13828746559782815198u64,f64_mul_bits(z,p))
+    p = f64_add_bits(13800212411055632202u64,f64_mul_bits(z,p))
+    var q := 13850381821104172386u64
+    q = f64_add_bits(4647055610571908963u64,f64_mul_bits(z,q))
+    q = f64_add_bits(4657832632290065382u64,f64_mul_bits(z,q))
+    q = f64_add_bits(4659254977712890986u64,f64_mul_bits(z,q))
+    q = f64_add_bits(4654473423640940824u64,f64_mul_bits(z,q))
+    q = f64_add_bits(4644439018692124426u64,f64_mul_bits(z,q))
+    q = f64_add_bits(4629232622623347088u64,f64_mul_bits(z,q))
+    q = f64_add_bits(4607182418800017408u64,f64_mul_bits(z,q))
+    ret f64_div_bits(p,q)
+}
+
+// Split the square to keep its rounding error out of the tail exponent.
+fn math::real160::spec::tail(a:u64)->u64 {
+    if a >= 4628363410797494272u64 { ret 0u64 }
+    let z := f64_div_bits(4607182418800017408u64,f64_mul_bits(a,a))
+    var ratio := 0u64
+    if a < 4613616132553403831u64 {
+        ratio = math::real160::spec::near_ratio(z)
+    } else {
+        ratio = math::real160::spec::far_ratio(z)
+    }
+    let hi := a & 18446744069414584320u64
+    let square := f64_mul_bits(hi,hi)
+    let main_exp := f64_sub_bits(13826613805980844032u64,square)
+    let residual := f64_mul_bits(f64_sub_bits(hi,a),f64_add_bits(hi,a))
+    let correction := math::real160::exp::exp(f64_add_bits(residual,ratio))
+    if a >= 4628011567076605952u64 {
+        // Keep the intermediate normal and round at the final scale.
+        let boosted := math::real160::exp::reduced(main_exp,64i64)
+        let quotient := f64_div_bits(f64_mul_bits(boosted,correction),a)
+        ret math::real160::scaling::scalbn(quotient,-64i64)
+    }
+    ret f64_div_bits(f64_mul_bits(math::real160::exp::exp(main_exp),correction),a)
+}
+
+fn math::real160::spec::erf(x:u64)->u64 {
+    let a := x & 9223372036854775807u64
+    if a > 9218868437227405312u64 { ret x | 2251799813685248u64 }
+    if a < 4481081629233643520u64 { ret f64_mul_bits(x,4607760587169110893u64) }
+    let sign := x & 9223372036854775808u64
+    if a < 4605775043916464128u64 {
+        let ratio := math::real160::spec::small_ratio(f64_mul_bits(a,a))
+        ret f64_add_bits(a,f64_mul_bits(a,ratio)) | sign
+    }
+    if a < 4608308318706860032u64 {
+        let center := math::real160::spec::mid_ratio(f64_sub_bits(a,4607182418800017408u64))
+        ret f64_add_bits(4605786869572042752u64,center) | sign
+    }
+    if a >= 4618441417868443648u64 { ret 4607182418800017408u64 | sign }
+    ret f64_sub_bits(4607182418800017408u64,math::real160::spec::tail(a)) | sign
+}
+
+fn math::real160::spec::erfc(x:u64)->u64 {
+    let a := x & 9223372036854775807u64
+    if a > 9218868437227405312u64 { ret x | 2251799813685248u64 }
+    if a < 4354980839667269632u64 { ret 4607182418800017408u64 }
+    if a < 4605775043916464128u64 {
+        let delta := f64_mul_bits(x,math::real160::spec::small_ratio(f64_mul_bits(a,a)))
+        if a < 4598175219545276416u64 { ret f64_sub_bits(4607182418800017408u64,f64_add_bits(x,delta)) }
+        let r := f64_add_bits(f64_sub_bits(x,4602678819172646912u64),delta)
+        ret f64_sub_bits(4602678819172646912u64,r)
+    }
+    if a < 4608308318706860032u64 {
+        let center := math::real160::spec::mid_ratio(f64_sub_bits(a,4607182418800017408u64))
+        if x >> 63u64 != 0u64 { ret f64_add_bits(4607182418800017408u64,f64_add_bits(4605786869572042752u64,center)) }
+        ret f64_sub_bits(4594750217202434048u64,center)
+    }
+    if x >> 63u64 != 0u64 {
+        if a >= 4618441417868443648u64 { ret 4611686018427387904u64 }
+        ret f64_sub_bits(4611686018427387904u64,math::real160::spec::tail(a))
+    }
+    ret math::real160::spec::tail(a)
+}
+fn math::real160::spec::normal_cdf(x:u64)->u64 {
+    ret f64_mul_bits(4602678819172646912u64,math::real160::spec::erfc(f64_mul_bits(x,13827916308072577996u64)))
+}
+fn math::real160::spec::normal_pdf(x:u64)->u64 {
+    let z := f64_mul_bits(f64_mul_bits(x,x),13826050856027422720u64)
+    ret f64_mul_bits(4600858325139338833u64,math::real160::compact::exp(z))
+}

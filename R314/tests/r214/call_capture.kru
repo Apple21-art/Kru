@@ -1,0 +1,14 @@
+fn set(a:buffer,n:i32)->i32 {a[0]=n; ret 0;}
+fn val()->i32 {ret 31;}
+fn main()->i32 {
+ let a:buffer=buf(9);
+ var n:i32=7;
+ if 1==1 {
+  defer set(a,n);
+  n=val();
+ }
+ let v:i32=a[0];
+ if n!=31 {ret 99;}
+ let z:i32=releasebuf(a);
+ ret v;
+}

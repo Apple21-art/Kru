@@ -1,0 +1,2192 @@
+{
+  "title": "R132 simulated independent developer workloads",
+  "baseline": "R169",
+  "gcc": "gcc (Debian 14.2.0-19) 14.2.0",
+  "clang": "Ubuntu clang version 18.1.3 (1ubuntu1)",
+  "workers": 6,
+  "start": 0,
+  "positive": 104,
+  "negative": 52,
+  "total": 156,
+  "passed": 156,
+  "failures": 0,
+  "elapsed_seconds": 7.449,
+  "records": [
+    {
+      "id": 3,
+      "seed": 7983410673,
+      "kind": "aggregate",
+      "parameters": {
+        "a": "u32",
+        "b": "i32",
+        "x": 0,
+        "y": -1
+      },
+      "source_sha256": "92c0b4c7f8f7e04cd96beff6326a0e2d70d5ad1f4aedda7e770ade662c3eeb5c",
+      "status": "pass",
+      "failures": [],
+      "kru_output_size": 1034,
+      "kru_digest": "aae9166cb201eafc8d3987f072847d9d7b6c8a7fa0d532a5435091caa6a5971e"
+    },
+    {
+      "id": 16,
+      "seed": 42491075566,
+      "kind": "aggregate",
+      "parameters": {
+        "a": "u64",
+        "b": "i32",
+        "x": 1,
+        "y": -1
+      },
+      "source_sha256": "e1f3cae2455046cbcd3ea12f5e4d98f08bb2ce26125a0f4b60d9ed02abdc98cd",
+      "status": "pass",
+      "failures": [],
+      "kru_output_size": 885,
+      "kru_digest": "132b7966c17e96e736db50b7bf1a5cb9f8a5ba5f55e0a9c72f4f4db1ed2b7065"
+    },
+    {
+      "id": 29,
+      "seed": 76998740459,
+      "kind": "aggregate",
+      "parameters": {
+        "a": "i64",
+        "b": "u32",
+        "x": 9223372036854775807,
+        "y": 4294967295
+      },
+      "source_sha256": "535430f5ce7b1732df7b77e8b7c716840a9380f38008473228e9d897815fd6c4",
+      "status": "pass",
+      "failures": [],
+      "kru_output_size": 950,
+      "kru_digest": "3569930263b06a926ff628354afda536ce2f3b3a66d9b8c1b4c1b935c7ed9e25"
+    },
+    {
+      "id": 42,
+      "seed": 111506405352,
+      "kind": "aggregate",
+      "parameters": {
+        "a": "i32",
+        "b": "i64",
+        "x": 0,
+        "y": 9223372036854775807
+      },
+      "source_sha256": "42f1ff08cccf06717b044378481202a1f2852c1735cbb5d2e9c46bd4d59d4e4c",
+      "status": "pass",
+      "failures": [],
+      "kru_output_size": 920,
+      "kru_digest": "a686e0852b61e0e931d63c169aa7bce322623c0d3d2dbaeeb4b76eaa1a458d20"
+    },
+    {
+      "id": 55,
+      "seed": 146014070245,
+      "kind": "aggregate",
+      "parameters": {
+        "a": "i32",
+        "b": "u64",
+        "x": -2147483647,
+        "y": 9223372036854775808
+      },
+      "source_sha256": "daedf6f941bc61f9c89af8f794cf4c5c542d46ae7ff1ae9286d3a47ae6e9891f",
+      "status": "pass",
+      "failures": [],
+      "kru_output_size": 923,
+      "kru_digest": "ed4ea160c4cc7ae4ed421f4d27421f0c97425ac80cdf8262d68a84e0e865a6b3"
+    },
+    {
+      "id": 68,
+      "seed": 180521735138,
+      "kind": "aggregate",
+      "parameters": {
+        "a": "i32",
+        "b": "u64",
+        "x": 0,
+        "y": 18446744073709551615
+      },
+      "source_sha256": "f9adfc29cfb45fb9a73456400f759d9b4787137ab1d790b6cf4a8b53a6d6ae33",
+      "status": "pass",
+      "failures": [],
+      "kru_output_size": 886,
+      "kru_digest": "6bf6efb9d734eade566ac67f404d9842d8160829cac0908c2e41b6cacf761952"
+    },
+    {
+      "id": 81,
+      "seed": 215029400031,
+      "kind": "aggregate",
+      "parameters": {
+        "a": "i32",
+        "b": "i64",
+        "x": 2147483647,
+        "y": -1
+      },
+      "source_sha256": "730cdfaffa75fd26aa5858de5f02e6f35e6158e275419a8fe90de2f0349ceba4",
+      "status": "pass",
+      "failures": [],
+      "kru_output_size": 889,
+      "kru_digest": "780d74b083e7dd0e1413aee2caa42a39913b67849d678c8cfe5c9a494975edcb"
+    },
+    {
+      "id": 94,
+      "seed": 249537064924,
+      "kind": "aggregate",
+      "parameters": {
+        "a": "i32",
+        "b": "u32",
+        "x": -2147483647,
+        "y": 0
+      },
+      "source_sha256": "a5cb955faa68fc8160d17dc7d2dd421e18f97ab1d7ec595a6f1d4aa7c9c2073c",
+      "status": "pass",
+      "failures": [],
+      "kru_output_size": 1037,
+      "kru_digest": "845532eb59829944b727476ead9ec1b319e492477e26eefcbf954c7923d3645b"
+    },
+    {
+      "id": 0,
+      "seed": 20103390,
+      "kind": "arithmetic",
+      "parameters": {
+        "x": 5806910557202476792,
+        "operations": [
+          [
+            "|",
+            0
+          ],
+          [
+            "&",
+            1
+          ],
+          [
+            "+",
+            55583
+          ],
+          [
+            "+",
+            1
+          ],
+          [
+            "+",
+            1517580432
+          ],
+          [
+            "*",
+            215
+          ]
+        ],
+        "expected": 326291743440
+      },
+      "source_sha256": "9e7d5c67e458253858960c0226c2510af2a0ad99f6864ec9667368391154cc02",
+      "status": "pass",
+      "failures": [],
+      "kru_output_size": 775,
+      "kru_digest": "f864f9bfce7612046070de2471241c0a44d3a68da453dc8040845534d96ec079"
+    },
+    {
+      "id": 13,
+      "seed": 34527768283,
+      "kind": "arithmetic",
+      "parameters": {
+        "x": 981271839586215240,
+        "operations": [
+          [
+            "^",
+            25
+          ],
+          [
+            ">>",
+            31
+          ],
+          [
+            "+",
+            55190
+          ],
+          [
+            ">>",
+            27
+          ],
+          [
+            "&",
+            490
+          ]
+        ],
+        "expected": 2
+      },
+      "source_sha256": "0fb0a87afbda07098303a7c872399aa8abaf04c9c34f4c2eaf9a47093d0405a1",
+      "status": "pass",
+      "failures": [],
+      "kru_output_size": 743,
+      "kru_digest": "86c7bee36390f7cfead2bfb38ecfe6bd7883c7a5fca092cf1db779e79f451a1b"
+    },
+    {
+      "id": 26,
+      "seed": 69035433176,
+      "kind": "arithmetic",
+      "parameters": {
+        "x": 7820977755501410187,
+        "operations": [
+          [
+            "+",
+            355670508
+          ],
+          [
+            "+",
+            33589
+          ],
+          [
+            "^",
+            2377504570
+          ],
+          [
+            "<<",
+            11
+          ],
+          [
+            "*",
+            1526838546805696598
+          ],
+          [
+            "+",
+            194
+          ],
+          [
+            "+",
+            7506859091079341931
+          ]
+        ],
+        "expected": 4306793920829147181
+      },
+      "source_sha256": "fcc634e7b10b96a44179811b242f568b6841a12a1aea6712d0ce7b714b47e6ac",
+      "status": "pass",
+      "failures": [],
+      "kru_output_size": 913,
+      "kru_digest": "f26afd7c4dc50d1af232f96cb395e325cd4e04ccbf3ef31a8ed58b753c73950a"
+    },
+    {
+      "id": 39,
+      "seed": 103543098069,
+      "kind": "arithmetic",
+      "parameters": {
+        "x": 5120606849678823603,
+        "operations": [
+          [
+            "-",
+            14120
+          ],
+          [
+            "|",
+            1559506474
+          ],
+          [
+            "|",
+            148
+          ],
+          [
+            "^",
+            9633
+          ],
+          [
+            ">>",
+            9
+          ],
+          [
+            ">>",
+            17
+          ]
+        ],
+        "expected": 76302988095
+      },
+      "source_sha256": "300db4591a2cb5bbf842c25fae2b700322da4213c857604ff6a52552109d2da4",
+      "status": "pass",
+      "failures": [],
+      "kru_output_size": 789,
+      "kru_digest": "80a0560cb01b8685ae4d85b93cfa5bbb82eb0df9185a4c6d0238c8f5fdc9c88d"
+    },
+    {
+      "id": 52,
+      "seed": 138050762962,
+      "kind": "arithmetic",
+      "parameters": {
+        "x": 2717729707919017358,
+        "operations": [
+          [
+            "+",
+            16352
+          ],
+          [
+            "<<",
+            20
+          ],
+          [
+            ">>",
+            0
+          ],
+          [
+            "-",
+            102
+          ]
+        ],
+        "expected": 887983888610099098
+      },
+      "source_sha256": "df43a894dad13cb8b1cff78da721de852efb22802756c650daf22815e0317e20",
+      "status": "pass",
+      "failures": [],
+      "kru_output_size": 755,
+      "kru_digest": "58fd7b9603d87050dacd1bf19fe3859ece76a728d30243e806308776e8454aba"
+    },
+    {
+      "id": 65,
+      "seed": 172558427855,
+      "kind": "arithmetic",
+      "parameters": {
+        "x": 9736724636719707587,
+        "operations": [
+          [
+            "&",
+            93
+          ],
+          [
+            "|",
+            2380669813
+          ],
+          [
+            "&",
+            33519
+          ],
+          [
+            "*",
+            1
+          ],
+          [
+            "*",
+            782152094
+          ],
+          [
+            ">>",
+            30
+          ]
+        ],
+        "expected": 446
+      },
+      "source_sha256": "bda471a88927f3d4e835c6c1517024bced48cf6682c73aca9729ac4953886d10",
+      "status": "pass",
+      "failures": [],
+      "kru_output_size": 786,
+      "kru_digest": "5cab71a1ebc5d2840a909f8ce6458ba8050dc7c9332802193801a09dd2622985"
+    },
+    {
+      "id": 78,
+      "seed": 207066092748,
+      "kind": "arithmetic",
+      "parameters": {
+        "x": 5447701268902592757,
+        "operations": [
+          [
+            "^",
+            8508531655120768994
+          ],
+          [
+            "^",
+            219
+          ],
+          [
+            "-",
+            17193181051207239657
+          ],
+          [
+            "<<",
+            10
+          ],
+          [
+            "<<",
+            2
+          ]
+        ],
+        "expected": 4665490934077468672
+      },
+      "source_sha256": "42c540812117ff09784979eb18b708b714a8cd4af73f8b09509291dd51e914b5",
+      "status": "pass",
+      "failures": [],
+      "kru_output_size": 843,
+      "kru_digest": "a26b8cee31681a53357d5d4bda81887eb097ff40bd4e14d5ce6a1e815d1909a7"
+    },
+    {
+      "id": 91,
+      "seed": 241573757641,
+      "kind": "arithmetic",
+      "parameters": {
+        "x": 12172577775101248417,
+        "operations": [
+          [
+            "+",
+            463247215439667038
+          ],
+          [
+            "-",
+            1
+          ],
+          [
+            "&",
+            1518112934053307199
+          ],
+          [
+            "-",
+            1
+          ],
+          [
+            "<<",
+            4
+          ],
+          [
+            "-",
+            1
+          ],
+          [
+            ">>",
+            7
+          ]
+        ],
+        "expected": 45647823762623559
+      },
+      "source_sha256": "fabb8f42e7dbfdc45dd29d0daa222d0dccf6e5b48412a6e160f2420113ed9290",
+      "status": "pass",
+      "failures": [],
+      "kru_output_size": 853,
+      "kru_digest": "ac5ee6350b6be25a65f7689e83a01e65f267a3addbed7bcaf910f0486cbc493b"
+    },
+    {
+      "id": 1,
+      "seed": 2674539151,
+      "kind": "branch",
+      "parameters": {
+        "x": 127412268,
+        "a": 4099163780,
+        "b": 2199399953,
+        "expected": 280230536250823404
+      },
+      "source_sha256": "73d92efbeb3b29523ba7c00d009c0577c1e0f3506e679a6c09a33069cb66d0ad",
+      "status": "pass",
+      "failures": [],
+      "kru_output_size": 870,
+      "kru_digest": "3f36b2f5928126ea458bcacb7590efff847d9f927a14a24006ab121790b3c2f9"
+    },
+    {
+      "id": 14,
+      "seed": 37182204044,
+      "kind": "branch",
+      "parameters": {
+        "x": 4041506102,
+        "a": 1705779691,
+        "b": 2377274586,
+        "expected": 6418780688
+      },
+      "source_sha256": "c304d5d2d7d590001bf0d55e440a9cb5462894e8d05b07f5407beabea825c8aa",
+      "status": "pass",
+      "failures": [],
+      "kru_output_size": 867,
+      "kru_digest": "09243100f34df6f1d7796be90cfb0bd55c9aa2592dfac2a9caaa88eb5665f2b2"
+    },
+    {
+      "id": 27,
+      "seed": 71689868937,
+      "kind": "branch",
+      "parameters": {
+        "x": 28261918,
+        "a": 2062823516,
+        "b": 1057986729,
+        "expected": 29900734180086222
+      },
+      "source_sha256": "7af22af370215c1969cbda1ffa7f31ea77d788200cf1eaa448acdbe093def3a6",
+      "status": "pass",
+      "failures": [],
+      "kru_output_size": 848,
+      "kru_digest": "3045712ef182f124dba0d35d1c0985c55f6f8da1732efed04bc8c393706f2730"
+    },
+    {
+      "id": 40,
+      "seed": 106197533830,
+      "kind": "branch",
+      "parameters": {
+        "x": 2041149140,
+        "a": 2794471550,
+        "b": 3277180196,
+        "expected": 6689213538690431440
+      },
+      "source_sha256": "b946b30083b2be243e9a333429e87b8395241972ba74000e060ba2a4fe749e23",
+      "status": "pass",
+      "failures": [],
+      "kru_output_size": 870,
+      "kru_digest": "c2315c2b4c41fb2df3eb140c8584ebaa5b7eee02069025a6301e86a657720a12"
+    },
+    {
+      "id": 53,
+      "seed": 140705198723,
+      "kind": "branch",
+      "parameters": {
+        "x": 3943302715,
+        "a": 69125570,
+        "b": 1813582516,
+        "expected": 5756885231
+      },
+      "source_sha256": "47ece31b332ce6fb3d1070d9a2011b500034212d8ab810baf3d92dee0653e9c3",
+      "status": "pass",
+      "failures": [],
+      "kru_output_size": 859,
+      "kru_digest": "30d4411d3548df34b6e6acb94c80aa9de26295a66c5f79dbd9c75cb7e076a368"
+    },
+    {
+      "id": 66,
+      "seed": 175212863616,
+      "kind": "branch",
+      "parameters": {
+        "x": 3882544534,
+        "a": 2462803424,
+        "b": 665464349,
+        "expected": 4548008883
+      },
+      "source_sha256": "af8b275f20195de779bb685bda31abcc649e3e2a29b09e42ff31848dece9390d",
+      "status": "pass",
+      "failures": [],
+      "kru_output_size": 870,
+      "kru_digest": "8bb2a54ad84f4ea6acf61e54c740bb50fb527f8c4c192b710940f45427b3e259"
+    },
+    {
+      "id": 79,
+      "seed": 209720528509,
+      "kind": "branch",
+      "parameters": {
+        "x": 1647411613,
+        "a": 3331996622,
+        "b": 346292164,
+        "expected": 570485732464500532
+      },
+      "source_sha256": "561c531bcfc7001a7f72f23a7ddac734d76d6185be29c0f1feb9564de79f1484",
+      "status": "pass",
+      "failures": [],
+      "kru_output_size": 841,
+      "kru_digest": "7db15a96cbea459fad2801648faed7905a57237906d987edba2a8cf9ad956674"
+    },
+    {
+      "id": 92,
+      "seed": 244228193402,
+      "kind": "branch",
+      "parameters": {
+        "x": 50648752,
+        "a": 3652400053,
+        "b": 2946811338,
+        "expected": 149252316649150176
+      },
+      "source_sha256": "dbe708d89d1e15c3d65880ecb1a07f5d5a8114fcbd61def962c8cdb65cc81295",
+      "status": "pass",
+      "failures": [],
+      "kru_output_size": 870,
+      "kru_digest": "2d94955a239bcbb5db259f1c325519abacc969176de24ef9d98253bfa4eccbb7"
+    },
+    {
+      "id": 9,
+      "seed": 23910025239,
+      "kind": "break_continue",
+      "parameters": {
+        "n": 14,
+        "cut": 6,
+        "expected": 12
+      },
+      "source_sha256": "2428644f34a45fc6c9c4214757040bb7b70886f911b64649df6f68271c5e567c",
+      "status": "pass",
+      "failures": [],
+      "kru_output_size": 889,
+      "kru_digest": "a964380af51510b09abd70c128ad41d5a7908392da5b447a9d42da288d06157a"
+    },
+    {
+      "id": 22,
+      "seed": 58417690132,
+      "kind": "break_continue",
+      "parameters": {
+        "n": 14,
+        "cut": 12,
+        "expected": 48
+      },
+      "source_sha256": "7d7bd89a505dd9a1a138098d8c413790e97ac9befd1fc59996e4f774f51579b4",
+      "status": "pass",
+      "failures": [],
+      "kru_output_size": 889,
+      "kru_digest": "4cb05ab206b2cdbf132cf09792bc9c5be3a414031af6acdd361d98f087114003"
+    },
+    {
+      "id": 35,
+      "seed": 92925355025,
+      "kind": "break_continue",
+      "parameters": {
+        "n": 20,
+        "cut": 9,
+        "expected": 27
+      },
+      "source_sha256": "17587a3d39e868820c9471a0a48841cb6013e41353e4c5883fb1e8d3c084f80b",
+      "status": "pass",
+      "failures": [],
+      "kru_output_size": 889,
+      "kru_digest": "776f6a970eb85ae40f61df37219072eca4d51934b649558d0240e7beaa7f0404"
+    },
+    {
+      "id": 48,
+      "seed": 127433019918,
+      "kind": "break_continue",
+      "parameters": {
+        "n": 27,
+        "cut": 25,
+        "expected": 192
+      },
+      "source_sha256": "7490af70fd2d565028dc7cad7ae0d99644fb699e5fe2054ea12cd4078019a2c4",
+      "status": "pass",
+      "failures": [],
+      "kru_output_size": 892,
+      "kru_digest": "770798e491d32856958c4ef9c9fe1f1d24aac3e76c932283660e77185a1b50a2"
+    },
+    {
+      "id": 61,
+      "seed": 161940684811,
+      "kind": "break_continue",
+      "parameters": {
+        "n": 23,
+        "cut": 9,
+        "expected": 27
+      },
+      "source_sha256": "a7587f16ff1f984db3958428bc2cb77d5a430d61906f3330d11775cdca12a5db",
+      "status": "pass",
+      "failures": [],
+      "kru_output_size": 889,
+      "kru_digest": "be7add8c4cfd8f432ffb5a81fc51b8eb4e4a13a2da8e872a347d0948d497f46f"
+    },
+    {
+      "id": 74,
+      "seed": 196448349704,
+      "kind": "break_continue",
+      "parameters": {
+        "n": 7,
+        "cut": 6,
+        "expected": 12
+      },
+      "source_sha256": "eefc66b0087d14362f08a2faf5d4fef9dc751d5c71c4394de72a202a33370bd6",
+      "status": "pass",
+      "failures": [],
+      "kru_output_size": 889,
+      "kru_digest": "c098756887824aa5d3dcd946b0c18231529d2649e840783177b8acb01085033f"
+    },
+    {
+      "id": 87,
+      "seed": 230956014597,
+      "kind": "break_continue",
+      "parameters": {
+        "n": 15,
+        "cut": 15,
+        "expected": 75
+      },
+      "source_sha256": "9cd73cff3d2bb49223c8d0b065aebaac495ebdeabfcd28fd97e89600ec2f2a7e",
+      "status": "pass",
+      "failures": [],
+      "kru_output_size": 889,
+      "kru_digest": "13a5a4bd1e0e7cbbdb07948f3f7ab87a0397a9608eca9a58028b8b8a16956b42"
+    },
+    {
+      "id": 100,
+      "seed": 265463679490,
+      "kind": "break_continue",
+      "parameters": {
+        "n": 17,
+        "cut": 9,
+        "expected": 27
+      },
+      "source_sha256": "500705b607c808db171d0dcd0c7daec7b2925126168de5c271ae6d3c64d7b873",
+      "status": "pass",
+      "failures": [],
+      "kru_output_size": 889,
+      "kru_digest": "c9db22833b848be7c66f1a1a74c5606e3fb52a330974d3e02e0cb3130fa116d7"
+    },
+    {
+      "id": 5,
+      "seed": 13292282195,
+      "kind": "call_chain",
+      "parameters": {
+        "x": 33108100439167,
+        "expected": 33372141142615
+      },
+      "source_sha256": "992a133404eb2bcfd579efd7b58ca79ab9a99c9cd5709f803c843da8779a0187",
+      "status": "pass",
+      "failures": [],
+      "kru_output_size": 910,
+      "kru_digest": "2ab995fa7a2d17f63a501dda64aa6f3aa89652ac19c46c188317d9248dca8eef"
+    },
+    {
+      "id": 18,
+      "seed": 47799947088,
+      "kind": "call_chain",
+      "parameters": {
+        "x": 221379643510794,
+        "expected": 223113530296501
+      },
+      "source_sha256": "f663bf286ee5d43642a0901a3e21f364f549b75490ff816ac7d74cdffe61328e",
+      "status": "pass",
+      "failures": [],
+      "kru_output_size": 874,
+      "kru_digest": "89ecab297ed78a791772df40384473cf11ce41736e8377af93e4b9782fdcaef9"
+    },
+    {
+      "id": 31,
+      "seed": 82307611981,
+      "kind": "call_chain",
+      "parameters": {
+        "x": 232004872944237,
+        "expected": 233821532466485
+      },
+      "source_sha256": "7fb0e05b1122325fd3a6566d4c0ff8c863e4122a3d296b6e071ec5f493bed97d",
+      "status": "pass",
+      "failures": [],
+      "kru_output_size": 910,
+      "kru_digest": "ea7faca0930e6d4d2d3ce2073e9e2d1f8a14a10fa3c0238feea4d62d0b31cff9"
+    },
+    {
+      "id": 44,
+      "seed": 116815276874,
+      "kind": "call_chain",
+      "parameters": {
+        "x": 160929414662887,
+        "expected": 162189201718972
+      },
+      "source_sha256": "ae3b448c16c752bd6de6e18a3a74fbe4fd81f5e6862fe755148ed6c8f9c32635",
+      "status": "pass",
+      "failures": [],
+      "kru_output_size": 868,
+      "kru_digest": "e75d196201e0df61555b05cc5ca6493602630e532cf1c8f0bcbf555f0ce63364"
+    },
+    {
+      "id": 57,
+      "seed": 151322941767,
+      "kind": "call_chain",
+      "parameters": {
+        "x": 218634186919465,
+        "expected": 220339265127826
+      },
+      "source_sha256": "aff8718a4512c3b3fdf69c8a94ce14ed8e76768c6c60238c3a0079109f6f543e",
+      "status": "pass",
+      "failures": [],
+      "kru_output_size": 874,
+      "kru_digest": "cff933dfbc082d210c5646ce741eecd4cc3f443e4a018b5cc55c6c249b1c05a3"
+    },
+    {
+      "id": 70,
+      "seed": 185830606660,
+      "kind": "call_chain",
+      "parameters": {
+        "x": 210323440768759,
+        "expected": 211971562455772
+      },
+      "source_sha256": "442f30021a4110db322c657fb3fd389a7ce6a917dc8b135dbf8241dff6ead004",
+      "status": "pass",
+      "failures": [],
+      "kru_output_size": 874,
+      "kru_digest": "a27771d777b7b97e67a9b36b1217230692c05d90dad6cae4959afe729f3ab3dc"
+    },
+    {
+      "id": 83,
+      "seed": 220338271553,
+      "kind": "call_chain",
+      "parameters": {
+        "x": 47728330953894,
+        "expected": 48100648602548
+      },
+      "source_sha256": "16ded65ad6bec9e9a26ed3d062d859e5ddeb7e0932e036823d795382ed8009ca",
+      "status": "pass",
+      "failures": [],
+      "kru_output_size": 874,
+      "kru_digest": "daf83c9234484fdc8135e5786debb50588f1383e50c3c0610f67aa6537623830"
+    },
+    {
+      "id": 96,
+      "seed": 254845936446,
+      "kind": "call_chain",
+      "parameters": {
+        "x": 120362549909191,
+        "expected": 121303795839271
+      },
+      "source_sha256": "e4fbae8e6ecb6a82a20b61e2ae0a68e55ed4dc686435f1d13121f2547f34ea69",
+      "status": "pass",
+      "failures": [],
+      "kru_output_size": 846,
+      "kru_digest": "6785ae325f8c86e78878d2f8e2e1325951876c27e302f0b3f02e20de8f568871"
+    },
+    {
+      "id": 8,
+      "seed": 21255589478,
+      "kind": "cast_width",
+      "parameters": {
+        "x": -226457034,
+        "expected": -679371102
+      },
+      "source_sha256": "b7c45f1eabd2cb1e13b3857bdaf48121734d9feefc0f5497e4780e485191620d",
+      "status": "pass",
+      "failures": [],
+      "kru_output_size": 723,
+      "kru_digest": "7620d99512a8e1d58ec6a4b884ccdbe73b24497a126d5151103a9629f3a68c50"
+    },
+    {
+      "id": 21,
+      "seed": 55763254371,
+      "kind": "cast_width",
+      "parameters": {
+        "x": -317814460,
+        "expected": -953443380
+      },
+      "source_sha256": "b903d3ef4593af3a42b8b09245675f96d04116b039a324d9cb571726214870de",
+      "status": "pass",
+      "failures": [],
+      "kru_output_size": 723,
+      "kru_digest": "92b4c74b18c64138beca6fa8d5b3be5396e4a1c4c2cab04d117bc0d98d9d0831"
+    },
+    {
+      "id": 34,
+      "seed": 90270919264,
+      "kind": "cast_width",
+      "parameters": {
+        "x": 314660939,
+        "expected": 943982817
+      },
+      "source_sha256": "033e8fc4a19e32aabd366e628fd10147a64ab2618e2dbf6717365886653ba9d4",
+      "status": "pass",
+      "failures": [],
+      "kru_output_size": 723,
+      "kru_digest": "c1ea100c1dce1924ee3a22bb9c3c53dfc67872ceedecc0162ce3d48a777c55ad"
+    },
+    {
+      "id": 47,
+      "seed": 124778584157,
+      "kind": "cast_width",
+      "parameters": {
+        "x": 568390199,
+        "expected": 1705170597
+      },
+      "source_sha256": "415a6b386096a302b1a4847f6f85b63df82247b0c834702291749fd993692a70",
+      "status": "pass",
+      "failures": [],
+      "kru_output_size": 723,
+      "kru_digest": "5a5b2d98cbbed6fabda37de411296f510c0295e1a914b6f9f2b7a67145298af2"
+    },
+    {
+      "id": 60,
+      "seed": 159286249050,
+      "kind": "cast_width",
+      "parameters": {
+        "x": 120029238,
+        "expected": 360087714
+      },
+      "source_sha256": "0bff87d77c9573b9f31195f0a0c4f44794bc10579acb8ff734bf91b2f771f805",
+      "status": "pass",
+      "failures": [],
+      "kru_output_size": 723,
+      "kru_digest": "bc8c9a449c5259355a3d80e6c21aaeefc821b86fcc6d988535e8d3e564a3bc41"
+    },
+    {
+      "id": 73,
+      "seed": 193793913943,
+      "kind": "cast_width",
+      "parameters": {
+        "x": 1150193967,
+        "expected": 3450581901
+      },
+      "source_sha256": "e448613344c5b43e4938aa4a879e522603faa0aa2f2cda8e3eb97e244b959112",
+      "status": "pass",
+      "failures": [],
+      "kru_output_size": 742,
+      "kru_digest": "5c956230dd93a9a72eeb352f111780b11198f9bd14b32d1469bac2df198b7f47"
+    },
+    {
+      "id": 86,
+      "seed": 228301578836,
+      "kind": "cast_width",
+      "parameters": {
+        "x": -1616340399,
+        "expected": -4849021197
+      },
+      "source_sha256": "09bfe89457c869c2674027c9fc6175933a7e30902ee55a9fad849c76096ad004",
+      "status": "pass",
+      "failures": [],
+      "kru_output_size": 742,
+      "kru_digest": "2000539e6a56146d3c7981ae4b510f6ae6df4a38c614c3c2db1c63d5a61f9de2"
+    },
+    {
+      "id": 99,
+      "seed": 262809243729,
+      "kind": "cast_width",
+      "parameters": {
+        "x": -943542828,
+        "expected": -2830628484
+      },
+      "source_sha256": "156eb49a0764d4d4e40df2494c2123767b0865091910682eb819b8a12141edc1",
+      "status": "pass",
+      "failures": [],
+      "kru_output_size": 742,
+      "kru_digest": "5718840bbda06103d36b34bac61eace14fd973f78e99359ef5e6ff4241f1b4b1"
+    },
+    {
+      "id": 7,
+      "seed": 18601153717,
+      "kind": "division_shift",
+      "parameters": {
+        "x": 2883171076725922341,
+        "divisor": 3732,
+        "shift": 57,
+        "expected": 772553879079296
+      },
+      "source_sha256": "2550b06009dae32cb9100fcc45339917e157c6b73ff2be6bc927ebb998dd1fad",
+      "status": "pass",
+      "failures": [],
+      "kru_output_size": 901,
+      "kru_digest": "608c550ba31ebc1cf5454cb28ee51c011bcfff563f2cf3e37dbdb4c3a8394a7c"
+    },
+    {
+      "id": 20,
+      "seed": 53108818610,
+      "kind": "division_shift",
+      "parameters": {
+        "x": 16141646394913376223,
+        "divisor": 2148,
+        "shift": 38,
+        "expected": 7514733000466636
+      },
+      "source_sha256": "740b600342f62bee054c9dcab777f47279ffd76389205b4701ec3a9ae937af62",
+      "status": "pass",
+      "failures": [],
+      "kru_output_size": 879,
+      "kru_digest": "4bdf886a69c6cfc9f8416c3e578cc20aa7b0b09372501b62f0227969519a853b"
+    },
+    {
+      "id": 33,
+      "seed": 87616483503,
+      "kind": "division_shift",
+      "parameters": {
+        "x": 14853905524567394494,
+        "divisor": 3551,
+        "shift": 7,
+        "expected": 113323603687078735
+      },
+      "source_sha256": "65f307cbbf0c9149d4dca05839e7fa1b46b76a33afa45cd43f1d516cac645414",
+      "status": "pass",
+      "failures": [],
+      "kru_output_size": 879,
+      "kru_digest": "1ea8470c0b552c06ea923d4be609a8e8dcb2b21194ba1a9a6e11035221a58244"
+    },
+    {
+      "id": 46,
+      "seed": 122124148396,
+      "kind": "division_shift",
+      "parameters": {
+        "x": 11066045949463113675,
+        "divisor": 3348,
+        "shift": 32,
+        "expected": 3305273120109104
+      },
+      "source_sha256": "df01dc8397bf0507af3f833cec56d7a8cc3f62727225f3b2e02636f28a6468c7",
+      "status": "pass",
+      "failures": [],
+      "kru_output_size": 879,
+      "kru_digest": "b8d38087c34d59ece81a37ca57e4319d273253e9025bc9ee00295e102581370d"
+    },
+    {
+      "id": 59,
+      "seed": 156631813289,
+      "kind": "division_shift",
+      "parameters": {
+        "x": 4723682903790522541,
+        "divisor": 3897,
+        "shift": 55,
+        "expected": 1212133154678646
+      },
+      "source_sha256": "2f1c106ae39f32d721e214173f7c13e2cdae64036ad02f6b207e281104642e74",
+      "status": "pass",
+      "failures": [],
+      "kru_output_size": 901,
+      "kru_digest": "8e196c4f8b68a9315dde13450fbb1f7ec4ccf67789e8a1bfff9e56119674011c"
+    },
+    {
+      "id": 72,
+      "seed": 191139478182,
+      "kind": "division_shift",
+      "parameters": {
+        "x": 10438437563606322007,
+        "divisor": 3123,
+        "shift": 23,
+        "expected": 3341209638074410
+      },
+      "source_sha256": "e59c8293000e3bab209bc000ea2299d64602b64777f4c6747fc182540bec3b93",
+      "status": "pass",
+      "failures": [],
+      "kru_output_size": 879,
+      "kru_digest": "074dbe9e9926f58a7a349f10dbcfc5d830f11239b72fb91472a6f526154378fd"
+    },
+    {
+      "id": 85,
+      "seed": 225647143075,
+      "kind": "division_shift",
+      "parameters": {
+        "x": 6372403508582025430,
+        "divisor": 1005,
+        "shift": 59,
+        "expected": 6340700008540125
+      },
+      "source_sha256": "8007167a59f8ea7be9b14203e0ba6cad443c1bd3c69382c1e8e412418d4a2892",
+      "status": "pass",
+      "failures": [],
+      "kru_output_size": 879,
+      "kru_digest": "b8e5fb02214b6ea9467f402b0d74821074798954593a5b600b9bc44dc2c9a362"
+    },
+    {
+      "id": 98,
+      "seed": 260154807968,
+      "kind": "division_shift",
+      "parameters": {
+        "x": 11323542891456590837,
+        "divisor": 76,
+        "shift": 23,
+        "expected": 148992655158638358
+      },
+      "source_sha256": "cf03ca8776ed6c4b3a1c9b6015561bf31d98828504f16fb9398f723e84a63fb1",
+      "status": "pass",
+      "failures": [],
+      "kru_output_size": 879,
+      "kru_digest": "c2dd165a9e9e0851faa43ac9d48f9a3f2054669331fc8ebc92f3c47cdb4245c7"
+    },
+    {
+      "id": 11,
+      "seed": 29218896761,
+      "kind": "layout",
+      "parameters": {
+        "size": 24,
+        "b_offset": 8,
+        "c_offset": 16
+      },
+      "source_sha256": "2ce8695acee0dc0a23792412ee24085e6043f185a3a951e6eff2fb620da73a72",
+      "status": "pass",
+      "failures": [],
+      "kru_output_size": 800,
+      "kru_digest": "43f3bbf1fe1197ab02261aac4803eb4e884ce730f7ba326a37c7163e591420be"
+    },
+    {
+      "id": 24,
+      "seed": 63726561654,
+      "kind": "layout",
+      "parameters": {
+        "size": 24,
+        "b_offset": 8,
+        "c_offset": 16
+      },
+      "source_sha256": "2ce8695acee0dc0a23792412ee24085e6043f185a3a951e6eff2fb620da73a72",
+      "status": "pass",
+      "failures": [],
+      "kru_output_size": 800,
+      "kru_digest": "43f3bbf1fe1197ab02261aac4803eb4e884ce730f7ba326a37c7163e591420be"
+    },
+    {
+      "id": 37,
+      "seed": 98234226547,
+      "kind": "layout",
+      "parameters": {
+        "size": 24,
+        "b_offset": 8,
+        "c_offset": 16
+      },
+      "source_sha256": "2ce8695acee0dc0a23792412ee24085e6043f185a3a951e6eff2fb620da73a72",
+      "status": "pass",
+      "failures": [],
+      "kru_output_size": 800,
+      "kru_digest": "43f3bbf1fe1197ab02261aac4803eb4e884ce730f7ba326a37c7163e591420be"
+    },
+    {
+      "id": 50,
+      "seed": 132741891440,
+      "kind": "layout",
+      "parameters": {
+        "size": 24,
+        "b_offset": 8,
+        "c_offset": 16
+      },
+      "source_sha256": "2ce8695acee0dc0a23792412ee24085e6043f185a3a951e6eff2fb620da73a72",
+      "status": "pass",
+      "failures": [],
+      "kru_output_size": 800,
+      "kru_digest": "43f3bbf1fe1197ab02261aac4803eb4e884ce730f7ba326a37c7163e591420be"
+    },
+    {
+      "id": 63,
+      "seed": 167249556333,
+      "kind": "layout",
+      "parameters": {
+        "size": 24,
+        "b_offset": 8,
+        "c_offset": 16
+      },
+      "source_sha256": "2ce8695acee0dc0a23792412ee24085e6043f185a3a951e6eff2fb620da73a72",
+      "status": "pass",
+      "failures": [],
+      "kru_output_size": 800,
+      "kru_digest": "43f3bbf1fe1197ab02261aac4803eb4e884ce730f7ba326a37c7163e591420be"
+    },
+    {
+      "id": 76,
+      "seed": 201757221226,
+      "kind": "layout",
+      "parameters": {
+        "size": 24,
+        "b_offset": 8,
+        "c_offset": 16
+      },
+      "source_sha256": "2ce8695acee0dc0a23792412ee24085e6043f185a3a951e6eff2fb620da73a72",
+      "status": "pass",
+      "failures": [],
+      "kru_output_size": 800,
+      "kru_digest": "43f3bbf1fe1197ab02261aac4803eb4e884ce730f7ba326a37c7163e591420be"
+    },
+    {
+      "id": 89,
+      "seed": 236264886119,
+      "kind": "layout",
+      "parameters": {
+        "size": 24,
+        "b_offset": 8,
+        "c_offset": 16
+      },
+      "source_sha256": "2ce8695acee0dc0a23792412ee24085e6043f185a3a951e6eff2fb620da73a72",
+      "status": "pass",
+      "failures": [],
+      "kru_output_size": 800,
+      "kru_digest": "43f3bbf1fe1197ab02261aac4803eb4e884ce730f7ba326a37c7163e591420be"
+    },
+    {
+      "id": 102,
+      "seed": 270772551012,
+      "kind": "layout",
+      "parameters": {
+        "size": 24,
+        "b_offset": 8,
+        "c_offset": 16
+      },
+      "source_sha256": "2ce8695acee0dc0a23792412ee24085e6043f185a3a951e6eff2fb620da73a72",
+      "status": "pass",
+      "failures": [],
+      "kru_output_size": 800,
+      "kru_digest": "43f3bbf1fe1197ab02261aac4803eb4e884ce730f7ba326a37c7163e591420be"
+    },
+    {
+      "id": 2,
+      "seed": 5328974912,
+      "kind": "loop",
+      "parameters": {
+        "count": 1,
+        "expected": 1162705964
+      },
+      "source_sha256": "e35538d0994cefca706460b93566a1e869849666900d6ed0909023dbdb0b0c2f",
+      "status": "pass",
+      "failures": [],
+      "kru_output_size": 813,
+      "kru_digest": "b67557561ef0c046ddbc606c22b33e9c56de0d073620eecf93cbcd70a441bc08"
+    },
+    {
+      "id": 15,
+      "seed": 39836639805,
+      "kind": "loop",
+      "parameters": {
+        "count": 17,
+        "expected": 382251788636355407
+      },
+      "source_sha256": "4baa5a0fc343247e497f822669db1101b44da1fe4df1522dc96d778d8291f593",
+      "status": "pass",
+      "failures": [],
+      "kru_output_size": 847,
+      "kru_digest": "2593706bd1dbbecbc1955fb99e1b54dcf275d02dc554db5f029c9eb80a940f37"
+    },
+    {
+      "id": 28,
+      "seed": 74344304698,
+      "kind": "loop",
+      "parameters": {
+        "count": 12,
+        "expected": 1212742378639870
+      },
+      "source_sha256": "71394f1e03747a7a3554cba17978b18a9e2ca47006f6b127a2809b9d70bcb0b3",
+      "status": "pass",
+      "failures": [],
+      "kru_output_size": 847,
+      "kru_digest": "4ff8d8feb9e3836399f4eb076c54547d924b3bbb474cea7c60de5c3d0e916a12"
+    },
+    {
+      "id": 41,
+      "seed": 108851969591,
+      "kind": "loop",
+      "parameters": {
+        "count": 8,
+        "expected": 8501924613636
+      },
+      "source_sha256": "fc520b28848e3959f0bb70f95530f07604ebdc456af6247156e8993b8da38dd8",
+      "status": "pass",
+      "failures": [],
+      "kru_output_size": 836,
+      "kru_digest": "eb73492e31652a5d444e4cd0f223afdd95d6af17565bb201ee004f0fd78e14bf"
+    },
+    {
+      "id": 54,
+      "seed": 143359634484,
+      "kind": "loop",
+      "parameters": {
+        "count": 1,
+        "expected": 7584013618
+      },
+      "source_sha256": "a5b365bdfb5b7010096dc144474c76beb2cfcafd7504788d4d76be8980e16576",
+      "status": "pass",
+      "failures": [],
+      "kru_output_size": 847,
+      "kru_digest": "f04864112720f9e46bc5c88fdb2f9ddead1b1eb9122c15ac21833ff1af7d3f97"
+    },
+    {
+      "id": 67,
+      "seed": 177867299377,
+      "kind": "loop",
+      "parameters": {
+        "count": 3,
+        "expected": 53001834119
+      },
+      "source_sha256": "f8814e9cf6ec6ba4c6ed7976f99f63d67bd393163dff23922879e3cb12c60607",
+      "status": "pass",
+      "failures": [],
+      "kru_output_size": 836,
+      "kru_digest": "9038d7d0bde586af5efb52b7a777ce1557c54ff740986a9d1385029a595b16b6"
+    },
+    {
+      "id": 80,
+      "seed": 212374964270,
+      "kind": "loop",
+      "parameters": {
+        "count": 7,
+        "expected": 8324217416993
+      },
+      "source_sha256": "4158d1091bbc960fe5e7c98be5c47680b5f688d374db3779dfa1f386e598052e",
+      "status": "pass",
+      "failures": [],
+      "kru_output_size": 847,
+      "kru_digest": "47bef3a7ac6da54e55ed9164c2f195aa2d3e03044670088c15c460c8b8ff4056"
+    },
+    {
+      "id": 93,
+      "seed": 246882629163,
+      "kind": "loop",
+      "parameters": {
+        "count": 2,
+        "expected": 32792296834
+      },
+      "source_sha256": "959fd0173013a64fd629973865ce2e39b78ee7698001a1e467947b4acf2ee022",
+      "status": "pass",
+      "failures": [],
+      "kru_output_size": 847,
+      "kru_digest": "d4f8c66931a2c264c2308de572c6441207bfdcd25017cbb3994a7d1a9ebcc26e"
+    },
+    {
+      "id": 12,
+      "seed": 31873332522,
+      "kind": "mutable_struct",
+      "parameters": {
+        "x": 3497036618,
+        "y": 11993478,
+        "delta": 794521,
+        "expected": 3497831139
+      },
+      "source_sha256": "a5e6035c89504e3727452218e3f7b6ed801ec19e45a1926f7578ac326954a083",
+      "status": "pass",
+      "failures": [],
+      "kru_output_size": 784,
+      "kru_digest": "9c095684b6c3b13e8d37fa3aa7c88bdb3383dadb3f5e9c1df01adeec93147b48"
+    },
+    {
+      "id": 25,
+      "seed": 66380997415,
+      "kind": "mutable_struct",
+      "parameters": {
+        "x": 3793020214,
+        "y": 666827172,
+        "delta": 993866,
+        "expected": 3794014080
+      },
+      "source_sha256": "469ea8f835c3838aae891b1c991802f13899043e92a1a7a1f7ab16fd7c04995f",
+      "status": "pass",
+      "failures": [],
+      "kru_output_size": 784,
+      "kru_digest": "18daea639c75093020a02d1db6971f7e29166cad6621a8f5723b817f818fa671"
+    },
+    {
+      "id": 38,
+      "seed": 100888662308,
+      "kind": "mutable_struct",
+      "parameters": {
+        "x": 2399241998,
+        "y": 595671394,
+        "delta": 941570,
+        "expected": 2400183568
+      },
+      "source_sha256": "358b06b6ae2c9ac637671276daf0d360d81795de8cda9993d37e6fa18fc20e86",
+      "status": "pass",
+      "failures": [],
+      "kru_output_size": 784,
+      "kru_digest": "46bddcdfc03c918ac1219226926aa2bad033a9f88dd63c86c8ce62fbeaf288e5"
+    },
+    {
+      "id": 51,
+      "seed": 135396327201,
+      "kind": "mutable_struct",
+      "parameters": {
+        "x": 755758853,
+        "y": 700106594,
+        "delta": 725882,
+        "expected": 756484735
+      },
+      "source_sha256": "ace5520e46915f9273794b226a71fa6c4a1023d3d1d0b2e3729bf2924a1b90b1",
+      "status": "pass",
+      "failures": [],
+      "kru_output_size": 750,
+      "kru_digest": "7766adb8d04267df436ea6912e832eff0efb7adaa9d8fe75768e58cb3baccea0"
+    },
+    {
+      "id": 64,
+      "seed": 169903992094,
+      "kind": "mutable_struct",
+      "parameters": {
+        "x": 2567488603,
+        "y": 274348853,
+        "delta": 667378,
+        "expected": 2568155981
+      },
+      "source_sha256": "af5a1708da9e10ddbb537d9782b1578f764ffa0cf7651b2ad0450909ba71e08d",
+      "status": "pass",
+      "failures": [],
+      "kru_output_size": 784,
+      "kru_digest": "895be228c5c01d33edd2d87c3acb50878dc0336f3d95e1a1f5b902239dd81f1e"
+    },
+    {
+      "id": 77,
+      "seed": 204411656987,
+      "kind": "mutable_struct",
+      "parameters": {
+        "x": 1084283433,
+        "y": 823889582,
+        "delta": 248655,
+        "expected": 1084532088
+      },
+      "source_sha256": "373c05346196d9c804ee972729223e1fe368663cce77be91a68098640f9a1b48",
+      "status": "pass",
+      "failures": [],
+      "kru_output_size": 750,
+      "kru_digest": "e5d9a87605f11f6f97aeb3bd9a5dac29e6c16a5a3aba9ae664287cc0a9955db6"
+    },
+    {
+      "id": 90,
+      "seed": 238919321880,
+      "kind": "mutable_struct",
+      "parameters": {
+        "x": 1314891039,
+        "y": 904310076,
+        "delta": 140414,
+        "expected": 1315031453
+      },
+      "source_sha256": "080c044ab0e9cabefd54931b53c189fa03719b8f96458813a4b55fa7e3d4975d",
+      "status": "pass",
+      "failures": [],
+      "kru_output_size": 750,
+      "kru_digest": "0cad1ff3057e2d4f835eb4226aa58d781224f67933345e13f235f5c443762324"
+    },
+    {
+      "id": 103,
+      "seed": 273426986773,
+      "kind": "mutable_struct",
+      "parameters": {
+        "x": 3658068887,
+        "y": 634659325,
+        "delta": 602529,
+        "expected": 3658671416
+      },
+      "source_sha256": "3be1adf611ab1e30fc140dccf28ca0632e0ac4e561589870c7ebec0a39067278",
+      "status": "pass",
+      "failures": [],
+      "kru_output_size": 784,
+      "kru_digest": "0f6cfda97e00768efdf8c2d8cfd1215686b3da9aa9fb870fc493880a7e6123e1"
+    },
+    {
+      "id": 0,
+      "kind": "negative",
+      "status": "pass",
+      "returncode": 1,
+      "diagnostic": "kru: source error at 1:30 (invalid or unsupported syntax)\n",
+      "canary_intact": true
+    },
+    {
+      "id": 1,
+      "kind": "negative",
+      "status": "pass",
+      "returncode": 1,
+      "diagnostic": "kru: source error at 1:31 (invalid or unsupported syntax)\n",
+      "canary_intact": true
+    },
+    {
+      "id": 2,
+      "kind": "negative",
+      "status": "pass",
+      "returncode": 1,
+      "diagnostic": "kru: source error at 1:26 (undefined variable)\n",
+      "canary_intact": true
+    },
+    {
+      "id": 3,
+      "kind": "negative",
+      "status": "pass",
+      "returncode": 1,
+      "diagnostic": "kru: source error at 1:40 (invalid or unsupported syntax)\n",
+      "canary_intact": true
+    },
+    {
+      "id": 4,
+      "kind": "negative",
+      "status": "pass",
+      "returncode": 1,
+      "diagnostic": "kru: source error at 1:17 (invalid or unsupported syntax)\n",
+      "canary_intact": true
+    },
+    {
+      "id": 5,
+      "kind": "negative",
+      "status": "pass",
+      "returncode": 1,
+      "diagnostic": "kru: source error at 1:48 (invalid or unsupported syntax)\n",
+      "canary_intact": true
+    },
+    {
+      "id": 6,
+      "kind": "negative",
+      "status": "pass",
+      "returncode": 1,
+      "diagnostic": "kru: source error at 1:21 (invalid or unsupported syntax)\n",
+      "canary_intact": true
+    },
+    {
+      "id": 7,
+      "kind": "negative",
+      "status": "pass",
+      "returncode": 1,
+      "diagnostic": "kru: source error at 1:35 (invalid or unsupported syntax)\n",
+      "canary_intact": true
+    },
+    {
+      "id": 8,
+      "kind": "negative",
+      "status": "pass",
+      "returncode": 1,
+      "diagnostic": "kru: source error at 1:26 (invalid or unsupported syntax)\n",
+      "canary_intact": true
+    },
+    {
+      "id": 9,
+      "kind": "negative",
+      "status": "pass",
+      "returncode": 1,
+      "diagnostic": "kru: source error at 1:40 (invalid or unsupported syntax)\n",
+      "canary_intact": true
+    },
+    {
+      "id": 10,
+      "kind": "negative",
+      "status": "pass",
+      "returncode": 1,
+      "diagnostic": "kru: source error at 1:30 (invalid or unsupported syntax)\n",
+      "canary_intact": true
+    },
+    {
+      "id": 11,
+      "kind": "negative",
+      "status": "pass",
+      "returncode": 1,
+      "diagnostic": "kru: source error at 1:31 (invalid or unsupported syntax)\n",
+      "canary_intact": true
+    },
+    {
+      "id": 12,
+      "kind": "negative",
+      "status": "pass",
+      "returncode": 1,
+      "diagnostic": "kru: source error at 1:26 (undefined variable)\n",
+      "canary_intact": true
+    },
+    {
+      "id": 13,
+      "kind": "negative",
+      "status": "pass",
+      "returncode": 1,
+      "diagnostic": "kru: source error at 1:40 (invalid or unsupported syntax)\n",
+      "canary_intact": true
+    },
+    {
+      "id": 14,
+      "kind": "negative",
+      "status": "pass",
+      "returncode": 1,
+      "diagnostic": "kru: source error at 1:17 (invalid or unsupported syntax)\n",
+      "canary_intact": true
+    },
+    {
+      "id": 15,
+      "kind": "negative",
+      "status": "pass",
+      "returncode": 1,
+      "diagnostic": "kru: source error at 1:48 (invalid or unsupported syntax)\n",
+      "canary_intact": true
+    },
+    {
+      "id": 16,
+      "kind": "negative",
+      "status": "pass",
+      "returncode": 1,
+      "diagnostic": "kru: source error at 1:21 (invalid or unsupported syntax)\n",
+      "canary_intact": true
+    },
+    {
+      "id": 17,
+      "kind": "negative",
+      "status": "pass",
+      "returncode": 1,
+      "diagnostic": "kru: source error at 1:35 (invalid or unsupported syntax)\n",
+      "canary_intact": true
+    },
+    {
+      "id": 18,
+      "kind": "negative",
+      "status": "pass",
+      "returncode": 1,
+      "diagnostic": "kru: source error at 1:26 (invalid or unsupported syntax)\n",
+      "canary_intact": true
+    },
+    {
+      "id": 19,
+      "kind": "negative",
+      "status": "pass",
+      "returncode": 1,
+      "diagnostic": "kru: source error at 1:40 (invalid or unsupported syntax)\n",
+      "canary_intact": true
+    },
+    {
+      "id": 20,
+      "kind": "negative",
+      "status": "pass",
+      "returncode": 1,
+      "diagnostic": "kru: source error at 1:30 (invalid or unsupported syntax)\n",
+      "canary_intact": true
+    },
+    {
+      "id": 21,
+      "kind": "negative",
+      "status": "pass",
+      "returncode": 1,
+      "diagnostic": "kru: source error at 1:31 (invalid or unsupported syntax)\n",
+      "canary_intact": true
+    },
+    {
+      "id": 22,
+      "kind": "negative",
+      "status": "pass",
+      "returncode": 1,
+      "diagnostic": "kru: source error at 1:26 (undefined variable)\n",
+      "canary_intact": true
+    },
+    {
+      "id": 23,
+      "kind": "negative",
+      "status": "pass",
+      "returncode": 1,
+      "diagnostic": "kru: source error at 1:40 (invalid or unsupported syntax)\n",
+      "canary_intact": true
+    },
+    {
+      "id": 24,
+      "kind": "negative",
+      "status": "pass",
+      "returncode": 1,
+      "diagnostic": "kru: source error at 1:17 (invalid or unsupported syntax)\n",
+      "canary_intact": true
+    },
+    {
+      "id": 25,
+      "kind": "negative",
+      "status": "pass",
+      "returncode": 1,
+      "diagnostic": "kru: source error at 1:48 (invalid or unsupported syntax)\n",
+      "canary_intact": true
+    },
+    {
+      "id": 26,
+      "kind": "negative",
+      "status": "pass",
+      "returncode": 1,
+      "diagnostic": "kru: source error at 1:21 (invalid or unsupported syntax)\n",
+      "canary_intact": true
+    },
+    {
+      "id": 27,
+      "kind": "negative",
+      "status": "pass",
+      "returncode": 1,
+      "diagnostic": "kru: source error at 1:35 (invalid or unsupported syntax)\n",
+      "canary_intact": true
+    },
+    {
+      "id": 28,
+      "kind": "negative",
+      "status": "pass",
+      "returncode": 1,
+      "diagnostic": "kru: source error at 1:26 (invalid or unsupported syntax)\n",
+      "canary_intact": true
+    },
+    {
+      "id": 29,
+      "kind": "negative",
+      "status": "pass",
+      "returncode": 1,
+      "diagnostic": "kru: source error at 1:40 (invalid or unsupported syntax)\n",
+      "canary_intact": true
+    },
+    {
+      "id": 30,
+      "kind": "negative",
+      "status": "pass",
+      "returncode": 1,
+      "diagnostic": "kru: source error at 1:30 (invalid or unsupported syntax)\n",
+      "canary_intact": true
+    },
+    {
+      "id": 31,
+      "kind": "negative",
+      "status": "pass",
+      "returncode": 1,
+      "diagnostic": "kru: source error at 1:31 (invalid or unsupported syntax)\n",
+      "canary_intact": true
+    },
+    {
+      "id": 32,
+      "kind": "negative",
+      "status": "pass",
+      "returncode": 1,
+      "diagnostic": "kru: source error at 1:26 (undefined variable)\n",
+      "canary_intact": true
+    },
+    {
+      "id": 33,
+      "kind": "negative",
+      "status": "pass",
+      "returncode": 1,
+      "diagnostic": "kru: source error at 1:40 (invalid or unsupported syntax)\n",
+      "canary_intact": true
+    },
+    {
+      "id": 34,
+      "kind": "negative",
+      "status": "pass",
+      "returncode": 1,
+      "diagnostic": "kru: source error at 1:17 (invalid or unsupported syntax)\n",
+      "canary_intact": true
+    },
+    {
+      "id": 35,
+      "kind": "negative",
+      "status": "pass",
+      "returncode": 1,
+      "diagnostic": "kru: source error at 1:48 (invalid or unsupported syntax)\n",
+      "canary_intact": true
+    },
+    {
+      "id": 36,
+      "kind": "negative",
+      "status": "pass",
+      "returncode": 1,
+      "diagnostic": "kru: source error at 1:21 (invalid or unsupported syntax)\n",
+      "canary_intact": true
+    },
+    {
+      "id": 37,
+      "kind": "negative",
+      "status": "pass",
+      "returncode": 1,
+      "diagnostic": "kru: source error at 1:35 (invalid or unsupported syntax)\n",
+      "canary_intact": true
+    },
+    {
+      "id": 38,
+      "kind": "negative",
+      "status": "pass",
+      "returncode": 1,
+      "diagnostic": "kru: source error at 1:26 (invalid or unsupported syntax)\n",
+      "canary_intact": true
+    },
+    {
+      "id": 39,
+      "kind": "negative",
+      "status": "pass",
+      "returncode": 1,
+      "diagnostic": "kru: source error at 1:40 (invalid or unsupported syntax)\n",
+      "canary_intact": true
+    },
+    {
+      "id": 40,
+      "kind": "negative",
+      "status": "pass",
+      "returncode": 1,
+      "diagnostic": "kru: source error at 1:30 (invalid or unsupported syntax)\n",
+      "canary_intact": true
+    },
+    {
+      "id": 41,
+      "kind": "negative",
+      "status": "pass",
+      "returncode": 1,
+      "diagnostic": "kru: source error at 1:31 (invalid or unsupported syntax)\n",
+      "canary_intact": true
+    },
+    {
+      "id": 42,
+      "kind": "negative",
+      "status": "pass",
+      "returncode": 1,
+      "diagnostic": "kru: source error at 1:26 (undefined variable)\n",
+      "canary_intact": true
+    },
+    {
+      "id": 43,
+      "kind": "negative",
+      "status": "pass",
+      "returncode": 1,
+      "diagnostic": "kru: source error at 1:40 (invalid or unsupported syntax)\n",
+      "canary_intact": true
+    },
+    {
+      "id": 44,
+      "kind": "negative",
+      "status": "pass",
+      "returncode": 1,
+      "diagnostic": "kru: source error at 1:17 (invalid or unsupported syntax)\n",
+      "canary_intact": true
+    },
+    {
+      "id": 45,
+      "kind": "negative",
+      "status": "pass",
+      "returncode": 1,
+      "diagnostic": "kru: source error at 1:48 (invalid or unsupported syntax)\n",
+      "canary_intact": true
+    },
+    {
+      "id": 46,
+      "kind": "negative",
+      "status": "pass",
+      "returncode": 1,
+      "diagnostic": "kru: source error at 1:21 (invalid or unsupported syntax)\n",
+      "canary_intact": true
+    },
+    {
+      "id": 47,
+      "kind": "negative",
+      "status": "pass",
+      "returncode": 1,
+      "diagnostic": "kru: source error at 1:35 (invalid or unsupported syntax)\n",
+      "canary_intact": true
+    },
+    {
+      "id": 48,
+      "kind": "negative",
+      "status": "pass",
+      "returncode": 1,
+      "diagnostic": "kru: source error at 1:26 (invalid or unsupported syntax)\n",
+      "canary_intact": true
+    },
+    {
+      "id": 49,
+      "kind": "negative",
+      "status": "pass",
+      "returncode": 1,
+      "diagnostic": "kru: source error at 1:40 (invalid or unsupported syntax)\n",
+      "canary_intact": true
+    },
+    {
+      "id": 50,
+      "kind": "negative",
+      "status": "pass",
+      "returncode": 1,
+      "diagnostic": "kru: source error at 1:30 (invalid or unsupported syntax)\n",
+      "canary_intact": true
+    },
+    {
+      "id": 51,
+      "kind": "negative",
+      "status": "pass",
+      "returncode": 1,
+      "diagnostic": "kru: source error at 1:31 (invalid or unsupported syntax)\n",
+      "canary_intact": true
+    },
+    {
+      "id": 6,
+      "seed": 15946717956,
+      "kind": "recursion",
+      "parameters": {
+        "n": 4,
+        "expected": 3
+      },
+      "source_sha256": "f6fd6ff0aafc04009f716db21377689d2e8ecff864c16bc9b07ba7731e234448",
+      "status": "pass",
+      "failures": [],
+      "kru_output_size": 827,
+      "kru_digest": "67939b8acf4accc8a6a5b48cd6c6678c6271e1d31d765eafda9c9a21f2a55724"
+    },
+    {
+      "id": 19,
+      "seed": 50454382849,
+      "kind": "recursion",
+      "parameters": {
+        "n": 8,
+        "expected": 21
+      },
+      "source_sha256": "7162d7fe2be92972fa20f361bff202c06ebc9fa8d45937f41a8ea2d2abd1b593",
+      "status": "pass",
+      "failures": [],
+      "kru_output_size": 827,
+      "kru_digest": "439c7b701304be190084c62ab33c25a112cd4b4289f7f996cddefb306ce20884"
+    },
+    {
+      "id": 32,
+      "seed": 84962047742,
+      "kind": "recursion",
+      "parameters": {
+        "n": 8,
+        "expected": 21
+      },
+      "source_sha256": "7162d7fe2be92972fa20f361bff202c06ebc9fa8d45937f41a8ea2d2abd1b593",
+      "status": "pass",
+      "failures": [],
+      "kru_output_size": 827,
+      "kru_digest": "439c7b701304be190084c62ab33c25a112cd4b4289f7f996cddefb306ce20884"
+    },
+    {
+      "id": 45,
+      "seed": 119469712635,
+      "kind": "recursion",
+      "parameters": {
+        "n": 6,
+        "expected": 8
+      },
+      "source_sha256": "fdd8539ef9f0b11fa03e8528a71e841b5b15b08232da17542ee757ac38c552e7",
+      "status": "pass",
+      "failures": [],
+      "kru_output_size": 827,
+      "kru_digest": "6ce5bf40785e04df3184a0688d3eb909deaadf7b82ffcf94b850acb55dfdef0d"
+    },
+    {
+      "id": 58,
+      "seed": 153977377528,
+      "kind": "recursion",
+      "parameters": {
+        "n": 3,
+        "expected": 2
+      },
+      "source_sha256": "840f5e801d361cb0af6f32c6e089f364dda723b7b9c581a3084a05c47ef6e94a",
+      "status": "pass",
+      "failures": [],
+      "kru_output_size": 827,
+      "kru_digest": "836c23e78d1505b8fbb68b460fa4ae5f77029066c5a4a7f2c8ad2d764846855c"
+    },
+    {
+      "id": 71,
+      "seed": 188485042421,
+      "kind": "recursion",
+      "parameters": {
+        "n": 4,
+        "expected": 3
+      },
+      "source_sha256": "f6fd6ff0aafc04009f716db21377689d2e8ecff864c16bc9b07ba7731e234448",
+      "status": "pass",
+      "failures": [],
+      "kru_output_size": 827,
+      "kru_digest": "67939b8acf4accc8a6a5b48cd6c6678c6271e1d31d765eafda9c9a21f2a55724"
+    },
+    {
+      "id": 84,
+      "seed": 222992707314,
+      "kind": "recursion",
+      "parameters": {
+        "n": 5,
+        "expected": 5
+      },
+      "source_sha256": "43fa865f1eae772b2c95b48e944b0f7edb61840879c05d701562471ccdb65c08",
+      "status": "pass",
+      "failures": [],
+      "kru_output_size": 827,
+      "kru_digest": "adb8b0799195ca397f42eb57314ce879c9c5146a258d759595758ccc3456dcfe"
+    },
+    {
+      "id": 97,
+      "seed": 257500372207,
+      "kind": "recursion",
+      "parameters": {
+        "n": 3,
+        "expected": 2
+      },
+      "source_sha256": "840f5e801d361cb0af6f32c6e089f364dda723b7b9c581a3084a05c47ef6e94a",
+      "status": "pass",
+      "failures": [],
+      "kru_output_size": 827,
+      "kru_digest": "836c23e78d1505b8fbb68b460fa4ae5f77029066c5a4a7f2c8ad2d764846855c"
+    },
+    {
+      "id": 4,
+      "seed": 10637846434,
+      "kind": "register_hole",
+      "parameters": {
+        "a": "i64",
+        "b": "i64",
+        "x": 0,
+        "y": -9223372036854775807,
+        "z": 3740659913
+      },
+      "source_sha256": "d03f5c2952c3820c11dae6960e7e296439776f2276f590be014cfe8b17bfd9e6",
+      "status": "pass",
+      "failures": [],
+      "kru_output_size": 877,
+      "kru_digest": "87db455b67eb28d7fe2493bbbaef9078e6ae7f1ceaa35ec9d19b33d305950dda"
+    },
+    {
+      "id": 17,
+      "seed": 45145511327,
+      "kind": "register_hole",
+      "parameters": {
+        "a": "u64",
+        "b": "u64",
+        "x": 0,
+        "y": 0,
+        "z": 661863685
+      },
+      "source_sha256": "924bf01253c71c13314ab0251bec912451ef419ecae05166806d6607e432f2a0",
+      "status": "pass",
+      "failures": [],
+      "kru_output_size": 843,
+      "kru_digest": "f71521c839d8537778436ae565a76c5baa03ca13b0c0aa46f72c9bfac34754c3"
+    },
+    {
+      "id": 30,
+      "seed": 79653176220,
+      "kind": "register_hole",
+      "parameters": {
+        "a": "u32",
+        "b": "i64",
+        "x": 0,
+        "y": -9223372036854775807,
+        "z": 986051679
+      },
+      "source_sha256": "7f6a1ea862bc96c0e713540a94e1dabe60dde64143cea54117cb28ab6b439b64",
+      "status": "pass",
+      "failures": [],
+      "kru_output_size": 842,
+      "kru_digest": "21b05586bffb42708b0c3ff2ecb3b8723f4e9ed821a122f6297e34bb6e8dfe1d"
+    },
+    {
+      "id": 43,
+      "seed": 114160841113,
+      "kind": "register_hole",
+      "parameters": {
+        "a": "u64",
+        "b": "u64",
+        "x": 9223372036854775808,
+        "y": 0,
+        "z": 1649184941
+      },
+      "source_sha256": "449534946db88f17d3cc36c46a17a3ddfadaba2ebaeca7d2908e19ce832a5243",
+      "status": "pass",
+      "failures": [],
+      "kru_output_size": 866,
+      "kru_digest": "2999f78e923ca24ffe17f6043122825a139df6b59a34cd45ab9e5a503ec63943"
+    },
+    {
+      "id": 56,
+      "seed": 148668506006,
+      "kind": "register_hole",
+      "parameters": {
+        "a": "u32",
+        "b": "u64",
+        "x": 4294967295,
+        "y": 1,
+        "z": 3586871543
+      },
+      "source_sha256": "777fac8ed2148b6736f1112ec88886e17207f9080b91b6235687ed6c0da4d727",
+      "status": "pass",
+      "failures": [],
+      "kru_output_size": 906,
+      "kru_digest": "a050ff616036277389adbf32d166cacf58cc8fb434ae7e590286528af15d2b77"
+    },
+    {
+      "id": 69,
+      "seed": 183176170899,
+      "kind": "register_hole",
+      "parameters": {
+        "a": "u64",
+        "b": "u64",
+        "x": 1,
+        "y": 1,
+        "z": 2654403979
+      },
+      "source_sha256": "b2b9a9efa84c5a742a40afb8852457f8cd7adf82b52296310c106743597e9d61",
+      "status": "pass",
+      "failures": [],
+      "kru_output_size": 877,
+      "kru_digest": "57085a88c746665ca9224ac0f35cd2a709e1b762ec7eb43916076fe183470e8a"
+    },
+    {
+      "id": 82,
+      "seed": 217683835792,
+      "kind": "register_hole",
+      "parameters": {
+        "a": "u64",
+        "b": "u64",
+        "x": 1,
+        "y": 0,
+        "z": 145331051
+      },
+      "source_sha256": "63789b8eab63c472ae6dde3a06d05b80824c66879f50e2e0466bd5559211c800",
+      "status": "pass",
+      "failures": [],
+      "kru_output_size": 843,
+      "kru_digest": "889462b0d8503216c1dc140e52f72d9ca456da2b81d8a5fdb376c85315e284aa"
+    },
+    {
+      "id": 95,
+      "seed": 252191500685,
+      "kind": "register_hole",
+      "parameters": {
+        "a": "u64",
+        "b": "u64",
+        "x": 0,
+        "y": 1,
+        "z": 2424875576
+      },
+      "source_sha256": "ce17a0bac3c29f62362123b16fe1860524a7cf3e75e7a7b9b5e9d4db093a3892",
+      "status": "pass",
+      "failures": [],
+      "kru_output_size": 877,
+      "kru_digest": "e7276b8b2c7297ad354f0a983b4bc093222e9ffc1577b4cc96af6b95bb060d78"
+    },
+    {
+      "id": 10,
+      "seed": 26564461000,
+      "kind": "short_circuit",
+      "parameters": {
+        "x": 1,
+        "expected": 0
+      },
+      "source_sha256": "93c628ec21d25fba997e4268bd22bbac37275b1f9141320e5c9a0fddeffde749",
+      "status": "pass",
+      "failures": [],
+      "kru_output_size": 1008,
+      "kru_digest": "706926af55ed9e759e11a8154199cbac9d0ca188baae30e25f85c8b8027aff93"
+    },
+    {
+      "id": 23,
+      "seed": 61072125893,
+      "kind": "short_circuit",
+      "parameters": {
+        "x": 100,
+        "expected": 1
+      },
+      "source_sha256": "53760338f5f38af50b978ca28074b7fc73ea3c813d4d20b1d9673b5dd3fbb815",
+      "status": "pass",
+      "failures": [],
+      "kru_output_size": 1008,
+      "kru_digest": "07bf61ba44696ce311f95a02fe3140b6f2c01c28cb9f6c6b969e2f0691d277de"
+    },
+    {
+      "id": 36,
+      "seed": 95579790786,
+      "kind": "short_circuit",
+      "parameters": {
+        "x": 3,
+        "expected": 1
+      },
+      "source_sha256": "faa759af165d4cab8868442f1fe909caf197644bbb28376272164fb223f9259b",
+      "status": "pass",
+      "failures": [],
+      "kru_output_size": 1008,
+      "kru_digest": "4bc50ae8f88d32b7e71c7ffe3e8a30ce70f93d6ca8572a69995244af0187091c"
+    },
+    {
+      "id": 49,
+      "seed": 130087455679,
+      "kind": "short_circuit",
+      "parameters": {
+        "x": 3,
+        "expected": 1
+      },
+      "source_sha256": "faa759af165d4cab8868442f1fe909caf197644bbb28376272164fb223f9259b",
+      "status": "pass",
+      "failures": [],
+      "kru_output_size": 1008,
+      "kru_digest": "4bc50ae8f88d32b7e71c7ffe3e8a30ce70f93d6ca8572a69995244af0187091c"
+    },
+    {
+      "id": 62,
+      "seed": 164595120572,
+      "kind": "short_circuit",
+      "parameters": {
+        "x": 2,
+        "expected": 0
+      },
+      "source_sha256": "f4c53fd6cf5258be606fba07b7573a5ca893e05adbe832e573d1747836c6fab0",
+      "status": "pass",
+      "failures": [],
+      "kru_output_size": 1008,
+      "kru_digest": "fd1c5df0ebb42ac9457c42e2d5d244335f82c9bce84818b0a7e63177a29aa562"
+    },
+    {
+      "id": 75,
+      "seed": 199102785465,
+      "kind": "short_circuit",
+      "parameters": {
+        "x": 2,
+        "expected": 0
+      },
+      "source_sha256": "f4c53fd6cf5258be606fba07b7573a5ca893e05adbe832e573d1747836c6fab0",
+      "status": "pass",
+      "failures": [],
+      "kru_output_size": 1008,
+      "kru_digest": "fd1c5df0ebb42ac9457c42e2d5d244335f82c9bce84818b0a7e63177a29aa562"
+    },
+    {
+      "id": 88,
+      "seed": 233610450358,
+      "kind": "short_circuit",
+      "parameters": {
+        "x": 1000,
+        "expected": 1
+      },
+      "source_sha256": "50968bb287ec3ab588b69a9cb5ff4d23239cb68a24a7673e60ca83fda10b5770",
+      "status": "pass",
+      "failures": [],
+      "kru_output_size": 1008,
+      "kru_digest": "049b18c30c1dd0e5324d6731aaeace1b4eeeb0d4e4a0cbae716996a99c667d97"
+    },
+    {
+      "id": 101,
+      "seed": 268118115251,
+      "kind": "short_circuit",
+      "parameters": {
+        "x": 0,
+        "expected": 0
+      },
+      "source_sha256": "17873affcdba7533a3d67221fa1e5dfb41d9e3164b047c8fb6138588bea35209",
+      "status": "pass",
+      "failures": [],
+      "kru_output_size": 1008,
+      "kru_digest": "55f4aa453cd862da71aeedf658784da1078f97aa46e4a0d1f295419beb669001"
+    }
+  ]
+}

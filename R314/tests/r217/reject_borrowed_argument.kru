@@ -1,0 +1,5 @@
+fn take(own a:buffer)->i32 {ret a[0];}
+fn main()->i32 {
+    own a:buffer=buf(8);
+    ret take(a);
+}

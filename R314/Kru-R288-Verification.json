@@ -1,0 +1,30 @@
+{
+  "release": "R288",
+  "status": "experimental bounded source-derived Machine SSA",
+  "production_replacement": false,
+  "legacy_retirement_gate": "blocked",
+  "native_bridge": "implemented",
+  "input": "typed IR32 from native Kru frontend, one straight-line i64/u64 function",
+  "output": "KCFG284 v2, lowered by unchanged native R287 emitter",
+  "r288_source_execution_assertions": 2477,
+  "r288_source_random_programs": 140,
+  "r288_mutated_ir32_inputs": 500,
+  "retained_r287_assertions": 8600,
+  "historical_full_compiler_regressions": "not rerun; production executables byte-identical to R287",
+  "native_pinned_references": 93,
+  "symlink_count": 852,
+  "standalone_bridge_rebuild_byte_identical": true,
+  "extracted_manifest_verified": true,
+  "clean_extraction_rebuild_verified": true,
+  "clean_extraction_source_tests_verified": true,
+  "zip_integrity_verified": true,
+  "limitations": [
+    "one function",
+    "no real source branches/PHIs",
+    "no calls",
+    "no f64",
+    "no ownership",
+    "no general allocator",
+    "synthetic two-edge CFG"
+  ]
+}

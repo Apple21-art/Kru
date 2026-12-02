@@ -1,0 +1,30 @@
+build/.r49-verify.tZHVCM9M/libkru_lowp49.o: OK
+/workspace/scratch/b6c22ab17477/work/Kru-R161/tests/numeric49/oracle.py:19: RuntimeWarning: overflow encountered in cast
+  expected=inputs.astype(dtype).view(rawtype)
+/workspace/scratch/b6c22ab17477/work/Kru-R161/tests/numeric49/oracle.py:19: RuntimeWarning: invalid value encountered in cast
+  expected=inputs.astype(dtype).view(rawtype)
+f16 encode correct 150019 finite valid 149403
+f16 decode correct
+bf16 encode correct 150019 finite valid 149403
+bf16 decode correct
+e4m3fn encode correct 150019 finite valid 79476
+e4m3fn decode correct
+e5m2 encode correct 150019 finite valid 149403
+e5m2 decode correct
+conversion oracle PASS
+i4 pack/unpack PASS
+u4 pack/unpack PASS
+ALL R49 ORACLE PASS
+f16: all 65536 decode encodings pass (excluding NaN payload identity)
+bf16: all 65536 decode encodings pass (excluding NaN payload identity)
+e4m3fn: all 256 decode encodings pass (excluding NaN payload identity)
+e4m3fn: 756 midpoint/nextafter cases pass
+e5m2: all 256 decode encodings pass (excluding NaN payload identity)
+e5m2: 738 midpoint/nextafter cases pass
+f16 special values validated
+e4m3fn special values validated
+e5m2 special values validated
+f16 scalar fallback: 16384 random raw f32 values pass
+f16 scalar fallback: all 65,536 decode patterns pass
+EXHAUSTIVE/EDGE R49 PASS
+R49 PASS: native image equality, reference formats, guard checks

@@ -1,0 +1,9 @@
+struct Pair { wide: u64, narrow: i32 }
+fn narrow(p: Pair) -> i32 { ret p.narrow }
+fn wide(p: Pair) -> u64 { ret p.wide }
+pub fn main() -> i32 {
+  let p := Pair { wide: 9223372036854775808u64, narrow: -11 }
+  assert_equal(narrow(p), -11)
+  assert_equal(wide(p), 9223372036854775808u64)
+  ret 0
+}

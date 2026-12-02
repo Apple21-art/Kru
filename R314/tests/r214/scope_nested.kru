@@ -1,0 +1,12 @@
+fn main()->i32 {
+ let outer:buffer=buf(9);
+ defer releasebuf(outer);
+ outer[0]=42;
+ if outer[0]==42 {
+  let inner:buffer=buf(8);
+  defer releasebuf(inner);
+  inner[0]=17;
+  if inner[0]==17 {ret outer[0]+inner[0];}
+ }
+ ret 1;
+}

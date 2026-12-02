@@ -1,0 +1,44 @@
+{
+  "status": "PASS",
+  "rows": [
+    {
+      "name": "global_records",
+      "functions": 53,
+      "HIR_records": 2820,
+      "Machine_records": 2766,
+      "HIR_bytes": 36690,
+      "SSA_bytes": 38418,
+      "ELF_bytes": 4600,
+      "object_bytes": 4648,
+      "linked_bytes": 4600,
+      "native_exit": 0,
+      "linked_exit": 0
+    },
+    {
+      "name": "math_all67",
+      "functions": 199,
+      "HIR_records": 9267,
+      "Machine_records": 9751,
+      "HIR_bytes": 127102,
+      "SSA_bytes": 133502,
+      "ELF_bytes": 79182,
+      "object_bytes": 79232,
+      "linked_bytes": 79182,
+      "native_exit": 0,
+      "linked_exit": 0
+    },
+    {
+      "name": "function255",
+      "functions": 256,
+      "HIR_records": 2307,
+      "Machine_records": 2050,
+      "HIR_bytes": 86584,
+      "SSA_bytes": 94808,
+      "ELF_bytes": 4525,
+      "object_bytes": 4576,
+      "linked_bytes": 4525,
+      "native_exit": 0,
+      "linked_exit": 0
+    }
+  ]
+}

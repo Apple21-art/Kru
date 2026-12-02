@@ -1,0 +1,116 @@
+{
+  "release": "R298",
+  "bounded_correctness_gate": "PASS",
+  "full_v1_gate": "BLOCKED",
+  "all_competitor_gate": "BLOCKED",
+  "historical_suites": {
+    "passed": 35,
+    "total": 35
+  },
+  "standing_testing_requirement": [
+    "AGENTS.md",
+    "TESTING_REQUIREMENTS.md",
+    "R298-Coverage-Matrix.json"
+  ],
+  "selected_generation": "r298-746c9161ee46-0a11be7622ef-a333d6b7481d-8db7172a5773-e63ed9356a5b-9a4d9007931c-ff98f30eb5b0",
+  "executables": {
+    "kru": {
+      "bytes": 46176,
+      "sha256": "0a11be7622efd4d376a27b01262cd08e44fb814934264c0d10b48f0b3a6fc4aa"
+    },
+    "kru-wide180": {
+      "bytes": 160464,
+      "sha256": "746c9161ee46581ed024a83f644bca5181735c41c3fd0eb1338eb53cb7e3a1a0"
+    },
+    "kru-phi-copies": {
+      "bytes": 13008,
+      "sha256": "a333d6b7481d95c40f240b4ffb00836b49e41ac5914bed874f0621ce641ef5a8"
+    },
+    "kru-phi-edge-lower": {
+      "bytes": 13008,
+      "sha256": "8db7172a5773ddb8127ab1cdfcf984d15e48a585d214648ad64a6434064b6ce1"
+    },
+    "kru-phi-machine": {
+      "bytes": 13008,
+      "sha256": "e63ed9356a5bf50088575cca8eb68e4c1f7ff9b792e47644e30e4ce9bd6543c4"
+    },
+    "kru-phi-cfg-link": {
+      "bytes": 13008,
+      "sha256": "9a4d9007931cb643e1808f73d88547fe383e82655aa8c81910f596f156f22953"
+    },
+    "kru-ssa-machine": {
+      "bytes": 13008,
+      "sha256": "ff98f30eb5b0d3fdf8c49c75ecb84ebf3d13f9bc973a1a03340722c53677dcf8"
+    }
+  },
+  "regression_results": {
+    "adversarial_loops": {
+      "release": "R298",
+      "adversarial_loops": {
+        "programs": 1080,
+        "assertions": 29834,
+        "executions": 17040,
+        "oracle_bytes": 387536,
+        "summary_plans_proved": 1052,
+        "negative_cases": 28,
+        "backward_exit_layouts": 568,
+        "huge_trip_programs": 36,
+        "unit_stride_byte_parity": 38
+      },
+      "allocation_invariants": {
+        "allocation_reports": 1080,
+        "assertions": 49323573,
+        "register_assignments": 509196,
+        "spilled_intervals": 18384,
+        "max_live_values": 37,
+        "spill_slots_reused": 0,
+        "stack_only_executions": 0,
+        "r294_executions": 0
+      },
+      "elapsed_seconds": 37.168
+    },
+    "contracts": {
+      "release": "R298",
+      "contracts": {
+        "assertions": 769,
+        "boundary_cases": 6,
+        "malformed_packets": 156,
+        "compiler_rejections": 636,
+        "plan_bit_mutations_rejected": 768,
+        "proof_structure_mutations_rejected": 43,
+        "overflow_guards": 5,
+        "source_interactions": 21,
+        "unsupported_route_rejections": 16
+      },
+      "allocation_invariants": {
+        "allocation_reports": 839,
+        "assertions": 241488,
+        "register_assignments": 6384,
+        "spilled_intervals": 111,
+        "max_live_values": 5,
+        "spill_slots_reused": 31,
+        "stack_only_executions": 25,
+        "r294_executions": 25
+      },
+      "elapsed_seconds": 1.084
+    },
+    "publication": {
+      "release": "R298",
+      "publication": {
+        "assertions": 357,
+        "postcheck_races": 16,
+        "aborts": 4,
+        "distinct_publisher_rounds": 4,
+        "resource_failures": 4,
+        "path_cases": 20
+      },
+      "elapsed_seconds": 0.244
+    }
+  },
+  "fresh_stride_benchmark_summary": {
+    "win_over_measured_competitors": 4,
+    "loss": 0,
+    "unresolved": 0
+  },
+  "clang_status": "unmeasured: no executable driver"
+}

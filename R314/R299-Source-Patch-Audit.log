@@ -1,0 +1,62 @@
+$ patch --dry-run -p1 -i /workspace/scratch/48d29da47244/deliverables/R299-Native-Bit-Linear.patch
+checking file R299-Coverage-Matrix.json
+checking file R299-README.md
+checking file VERSION
+checking file benchmarks/r299/cases.py
+checking file benchmarks/r299/memory.py
+checking file benchmarks/r299/scorecard.py
+checking file compiler/machine/WIDE299.md
+checking file compiler/machine/wide294_cfg_ssa.S
+checking file compiler/machine/wide297_loops.S
+checking file compiler/machine/wide299_gf2.S
+checking file compiler/native_driver/commands165.S
+checking file tests/r297/test_loop_summary.py
+checking file tests/r298/loop_packets.py
+checking file tests/r298/test_contracts_and_proofs.py
+checking file tests/r298/test_publication_adversarial.py
+checking file tests/r299/gf_smoke.kru
+checking file tests/r299/test_bit_linear.py
+checking file tests/r299/test_coverage_contract.py
+checking file tests/r299/test_matrix_packets.py
+checking file tests/r299/test_qemu_compat.py
+checking file tools/development/audit_r299.py
+checking file tools/development/generate_r299_manifest.py
+checking file tools/development/make_r299_patch.py
+checking file tools/development/package_r299.py
+checking file tools/development/rebuild_r299.sh
+checking file tools/development/run_r299_checks.sh
+checking file tools/development/verify_tree.py
+checking file tools/verification/verify_loop_summaries298.py
+
+$ patch -p1 -i /workspace/scratch/48d29da47244/deliverables/R299-Native-Bit-Linear.patch
+patching file R299-Coverage-Matrix.json
+patching file R299-README.md
+patching file VERSION
+patching file benchmarks/r299/cases.py
+patching file benchmarks/r299/memory.py
+patching file benchmarks/r299/scorecard.py
+patching file compiler/machine/WIDE299.md
+patching file compiler/machine/wide294_cfg_ssa.S
+patching file compiler/machine/wide297_loops.S
+patching file compiler/machine/wide299_gf2.S
+patching file compiler/native_driver/commands165.S
+patching file tests/r297/test_loop_summary.py
+patching file tests/r298/loop_packets.py
+patching file tests/r298/test_contracts_and_proofs.py
+patching file tests/r298/test_publication_adversarial.py
+patching file tests/r299/gf_smoke.kru
+patching file tests/r299/test_bit_linear.py
+patching file tests/r299/test_coverage_contract.py
+patching file tests/r299/test_matrix_packets.py
+patching file tests/r299/test_qemu_compat.py
+patching file tools/development/audit_r299.py
+patching file tools/development/generate_r299_manifest.py
+patching file tools/development/make_r299_patch.py
+patching file tools/development/package_r299.py
+patching file tools/development/rebuild_r299.sh
+patching file tools/development/run_r299_checks.sh
+patching file tools/development/verify_tree.py
+patching file tools/verification/verify_loop_summaries298.py
+
+$ sh tools/development/rebuild_r299.sh
+R299 versioned generation: r299-22a7d4a258ad-db62a602436d-a333d6b7481d-8db7172a5773-e63ed9356a5b-9a4d9007931c-ff98f30eb5b0; binary septet verified; pointer switched atomically.

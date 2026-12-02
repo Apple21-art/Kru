@@ -1,0 +1,9 @@
+fn main()->i32 {
+  var i:i32=0;
+  while i<3 {
+    let pid:i64=linux_syscall(39);
+    if pid<=0 {ret 1;}
+    i+=1;
+  }
+  ret 86;
+}

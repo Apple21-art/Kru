@@ -1,0 +1,501 @@
+{
+  "cases": [
+    {
+      "backends": {
+        "build": {
+          "compile_ms": 9.263,
+          "elf_bytes": 632,
+          "result": "passed"
+        },
+        "wide-native": {
+          "compile_ms": 1.204,
+          "elf_bytes": 440,
+          "result": "passed"
+        },
+        "wide-native-baseline": {
+          "compile_ms": 1.069,
+          "elf_bytes": 440,
+          "result": "passed"
+        }
+      },
+      "expected_exit": 74,
+      "expected_stdout_hex": "",
+      "name": "straight_i64"
+    },
+    {
+      "backends": {
+        "wide-native": {
+          "compile_ms": 0.997,
+          "elf_bytes": 591,
+          "result": "passed"
+        }
+      },
+      "expected_exit": 7,
+      "expected_stdout_hex": "",
+      "name": "runtime_two_inputs"
+    },
+    {
+      "backends": {
+        "wide-native": {
+          "compile_ms": 2.384,
+          "elf_bytes": 591,
+          "result": "passed"
+        }
+      },
+      "expected_exit": 10,
+      "expected_stdout_hex": "",
+      "name": "runtime_two_inputs_inverse"
+    },
+    {
+      "backends": {
+        "ssa-dce-native": {
+          "compile_ms": 0.77,
+          "elf_bytes": 1130,
+          "result": "passed"
+        },
+        "ssa-edge-native": {
+          "compile_ms": 4.563,
+          "elf_bytes": 1130,
+          "result": "passed"
+        },
+        "ssa-pair-native": {
+          "compile_ms": 1.002,
+          "elf_bytes": 1130,
+          "result": "passed"
+        },
+        "wide-native": {
+          "compile_ms": 3.268,
+          "elf_bytes": 1130,
+          "result": "passed"
+        }
+      },
+      "expected_exit": 40,
+      "expected_stdout_hex": "",
+      "name": "nested_loops_and_pair_calls"
+    },
+    {
+      "backends": {
+        "ssa-dce-native": {
+          "compile_ms": 0.947,
+          "elf_bytes": 870,
+          "result": "passed"
+        },
+        "ssa-edge-native": {
+          "compile_ms": 0.852,
+          "elf_bytes": 870,
+          "result": "passed"
+        },
+        "ssa-pair-native": {
+          "compile_ms": 0.991,
+          "elf_bytes": 870,
+          "result": "passed"
+        },
+        "wide-native": {
+          "compile_ms": 1.388,
+          "elf_bytes": 870,
+          "result": "passed"
+        }
+      },
+      "expected_exit": 24,
+      "expected_stdout_hex": "",
+      "name": "recursive_pair_return"
+    },
+    {
+      "backends": {
+        "ssa-dce-native": {
+          "compile_ms": 1.413,
+          "elf_bytes": 599,
+          "result": "passed"
+        },
+        "ssa-edge-native": {
+          "compile_ms": 1.312,
+          "elf_bytes": 599,
+          "result": "passed"
+        },
+        "ssa-pair-native": {
+          "compile_ms": 1.059,
+          "elf_bytes": 599,
+          "result": "passed"
+        },
+        "wide-native": {
+          "compile_ms": 1.443,
+          "elf_bytes": 599,
+          "result": "passed"
+        }
+      },
+      "expected_exit": 8,
+      "expected_stdout_hex": "",
+      "name": "while_loop_pair"
+    },
+    {
+      "backends": {
+        "ssa-dce-native": {
+          "compile_ms": 0.962,
+          "elf_bytes": 538,
+          "result": "passed"
+        },
+        "ssa-edge-native": {
+          "compile_ms": 1.844,
+          "elf_bytes": 538,
+          "result": "passed"
+        },
+        "ssa-pair-native": {
+          "compile_ms": 2.644,
+          "elf_bytes": 538,
+          "result": "passed"
+        },
+        "wide-native": {
+          "compile_ms": 0.928,
+          "elf_bytes": 538,
+          "result": "passed"
+        }
+      },
+      "expected_exit": 9,
+      "expected_stdout_hex": "",
+      "name": "pair_f64_primary"
+    },
+    {
+      "backends": {
+        "ssa-dce-native": {
+          "compile_ms": 0.952,
+          "elf_bytes": 746,
+          "result": "passed"
+        },
+        "ssa-edge-native": {
+          "compile_ms": 1.17,
+          "elf_bytes": 746,
+          "result": "passed"
+        },
+        "ssa-pair-native": {
+          "compile_ms": 1.122,
+          "elf_bytes": 746,
+          "result": "passed"
+        },
+        "wide-native": {
+          "compile_ms": 1.169,
+          "elf_bytes": 746,
+          "result": "passed"
+        }
+      },
+      "expected_exit": 33,
+      "expected_stdout_hex": "",
+      "name": "pair_u64_high_bit"
+    },
+    {
+      "backends": {
+        "build": {
+          "compile_ms": 4.094,
+          "elf_bytes": 932,
+          "result": "passed"
+        },
+        "wide-build": {
+          "compile_ms": 1.121,
+          "elf_bytes": 932,
+          "result": "passed"
+        }
+      },
+      "expected_exit": 73,
+      "expected_stdout_hex": "",
+      "name": "buffer_owner_return"
+    },
+    {
+      "backends": {
+        "build": {
+          "compile_ms": 2.93,
+          "elf_bytes": 2382,
+          "result": "passed"
+        },
+        "wide-build": {
+          "compile_ms": 4.062,
+          "elf_bytes": 2382,
+          "result": "passed"
+        }
+      },
+      "expected_exit": 54,
+      "expected_stdout_hex": "",
+      "name": "nested_owned_cfg"
+    },
+    {
+      "backends": {
+        "build": {
+          "compile_ms": 2.99,
+          "elf_bytes": 1185,
+          "result": "passed"
+        },
+        "wide-build": {
+          "compile_ms": 2.042,
+          "elf_bytes": 1185,
+          "result": "passed"
+        }
+      },
+      "expected_exit": 87,
+      "expected_stdout_hex": "",
+      "name": "typed_float_sqrt"
+    },
+    {
+      "backends": {
+        "build": {
+          "compile_ms": 8.194,
+          "elf_bytes": 417,
+          "result": "passed"
+        },
+        "wide-build": {
+          "compile_ms": 1.009,
+          "elf_bytes": 417,
+          "result": "passed"
+        }
+      },
+      "expected_exit": 9,
+      "expected_stdout_hex": "",
+      "name": "linux_getpid"
+    },
+    {
+      "backends": {
+        "build": {
+          "compile_ms": 2.304,
+          "elf_bytes": 621,
+          "result": "passed"
+        },
+        "wide-build": {
+          "compile_ms": 0.986,
+          "elf_bytes": 621,
+          "result": "passed"
+        }
+      },
+      "expected_exit": 32,
+      "expected_stdout_hex": "",
+      "name": "popcnt_cpu_adaptive"
+    },
+    {
+      "backends": {
+        "ssa-dce-native": {
+          "compile_ms": 1.604,
+          "elf_bytes": 1087,
+          "result": "passed"
+        },
+        "ssa-edge-native": {
+          "compile_ms": 0.833,
+          "elf_bytes": 1087,
+          "result": "passed"
+        },
+        "ssa-pair-native": {
+          "compile_ms": 1.133,
+          "elf_bytes": 1087,
+          "result": "passed"
+        },
+        "wide-native": {
+          "compile_ms": 0.821,
+          "elf_bytes": 1087,
+          "result": "passed"
+        }
+      },
+      "expected_exit": 12,
+      "expected_stdout_hex": "4142",
+      "name": "stdio_side_effect_order"
+    },
+    {
+      "backends": {
+        "wide-native": {
+          "compile_ms": 1.708,
+          "elf_bytes": 588,
+          "result": "passed"
+        }
+      },
+      "expected_exit": 32,
+      "expected_stdout_hex": "",
+      "name": "branch_join"
+    },
+    {
+      "backends": {
+        "experimental-r292": {
+          "elf_bytes": 678,
+          "result": "passed"
+        },
+        "wide-native": {
+          "elf_bytes": 591,
+          "result": "passed"
+        }
+      },
+      "category": "new-native-ABI",
+      "expected_exit": 7,
+      "name": "dual_true"
+    },
+    {
+      "backends": {
+        "experimental-r292": {
+          "elf_bytes": 678,
+          "result": "passed"
+        },
+        "wide-native": {
+          "elf_bytes": 591,
+          "result": "passed"
+        }
+      },
+      "category": "new-native-ABI",
+      "expected_exit": 10,
+      "name": "dual_false"
+    },
+    {
+      "backends": {
+        "experimental-r292": {
+          "elf_bytes": 678,
+          "result": "passed"
+        },
+        "wide-native": {
+          "elf_bytes": 591,
+          "result": "passed"
+        }
+      },
+      "category": "new-native-ABI",
+      "expected_exit": 10,
+      "name": "dual_equal"
+    },
+    {
+      "backends": {
+        "experimental-r292": {
+          "elf_bytes": 678,
+          "result": "passed"
+        },
+        "wide-native": {
+          "elf_bytes": 591,
+          "result": "passed"
+        }
+      },
+      "category": "new-native-ABI",
+      "expected_exit": 10,
+      "name": "dual_eof"
+    },
+    {
+      "backends": {
+        "experimental-r292": {
+          "elf_bytes": 678,
+          "result": "passed"
+        },
+        "wide-native": {
+          "elf_bytes": 591,
+          "result": "passed"
+        }
+      },
+      "category": "new-native-ABI",
+      "expected_exit": 7,
+      "name": "dual_ff"
+    },
+    {
+      "backends": {
+        "experimental-r292": {
+          "elf_bytes": 618,
+          "result": "passed"
+        },
+        "wide-native": {
+          "elf_bytes": 526,
+          "result": "passed"
+        }
+      },
+      "category": "new-native-ABI",
+      "expected_exit": 7,
+      "name": "one_runtime_input"
+    },
+    {
+      "category": "invalid-source",
+      "mode": "wide-native",
+      "name": "bad_unknown_field",
+      "result": "rejected"
+    },
+    {
+      "category": "invalid-source",
+      "mode": "wide-native",
+      "name": "bad_wrong_aggregate_type",
+      "result": "rejected"
+    },
+    {
+      "category": "invalid-source",
+      "mode": "wide-native",
+      "name": "bad_owner_move_twice",
+      "result": "rejected"
+    },
+    {
+      "category": "replacement-gap",
+      "name": "experimental-recursion",
+      "result": "rejected-fail-closed"
+    },
+    {
+      "backend": "build",
+      "category": "known-v1-compatibility-gap",
+      "compiler_status": 1,
+      "error": "kru: source error at 3:41 (invalid or unsupported syntax)\n",
+      "name": "default_missing_pair_in_loop",
+      "result": "rejected"
+    },
+    {
+      "backend": "wide-native",
+      "category": "known-v1-compatibility-gap",
+      "compiler_status": 2,
+      "error": "kru IR32: unsupported wide operation, malformed packet, or unsafe call/CFG; no executable published\n",
+      "name": "ir32_missing_owner",
+      "result": "rejected"
+    },
+    {
+      "backend": "wide-native",
+      "category": "known-v1-compatibility-gap",
+      "compiler_status": 2,
+      "error": "kru IR32: unsupported wide operation, malformed packet, or unsafe call/CFG; no executable published\n",
+      "name": "ir32_missing_math",
+      "result": "rejected"
+    },
+    {
+      "backends": {
+        "experimental-r292": {
+          "elf_bytes": 441,
+          "result": "passed"
+        },
+        "wide-native": {
+          "elf_bytes": 357,
+          "result": "passed"
+        }
+      },
+      "category": "new-native-ABI",
+      "expected_exit": 44,
+      "name": "abi_status_truncates"
+    },
+    {
+      "backends": {
+        "experimental-r292": {
+          "elf_bytes": 467,
+          "result": "passed"
+        },
+        "wide-native": {
+          "elf_bytes": 379,
+          "result": "passed"
+        }
+      },
+      "category": "new-native-ABI",
+      "expected_exit": 255,
+      "name": "abi_negative_status"
+    }
+  ],
+  "counts": {
+    "assertions": 226,
+    "compiles": 56,
+    "executions": 56,
+    "rejections": 7
+  },
+  "duration_s": 0.361,
+  "release": "R292",
+  "retirement_gate": "BLOCKED",
+  "scope_note": "Native ABI bridge verified for bounded R291 packet subset; mature backend handles other language features.",
+  "status": "experimental-integration-gate",
+  "unmet_gates": [
+    "general_source_to_ssa_machine",
+    "arbitrary_machine_cfg",
+    "call_aware_regalloc",
+    "full_ownership_parity",
+    "complete_aggregate_ffi_abi",
+    "full_fp_semantics",
+    "dwarf_parity",
+    "auto_vectorization",
+    "cpu_multiversioning",
+    "native_self_hosting",
+    "cross_generation_qemu",
+    "production_replacement_parity"
+  ]
+}

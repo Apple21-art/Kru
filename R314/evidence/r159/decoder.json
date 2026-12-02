@@ -1,0 +1,12 @@
+{
+  "object_sha256": "1c4fc676daef636393b7ef8060c19dbfc981784190117a8082ae03263eddfb4e",
+  "object_bytes": 48064,
+  "text_sha256": "55b2e31e32a681877c8388884eaae23b35a800dd5e2b2f45b7697fa83538cf60",
+  "text_bytes": 41528,
+  "matching_instruction_boundaries": 10735,
+  "tools": [
+    "GNU objdump (GNU Binutils for Ubuntu) 2.42",
+    "Ubuntu LLVM version 18.1.3"
+  ],
+  "scope": "Whole .text byte/length/boundary agreement only; not machine semantics, ABI, memory or whole-language proof."
+}

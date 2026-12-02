@@ -1,0 +1,9 @@
+{
+  "normalized_two_product_scalar_fp_instructions": 11,
+  "r164_fp_instructions": 17,
+  "budget": 11,
+  "direct_colored_register_sse2_inputs": 16,
+  "folded_memory_sse2_inputs": 2,
+  "target": "actual emitted native code",
+  "isa": "SSE2"
+}

@@ -1,0 +1,1 @@
+fn main()->i32 {own b:=buf(12); ret 0;}

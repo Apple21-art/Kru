@@ -1,0 +1,54 @@
+{
+  "release": "R277",
+  "date": "2026-11-18",
+  "host": "Linux x86-64 (single test environment)",
+  "samples_per_mode": 48,
+  "includes": "process startup and ELF publication, filesystem cache warm",
+  "microbenchmarks": {
+    "dead-arithmetic-loop": {
+      "ssa-pair-native": {
+        "median_ms": 0.944,
+        "p95_ms": 1.2157,
+        "min_ms": 0.7089,
+        "elf_bytes": 686
+      },
+      "ssa-dce-native": {
+        "median_ms": 0.909,
+        "p95_ms": 1.2886,
+        "min_ms": 0.6917,
+        "elf_bytes": 676
+      },
+      "bytes_saved": 10
+    },
+    "pair-return-loop": {
+      "ssa-pair-native": {
+        "median_ms": 0.8473,
+        "p95_ms": 1.1077,
+        "min_ms": 0.6832,
+        "elf_bytes": 1130
+      },
+      "ssa-dce-native": {
+        "median_ms": 0.8781,
+        "p95_ms": 1.2648,
+        "min_ms": 0.6557,
+        "elf_bytes": 1130
+      },
+      "bytes_saved": 0
+    },
+    "acyclic-join": {
+      "ssa-pair-native": {
+        "median_ms": 0.7746,
+        "p95_ms": 1.0575,
+        "min_ms": 0.6429,
+        "elf_bytes": 605
+      },
+      "ssa-dce-native": {
+        "median_ms": 0.7955,
+        "p95_ms": 1.0183,
+        "min_ms": 0.658,
+        "elf_bytes": 605
+      },
+      "bytes_saved": 0
+    }
+  }
+}

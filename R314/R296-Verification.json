@@ -1,0 +1,67 @@
+{
+  "release": "R296",
+  "classification": "Typed scalar optimization and native instruction selection; competitor target not met",
+  "selection_suite": {
+    "cases": 772,
+    "r295_executions": 1544,
+    "assertions": 2316
+  },
+  "selection_allocation_proofs": {
+    "allocation_reports": 1544,
+    "assertions": 618264,
+    "register_assignments": 4017,
+    "spilled_intervals": 4017,
+    "max_live_values": 3,
+    "spill_slots_reused": 2201,
+    "stack_only_executions": 1544,
+    "r294_executions": 1544
+  },
+  "retained_allocation_suite": {
+    "allocation_reports": 446,
+    "assertions": 324517,
+    "register_assignments": 3366,
+    "spilled_intervals": 2397,
+    "max_live_values": 27,
+    "spill_slots_reused": 830,
+    "stack_only_executions": 211,
+    "r294_executions": 211,
+    "mutation_accepts": 42,
+    "mutation_rejects": 1158
+  },
+  "historical_suites": {
+    "passed": 35,
+    "total": 35
+  },
+  "r293_assertions": {
+    "integration": 545,
+    "stable_build_byte_parity": 610
+  },
+  "competitor_runtime_summary": {
+    "win_over_both": 0,
+    "loss_to_competitor": 11,
+    "unresolved_within_5pct": 5
+  },
+  "clang_measured": false,
+  "all_competitor_gate": "BLOCKED",
+  "v1_retirement_gate": "BLOCKED",
+  "unmeasured_competitor_categories": [
+    "Clang compiler",
+    "all remaining full-language/library workloads",
+    "cold-cache behavior",
+    "complete comparable peak-memory accounting across all routes",
+    "CPU generations beyond host"
+  ],
+  "supported_profile": {
+    "functions": 1,
+    "parameters": 0,
+    "records": 1024,
+    "source_vregs": 256,
+    "blocks": 256,
+    "types": [
+      "i32",
+      "u32",
+      "i64",
+      "u64"
+    ]
+  }
+}

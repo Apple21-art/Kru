@@ -1,0 +1,14 @@
+// L1: control-flow joins, continue/break, and full result checks.
+pub fn main() -> i32 {
+    var sum: u32 := 0u32
+    var i := 0
+    while i < 50 {
+        i += 1
+        if i % 2 == 0 {continue}
+        sum += cast<u32>(i)
+        if i == 49 {break}
+    }
+    assert_equal(i,49)
+    assert_equal(sum,625u32)
+    ret 0
+}

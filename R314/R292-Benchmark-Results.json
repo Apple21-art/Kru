@@ -1,0 +1,55 @@
+{
+  "host": {
+    "platform": "Linux x86-64",
+    "scope": "complete command invocation, frontend plus child processes where applicable"
+  },
+  "iterations_per_path": 40,
+  "paths": {
+    "production_default": {
+      "elf_bytes": 482,
+      "iterations": 40,
+      "max_ms": 13.342,
+      "median_ms": 3.119,
+      "min_ms": 1.934,
+      "p95_ms": 9.858,
+      "peak_rss_kib_one_run": 768
+    },
+    "production_ir32": {
+      "elf_bytes": 591,
+      "iterations": 40,
+      "max_ms": 4.45,
+      "median_ms": 1.08,
+      "min_ms": 0.693,
+      "p95_ms": 3.759,
+      "peak_rss_kib_one_run": 256
+    },
+    "r291_raw_eight_byte_output": {
+      "elf_bytes": 698,
+      "iterations": 40,
+      "max_ms": 32.676,
+      "median_ms": 20.745,
+      "min_ms": 14.897,
+      "p95_ms": 31.874,
+      "peak_rss_kib_one_run": 1024
+    },
+    "r292_standard_process_exit": {
+      "elf_bytes": 678,
+      "iterations": 40,
+      "max_ms": 97.823,
+      "median_ms": 24.074,
+      "min_ms": 16.828,
+      "p95_ms": 53.958,
+      "peak_rss_kib_one_run": 1024
+    },
+    "r292_unified_auto": {
+      "elf_bytes": 482,
+      "iterations": 40,
+      "max_ms": 79.133,
+      "median_ms": 18.098,
+      "min_ms": 14.393,
+      "p95_ms": 23.582,
+      "peak_rss_kib_one_run": 768
+    }
+  },
+  "release": "R292"
+}

@@ -1,0 +1,142 @@
+[
+  {
+    "workload": "cholesky_checked_direct_abi",
+    "size": 4,
+    "observations": 9,
+    "median_native_ns": 88.88821411132812,
+    "median_peer_ns": 133.58422622056,
+    "median_native_over_peer": 0.6603579536281963,
+    "min_ratio": 0.41852677788960957,
+    "max_ratio": 0.7066704682423762
+  },
+  {
+    "workload": "cholesky_checked_direct_abi",
+    "size": 16,
+    "observations": 9,
+    "median_native_ns": 1300.865721835215,
+    "median_peer_ns": 1221.1929445644348,
+    "median_native_over_peer": 1.0656163878512739,
+    "min_ratio": 0.9563310294909191,
+    "max_ratio": 1.7423534949044344
+  },
+  {
+    "workload": "cholesky_checked_direct_abi",
+    "size": 64,
+    "observations": 9,
+    "median_native_ns": 42903.96721311475,
+    "median_peer_ns": 26079.79894179894,
+    "median_native_over_peer": 1.6451034499484263,
+    "min_ratio": 1.4784022155219942,
+    "max_ratio": 1.818326190221752
+  },
+  {
+    "workload": "cholesky_checked_direct_abi",
+    "size": 128,
+    "observations": 9,
+    "median_native_ns": 335824.5625,
+    "median_peer_ns": 116078.39130434782,
+    "median_native_over_peer": 2.920385320164573,
+    "min_ratio": 2.5089526502517225,
+    "max_ratio": 3.1124561354723803
+  },
+  {
+    "workload": "cholesky_native_AA",
+    "size": 4,
+    "observations": 9,
+    "median_native_ns": 91.65108681157487,
+    "median_peer_ns": 91.35557149689144,
+    "median_native_over_peer": 0.9611324524018968,
+    "min_ratio": 0.8819744610461436,
+    "max_ratio": 1.1326411152470015
+  },
+  {
+    "workload": "cholesky_native_AA",
+    "size": 16,
+    "observations": 9,
+    "median_native_ns": 1266.2136237256718,
+    "median_peer_ns": 1260.560172952198,
+    "median_native_over_peer": 0.9962172704230317,
+    "min_ratio": 0.9443313143195957,
+    "max_ratio": 1.1417236692867292
+  },
+  {
+    "workload": "cholesky_native_AA",
+    "size": 64,
+    "observations": 9,
+    "median_native_ns": 46240.75925925926,
+    "median_peer_ns": 45780.96721311475,
+    "median_native_over_peer": 0.972842171348854,
+    "min_ratio": 0.8132690144303896,
+    "max_ratio": 1.410592130153466
+  },
+  {
+    "workload": "cholesky_native_AA",
+    "size": 128,
+    "observations": 9,
+    "median_native_ns": 311160.5,
+    "median_peer_ns": 312675.4375,
+    "median_native_over_peer": 1.0042199184322265,
+    "min_ratio": 0.8724842706124113,
+    "max_ratio": 1.1536187584290178
+  },
+  {
+    "workload": "fft_native_AA",
+    "size": 16,
+    "observations": 9,
+    "median_native_ns": 1913.1773557864565,
+    "median_peer_ns": 1861.8022813688212,
+    "median_native_over_peer": 1.0362537999930936,
+    "min_ratio": 0.7154689463917313,
+    "max_ratio": 1.1376097805729082
+  },
+  {
+    "workload": "fft_native_AA",
+    "size": 256,
+    "observations": 9,
+    "median_native_ns": 5408.936540429888,
+    "median_peer_ns": 5402.2384851586485,
+    "median_native_over_peer": 0.9776785827152545,
+    "min_ratio": 0.8478411457897517,
+    "max_ratio": 1.135695389547104
+  },
+  {
+    "workload": "fft_native_AA",
+    "size": 4096,
+    "observations": 9,
+    "median_native_ns": 75072.8125,
+    "median_peer_ns": 79302.6875,
+    "median_native_over_peer": 0.9557301592832649,
+    "min_ratio": 0.6713028237086751,
+    "max_ratio": 1.1392535433545175
+  },
+  {
+    "workload": "fft_python_end_to_end",
+    "size": 16,
+    "observations": 9,
+    "median_native_ns": 1769.3117162307417,
+    "median_peer_ns": 2978.0766423357663,
+    "median_native_over_peer": 0.6107235272762471,
+    "min_ratio": 0.5719841558201565,
+    "max_ratio": 0.8197614316068877
+  },
+  {
+    "workload": "fft_python_end_to_end",
+    "size": 256,
+    "observations": 9,
+    "median_native_ns": 5866.666325486182,
+    "median_peer_ns": 5115.64796479648,
+    "median_native_over_peer": 1.1547202927262157,
+    "min_ratio": 0.9823154507370231,
+    "max_ratio": 1.2390470497956263
+  },
+  {
+    "workload": "fft_python_end_to_end",
+    "size": 4096,
+    "observations": 9,
+    "median_native_ns": 77115.953125,
+    "median_peer_ns": 38989.15037593985,
+    "median_native_over_peer": 1.954079824244079,
+    "min_ratio": 1.7538871674586265,
+    "max_ratio": 2.128112179557989
+  }
+]

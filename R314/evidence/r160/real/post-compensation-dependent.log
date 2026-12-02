@@ -1,0 +1,2 @@
+R160 REAL: 189/497 cases; 379 actual builds; 1 failures
+{"phase": "compile", "mode": "fast-build", "batch": 189, "stderr": "ssa37: invalid, undefined, noncanonical, or capacity-exceeding IR\n", "cases": [{"module": "power", "name": "pow", "args": [4611686018427387904, 4602678819172646912], "types": ["u64", "u64"], "expected": 4609047870845172685, "rtol": 4e-12, "atol": 5e-324, "integer": false}]}

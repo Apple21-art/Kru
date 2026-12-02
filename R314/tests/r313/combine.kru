@@ -1,0 +1,6 @@
+use std::bytes::crc32::combine as c;
+pub fn main()->i32 {
+    // Concatenate "1234" and "56789" using their finalized IEEE checksums.
+    assert_equal(c::ieee(2615402659u32,320708720u32,5u64),3421780262u32);
+    ret 19;
+}

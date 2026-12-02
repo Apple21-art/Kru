@@ -1,0 +1,419 @@
+{
+  "revision": "R79",
+  "compiler": "native-first-party",
+  "programs": 68,
+  "tested_cases": 1088,
+  "results": [
+    {
+      "type": "i32",
+      "form": "mul_one",
+      "inputs": 16,
+      "output_bytes": 1997
+    },
+    {
+      "type": "i32",
+      "form": "one_mul",
+      "inputs": 16,
+      "output_bytes": 1997
+    },
+    {
+      "type": "i32",
+      "form": "add_zero",
+      "inputs": 16,
+      "output_bytes": 1997
+    },
+    {
+      "type": "i32",
+      "form": "zero_add",
+      "inputs": 16,
+      "output_bytes": 1997
+    },
+    {
+      "type": "i32",
+      "form": "sub_zero",
+      "inputs": 16,
+      "output_bytes": 1997
+    },
+    {
+      "type": "i32",
+      "form": "xor_zero",
+      "inputs": 16,
+      "output_bytes": 1997
+    },
+    {
+      "type": "i32",
+      "form": "or_zero",
+      "inputs": 16,
+      "output_bytes": 1997
+    },
+    {
+      "type": "i32",
+      "form": "and_zero",
+      "inputs": 16,
+      "output_bytes": 1890
+    },
+    {
+      "type": "i32",
+      "form": "mul_zero",
+      "inputs": 16,
+      "output_bytes": 1890
+    },
+    {
+      "type": "i32",
+      "form": "zero_mul",
+      "inputs": 16,
+      "output_bytes": 1890
+    },
+    {
+      "type": "i32",
+      "form": "self_xor",
+      "inputs": 16,
+      "output_bytes": 1890
+    },
+    {
+      "type": "i32",
+      "form": "self_sub",
+      "inputs": 16,
+      "output_bytes": 1890
+    },
+    {
+      "type": "i32",
+      "form": "self_or",
+      "inputs": 16,
+      "output_bytes": 1997
+    },
+    {
+      "type": "i32",
+      "form": "self_and",
+      "inputs": 16,
+      "output_bytes": 1997
+    },
+    {
+      "type": "i32",
+      "form": "chain",
+      "inputs": 16,
+      "output_bytes": 1910
+    },
+    {
+      "type": "i32",
+      "form": "chain2",
+      "inputs": 16,
+      "output_bytes": 1910
+    },
+    {
+      "type": "i32",
+      "form": "two",
+      "inputs": 16,
+      "output_bytes": 2018
+    },
+    {
+      "type": "u32",
+      "form": "mul_one",
+      "inputs": 16,
+      "output_bytes": 2077
+    },
+    {
+      "type": "u32",
+      "form": "one_mul",
+      "inputs": 16,
+      "output_bytes": 2077
+    },
+    {
+      "type": "u32",
+      "form": "add_zero",
+      "inputs": 16,
+      "output_bytes": 2077
+    },
+    {
+      "type": "u32",
+      "form": "zero_add",
+      "inputs": 16,
+      "output_bytes": 2077
+    },
+    {
+      "type": "u32",
+      "form": "sub_zero",
+      "inputs": 16,
+      "output_bytes": 2077
+    },
+    {
+      "type": "u32",
+      "form": "xor_zero",
+      "inputs": 16,
+      "output_bytes": 2077
+    },
+    {
+      "type": "u32",
+      "form": "or_zero",
+      "inputs": 16,
+      "output_bytes": 2077
+    },
+    {
+      "type": "u32",
+      "form": "and_zero",
+      "inputs": 16,
+      "output_bytes": 1923
+    },
+    {
+      "type": "u32",
+      "form": "mul_zero",
+      "inputs": 16,
+      "output_bytes": 1923
+    },
+    {
+      "type": "u32",
+      "form": "zero_mul",
+      "inputs": 16,
+      "output_bytes": 1923
+    },
+    {
+      "type": "u32",
+      "form": "self_xor",
+      "inputs": 16,
+      "output_bytes": 1923
+    },
+    {
+      "type": "u32",
+      "form": "self_sub",
+      "inputs": 16,
+      "output_bytes": 1923
+    },
+    {
+      "type": "u32",
+      "form": "self_or",
+      "inputs": 16,
+      "output_bytes": 2077
+    },
+    {
+      "type": "u32",
+      "form": "self_and",
+      "inputs": 16,
+      "output_bytes": 2077
+    },
+    {
+      "type": "u32",
+      "form": "chain",
+      "inputs": 16,
+      "output_bytes": 1987
+    },
+    {
+      "type": "u32",
+      "form": "chain2",
+      "inputs": 16,
+      "output_bytes": 1987
+    },
+    {
+      "type": "u32",
+      "form": "two",
+      "inputs": 16,
+      "output_bytes": 2017
+    },
+    {
+      "type": "i64",
+      "form": "mul_one",
+      "inputs": 16,
+      "output_bytes": 2387
+    },
+    {
+      "type": "i64",
+      "form": "one_mul",
+      "inputs": 16,
+      "output_bytes": 2387
+    },
+    {
+      "type": "i64",
+      "form": "add_zero",
+      "inputs": 16,
+      "output_bytes": 2387
+    },
+    {
+      "type": "i64",
+      "form": "zero_add",
+      "inputs": 16,
+      "output_bytes": 2387
+    },
+    {
+      "type": "i64",
+      "form": "sub_zero",
+      "inputs": 16,
+      "output_bytes": 2387
+    },
+    {
+      "type": "i64",
+      "form": "xor_zero",
+      "inputs": 16,
+      "output_bytes": 2387
+    },
+    {
+      "type": "i64",
+      "form": "or_zero",
+      "inputs": 16,
+      "output_bytes": 2387
+    },
+    {
+      "type": "i64",
+      "form": "and_zero",
+      "inputs": 16,
+      "output_bytes": 2071
+    },
+    {
+      "type": "i64",
+      "form": "mul_zero",
+      "inputs": 16,
+      "output_bytes": 2071
+    },
+    {
+      "type": "i64",
+      "form": "zero_mul",
+      "inputs": 16,
+      "output_bytes": 2071
+    },
+    {
+      "type": "i64",
+      "form": "self_xor",
+      "inputs": 16,
+      "output_bytes": 2071
+    },
+    {
+      "type": "i64",
+      "form": "self_sub",
+      "inputs": 16,
+      "output_bytes": 2071
+    },
+    {
+      "type": "i64",
+      "form": "self_or",
+      "inputs": 16,
+      "output_bytes": 2387
+    },
+    {
+      "type": "i64",
+      "form": "self_and",
+      "inputs": 16,
+      "output_bytes": 2387
+    },
+    {
+      "type": "i64",
+      "form": "chain",
+      "inputs": 16,
+      "output_bytes": 2324
+    },
+    {
+      "type": "i64",
+      "form": "chain2",
+      "inputs": 16,
+      "output_bytes": 2324
+    },
+    {
+      "type": "i64",
+      "form": "two",
+      "inputs": 16,
+      "output_bytes": 2341
+    },
+    {
+      "type": "u64",
+      "form": "mul_one",
+      "inputs": 16,
+      "output_bytes": 2159
+    },
+    {
+      "type": "u64",
+      "form": "one_mul",
+      "inputs": 16,
+      "output_bytes": 2159
+    },
+    {
+      "type": "u64",
+      "form": "add_zero",
+      "inputs": 16,
+      "output_bytes": 2159
+    },
+    {
+      "type": "u64",
+      "form": "zero_add",
+      "inputs": 16,
+      "output_bytes": 2159
+    },
+    {
+      "type": "u64",
+      "form": "sub_zero",
+      "inputs": 16,
+      "output_bytes": 2159
+    },
+    {
+      "type": "u64",
+      "form": "xor_zero",
+      "inputs": 16,
+      "output_bytes": 2159
+    },
+    {
+      "type": "u64",
+      "form": "or_zero",
+      "inputs": 16,
+      "output_bytes": 2159
+    },
+    {
+      "type": "u64",
+      "form": "and_zero",
+      "inputs": 16,
+      "output_bytes": 1969
+    },
+    {
+      "type": "u64",
+      "form": "mul_zero",
+      "inputs": 16,
+      "output_bytes": 1969
+    },
+    {
+      "type": "u64",
+      "form": "zero_mul",
+      "inputs": 16,
+      "output_bytes": 1969
+    },
+    {
+      "type": "u64",
+      "form": "self_xor",
+      "inputs": 16,
+      "output_bytes": 1969
+    },
+    {
+      "type": "u64",
+      "form": "self_sub",
+      "inputs": 16,
+      "output_bytes": 1969
+    },
+    {
+      "type": "u64",
+      "form": "self_or",
+      "inputs": 16,
+      "output_bytes": 2159
+    },
+    {
+      "type": "u64",
+      "form": "self_and",
+      "inputs": 16,
+      "output_bytes": 2159
+    },
+    {
+      "type": "u64",
+      "form": "chain",
+      "inputs": 16,
+      "output_bytes": 2069
+    },
+    {
+      "type": "u64",
+      "form": "chain2",
+      "inputs": 16,
+      "output_bytes": 2069
+    },
+    {
+      "type": "u64",
+      "form": "two",
+      "inputs": 16,
+      "output_bytes": 2099
+    }
+  ],
+  "trap_status": 101,
+  "branch_direct_linked_replay": "pass",
+  "undefined_read_rejection": "pass"
+}

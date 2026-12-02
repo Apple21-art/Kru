@@ -1,0 +1,28 @@
+--- compiler/pack163/loader.S
++++ build/pack163-hint/hint.S
+@@ -297,6 +297,25 @@
+     cmp dword ptr [rbx+32],6
+     ja .Lfail
+ .Lreserve:
++    /* Advisory only: overlap the selected group's proof I/O with payload
++     * reading/hashing. Trust still comes exclusively from pread+Merkle. */
++    mov eax,r12d
++    shr eax,2
++    lea rdx,[rip+.Lelf_copy]
++    cmp byte ptr [rdx+rax],0
++    jne .Lreadahead_done
++    imul eax,[rip+.Lupper]
++    shl rax,5
++    add rax,[rip+.Lpack_header+32]
++    mov rsi,rax
++    mov edx,[rip+.Lupper]
++    shl edx,5
++    test edx,edx
++    jz .Lreadahead_done
++    mov rdi,[rip+.Lfd]
++    mov eax,187
++    syscall
++.Lreadahead_done:
+     mov eax,[rbx+8]
+     mov edx,[rip+.Lbottom]
+     shl edx,5

@@ -1,0 +1,15 @@
+{
+  "result": "PASS",
+  "image": "compiler/prebuilt/kru-resolver165.elf",
+  "bytes": 12460,
+  "sha256": "f6f14063cc9443edbd0f6a8dd296dd96b1ff150fd15645557b2e3e23a9b7fe90",
+  "source_sha256": "9edebecc95258c0b45961e8f6c295c870b0e64d8dde9b4f2a476daa2e5f3258b",
+  "repeat_origination": "exact byte equality",
+  "runtime": "handwritten assembly, Linux x86-64 syscalls only",
+  "interface": "resolver INSTALL_ROOT INPUT.kru",
+  "statuses": {
+    "0": "complete resolved stdout",
+    "2": "syntax, cycle, source/output/module cap",
+    "3": "I/O or path failure"
+  }
+}

@@ -1,0 +1,8 @@
+R230 automatic SSE2 byte reduction/fill, bounds, alignment, tails and overflow passed
+R230 automatic SSE2 byte copy and ordered overlapping aliases passed
+R230 signed i64 SIMD bounds and revoked descriptor checks passed
+R230 native scalar unroll: repeated code, dynamic trip counts and exact trap parity passed
+R230 direct comparison branches: equality, signed/unsigned ordering and alternate edges passed
+R231: three vector loops, dual unrolling, mixed/nested loops, 16-backedge cap/fallback, tails/traps and public/packet parity PASS
+R231 deterministic multi-loop differential: 72 programs, 864 paired executions, seed 0x231c0de, PASS
+R229 wide scaling: straight-line proof and strict SSA through 1,800 loop values passed

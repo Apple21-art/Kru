@@ -1,0 +1,8 @@
+fn make(n:i32)->own buffer {
+  own a:buffer=buf(128);
+  a[0]=n;
+  own b:buffer=moveown(a);
+  if n>30 {ret moveown(b);}
+  else {ret moveown(b);}
+}
+fn main()->i32 {own a:buffer=make(16);own b:buffer=make(70);ret a[0]+b[0];}

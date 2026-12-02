@@ -1,0 +1,44 @@
+{
+  "oracle": "mpmath 390 decimal digits",
+  "results": [
+    {
+      "name": "sin",
+      "mode": "fast-build",
+      "maximum_ulp": 2,
+      "worst": {
+        "input": "0x4e30000000000000",
+        "actual": "0x3fbfbfc82a72dc55",
+        "reference": "0x3fbfbfc82a72dc57"
+      },
+      "samples": 15730,
+      "elf_bytes": 11441,
+      "pack_bit_parity_cases": 18
+    },
+    {
+      "name": "cos",
+      "mode": "fast-build",
+      "maximum_ulp": 2,
+      "worst": {
+        "input": "0x4940000000000000",
+        "actual": "0xbfdd124326ffca5e",
+        "reference": "0xbfdd124326ffca60"
+      },
+      "samples": 15730,
+      "elf_bytes": 11441,
+      "pack_bit_parity_cases": 18
+    },
+    {
+      "name": "tan",
+      "mode": "fast-build",
+      "maximum_ulp": 4,
+      "worst": {
+        "input": "0x4b96c8c6affb8f7b",
+        "actual": "0x3feff95058114963",
+        "reference": "0x3feff95058114967"
+      },
+      "samples": 15730,
+      "elf_bytes": 11441,
+      "pack_bit_parity_cases": 18
+    }
+  ]
+}

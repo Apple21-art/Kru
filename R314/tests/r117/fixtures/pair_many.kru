@@ -1,0 +1,14 @@
+struct Pair { a: i64, b: i64 }
+fn sum(a: i64, b: i64, c: i64, d: i64, p: Pair, z: i64) -> i64 {
+    assert_equal(a, 1i64)
+    assert_equal(b, 2i64)
+    assert_equal(c, 3i64)
+    assert_equal(d, 4i64)
+    assert_equal(z, 7i64)
+    ret p.a + p.b
+}
+pub fn main() -> i32 {
+    let p := Pair { a: 20i64, b: 22i64 }
+    assert_equal(sum(1i64, 2i64, 3i64, 4i64, p, 7i64), 42i64)
+    ret 0
+}

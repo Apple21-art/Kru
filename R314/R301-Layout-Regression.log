@@ -1,0 +1,31 @@
+{
+  "release": "R301",
+  "layout": {
+    "programs": 233,
+    "executions": 2796,
+    "exact_bytes": 43332,
+    "permutations": 233,
+    "rotated_headers": 109,
+    "unchanged_ssa_alloc_loop_packets": 699,
+    "profile_elf_parity": 233,
+    "header_effect_programs": 40,
+    "header_trap_programs": 40,
+    "backward_exit_programs": 100,
+    "source_compositions": 4,
+    "guard_derived_rotation_controls": 20,
+    "accumulator_branch_decline_controls": 40,
+    "multiple_entry_cycle_programs": 12,
+    "record_boundary_controls": 2
+  },
+  "allocation_invariants": {
+    "allocation_reports": 233,
+    "assertions": 5152269,
+    "register_assignments": 99894,
+    "spilled_intervals": 816,
+    "max_live_values": 20,
+    "spill_slots_reused": 0,
+    "stack_only_executions": 0,
+    "r294_executions": 0
+  },
+  "elapsed_seconds": 6.017
+}

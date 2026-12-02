@@ -1,0 +1,8 @@
+struct Pair {x:i32,y:u32}
+fn make()->Pair{let p:=Pair{x:7,y:12u32};ret p}
+pub fn main()->i32 {
+ let p:Pair:=make()
+ assert_equal(p.x,7)
+ assert_equal(make().y,12u32)
+ ret 0
+}

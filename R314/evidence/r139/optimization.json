@@ -1,0 +1,289 @@
+{
+  "proven_profiles": [
+    {
+      "intrinsic": "popcount32",
+      "target": "i32",
+      "raw_opcodes": [
+        52,
+        11,
+        6,
+        1,
+        6
+      ],
+      "caller_inlined": true
+    },
+    {
+      "intrinsic": "popcount32",
+      "target": "u32",
+      "raw_opcodes": [
+        52,
+        6,
+        1,
+        6
+      ],
+      "caller_inlined": true
+    },
+    {
+      "intrinsic": "popcount32",
+      "target": "i64",
+      "raw_opcodes": [
+        52,
+        11,
+        6,
+        1,
+        6
+      ],
+      "caller_inlined": true
+    },
+    {
+      "intrinsic": "popcount32",
+      "target": "u64",
+      "raw_opcodes": [
+        52,
+        11,
+        6,
+        1,
+        6
+      ],
+      "caller_inlined": true
+    },
+    {
+      "intrinsic": "clz32",
+      "target": "i32",
+      "raw_opcodes": [
+        54,
+        11,
+        6,
+        1,
+        6
+      ],
+      "caller_inlined": true
+    },
+    {
+      "intrinsic": "clz32",
+      "target": "u32",
+      "raw_opcodes": [
+        54,
+        6,
+        1,
+        6
+      ],
+      "caller_inlined": true
+    },
+    {
+      "intrinsic": "clz32",
+      "target": "i64",
+      "raw_opcodes": [
+        54,
+        11,
+        6,
+        1,
+        6
+      ],
+      "caller_inlined": true
+    },
+    {
+      "intrinsic": "clz32",
+      "target": "u64",
+      "raw_opcodes": [
+        54,
+        11,
+        6,
+        1,
+        6
+      ],
+      "caller_inlined": true
+    },
+    {
+      "intrinsic": "ctz32",
+      "target": "i32",
+      "raw_opcodes": [
+        56,
+        11,
+        6,
+        1,
+        6
+      ],
+      "caller_inlined": true
+    },
+    {
+      "intrinsic": "ctz32",
+      "target": "u32",
+      "raw_opcodes": [
+        56,
+        6,
+        1,
+        6
+      ],
+      "caller_inlined": true
+    },
+    {
+      "intrinsic": "ctz32",
+      "target": "i64",
+      "raw_opcodes": [
+        56,
+        11,
+        6,
+        1,
+        6
+      ],
+      "caller_inlined": true
+    },
+    {
+      "intrinsic": "ctz32",
+      "target": "u64",
+      "raw_opcodes": [
+        56,
+        11,
+        6,
+        1,
+        6
+      ],
+      "caller_inlined": true
+    },
+    {
+      "intrinsic": "popcount64",
+      "target": "i32",
+      "raw_opcodes": [
+        53,
+        11,
+        6,
+        1,
+        6
+      ],
+      "caller_inlined": true
+    },
+    {
+      "intrinsic": "popcount64",
+      "target": "u32",
+      "raw_opcodes": [
+        53,
+        11,
+        6,
+        1,
+        6
+      ],
+      "caller_inlined": true
+    },
+    {
+      "intrinsic": "popcount64",
+      "target": "i64",
+      "raw_opcodes": [
+        53,
+        11,
+        6,
+        1,
+        6
+      ],
+      "caller_inlined": true
+    },
+    {
+      "intrinsic": "popcount64",
+      "target": "u64",
+      "raw_opcodes": [
+        53,
+        6,
+        1,
+        6
+      ],
+      "caller_inlined": true
+    },
+    {
+      "intrinsic": "clz64",
+      "target": "i32",
+      "raw_opcodes": [
+        55,
+        11,
+        6,
+        1,
+        6
+      ],
+      "caller_inlined": true
+    },
+    {
+      "intrinsic": "clz64",
+      "target": "u32",
+      "raw_opcodes": [
+        55,
+        11,
+        6,
+        1,
+        6
+      ],
+      "caller_inlined": true
+    },
+    {
+      "intrinsic": "clz64",
+      "target": "i64",
+      "raw_opcodes": [
+        55,
+        11,
+        6,
+        1,
+        6
+      ],
+      "caller_inlined": true
+    },
+    {
+      "intrinsic": "clz64",
+      "target": "u64",
+      "raw_opcodes": [
+        55,
+        6,
+        1,
+        6
+      ],
+      "caller_inlined": true
+    },
+    {
+      "intrinsic": "ctz64",
+      "target": "i32",
+      "raw_opcodes": [
+        57,
+        11,
+        6,
+        1,
+        6
+      ],
+      "caller_inlined": true
+    },
+    {
+      "intrinsic": "ctz64",
+      "target": "u32",
+      "raw_opcodes": [
+        57,
+        11,
+        6,
+        1,
+        6
+      ],
+      "caller_inlined": true
+    },
+    {
+      "intrinsic": "ctz64",
+      "target": "i64",
+      "raw_opcodes": [
+        57,
+        11,
+        6,
+        1,
+        6
+      ],
+      "caller_inlined": true
+    },
+    {
+      "intrinsic": "ctz64",
+      "target": "u64",
+      "raw_opcodes": [
+        57,
+        6,
+        1,
+        6
+      ],
+      "caller_inlined": true
+    }
+  ],
+  "unproven_guards": 3,
+  "native_executions": 72,
+  "failures": []
+}

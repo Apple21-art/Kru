@@ -1,0 +1,2 @@
+fn f(b:buffer)->i32 {own x:buffer=b;ret 0;}
+fn main()->i32 {ret 0;}

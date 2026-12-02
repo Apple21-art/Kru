@@ -1,0 +1,11 @@
+fn set(a:buffer,x:i32)->i32 {a[0]=x; ret 0;}
+fn main()->i32 {
+ let a:buffer=buf(8);
+ if 1==1 {
+  defer set(a,4);
+  defer set(a,7);
+ }
+ let r:i32=a[0];
+ let z:i32=releasebuf(a);
+ ret r;
+}

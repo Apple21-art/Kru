@@ -1,0 +1,10 @@
+use std::math::u32::affine_advance as advance;
+pub fn main()->i32 {
+    assert_equal(advance(3u32,1664525u32,1013904223u32,0u32),3u32)
+    assert_equal(advance(3u32,1664525u32,1013904223u32,1u32),1018897798u32)
+    assert_equal(advance(1u32,1664525u32,1013904223u32,2000000u32),13949057u32)
+    assert_equal(advance(2u32,1664525u32,1013904223u32,2000000u32),2834811522u32)
+    assert_equal(advance(3u32,1664525u32,1013904223u32,2000000u32),1360706691u32)
+    assert_equal(advance(4567u32,1u32,1u32,4294967295u32),4566u32)
+    ret 0
+}

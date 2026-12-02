@@ -1,0 +1,27 @@
+fn mul(a:u64,b:u64,m:u64,np:u64)->u64 {
+    let low := a * b
+    let high := mul_hi_u64(a,b)
+    let q := low * np
+    let qh := mul_hi_u64(q,m)
+    let borrow := cast<u64>(high < qh)
+    ret high - qh + (m & (0u64 - borrow))
+}
+fn work(a:u64,b:u64,c:u64,d:u64)->u64 {
+ var x := a
+ x = mul(x,b,c,d)
+ x = mul(x,b,c,d)
+ x = mul(x,b,c,d)
+ x = mul(x,b,c,d)
+ x = mul(x,b,c,d)
+ x = mul(x,b,c,d)
+ x = mul(x,b,c,d)
+ x = mul(x,b,c,d)
+ x = mul(x,b,c,d)
+ x = mul(x,b,c,d)
+ x = mul(x,b,c,d)
+ x = mul(x,b,c,d)
+ x = mul(x,b,c,d)
+ x = mul(x,b,c,d)
+ ret x
+}
+pub fn main()->u64 { ret 0u64 }

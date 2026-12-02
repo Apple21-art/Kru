@@ -1,0 +1,4 @@
+a7f07b0166f8b303083a12b0d7707f75ff7f39dccee6e5713f4c2bfc0256330a  Kru-R314-Portable-Linux-x86_64.tar.gz
+a51448dfd48221b385e7b0f63d11bc16e2ff01d8f7d2f92c3f4080643c8aa1b6  Kru-R314-Full-Working-Kit.zip
+c91ecae6e9d144af71c99b77d026127c2662fd7fddc62c0b8e26ea330b06c090  Kru-R314-Engineering-Report.md
+3591e0fa247839f0fcbe32c880621d1ddfe33fa7c65b5b1301dfca24edd0fb32  R314-Verification-and-Benchmarks.zip

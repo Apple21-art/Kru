@@ -1,0 +1,13 @@
+{
+  "reason_for_second_kernel_run": "Initial short modular-power trials showed substantial A/A variation; increased batch sizes for all three numerical observers. First-run raw reports retained as pilot, no workload removed.",
+  "affinity": [
+    0
+  ],
+  "cpu": "AMD EPYC 9V74 80-Core Processor",
+  "serial": true,
+  "concurrent_tests": false,
+  "number_mul_repetitions": 2000,
+  "number_pow_repetitions": 100,
+  "complex_iterations": 1000000,
+  "qr_iterations": 1000
+}

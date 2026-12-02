@@ -1,0 +1,34 @@
+{
+  "status": "PASS",
+  "cases": [
+    {
+      "case": "on-disk code mutated after copy before hashing",
+      "status": "PASS",
+      "native_result_hex": "0000000000000c40",
+      "mutated_file_offset": 125232
+    },
+    {
+      "case": "truncate during deliberately short payload pread",
+      "status": "PASS",
+      "exit_status": 1,
+      "no_stdout": true,
+      "no_SIGBUS": true
+    },
+    {
+      "case": "anchor upper proof mutated after private copy",
+      "status": "PASS",
+      "mutated_file_offset": 125321,
+      "same_mutation_before_copy_rejected": true
+    },
+    {
+      "case": "EINTR then every pread fragmented into at most seven bytes",
+      "status": "PASS",
+      "selected_ids": [
+        200,
+        1
+      ],
+      "run_and_emit_identical": true
+    }
+  ],
+  "method": "Developer native assembly injection into exact production loader; no runtime Python/C/LLVM dependency. Mutations affect only private test pack copies."
+}

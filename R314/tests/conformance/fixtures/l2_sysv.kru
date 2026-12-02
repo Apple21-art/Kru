@@ -1,0 +1,8 @@
+// L2: independent entry argument from Linux startup, user forwarding, checked high bits.
+fn plus_41(x: i32) -> i32 { ret x + 41 }
+fn forward(x: i32) -> i32 { ret plus_41(x) }
+pub fn main(args: i32) -> i32 {
+    let result := forward(args)
+    assert_equal(result, argc() + 41)
+    ret result
+}

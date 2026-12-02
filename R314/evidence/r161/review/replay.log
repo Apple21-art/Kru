@@ -1,0 +1,91 @@
+{
+  "status": "PASS",
+  "verdict": "Ready",
+  "files_sha256": {
+    "compiler/frontend/source37.S": "7361c72fa31b68057b4e8d9de806bdf56668f01f2565fb033f53e576c46d368d",
+    "compiler/ssa/ssa37.S": "d9667b296f0089deab1fb4b6e5dde63b1ea104e7e839bf23bf3b3a3c08c3b1ea",
+    "compiler/ssa/function161.S": "8c7be62a589da41bdb301dfe2580c886255f6f79a829cb54e1186dff9d2f9b9e",
+    "compiler/machine/machine37.S": "5eb2149beafb14a50b2870788a3ce2166d326ee7457adf6c0f06a74249a872c7",
+    "compiler/object/elf-object34.S": "6bf98021972e6df2fdd135ab9ad91600894fb89cf107d29f5c6eae4f933d25a9",
+    "compiler/link/elf-link37.S": "1aa62c13aff0a72294a5850464b8f4b28a72d9d8c2588c04c44f80bf40036102",
+    "compiler/fused/driver.S": "99872e7e6725a2823645d5ac1330251473cca14bcde7358c188942c0e6f63f72",
+    "compiler/native_driver/driver75.S": "2e834f6028a55eec0303284ad5e4a2cb397771ac29b66e206c7e9e6a3d660f12",
+    "tools/modules/resolve.sh": "271949887e3b3e3ab5c9b424b60f9c367c555e8fc801813ea089d70cd2e47446",
+    "tools/cli/pipeline.sh": "6efaa1d57729d9d237846fbf0314d1dc8013b43051d02001510e060227743bee",
+    "tools/cli/kru-legacy.sh": "a02d004c3d609e44a09692ddfa3212f3c3e31a319b472daeb81ca4547971b474",
+    "tools/development/freeze161.py": "e42d32d84512f648cd38b63fec16b166b7900b289eac33ca1287f1326366a9fe",
+    "tests/r161/run.sh": "e1e8ee3f41a2bb61d1ab4b454bc5affe27f2d540995cd7595d4ffc6c7b32447f",
+    "tests/r161/cli_capacity.py": "8f8a58aac60639ee3080a69de22566811140b0d10f571fd1d799ee1bba235447",
+    "compiler/prebuilt/kru-source37.elf": "06c5e724299e909180ab2e88c41101fd8121f620231930f8f5c7f97cb60bfdae",
+    "compiler/prebuilt/kru-ssa37.elf": "5039353ae3efdbc7d3455eb753eedef300147f436c341296995c25e581c8c02e",
+    "compiler/prebuilt/kru-machine37.elf": "3b1436fddd25b53858c531f2dbd665a6d8369e165ba2e8e018db60c07876dfd2",
+    "compiler/prebuilt/kru-elf-object34.elf": "9386147d56e015a8bbbdd2d04df3e4e811e3b488064ebbd58615001c091e921a",
+    "compiler/prebuilt/kru-elf-link37.elf": "a89f069ba504e7c1fb7dde0927c284be5970b8cb0e1a1f38da2353bf5cac4add",
+    "compiler/prebuilt/kru-fused74.elf": "1878a8f3a81a1c128da82d9d39a72001c8b805bdf213c40cf5e9d6d455017881"
+  },
+  "mutation_parity": {
+    "seed": 20261108,
+    "packets": 2000,
+    "native_invocations": 4000,
+    "accepted_by_both": 435,
+    "rejected_by_both": 1565,
+    "crashes": 0,
+    "rejection_stdout_bytes": 0
+  },
+  "source_fixtures": [
+    {
+      "name": "main-last-12args-callee255",
+      "functions": 256,
+      "hir_records": 1140,
+      "source_bytes": 7647,
+      "elf_bytes": 4029,
+      "elf_sha256": "a1342153d9527d2e66c333ebe2affd944d32bc141b181e989cd076c489611d0e",
+      "isolated_fused_standalone_released_byte_equality": true,
+      "executed_exit": 0
+    },
+    {
+      "name": "main-last-pair-callee255",
+      "functions": 256,
+      "hir_records": 1091,
+      "source_bytes": 7551,
+      "elf_bytes": 3271,
+      "elf_sha256": "b055588f20f1fba1b71d99bf3c78e7195fc263df1687104a347e8d14a9c5871e",
+      "isolated_fused_standalone_released_byte_equality": true,
+      "executed_exit": 0
+    },
+    {
+      "name": "math-all67",
+      "functions": 153,
+      "hir_records": 5844,
+      "source_bytes": 45686,
+      "elf_bytes": 46775,
+      "elf_sha256": "48f0c50c48e5e9a60297e1eb5aa92abedd0ffb8c2506ed70fa3b6bcdc9847244",
+      "isolated_fused_standalone_released_byte_equality": true,
+      "executed_exit": 0
+    }
+  ],
+  "combined_wire_boundary": {
+    "functions": 256,
+    "hir_records": 65535,
+    "machine_records": 65535,
+    "hir_bytes": 592408,
+    "receipt_bytes": 600632,
+    "machine_bytes": 596504,
+    "elf_bytes": 327888,
+    "executed_exit": 42
+  },
+  "source_wire_boundary": {
+    "functions": 132,
+    "accepted_hir_records": 65535,
+    "executed_exit": 0,
+    "overflow_hir_records": 65539,
+    "overflow_rejected": true,
+    "overflow_stdout_bytes": 0
+  },
+  "resolved_finding": {
+    "file": "tests/r161/run.sh",
+    "line": 10,
+    "issue": "Unsupported --output silently skipped backend report publication",
+    "resolution": "Changed to the supported --report option; parser and runner now agree"
+  }
+}

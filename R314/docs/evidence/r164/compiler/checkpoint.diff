@@ -1,0 +1,393 @@
+--- Kru-R163-Baseline/compiler/frontend/source37.S
++++ Kru-R164/compiler/frontend/source37.S
+@@ -1405,6 +1405,16 @@
+  jb error
+  cmp r10d,4
+  ja error
++ /* R164 exact unsigned high product is one binary operation, never a
++    low-product integer fold or a carrier with a hidden third operand. */
++ cmp edi,60
++ jne .Lr164_not_mul_hi
++ cmp r10d,3
++ jne error
++ push qword ptr [rip+curtype]
++ mov dword ptr [rip+curtype],3
++ jmp .Lemit_bin_ready
++.Lr164_not_mul_hi:
+  /* R138 unary carrier: two identical source IDs, exact unsigned width. */
+  cmp edi,52
+  jb .Lr138_not_native_bits
+@@ -3314,6 +3324,10 @@
+  call word_eq
+  test eax,eax
+  jnz .Lprimary_comptime
++ lea rdi,[rip+kw_mul_hi_u64]
++ call word_eq
++ test eax,eax
++ jnz .Lprimary_mul_hi_u64
+  /* R138 exact unary unsigned bit operations. */
+  lea rdi,[rip+kw_popcount32]
+  call word_eq
+@@ -3537,6 +3551,9 @@
+  mov dword ptr [rip+curtype],4
+  sub dword ptr [rip+curtype],ecx
+  ret
++.Lprimary_mul_hi_u64:
++ mov edi,60
++ jmp .Lprimary_f64_bits
+ .Lprimary_rotl32:
+  mov edi,48
+  jmp .Lprimary_f64_bits
+@@ -5884,6 +5901,7 @@
+ kw_ctz64: .asciz "ctz64"
+ kw_bswap32: .asciz "bswap32"
+ kw_bswap64: .asciz "bswap64"
++kw_mul_hi_u64: .asciz "mul_hi_u64"
+ kw_rotl32: .asciz "rotl32"
+ kw_rotr32: .asciz "rotr32"
+ kw_rotl64: .asciz "rotl64"
+@@ -5923,7 +5941,7 @@
+ kw_panic: .asciz "panic"
+ kw_var: .asciz "var"
+ kw_let: .asciz "let"
+-reserved_words: .asciz "fn", "pub", "ret", "let", "var", "ref", "const", "if", "else", "match", "while", "loop", "break", "continue", "struct", "enum", "type", "trait", "impl", "arena", "unsafe", "secure", "comptime", "inline", "use", "extern", "cast", "test", "for", "in", "async", "await", "actor", "interface", "where", "yield", "defer", "operator", "macro", "f64_add_bits", "f64_sub_bits", "f64_mul_bits", "f64_div_bits", "rotl32", "rotr32", "rotl64", "rotr64", "popcount32", "popcount64", "clz32", "clz64", "ctz32", "ctz64", "bswap32", "bswap64", ""
++reserved_words: .asciz "fn", "pub", "ret", "let", "var", "ref", "const", "if", "else", "match", "while", "loop", "break", "continue", "struct", "enum", "type", "trait", "impl", "arena", "unsafe", "secure", "comptime", "inline", "use", "extern", "cast", "test", "for", "in", "async", "await", "actor", "interface", "where", "yield", "defer", "operator", "macro", "f64_add_bits", "f64_sub_bits", "f64_mul_bits", "f64_div_bits", "rotl32", "rotr32", "rotl64", "rotr64", "popcount32", "popcount64", "clz32", "clz64", "ctz32", "ctz64", "bswap32", "bswap64", "mul_hi_u64", ""
+ kw_if: .asciz "if"
+ kw_else: .asciz "else"
+ kw_while: .asciz "while"
+--- Kru-R163-Baseline/compiler/ssa/ssa37.S
++++ Kru-R164/compiler/ssa/ssa37.S
+@@ -530,6 +530,8 @@
+  je vd_bin
+  cmp eax,38
+  je vd_bin
++ cmp eax,60
++ je .Lr164_mul_hi_shape
+  cmp eax,44
+  jb .Lr133_not_binary64
+  cmp eax,47
+@@ -540,6 +542,7 @@
+  jb .Lr138_bits_shape_done
+  cmp esi,edx                 /* canonical unary duplicated-use carrier */
+  jne fail
++.Lr164_mul_hi_shape:
+ .Lr138_bits_shape_done:
+  cmp dword ptr [rip+typed_mode],1
+  jne fail
+@@ -956,6 +959,8 @@
+  je .Lt_advance
+  cmp eax,24
+  je .Lt_consthi
++ cmp eax,60
++ je .Lt_mul_hi
+  cmp eax,52
+  jb .Lt_not_native_bits
+  cmp eax,59
+@@ -969,6 +974,15 @@
+  cmp byte ptr [r9+rsi],bpl
+  jne fail
+  cmp byte ptr [r9+rdi],bpl
++ jne fail
++ jmp .Lt_advance
++ /* 60 has independent inputs; both and its result require u64. */
++.Lt_mul_hi:
++ cmp byte ptr [r9+rsi],3
++ jne fail
++ cmp byte ptr [r9+rdi],3
++ jne fail
++ cmp byte ptr [r9+rdx],3
+  jne fail
+  jmp .Lt_advance
+ .Lt_not_native_bits:
+@@ -1270,7 +1284,7 @@
+  jbe .Lil_binary
+  cmp eax,48
+  jb .Lil_next_node
+- cmp eax,59
++ cmp eax,60
+  jbe .Lil_binary
+  jmp .Lil_next_node
+ .Lil_binary:
+@@ -1413,7 +1427,9 @@
+  cmp eax,25
+  jb .Lic_next_node
+  cmp eax,38
+- ja .Lic_next_node
++ jbe .Lic_binary
++ cmp eax,60
++ jne .Lic_next_node
+ .Lic_binary:
+  movzx ecx,byte ptr [r9+1]
+  cmp ecx,r10d                    /* no mutation of a parameter */
+@@ -1604,7 +1620,7 @@
+  /* R139: clone native bit carriers with both input IDs renamed. */
+  cmp ecx,52
+  jb .Lci_scan
+- cmp ecx,59
++ cmp ecx,60
+  ja .Lci_scan
+  jmp .Lci_pre_bin
+ /* Avoid inlining an internal loop until the compiler has a loop-aware
+@@ -5587,7 +5603,7 @@
+  ret
+ emit:
+  mov eax,dword ptr [rip+nm]
+- cmp eax,511
++ cmp eax,dword ptr [rip+mach_capacity]
+  jae fail
+  lea rdx,[rip+mach]
+  add rdx,qword ptr [rip+ioff]
+@@ -5706,6 +5722,23 @@
+  pop rbx
+  ret
+ lower:
++ /* A legacy HIR unit may expand past 511 Machine records after call and
++    PHI edge staging. Keep the checked local body limit while permitting
++    aggregate records in the existing bounded private Machine buffer. */
++ mov eax,511
++ cmp dword ptr [rip+typed_mode],0
++ je .Llow_capacity_ready
++ mov eax,dword ptr [rip+nf]
++ imul eax,eax,274            /* reserve promoted KRMAC161 high-return tags */
++ add eax,16
++ add eax,dword ptr [rip+ioff]
++ mov ecx,32768
++ sub ecx,eax
++ jc fail
++ shr ecx,3
++ mov eax,ecx
++.Llow_capacity_ready:
++ mov dword ptr [rip+mach_capacity],eax
+  lea rdi,[rip+vmap]
+  mov ecx,4096
+  mov eax,255
+@@ -6150,6 +6183,49 @@
+  je low_patch_init
+  cmp byte ptr [rdx+rax*8],38
+  je low_patch_init
++ /* PHI trampolines are emitted after executable returns. Their unreachable
++    terminating witness must still match a pair function's declared ABI.
++    Use private, initialized, exactly typed registers; never retag a live
++    parameter or weaken the Machine return verifier. */
++ cmp dword ptr [rip+pair_mode],0
++ je .Llow_scalar_dummy
++ mov ecx,dword ptr [rip+lf]
++ mov rdx,qword ptr [rip+typed_return_hi]
++ cmp byte ptr [rdx+rcx],0
++ je .Llow_scalar_dummy
++ mov r10d,dword ptr [rip+tempbase]
++ add r10d,dword ptr [rip+maxtemp]
++ add r10d,dword ptr [rip+hasmul]
++ cmp r10d,252
++ ja fail
++ mov eax,ecx
++ shl eax,8
++ add eax,r10d
++ lea rdi,[rip+machtypes]
++ mov rdx,qword ptr [rip+typed_returns]
++ mov dl,byte ptr [rdx+rcx]
++ mov byte ptr [rdi+rax],dl
++ mov rdx,qword ptr [rip+typed_return_hi]
++ mov dl,byte ptr [rdx+rcx]
++ mov byte ptr [rdi+rax+1],dl
++ mov edi,r10d
++ shl edi,8
++ or edi,1
++ xor esi,esi
++ call emit
++ lea edi,[r10+1]
++ shl edi,8
++ or edi,1
++ call emit
++ lea edi,[r10+1]
++ shl edi,16
++ mov eax,r10d
++ shl eax,8
++ or edi,eax
++ or edi,38
++ call emit
++ jmp low_patch_init
++.Llow_scalar_dummy:
+  mov edi,1
+  xor esi,esi
+  call emit
+@@ -6179,6 +6255,8 @@
+  movzx eax,word ptr [rdx]
+  mov ecx,dword ptr [rip+nm]
+  sub ecx,eax
++ cmp ecx,511
++ ja fail
+  mov word ptr [rdx+2],cx
+  inc dword ptr [rip+lf]
+  jmp low_fun
+@@ -6196,6 +6274,8 @@
+  je .Lmach_complete
+  lea rdi,[rip+mach]
+  mov rax,0x30364843414d524b /* KRMACH60 */
++ cmp dword ptr [rip+nm],511
++ ja .Lmach_use62
+  cmp dword ptr [rip+pair_mode],0
+  jne .Lmach_use62
+  cmp dword ptr [rip+rotate_mode],0
+@@ -6205,10 +6285,16 @@
+ .Lmach_use62:
+  mov rax,0x32364843414d524b /* KRMACH62 */
+ .Lmach_abi_magic_ready:
++ cmp dword ptr [rip+nm],511
++ jbe .Lmach_aggregate_magic_ready
++ movabs rax,0x31363143414d524b /* KRMAC161, checked per-function bodies */
++.Lmach_aggregate_magic_ready:
+  mov qword ptr [rdi],rax
+  mov edx,dword ptr [rip+mach_size]
+  add rdi,rdx
+  mov rax,0x30365059544d524b /* KRMTYP60 */
++ cmp dword ptr [rip+nm],511
++ ja .Lmach_type_use62
+  cmp dword ptr [rip+pair_mode],0
+  jne .Lmach_type_use62
+  cmp dword ptr [rip+rotate_mode],0
+@@ -6265,6 +6351,8 @@
+ .Lmach_witness_done:
+  cmp dword ptr [rip+pair_mode],0
+  jne .Lmach_witness_pair_tail
++ cmp dword ptr [rip+nm],511
++ ja .Lmach_zero_second_tags
+  cmp dword ptr [rip+rotate_mode],0
+  jne .Lmach_zero_second_tags
+  cmp dword ptr [rip+float_bits_mode],0
+@@ -6347,6 +6435,7 @@
+ nn: .long 0
+ np: .long 0
+ nm: .long 0
++mach_capacity: .long 0
+ ioff: .quad 0
+ changed: .long 0
+ fstart: .skip 256
+--- Kru-R163-Baseline/compiler/ssa/ssa_demand.S
++++ Kru-R164/compiler/ssa/ssa_demand.S
+@@ -9,6 +9,8 @@
+ /* EAX=1 iff r15d opcode is a classified safe producer. */
+ sd_is_pure:
+  xor eax,eax
++ cmp r15d,60                    /* exact unsigned high multiply */
++ je .Lsd_pure
+  cmp r15d,1
+  je .Lsd_pure
+  cmp r15d,24
+--- Kru-R163-Baseline/compiler/ssa/rewrite_prune.S
++++ Kru-R164/compiler/ssa/rewrite_prune.S
+@@ -52,6 +52,8 @@
+  cmp dword ptr [rip+rw_effects_enabled],1
+  jne .Lrp_no
+  movzx eax,byte ptr [rdx]
++ cmp eax,60
++ je .Lrp_candidate
+  cmp eax,2
+  jb .Lrp_no
+  cmp eax,4
+@@ -87,6 +89,8 @@
+  mov eax,r14d
+  call rec
+  movzx ecx,byte ptr [rdx]
++ cmp ecx,60
++ je .Lrp_bin
+  cmp ecx,1
+  je .Lrp_next
+  cmp ecx,24
+--- Kru-R163-Baseline/compiler/machine/machine37.S
++++ Kru-R164/compiler/machine/machine37.S
+@@ -373,6 +373,8 @@
+  je check_call2sse
+  cmp eax,43 /* CALL2XMM: XMM0 + XMM1 */
+  je check_call2xmm
++ cmp eax,60
++ je .Lcheck_mul_hi
+  cmp eax,52
+  jb .Lcheck_not_native_bits
+  cmp eax,59
+@@ -381,6 +383,12 @@
+  je fail
+  cmp esi,edx
+  jne fail
++ cmp dword ptr [rbx+4],0
++ jne fail
++ jmp check_f64_binary
++ .Lcheck_mul_hi:
++ cmp dword ptr [rip+machine_double_mode],0
++ je fail
+  cmp dword ptr [rbx+4],0
+  jne fail
+  jmp check_f64_binary
+@@ -688,6 +696,8 @@
+  imul eax,eax,273
+  add r11,rax
+  movzx ecx,byte ptr [rbx]
++ cmp ecx,60
++ je .Lscalar_mul_hi
+  cmp ecx,52
+  jb .Lscalar_not_native_bits
+  cmp ecx,59
+@@ -706,6 +716,17 @@
+  cmp byte ptr [r11+rax+17],r8b
+  jne fail
+  pop r8
++ jmp .Lscalar_done
++ .Lscalar_mul_hi:
++ movzx eax,byte ptr [rbx+1]
++ cmp byte ptr [r11+rax+17],3
++ jne fail
++ movzx eax,byte ptr [rbx+2]
++ cmp byte ptr [r11+rax+17],3
++ jne fail
++ movzx eax,byte ptr [rbx+3]
++ cmp byte ptr [r11+rax+17],3
++ jne fail
+  jmp .Lscalar_done
+ .Lscalar_not_native_bits:
+  cmp ecx,48
+@@ -898,10 +919,13 @@
+  imul eax,eax,273
+  add r11,rax                   /* current function witness */
+  movzx ecx,byte ptr [rbx]     /* machine opcode */
++ cmp ecx,60
++ je .Lcheck_exact_u64_operands
+  cmp ecx,44
+  jb .Lnot_f64_operand
+  cmp ecx,47
+  ja .Lnot_f64_operand
++ .Lcheck_exact_u64_operands:
+  /* Every operand and destination must carry exactly one opaque u64
+     bit representation; don't admit untyped staging values. */
+  movzx eax,byte ptr [rbx+1]
+@@ -1482,6 +1506,8 @@
+ emit_dispatch:
+  mov rbx,qword ptr [rip+currec]
+  movzx eax,byte ptr [rbx]
++ cmp eax,60
++ je emit_mul_hi_u64
+  cmp eax,52
+  jb .Lemit_not_native_bits
+  cmp eax,59
+@@ -1754,6 +1780,22 @@
+    Exact bit payloads pass through u64 vregs. No C/LLVM/libm involved.
+    x86 MXCSR rounding mode controls rounding; default RN is assumed by
+    this backend slice, but runtime MXCSR enforcement is a separate gate. */
++/* R164 unsigned 128-bit product. RAX/RCX/RDX are reserved scratch in
++ * both allocator banks (RDI,R8-R11 or RBX,R12-R15). All incoming arguments,
++ * including SysV RDX, have been staged before body emission. The two
++ * operands are captured before publishing dst, including dst==a/b. */
++emit_mul_hi_u64:
++ movzx edi,byte ptr [rbx+2]
++ call load_value
++ mov rbx,qword ptr [rip+currec]
++ movzx edi,byte ptr [rbx+3]
++ call load_right_value
++ B 0x48;B 0xf7;B 0xe1       /* mul rcx: RDX:RAX = unsigned RAX*RCX */
++ B 0x48;B 0x89;B 0xd0       /* mov rax,rdx */
++ mov rbx,qword ptr [rip+currec]
++ movzx edi,byte ptr [rbx+1]
++ call global_put
++ jmp instr_end
+ emit_f64_binary:
+  mov rbx,qword ptr [rip+currec]
+  movzx edi,byte ptr [rbx+2]

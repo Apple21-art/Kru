@@ -1,0 +1,56 @@
+{
+  "release": "R309",
+  "generation": "r309-f7e2f28335c7-b24aa915fadc-a333d6b7481d-8db7172a5773-e63ed9356a5b-9a4d9007931c-ff98f30eb5b0",
+  "capacity": {
+    "source_fixtures": 31,
+    "public_build_check_invocations": 155,
+    "program_executions": 285,
+    "fast_run_object_link_commands": 5,
+    "expected_rejections": 12,
+    "machine_stage_replays": 2,
+    "generated_full_width_results": 128,
+    "mixed_type_full_width_results": 8,
+    "pressure_full_width_results": 8,
+    "declined_compact_machine_graphs": 2,
+    "conditional_assertion_executions": 101,
+    "pin_damage_rejections": 3,
+    "simultaneous_publishers": 12,
+    "frozen_frontend_matches": 58,
+    "frozen_fused_elf_matches": 4,
+    "guest_executions": 15,
+    "guest_build_byte_matches": 5
+  },
+  "import_math": {
+    "release": "R309",
+    "seed": 3081122,
+    "functions_in_paired_namespaces": 16,
+    "public_commands": [
+      "build",
+      "unified-build"
+    ],
+    "programs": 231,
+    "full_width_results": 5524,
+    "checks_by_operation": {
+      "factorial": 556,
+      "catalan": 556,
+      "floor_log2": 556,
+      "binomial": 1016,
+      "permutations": 1016,
+      "gcd": 608,
+      "lcm": 608,
+      "ceil_div": 608
+    }
+  },
+  "release_benchmark": "R309-Benchmarks.json",
+  "historical_comparison": "R308",
+  "clean_extraction_audit": "See the external audit for the final ZIP hash and full regression result.",
+  "compatibility_fallback": {
+    "regression_sources": 8,
+    "full_word_executions_and_R308_elf_matches": 32,
+    "public_check_matches": 16,
+    "conditional_regions": [
+      100,
+      300
+    ]
+  }
+}

@@ -1,0 +1,10 @@
+struct Counter { value: i64 }
+fn make() -> Counter { let c := Counter { value: 4294967297i64 }; ret c }
+fn relay(x: Counter) -> Counter { ret x }
+fn forward() -> Counter { ret relay(make()) }
+fn observe(x: Counter) -> i64 { ret x.value }
+pub fn main() -> i32 {
+    assert_equal(observe(relay(make())), 4294967297i64)
+    assert_equal(observe(forward()), 4294967297i64)
+    ret 0
+}

@@ -1,0 +1,14 @@
+test_cholesky_factor_solve (__main__.Science.test_cholesky_factor_solve) ... ok
+test_convolution_dense_blas (__main__.Science.test_convolution_dense_blas) ... ok
+test_errors_are_atomic (__main__.Science.test_errors_are_atomic) ... ok
+test_fft_twiddles_transform (__main__.Science.test_fft_twiddles_transform) ... ok
+test_lu_factor_solve (__main__.Science.test_lu_factor_solve) ... ok
+test_sparse (__main__.Science.test_sparse) ... ok
+test_stable_reductions (__main__.Science.test_stable_reductions) ... ok
+test_streaming_merge (__main__.Science.test_streaming_merge) ... ok
+test_triangular_and_tridiagonal (__main__.Science.test_triangular_and_tridiagonal) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.076s
+
+OK

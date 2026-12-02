@@ -1,0 +1,60 @@
+{
+  "release": "R309",
+  "required_dimensions": [
+    "values",
+    "types",
+    "control_flow",
+    "effects_traps",
+    "allocation_abi",
+    "invalid_input",
+    "publication",
+    "oracles"
+  ],
+  "inherited_coverage": "R308-Coverage-Matrix.json",
+  "v1_retirement_gate": "BLOCKED",
+  "all_competitor_gate": "BLOCKED",
+  "schema_check_is_not_semantic_proof": true,
+  "features": [
+    {
+      "id": "typed_statement_temporaries",
+      "scope": "Bounded retry of a native source module, typed scratch scoped to completed scalar expressions.",
+      "status": "implemented_bounded",
+      "dimensions": {
+        "values": "Paired high-bit mutation, Python integer expectations, negative integers and wide bit masks.",
+        "types": "i32/u32/i64/u64, interleaved u64 and u32, distinct tagged 32/64 lanes.",
+        "control_flow": "Assignments, locals, calls, returns, branches, nested blocks and range loops. 100- and 300-branch programs preserve the verified R308 wide fallback.",
+        "effects_traps": "Shared checked-division trap, 101 conditional executions and a later independent failing division.",
+        "allocation_abi": "Borrow lifetimes, mutable bindings, packed aggregates, stack argument transfer and fixed call lanes.",
+        "invalid_input": "Type errors and borrow violations after capacity replay, true named-slot exhaustion.",
+        "publication": "Pre-existing outputs, competing writers and altered stage executables.",
+        "oracles": "Frozen standalone sources, frozen fused executables, original failed source, Python arithmetic and QEMU."
+      },
+      "tests": [
+        "tests/r309/test_capacity.py",
+        "tests/r309/test_import_math.py",
+        "tests/r309/test_fallback.py"
+      ],
+      "uncovered": "Named values, contiguous ABI lanes and single expressions still have finite capacity."
+    },
+    {
+      "id": "forward_ssa_machine_allocation",
+      "scope": "Typed Machine slot reuse when the original per-function mapping exceeds its register budget.",
+      "status": "implemented_bounded",
+      "dimensions": {
+        "values": "Unsigned full words, signed values, high-bit live parameters and 96 independent live values.",
+        "types": "Exact-width tags, including mixed u32/u64 within one function.",
+        "control_flow": "Forward-only graphs. Retained PHIs and backedges deliberately decline this allocation.",
+        "effects_traps": "The pass changes slot numbers only. Impure operations and trap order remain observable.",
+        "allocation_abi": "Parameters, call-staging slots and the multiplication helper slot are disjoint. Paired result lanes are excluded.",
+        "invalid_input": "Oversized Machine record tests, malformed staged inputs in inherited suites.",
+        "publication": "Same atomic publisher and competing-writer fixture as other public builds.",
+        "oracles": "Typed SSA-to-Machine independent replay, whole-program full-word assertions, GCC and Clang benchmarks."
+      },
+      "tests": [
+        "tests/r309/test_capacity.py",
+        "tests/r309/test_import_math.py"
+      ],
+      "uncovered": "General cyclic live-range allocation, live PHIs, pair-result allocation and a wider Machine format remain open."
+    }
+  ]
+}

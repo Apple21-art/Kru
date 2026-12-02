@@ -1,0 +1,29 @@
+{
+  "date_utc": "2026-11-11T18:26:17Z",
+  "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+  "affinity": [
+    3
+  ],
+  "threads": 1,
+  "cpu": "AMD EPYC 9V74 80-Core Processor",
+  "compiler": "gcc (Debian 14.2.0-19) 14.2.0",
+  "objcopy": "GNU objcopy (GNU Binutils for Debian) 2.44",
+  "flags": [
+    "-O2",
+    "-std=c11",
+    "-march=x86-64",
+    "-mno-avx",
+    "-mno-fma",
+    "-ffp-contract=off",
+    "-Wall",
+    "-Wextra",
+    "-Werror"
+  ],
+  "r166_daily_sha256": "3b214e41717a490ba3e51077ad62641ff680643d959335902f1634eade0284a0",
+  "r166_science160_object_sha256": "887522badd92954b02c49280b8365574b25fdb587122512ea6d191d7c8d0a649",
+  "r167_science160_object_sha256": "68700ecfa22663a46d200b8f487bbb6a1a6f06d998d9d24fb39d864129d89149",
+  "fftw_sha256": "cd2c5964adadc66703a8c88cd308bf4bf75fc674e6490559482fdbfa182dc6cb",
+  "fftw_path": "/lib/x86_64-linux-gnu/libfftw3.so.3",
+  "fftw_version": "fftw-3.3.10-sse2-avx",
+  "methodology": "Single process, native C ABI calls and native repetition loops. Identical real full convolution data and identical power-of-two padding for FFT methods. FFTW uses reusable FFTW_ESTIMATE r2c/c2r plans, finite checks, out-of-place native transforms and no Kru plan checksum or runtime span validation. FFTW plan measurements include warm plan creation, the kernel transform, and destroy. All method buffers are allocated outside the timed batches. R166 complex uses its released two complex FFT calls per application with a prepared kernel spectrum. Per batch calibration targets 7 ms. Method order rotates and reverses across trial groups. A/A repeats the identical R167 call."
+}

@@ -1,0 +1,1 @@
+R58.8 PASS: two native execution cases, checked cast trap, 3 new malformed operand/ABI rejections, fail-atomic outputs, deterministic ELF and legacy machine parity; host tools blocked

@@ -1,0 +1,177 @@
+#!/bin/sh
+# R274 — build a complete independently verifiable release generation and
+# atomically change ONE pointer. Root migration is explicit and offline-only.
+# No mutation of root installed executable, SHA pin or CLI seed metadata in
+# the default workflow. Old generations remain for already-running readers.
+set -eu
+ROOT=$(CDPATH= cd -- "$(dirname -- "$0")/../.." && pwd)
+cd "$ROOT"
+functions=4096 input=4 output=8 strings=32768 locals=4096
+ssa_kib=16384 ssa_nodes=131072 ssa_edges=524288
+migrate=0
+while [ "$#" -gt 0 ]; do
+  key=$1; shift
+  case "$key" in
+    --migrate-root) migrate=1;;
+    --functions|--input-mib|--output-mib|--string-bytes|--locals|--ssa-kib|--ssa-nodes|--ssa-edges)
+      [ "$#" -gt 0 ] || { echo "Missing value for $key" >&2; exit 2; }
+      value=$1;shift
+      case "$value" in ''|*[!0-9]*) echo "Invalid integer: $value" >&2;exit 2;; esac
+      value=$(printf '%s' "$value" | sed 's/^0*//'); [ -n "$value" ] || value=0
+      [ "${#value}" -le 7 ] || exit 2
+      case "$key" in
+        --functions) functions=$value;; --input-mib) input=$value;;
+        --output-mib) output=$value;; --string-bytes) strings=$value;;
+        --locals) locals=$value;; --ssa-kib) ssa_kib=$value;;
+        --ssa-nodes) ssa_nodes=$value;; --ssa-edges) ssa_edges=$value;;
+      esac;;
+    --help|-h)
+      echo 'R274 generation publisher: [--migrate-root (offline once)] [--functions 256..65535] [--input-mib 4..256] [--output-mib 8..512] [--string-bytes 256..65535] [--locals 4096..8192] [--ssa-kib 2048..65536] [--ssa-nodes 131072|262144|524288] [--ssa-edges 524288|1048576|2097152]'
+      exit 0;;
+    *) echo "Unexpected option: $key" >&2; exit 2;;
+  esac
+done
+if [ "$functions" -lt 256 ] || [ "$functions" -gt 65535 ] ||
+   [ "$input" -lt 4 ] || [ "$input" -gt 256 ] ||
+   [ "$output" -lt 8 ] || [ "$output" -gt 512 ] ||
+   [ "$strings" -lt 256 ] || [ "$strings" -gt 65535 ] ||
+   [ "$locals" -lt 4096 ] || [ "$locals" -gt 8192 ] ||
+   [ "$ssa_kib" -lt 2048 ] || [ "$ssa_kib" -gt 65536 ] ||
+   { [ "$ssa_nodes" -ne 131072 ] && [ "$ssa_nodes" -ne 262144 ] && [ "$ssa_nodes" -ne 524288 ]; } ||
+   { [ "$ssa_edges" -ne 524288 ] && [ "$ssa_edges" -ne 1048576 ] && [ "$ssa_edges" -ne 2097152 ]; }; then
+  echo 'Invalid R274 build resource profile' >&2; exit 2
+fi
+for tool in as ld sha256sum perl grep cmp mktemp mkdir ln mv rm install sed flock cut strip chmod; do
+  command -v "$tool" >/dev/null || exit 2
+done
+exec 9>"$ROOT/.kru-build.lock"
+if ! flock -n 9; then echo 'kru: another native rebuild is already active' >&2; exit 75;fi
+# Fail closed on a malformed half-migrated installation.
+if [ -L "$ROOT/kru" ] && [ ! -L "$ROOT/kru-wide180" ]; then exit 75;fi
+if [ ! -L "$ROOT/kru" ] && [ -L "$ROOT/kru-wide180" ]; then exit 75;fi
+work=$(mktemp -d "$ROOT/.r274-rebuild.XXXXXXXX")
+stage=
+cleanup() {
+  code=$?
+  trap - EXIT HUP INT TERM
+  [ -z "$stage" ] || rm -rf -- "$stage"
+  rm -rf -- "$work"
+  exit "$code"
+}
+trap cleanup EXIT HUP INT TERM
+as --64 \
+  --defsym "KRU_MAX_FUNCTIONS=$functions" \
+  --defsym "KRU_MAX_INPUT_MIB=$input" \
+  --defsym "KRU_MAX_OUTPUT_MIB=$output" \
+  --defsym "KRU_MAX_STRING_BYTES=$strings" \
+  --defsym "KRU_MAX_LOCALS=$locals" \
+  --defsym "KRU_SSA_BUDGET_KIB=$ssa_kib" \
+  --defsym "KRU_SSA_NODES=$ssa_nodes" \
+  --defsym "KRU_SSA_EDGES=$ssa_edges" \
+  -I "$ROOT" -o "$work/backend.o" compiler/machine/wide179.S
+ld -s -pie --no-dynamic-linker --build-id=none -z noexecstack \
+  -o "$work/kru-wide180" "$work/backend.o"
+sha256sum "$work/kru-wide180" | perl -ne 'print pack("H*",(split)[0])' > "$work/new-pin"
+# Candidate CLI is assembled with a PRIVATE pin overlay.
+export R274_PIN_PATH="$work/new-pin"
+export R274_COMMANDS_PATH="$work/commands165.S"
+perl -pe 's@^n179_pin: \.incbin "compiler/machine/wide180\.sha256"$@n179_pin: .incbin "$ENV{R274_PIN_PATH}"@' \
+    compiler/native_driver/commands165.S > "$work/commands165.S"
+perl -pe 's@^\.include "compiler/native_driver/commands165\.S"$@.include "$ENV{R274_COMMANDS_PATH}"@' \
+    compiler/native_driver/driver75.S > "$work/driver274.S"
+grep -qF "n179_pin: .incbin \"$work/new-pin\"" "$work/commands165.S"
+grep -qF ".include \"$work/commands165.S\"" "$work/driver274.S"
+as --64 -I "$ROOT" -o "$work/driver.o" "$work/driver274.S"
+ld -z noexecstack -nostdlib -o "$work/kru" "$work/driver.o"
+strip -s "$work/kru"
+cat > "$work/pair.kru" <<'KRU'
+struct P{x:i32,y:i32}
+fn f(n:i32)->P{ret P{x:n+1,y:n+2};}
+fn main()->i32{let p:=f(7);ret p.x+p.y;}
+KRU
+printf 'fn main()->i32{ret 19;}\n' > "$work/scalar.kru"
+"$work/kru-wide180" "$work/scalar.kru" "$work/plain.elf"
+set +e
+"$work/plain.elf" </dev/null >/dev/null 2>&1
+status=$?
+set -e
+[ "$status" -eq 19 ] || { echo 'R274 backend scalar smoke failed' >&2;exit 1; }
+"$work/kru" wide-native "$work/pair.kru" "$work/direct.elf"
+"$work/kru" ssa-pair-native "$work/pair.kru" "$work/ssa.elf"
+cmp -s "$work/direct.elf" "$work/ssa.elf" || exit 1
+set +e
+"$work/ssa.elf" </dev/null >/dev/null 2>&1
+status=$?
+set -e
+[ "$status" -eq 17 ] || { echo 'R274 native SSA pair smoke failed' >&2;exit 1; }
+"$work/kru" --version | grep -Eq 'R27(4|5)'
+
+# A release generation is an immutable executable pair with a shared view of
+# the read-only source/library tree. Use .kru-current/kru to read a complete
+# generation. Never overwrite a generation in-place or delete the predecessor.
+mkdir -p "$ROOT/.kru-releases"
+id="r274-$(sha256sum "$work/kru-wide180" |cut -c1-16)-$(sha256sum "$work/kru" |cut -c1-12)"
+final="$ROOT/.kru-releases/$id"
+stage=$(mktemp -d "$ROOT/.kru-releases/.r274-stage.XXXXXXXX")
+install -m 755 "$work/kru" "$stage/kru"
+install -m 755 "$work/kru-wide180" "$stage/kru-wide180"
+cp "$work/new-pin" "$stage/backend.sha256"
+(
+  cd "$stage"
+  sha256sum kru kru-wide180 > RELEASE.SHA256SUMS
+  printf 'functions=%s\ninput_mib=%s\noutput_mib=%s\nstring_bytes=%s\nlocals=%s\nssa_budget_kib=%s\nssa_nodes=%s\nssa_edges=%s\n' \
+    "$functions" "$input" "$output" "$strings" "$locals" "$ssa_kib" "$ssa_nodes" "$ssa_edges" > resource-budget.txt
+)
+for source in "$ROOT"/*;do
+  base=${source##*/}
+  case "$base" in kru|kru-wide180) continue;; esac
+  ln -s "../../$base" "$stage/$base"
+done
+# Recheck in the final directory shape: /proc/self/exe resolves to this
+# immutable generation so the CLI selects ITS OWN pinned backend, not root.
+"$stage/kru" ssa-pair-native "$work/pair.kru" "$work/release.elf"
+set +e
+"$work/release.elf" </dev/null >/dev/null 2>&1
+status=$?
+set -e
+[ "$status" -eq 17 ] || { echo 'R274 generation relative-path smoke failed' >&2; exit 1; }
+if [ ! -e "$final" ]; then
+  chmod 755 "$stage"
+  mv -T -- "$stage" "$final"
+  stage=
+else
+  cmp "$final/kru" "$work/kru" || exit 1
+  cmp "$final/kru-wide180" "$work/kru-wide180" || exit 1
+fi
+if [ "${KRU_R274_FAIL_BEFORE_POINTER:-0}" = 1 ];then
+  echo 'R274 injected pre-pointer failure (installed generation unchanged)' >&2
+  exit 77
+fi
+next="$ROOT/.kru-next.$$"
+rm -f "$next"
+ln -s ".kru-releases/$id" "$next"
+# Same-filesystem rename atomically selects BOTH executables for new readers.
+mv -Tf -- "$next" "$ROOT/.kru-current"
+if [ "${KRU_R274_FAIL_AFTER_POINTER:-0}" = 1 ];then
+  echo 'R274 injected post-pointer exit (new generation is complete)' >&2
+  exit 78
+fi
+if [ "$migrate" -eq 1 ];then
+  # One-time migration requires no external concurrent readers. The first
+  # conversion of two historical root filenames is NOT atomic. Subsequent
+  # rebuilds need only the single pointer rename above.
+  if [ ! -L "$ROOT/kru" ];then
+    [ -f "$ROOT/kru" ] && [ -f "$ROOT/kru-wide180" ] || exit 75
+    [ ! -e "$ROOT/.kru-before-r274" ] || exit 75
+    mkdir "$ROOT/.kru-before-r274"
+    mv "$ROOT/kru" "$ROOT/.kru-before-r274/kru"
+    ln -s '.kru-current/kru' "$ROOT/kru"
+    mv "$ROOT/kru-wide180" "$ROOT/.kru-before-r274/kru-wide180"
+    ln -s '.kru-current/kru-wide180' "$ROOT/kru-wide180"
+  fi
+fi
+(cd "$final" && sha256sum -c RELEASE.SHA256SUMS) >/dev/null
+printf 'R274 versioned generation: %s; binary pair verified; pointer switched atomically.\n' "$id"
+if [ ! -L "$ROOT/kru" ]; then
+  echo 'Root launchers remain unchanged; use ./.kru-current/kru or explicitly migrate offline with --migrate-root.'
+fi

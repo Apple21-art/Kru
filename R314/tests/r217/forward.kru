@@ -1,0 +1,13 @@
+fn passthru(own b:buffer)->own buffer {
+    ret moveown(b);
+}
+fn make(n:i32)->own buffer {
+    own b:buffer=buf(n);
+    b[0]=55;
+    own c:buffer=passthru(moveown(b));
+    ret moveown(c);
+}
+fn main()->i32 {
+    own d:buffer=make(64);
+    ret d[0];
+}

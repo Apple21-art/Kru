@@ -1,0 +1,14 @@
+{
+  "release": "R311",
+  "target": "Linux x86-64 user-space static PIE, native Machine and bounded relocatable-object linker",
+  "tested": {
+    "layout": ["RX, RX+R, RX+RW, RX+R+RW", "text alignment 1,16,64,256,4096", "BSS of 1,4095,4096,4097,8193 bytes", "initialized data, first/middle/last BSS probes", "file bounds, entry, load congruence, permissions and NX stack", "native and five QEMU CPU models"],
+    "interoperability": ["GCC/GCC, GCC/Clang, Clang/GCC, Clang/Clang freestanding caller/callee pairs", "native stable and compact links plus GNU ld reference", "eight argv counts and independently computed full 64-bit outputs", "variable and fixed-width literal sections, multibyte terminator, valid content mutation", "one to eight input objects, ninth rejected; duplicate literal retention", "symbol-less objects, invalid symbol-less RELA and DYNSYM metadata"],
+    "relocation": ["PC64 extrema, near extrema, zero and signed unit addends, reversed object orders and GNU ld", "PC32 and PLT32 signed boundaries and one past each end", "undefined and duplicate definitions", "malformed literal flags, element size, termination and section type"],
+    "public_routes": ["fused and standalone", "Machine and function IR, object then link, direct and unified build", "emulated Machine compilation", "two argument-dependent whole-word checks", "checked-cast trap in imported library calls", "wide fallback and recursive IR32 provenance", "invalid source diagnostics", "twelve competing publishers", "damaged linker pin and absence of partial files"],
+    "inherited_gate": "run_r310_checks.sh --full and its recursive release chain"
+  },
+  "measurement": "Four matched checksum programs, warm pinned fresh-process compile and run, size-tuned GCC and Clang, GNU ld; raw samples and measured RSS included.",
+  "outside_change": ["general C or C++ frontend and C++ ABI", "non-x86 targets and native hardware beyond the host", "general vectorization and register allocation", "shared-object linking, TLS, COMDAT, LTO", "whole language SSA lowering, source-level debug parity, full ownership/ABI parity and native self-hosting", "universal performance ranking"],
+  "legacy_retirement": "blocked"
+}

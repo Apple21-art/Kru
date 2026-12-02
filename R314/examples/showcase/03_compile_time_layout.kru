@@ -1,0 +1,25 @@
+// These are compile-time type layouts, not runtime struct instances.
+struct Header {
+    tag: u8
+    payload: u64
+    flags: u16
+}
+
+struct Packet {
+    count: u32
+    headers: [Header; 3]
+}
+
+const HEADER_BYTES: u64 := comptime { size_of<Header>() }
+const PAYLOAD_AT: u64 := comptime { offset_of<Header>(payload) }
+const PACKET_BYTES: u64 := comptime { size_of<Packet>() }
+
+pub fn main() -> i32 {
+    assert_equal(HEADER_BYTES, 24u64)
+    assert_equal(PAYLOAD_AT, 8u64)
+    assert_equal(comptime { offset_of<Header>(flags) }, 16u64)
+    assert_equal(comptime { align_of<Packet>() }, 8u64)
+    assert_equal(comptime { offset_of<Packet>(headers) }, 8u64)
+    assert_equal(PACKET_BYTES, 80u64)
+    ret 0
+}

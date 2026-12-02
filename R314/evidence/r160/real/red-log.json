@@ -1,0 +1,65 @@
+{
+  "seed": 1600160,
+  "cases": 111,
+  "passed": 0,
+  "builds": 1,
+  "api_count": 4,
+  "modes": [
+    "fast-build"
+  ],
+  "failures": [
+    {
+      "phase": "compile",
+      "mode": "fast-build",
+      "batch": 0,
+      "stderr": "Kru: library not found: std::math::real160::log (expected .kru or folder/mod.kru)\n",
+      "cases": [
+        {
+          "module": "log",
+          "name": "log",
+          "args": [
+            0
+          ],
+          "types": [
+            "u64"
+          ],
+          "expected": 18442240474082181120,
+          "rtol": 3e-15,
+          "atol": 2e-15,
+          "integer": false
+        },
+        {
+          "module": "log",
+          "name": "log",
+          "args": [
+            0
+          ],
+          "types": [
+            "u64"
+          ],
+          "expected": 18442240474082181120,
+          "rtol": 3e-15,
+          "atol": 2e-15,
+          "integer": false
+        },
+        {
+          "module": "log",
+          "name": "log",
+          "args": [
+            1
+          ],
+          "types": [
+            "u64"
+          ],
+          "expected": 13873131416795836867,
+          "rtol": 3e-15,
+          "atol": 2e-15,
+          "integer": false
+        }
+      ]
+    }
+  ],
+  "elf_bytes": {},
+  "oracle": "Python standard-library math / exact bit and integer expectations",
+  "note": "Actual compiled Kru executables; finite comparisons use independently computed intervals."
+}

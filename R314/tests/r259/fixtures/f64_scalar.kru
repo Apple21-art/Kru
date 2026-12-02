@@ -1,0 +1,7 @@
+fn calc(n:f64)->f64 {
+ var a:f64=n;
+ a=a+float64(2);
+ a=a*float64(3);
+ ret a;
+}
+fn main()->i32 { if calc(float64(4))==float64(18) {ret 77;} ret 1; }

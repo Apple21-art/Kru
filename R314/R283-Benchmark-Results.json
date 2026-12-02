@@ -1,0 +1,29 @@
+{
+  "release": "R283",
+  "measurement": "native linker process launch + packet validation + ELF serialization, NOT compiled program speed",
+  "host_arch": "x86_64",
+  "results": {
+    "small_critical_join": {
+      "input_bytes": 308,
+      "linked_elf_bytes": 4271,
+      "slots": 5,
+      "true_fragment_bytes": 118,
+      "false_fragment_bytes": 118,
+      "repetitions": 65,
+      "median_end_to_end_ms": 0.3524,
+      "min_ms": 0.2252,
+      "max_ms": 0.5013
+    },
+    "large_2048_copy_cycle": {
+      "input_bytes": 204878,
+      "linked_elf_bytes": 94213,
+      "slots": 4098,
+      "true_fragment_bytes": 86020,
+      "false_fragment_bytes": 86042,
+      "repetitions": 27,
+      "median_end_to_end_ms": 0.4944,
+      "min_ms": 0.4175,
+      "max_ms": 0.9145
+    }
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "seed": 1600160,
+  "cases": 22,
+  "passed": 0,
+  "builds": 1,
+  "api_count": 2,
+  "modes": [
+    "fast-build"
+  ],
+  "failures": [
+    {
+      "phase": "compile",
+      "mode": "fast-build",
+      "batch": 0,
+      "stderr": "Kru: library not found: std::math::real160::convert (expected .kru or folder/mod.kru)\n",
+      "cases": [
+        {
+          "module": "convert",
+          "name": "from_i64_small",
+          "args": [
+            -9007199254740992
+          ],
+          "types": [
+            "i64"
+          ],
+          "expected": 14069245235905429504,
+          "rtol": 0.0,
+          "atol": 0.0,
+          "integer": false
+        },
+        {
+          "module": "convert",
+          "name": "from_i64_small",
+          "args": [
+            -4096
+          ],
+          "types": [
+            "i64"
+          ],
+          "expected": 13884597651183239168,
+          "rtol": 0.0,
+          "atol": 0.0,
+          "integer": false
+        },
+        {
+          "module": "convert",
+          "name": "from_i64_small",
+          "args": [
+            -1023
+          ],
+          "types": [
+            "i64"
+          ],
+          "expected": 13875581655835475968,
+          "rtol": 0.0,
+          "atol": 0.0,
+          "integer": false
+        }
+      ]
+    }
+  ],
+  "elf_bytes": {},
+  "oracle": "Python standard-library math / exact bit and integer expectations",
+  "note": "Actual compiled Kru executables; finite comparisons use independently computed intervals."
+}

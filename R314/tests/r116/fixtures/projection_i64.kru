@@ -1,0 +1,7 @@
+struct Counter { value: i64 }
+fn make() -> Counter { let c := Counter { value: 4294967297i64 }; ret c }
+pub fn main() -> i32 {
+    assert_equal(make().value, 4294967297i64)
+    assert_equal(make().value + 1i64, 4294967298i64)
+    ret 0
+}

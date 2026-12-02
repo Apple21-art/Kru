@@ -1,0 +1,78 @@
+{
+  "reference": "/mnt/data/kru_r260_work/kru-wide180",
+  "current": "/mnt/data/kru_r261_work/kru-wide180",
+  "warmup": 5,
+  "measured": 25,
+  "cases": {
+    "2 functions": {
+      "r260_ms": 0.617,
+      "r261_ms": 0.5659,
+      "speedup": 1.09,
+      "same_elf": true,
+      "elf_bytes": 404
+    },
+    "63 functions": {
+      "r260_ms": 0.47,
+      "r261_ms": 0.5514,
+      "speedup": 0.852,
+      "same_elf": true,
+      "elf_bytes": 2173
+    },
+    "64 functions": {
+      "r260_ms": 0.5494,
+      "r261_ms": 0.4384,
+      "speedup": 1.253,
+      "same_elf": true,
+      "elf_bytes": 2202
+    },
+    "1,000 functions": {
+      "r260_ms": 1.0722,
+      "r261_ms": 1.0164,
+      "speedup": 1.055,
+      "same_elf": true,
+      "elf_bytes": 29346
+    },
+    "4,000 functions": {
+      "r260_ms": 3.1749,
+      "r261_ms": 2.8229,
+      "speedup": 1.125,
+      "same_elf": true,
+      "elf_bytes": 116346
+    },
+    "63 locals": {
+      "r260_ms": 0.3622,
+      "r261_ms": 0.3347,
+      "speedup": 1.082,
+      "same_elf": true,
+      "elf_bytes": 3656
+    },
+    "64 locals": {
+      "r260_ms": 0.4209,
+      "r261_ms": 0.4384,
+      "speedup": 0.96,
+      "same_elf": true,
+      "elf_bytes": 3709
+    },
+    "1,000 locals": {
+      "r260_ms": 1.1568,
+      "r261_ms": 1.1265,
+      "speedup": 1.027,
+      "same_elf": true,
+      "elf_bytes": 53317
+    },
+    "3,500 locals": {
+      "r260_ms": 2.8728,
+      "r261_ms": 2.7585,
+      "speedup": 1.041,
+      "same_elf": true,
+      "elf_bytes": 185817
+    },
+    "160 colliding FNV32 functions": {
+      "r260_ms": 0.7177,
+      "r261_ms": 0.5083,
+      "speedup": 1.412,
+      "same_elf": true,
+      "elf_bytes": 3714
+    }
+  }
+}

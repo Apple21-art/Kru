@@ -1,0 +1,49 @@
+{
+  "status": "PASS",
+  "method": "Native assembly syscall shim alternates synthetic -EINTR with actual pread calls capped at seven bytes. Results and emitted files match unmodified runtime loader exactly.",
+  "loader_sha256": "76cf85a1c3b9d77bbbc80e8ede4e50b55256442d963d45fe937410f77dae1a8e",
+  "cases": [
+    {
+      "case": "abs",
+      "emit": false,
+      "status": "PASS",
+      "stdout_bytes": 8,
+      "stdout_sha256": "42b215bc5c10e8a6453db424667de747070305824b7e67e63df3aca31215898f"
+    },
+    {
+      "case": "abs",
+      "emit": true,
+      "status": "PASS",
+      "stdout_bytes": 544,
+      "stdout_sha256": "820f2dd21d802091c416e1c8b94d8f1de385c487f8c90da64a190828419d57c1"
+    },
+    {
+      "case": "isqrt",
+      "emit": false,
+      "status": "PASS",
+      "stdout_bytes": 8,
+      "stdout_sha256": "72a4fa3544e43a836ffcb268ce06ccdbc55d44d5e6b1b1c19216a53ea98301fd"
+    },
+    {
+      "case": "isqrt",
+      "emit": true,
+      "status": "PASS",
+      "stdout_bytes": 800,
+      "stdout_sha256": "d1cad31d20ff0471a6df036be8aac88a239e5887285872ecbaa8cb8bf2814569"
+    },
+    {
+      "case": "all67",
+      "emit": false,
+      "status": "PASS",
+      "stdout_bytes": 8,
+      "stdout_sha256": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc"
+    },
+    {
+      "case": "all67",
+      "emit": true,
+      "status": "PASS",
+      "stdout_bytes": 47984,
+      "stdout_sha256": "0ab9dc4cff27076f1da741d3d8b9a25c2b3eb346c8fe2a9689f721ae08a68269"
+    }
+  ]
+}

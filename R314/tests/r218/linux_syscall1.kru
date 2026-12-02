@@ -1,0 +1,7 @@
+fn main()->i32 {
+  let fd:i64=linux_syscall(32,1);
+  if fd<0 {ret 1;}
+  let close_result:i64=linux_syscall(3,fd);
+  if close_result!=0 {ret 2;}
+  ret 82;
+}

@@ -1,0 +1,69 @@
+use std::math::cx164 as m;
+// All 17 public entry points compose in one ordinary imported Kru source.
+fn basic(a:Complex164,b:Complex164)->i32 {
+    let z1 := m::add(a,b)
+    assert_equal(z1.re,4616189618054758400u64)
+    assert_equal(z1.im,4611686018427387904u64)
+    let z2 := m::sub(a,b)
+    assert_equal(z2.re,4611686018427387904u64)
+    assert_equal(z2.im,4618441417868443648u64)
+    let z5 := m::scale(a,4611686018427387904u64)
+    assert_equal(z5.re,4618441417868443648u64)
+    assert_equal(z5.im,4620693217682128896u64)
+    ret 0
+}
+fn signs(a:Complex164,b:Complex164)->i32 {
+    let z3 := m::neg(a)
+    assert_equal(z3.re,13837309855095848960u64)
+    assert_equal(z3.im,13839561654909534208u64)
+    let z4 := m::conj(a)
+    assert_equal(z4.re,a.re)
+    assert_equal(z4.im,13839561654909534208u64)
+    ret 0
+}
+fn product(a:Complex164,b:Complex164)->i32 {
+    let z6 := m::mul(a,b)
+    assert_equal(z6.re,4622382067542392832u64)
+    assert_equal(z6.im,13835058055282163712u64)
+    let z7 := m::div(a,b)
+    assert_equal(z7.re,13830554455654793216u64)
+    assert_equal(z7.im,4611686018427387904u64)
+    let z8 := m::square(a)
+    assert_equal(z8.re,13842939354630062080u64)
+    assert_equal(z8.im,4627448617123184640u64)
+    ret 0
+}
+fn composing(a:Complex164,b:Complex164)->i32 {
+    let z9 := m::reciprocal(b)
+    assert_equal(z9.re,4596373779694328218u64)
+    assert_equal(z9.im,4600877379321698714u64)
+    let z10 := m::mul(m::add(a,b),m::conj(m::sub(a,b)))
+    let z11 := m::div(z10,m::from_real(4611686018427387904u64))
+    assert_equal(z11.re,4621819117588971520u64)
+    assert_equal(z11.im,13845191154443747328u64)
+    ret 0
+}
+fn properties(a:Complex164,b:Complex164)->i32 {
+    assert_equal(m::norm(a),4617315517961601024u64)
+    assert_equal(m::abs(a),4617315517961601024u64)
+    assert_equal(m::abs2(a),4627730092099895296u64)
+    assert_equal(m::is_finite(a),1u64)
+    assert_equal(m::is_zero(a),0u64)
+    let z12 := m::nan()
+    assert_equal(z12.re,9221120237041090560u64)
+    assert_equal(z12.im,9221120237041090560u64)
+    assert_equal(m::is_finite(z12),0u64)
+    let z13 := m::new(0u64,9223372036854775808u64)
+    assert_equal(m::is_zero(z13),1u64)
+    ret 0
+}
+pub fn main()->i32 {
+    let a := m::new(4613937818241073152u64,4616189618054758400u64)
+    let b := m::new(4607182418800017408u64,13835058055282163712u64)
+    assert_equal(basic(a,b),0)
+    assert_equal(signs(a,b),0)
+    assert_equal(product(a,b),0)
+    assert_equal(composing(a,b),0)
+    assert_equal(properties(a,b),0)
+    ret 0
+}

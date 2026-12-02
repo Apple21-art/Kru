@@ -1,0 +1,14 @@
+// First-party u64 integer helpers, written in Kru; no allocation.
+// Modular exponentiation; exponent is u32, including the full u32 range.
+// Empty product convention: pow(0, 0) == 1.
+fn math::u64::pow(base: u64, exponent: u32) -> u64 {
+    var power := base
+    var exp := exponent
+    var result := 1u64
+    while exp > 0u32 {
+        if (exp & 1u32) == 1u32 { result = result * power }
+        exp = exp >> 1u32
+        power = power * power
+    }
+    ret result
+}

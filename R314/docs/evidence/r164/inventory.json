@@ -1,0 +1,23 @@
+{
+  "source_modules": 84,
+  "source_bytes": 77643,
+  "textual_function_declarations": 224,
+  "declaration_count_includes_helpers_and_compatibility": true,
+  "runtime_objects": [
+    "numeric41",
+    "numeric42",
+    "numeric43",
+    "numeric44",
+    "numeric45",
+    "numeric48",
+    "numeric49",
+    "math50",
+    "math51",
+    "math52",
+    "bigint53",
+    "lowmul109",
+    "linalg152",
+    "science160",
+    "science164"
+  ]
+}

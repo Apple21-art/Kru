@@ -1,0 +1,151 @@
+{
+  "speed_and_library": {
+    "argument_cases": 408,
+    "guest_rebuild_and_run": 20,
+    "spill_cases": 38,
+    "modeled_full_width_results": 180,
+    "modeled_loops": 36,
+    "invalid_options": 5,
+    "malformed_packets": 4,
+    "real_split_checks": 122,
+    "zlib_combine64_differentials": 187,
+    "length_boundary_checks": 380,
+    "guest_crc_batches": 20,
+    "precomputed_applications": 1140,
+    "verified_factors": 380,
+    "public_route_matches": 10,
+    "publishers": 12,
+    "wide_fallbacks": 2,
+    "trap_and_frontend_rejections": 2
+  },
+  "frames": {
+    "frames": {
+      "last_only": {
+        "--compact": {
+          "callee_local_frame_bytes": 128,
+          "elf_bytes": 1541
+        },
+        "--speed": {
+          "callee_local_frame_bytes": 0,
+          "elf_bytes": 1121
+        }
+      },
+      "six_registers": {
+        "--compact": {
+          "callee_local_frame_bytes": 144,
+          "elf_bytes": 1743
+        },
+        "--speed": {
+          "callee_local_frame_bytes": 16,
+          "elf_bytes": 1257
+        }
+      },
+      "all_arguments": {
+        "--compact": {
+          "callee_local_frame_bytes": 144,
+          "elf_bytes": 2023
+        },
+        "--speed": {
+          "callee_local_frame_bytes": 96,
+          "elf_bytes": 1527
+        }
+      }
+    },
+    "stack_alignment_call_shapes": 17,
+    "fp": {
+      "guest_fp_checks": 20,
+      "full_width_pairs_checked": 56,
+      "observed_sse_memory_ops": [
+        "add",
+        "div",
+        "mul",
+        "sub"
+      ]
+    }
+  },
+  "strict_division": {
+    "guest_stream_runs": 20,
+    "distinct_oracle_pairs": 1734,
+    "pressure_allocations_verified": 2,
+    "pressure_full_word_pairs": 217,
+    "effect_and_loop_runs": 27,
+    "invalid_rejections": 27
+  },
+  "prechange_profiles": [
+    {
+      "release": "307",
+      "command": "cfg-native",
+      "exit": 2,
+      "stdout": "",
+      "stderr": "kru-wide179: invalid or unsupported wide Machine program\n",
+      "published": false
+    },
+    {
+      "release": "307",
+      "command": "wide-native",
+      "exit": 0,
+      "stdout": "",
+      "stderr": "",
+      "published": true,
+      "program_exit": 19
+    },
+    {
+      "release": "307",
+      "command": "emit-ir32",
+      "exit": 0,
+      "stdout": "",
+      "stderr": "",
+      "published": true
+    },
+    {
+      "release": "312",
+      "command": "cfg-native",
+      "exit": 2,
+      "stdout": "",
+      "stderr": "kru-wide179: invalid or unsupported wide Machine program\n",
+      "published": false
+    },
+    {
+      "release": "312",
+      "command": "wide-native",
+      "exit": 0,
+      "stdout": "",
+      "stderr": "",
+      "published": true,
+      "program_exit": 19
+    },
+    {
+      "release": "312",
+      "command": "emit-ir32",
+      "exit": 0,
+      "stdout": "",
+      "stderr": "",
+      "published": true
+    },
+    {
+      "release": "313",
+      "command": "cfg-native",
+      "exit": 2,
+      "stdout": "",
+      "stderr": "kru-wide179: invalid or unsupported wide Machine program\n",
+      "published": false
+    },
+    {
+      "release": "313",
+      "command": "wide-native",
+      "exit": 0,
+      "stdout": "",
+      "stderr": "",
+      "published": true,
+      "program_exit": 19
+    },
+    {
+      "release": "313",
+      "command": "emit-ir32",
+      "exit": 0,
+      "stdout": "",
+      "stderr": "",
+      "published": true
+    }
+  ]
+}

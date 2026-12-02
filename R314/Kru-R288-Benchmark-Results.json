@@ -1,0 +1,31 @@
+{
+  "release": "R288",
+  "scope": "single-function straight-line u64/i64; native bridge+R287 emitter",
+  "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+  "units": "ms, bytes",
+  "method": "subprocess wall clock incl. startup; medians; no runtime speedup claim",
+  "cases": [
+    {
+      "name": "simple64",
+      "source_bytes": 141,
+      "ir32_bytes": 277,
+      "kcfg_bytes": 628,
+      "mature_elf_bytes": 436,
+      "r288_elf_bytes": 4406,
+      "bridge_median_ms": 0.2867,
+      "machine_emitter_median_ms": 0.3449,
+      "samples": 39
+    },
+    {
+      "name": "large64",
+      "source_bytes": 101,
+      "ir32_bytes": 321,
+      "kcfg_bytes": 724,
+      "mature_elf_bytes": 570,
+      "r288_elf_bytes": 4460,
+      "bridge_median_ms": 0.2344,
+      "machine_emitter_median_ms": 0.2566,
+      "samples": 39
+    }
+  ]
+}

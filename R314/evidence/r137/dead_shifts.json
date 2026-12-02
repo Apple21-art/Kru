@@ -1,0 +1,10 @@
+{
+  "source_programs": 40,
+  "full_width_assertions": 720,
+  "paths": [
+    "fused",
+    "standalone",
+    "linked"
+  ],
+  "failures": []
+}

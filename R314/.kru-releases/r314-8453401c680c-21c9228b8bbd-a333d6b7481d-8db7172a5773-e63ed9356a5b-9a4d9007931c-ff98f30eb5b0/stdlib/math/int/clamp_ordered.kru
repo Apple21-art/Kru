@@ -1,0 +1,7 @@
+// Standalone first-party math operation. Same implementation as math/int.kru.
+fn math::clamp_ordered(x: i32, lo: i32, hi: i32) -> i32 {
+    // Precondition: lo <= hi. Checked range contracts need typed panic edges.
+    if x < lo { ret lo; } else {
+        if x > hi { ret hi; } else { ret x; }
+    }
+}

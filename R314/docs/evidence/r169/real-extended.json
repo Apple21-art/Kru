@@ -1,0 +1,279 @@
+{
+  "oracle": "mpmath 120 decimal digits",
+  "results": [
+    {
+      "operation": "atan",
+      "mode": "fast-build",
+      "exact_cases": 12,
+      "samples": 10238,
+      "maximum_ulp": 1,
+      "target_ulp": 2,
+      "worst": {
+        "inputs": [
+          "0x40101a7a6c75cee4"
+        ],
+        "actual": "0x3ff53cbddc042ec6",
+        "reference": "0x3ff53cbddc042ec7"
+      },
+      "elf_bytes": 11441,
+      "pack_bit_parity_cases": 42
+    },
+    {
+      "operation": "atan2",
+      "mode": "fast-build",
+      "exact_cases": 48,
+      "samples": 10624,
+      "maximum_ulp": 1,
+      "target_ulp": 3,
+      "worst": {
+        "inputs": [
+          "0xaef20364ddb5f0ae",
+          "0xaefc94be18ac19e6"
+        ],
+        "actual": "0xc004a240df927742",
+        "reference": "0xc004a240df927743"
+      },
+      "elf_bytes": 11509,
+      "pack_bit_parity_cases": 64
+    },
+    {
+      "operation": "asin",
+      "mode": "fast-build",
+      "exact_cases": 14,
+      "samples": 10388,
+      "maximum_ulp": 2,
+      "target_ulp": 3,
+      "worst": {
+        "inputs": [
+          "0xbfcf10d6f090af48"
+        ],
+        "actual": "0xbfcf610f756540bf",
+        "reference": "0xbfcf610f756540bd"
+      },
+      "elf_bytes": 11441,
+      "pack_bit_parity_cases": 22
+    },
+    {
+      "operation": "acos",
+      "mode": "fast-build",
+      "exact_cases": 12,
+      "samples": 10388,
+      "maximum_ulp": 2,
+      "target_ulp": 3,
+      "worst": {
+        "inputs": [
+          "0x3fec79fbb7757338"
+        ],
+        "actual": "0x3fde50f4ca7d11b8",
+        "reference": "0x3fde50f4ca7d11ba"
+      },
+      "elf_bytes": 11441,
+      "pack_bit_parity_cases": 20
+    },
+    {
+      "operation": "cbrt",
+      "mode": "fast-build",
+      "exact_cases": 20,
+      "samples": 9196,
+      "maximum_ulp": 1,
+      "target_ulp": 2,
+      "worst": {
+        "inputs": [
+          "0x7908ea71ae92f7f1"
+        ],
+        "actual": "0x52f75da856c38c8a",
+        "reference": "0x52f75da856c38c89"
+      },
+      "elf_bytes": 3410,
+      "pack_bit_parity_cases": 34
+    },
+    {
+      "operation": "asinh",
+      "mode": "fast-build",
+      "exact_cases": 10,
+      "samples": 10774,
+      "maximum_ulp": 3,
+      "target_ulp": 4,
+      "worst": {
+        "inputs": [
+          "0x3fdbc64719b93d00"
+        ],
+        "actual": "0x3fdaf81fe80c7580",
+        "reference": "0x3fdaf81fe80c7583"
+      },
+      "elf_bytes": 10167,
+      "pack_bit_parity_cases": 28
+    },
+    {
+      "operation": "acosh",
+      "mode": "fast-build",
+      "exact_cases": 12,
+      "samples": 10194,
+      "maximum_ulp": 3,
+      "target_ulp": 4,
+      "worst": {
+        "inputs": [
+          "0x3ff18b2b8a1baf76"
+        ],
+        "actual": "0x3fdbe448e6a65841",
+        "reference": "0x3fdbe448e6a65844"
+      },
+      "elf_bytes": 10167,
+      "pack_bit_parity_cases": 20
+    },
+    {
+      "operation": "atanh",
+      "mode": "fast-build",
+      "exact_cases": 14,
+      "samples": 10386,
+      "maximum_ulp": 3,
+      "target_ulp": 4,
+      "worst": {
+        "inputs": [
+          "0xbfc75e131cb32bc8"
+        ],
+        "actual": "0xbfc7a1e45d701dc7",
+        "reference": "0xbfc7a1e45d701dc4"
+      },
+      "elf_bytes": 10167,
+      "pack_bit_parity_cases": 28
+    },
+    {
+      "operation": "atan",
+      "mode": "build",
+      "exact_cases": 12,
+      "samples": 10238,
+      "maximum_ulp": 1,
+      "target_ulp": 2,
+      "worst": {
+        "inputs": [
+          "0x40101a7a6c75cee4"
+        ],
+        "actual": "0x3ff53cbddc042ec6",
+        "reference": "0x3ff53cbddc042ec7"
+      },
+      "elf_bytes": 11441,
+      "pack_bit_parity_cases": 42
+    },
+    {
+      "operation": "atan2",
+      "mode": "build",
+      "exact_cases": 48,
+      "samples": 10624,
+      "maximum_ulp": 1,
+      "target_ulp": 3,
+      "worst": {
+        "inputs": [
+          "0xaef20364ddb5f0ae",
+          "0xaefc94be18ac19e6"
+        ],
+        "actual": "0xc004a240df927742",
+        "reference": "0xc004a240df927743"
+      },
+      "elf_bytes": 11509,
+      "pack_bit_parity_cases": 64
+    },
+    {
+      "operation": "asin",
+      "mode": "build",
+      "exact_cases": 14,
+      "samples": 10388,
+      "maximum_ulp": 2,
+      "target_ulp": 3,
+      "worst": {
+        "inputs": [
+          "0xbfcf10d6f090af48"
+        ],
+        "actual": "0xbfcf610f756540bf",
+        "reference": "0xbfcf610f756540bd"
+      },
+      "elf_bytes": 11441,
+      "pack_bit_parity_cases": 22
+    },
+    {
+      "operation": "acos",
+      "mode": "build",
+      "exact_cases": 12,
+      "samples": 10388,
+      "maximum_ulp": 2,
+      "target_ulp": 3,
+      "worst": {
+        "inputs": [
+          "0x3fec79fbb7757338"
+        ],
+        "actual": "0x3fde50f4ca7d11b8",
+        "reference": "0x3fde50f4ca7d11ba"
+      },
+      "elf_bytes": 11441,
+      "pack_bit_parity_cases": 20
+    },
+    {
+      "operation": "cbrt",
+      "mode": "build",
+      "exact_cases": 20,
+      "samples": 9196,
+      "maximum_ulp": 1,
+      "target_ulp": 2,
+      "worst": {
+        "inputs": [
+          "0x7908ea71ae92f7f1"
+        ],
+        "actual": "0x52f75da856c38c8a",
+        "reference": "0x52f75da856c38c89"
+      },
+      "elf_bytes": 3410,
+      "pack_bit_parity_cases": 34
+    },
+    {
+      "operation": "asinh",
+      "mode": "build",
+      "exact_cases": 10,
+      "samples": 10774,
+      "maximum_ulp": 3,
+      "target_ulp": 4,
+      "worst": {
+        "inputs": [
+          "0x3fdbc64719b93d00"
+        ],
+        "actual": "0x3fdaf81fe80c7580",
+        "reference": "0x3fdaf81fe80c7583"
+      },
+      "elf_bytes": 10167,
+      "pack_bit_parity_cases": 28
+    },
+    {
+      "operation": "acosh",
+      "mode": "build",
+      "exact_cases": 12,
+      "samples": 10194,
+      "maximum_ulp": 3,
+      "target_ulp": 4,
+      "worst": {
+        "inputs": [
+          "0x3ff18b2b8a1baf76"
+        ],
+        "actual": "0x3fdbe448e6a65841",
+        "reference": "0x3fdbe448e6a65844"
+      },
+      "elf_bytes": 10167,
+      "pack_bit_parity_cases": 20
+    },
+    {
+      "operation": "atanh",
+      "mode": "build",
+      "exact_cases": 14,
+      "samples": 10386,
+      "maximum_ulp": 3,
+      "target_ulp": 4,
+      "worst": {
+        "inputs": [
+          "0xbfc75e131cb32bc8"
+        ],
+        "actual": "0xbfc7a1e45d701dc7",
+        "reference": "0xbfc7a1e45d701dc4"
+      },
+      "elf_bytes": 10167,
+      "pack_bit_parity_cases": 28
+    }
+  ]
+}

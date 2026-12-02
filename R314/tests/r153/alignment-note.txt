@@ -1,0 +1,3 @@
+Loop alignment is an offline candidate only until measured. Padding bytes count
+against .text; no claim follows from modeled instruction count or lower timing
+without A/A controls and saved output evidence.

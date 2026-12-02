@@ -1,0 +1,30 @@
+{
+  "rfc7748": {
+    "direct_and_agreement_vectors": 6,
+    "iterated_calls": 1000,
+    "checked_iterations": [
+      1,
+      1000
+    ]
+  },
+  "differential": {
+    "cryptography_version": "50.0.0",
+    "paired_keys": 320,
+    "raw_peer_coordinates": 128,
+    "integer_cross_checks": 64
+  },
+  "edges": {
+    "low_order_encodings": 14,
+    "noncanonical_encodings": 38,
+    "scalar_mask_checks": 15,
+    "changed_peer_check": 1
+  },
+  "spans": {
+    "atomic_validation_failures": 15,
+    "input_overlap_calls": 2,
+    "adjacent_unaligned_calls": 1
+  },
+  "guarded_calls": 4,
+  "object_bytes": 13024,
+  "sha256": "77219bcd25d8db59e9dc6e75561b5ad36cd4ed5c875e5f87c76e122709432ac6"
+}

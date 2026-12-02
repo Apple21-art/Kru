@@ -1,0 +1,67 @@
+{
+  "status": "PASS",
+  "loader_source_sha256": "7d754ac9ec0777f931bbd2be02d79578f0cc9202942112d3a478c18bce08c936",
+  "checks": [
+    {
+      "case": "independent-partial-groups-and-unaligned-proof-paths",
+      "counts": [
+        2,
+        3,
+        5,
+        6,
+        7,
+        15,
+        17,
+        255,
+        256
+      ],
+      "native_runs": 557,
+      "status": "PASS"
+    },
+    {
+      "case": "freshly-signed-structural-hostile-entries",
+      "cases": [
+        "anchor-tail-minus1",
+        "anchor-tail-plus1",
+        "ordinary-proof-start-in-payload",
+        "ordinary-proof-last-byte-in-payload",
+        "ordinary-proof-first-byte-in-last-owned-byte",
+        "ordinary-proof-below-payload-area",
+        "ordinary-proof-u64-add-overflow",
+        "reserved-flags",
+        "bit0-flags",
+        "code-offset-truncated-nrel",
+        "zero-code",
+        "unaligned-payload-start",
+        "payload-u64-add-overflow"
+      ],
+      "rejections": 13,
+      "status": "PASS"
+    },
+    {
+      "case": "65536-byte-block-boundary",
+      "exact_accepted": true,
+      "one_byte_over_rejected": true,
+      "status": "PASS"
+    },
+    {
+      "case": "native-run-and-emit-WX-and-256-byte-scratch-tail-unmap",
+      "mapping_before_compaction": 8192,
+      "permanent_payload_bytes": 4080,
+      "compact_code_bytes": 4064,
+      "observations": [
+        {
+          "emit": false,
+          "final_RX_mapping": 4096,
+          "output_bytes": 8
+        },
+        {
+          "emit": true,
+          "final_RX_mapping": 4096,
+          "output_bytes": 4576
+        }
+      ],
+      "status": "PASS"
+    }
+  ]
+}

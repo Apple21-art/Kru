@@ -1,0 +1,56 @@
+$ patch --dry-run -p1 -i /workspace/scratch/48d29da47244/work/Kru-R311-Working-Kit/R311-Native-Linker.patch
+checking file R311-Coverage-Matrix.json
+checking file R311-README.md
+checking file README.md
+checking file VERSION
+checking file benchmarks/r311/compare.py
+checking file compiler/link/elf-link37.S
+checking file compiler/machine/machine37.S
+checking file compiler/native_driver/auto184.S
+checking file compiler/native_driver/commands165.S
+checking file compiler/native_driver/pipeline165.S
+checking file tests/r311/fold.c
+checking file tests/r311/foreign.c
+checking file tests/r311/start.S
+checking file tests/r311/test_link.py
+checking file tests/r311/test_public.py
+checking file tools/development/audit_r311.py
+checking file tools/development/build_fused.py
+checking file tools/development/check_r311_patch.py
+checking file tools/development/generate_r311_manifest.py
+checking file tools/development/make_r311_patch.py
+checking file tools/development/package_r311.py
+checking file tools/development/rebuild_r311.sh
+checking file tools/development/run_r311_checks.sh
+checking file tools/development/verify_tree.py
+
+
+$ patch -p1 -i /workspace/scratch/48d29da47244/work/Kru-R311-Working-Kit/R311-Native-Linker.patch
+patching file R311-Coverage-Matrix.json
+patching file R311-README.md
+patching file README.md
+patching file VERSION
+patching file benchmarks/r311/compare.py
+patching file compiler/link/elf-link37.S
+patching file compiler/machine/machine37.S
+patching file compiler/native_driver/auto184.S
+patching file compiler/native_driver/commands165.S
+patching file compiler/native_driver/pipeline165.S
+patching file tests/r311/fold.c
+patching file tests/r311/foreign.c
+patching file tests/r311/start.S
+patching file tests/r311/test_link.py
+patching file tests/r311/test_public.py
+patching file tools/development/audit_r311.py
+patching file tools/development/build_fused.py
+patching file tools/development/check_r311_patch.py
+patching file tools/development/generate_r311_manifest.py
+patching file tools/development/make_r311_patch.py
+patching file tools/development/package_r311.py
+patching file tools/development/rebuild_r311.sh
+patching file tools/development/run_r311_checks.sh
+patching file tools/development/verify_tree.py
+
+
+$ sh tools/development/rebuild_r311.sh
+R311 versioned generation: r311-f7e2f28335c7-54d8e65e8f09-a333d6b7481d-8db7172a5773-e63ed9356a5b-9a4d9007931c-ff98f30eb5b0; thirteen native images verified; pointer switched atomically.

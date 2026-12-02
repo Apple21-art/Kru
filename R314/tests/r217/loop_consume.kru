@@ -1,0 +1,14 @@
+fn consume(own p:buffer)->i32 {
+    p[0]=3;
+    ret p[0];
+}
+fn main()->i32 {
+    var i:i32=0;
+    var s:i32=0;
+    while i<40 {
+        own p:buffer=buf64(8388608);
+        s+=consume(moveown(p));
+        i+=1;
+    }
+    ret s;
+}

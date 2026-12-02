@@ -1,0 +1,21 @@
+branch unresolved_within_uncertainty 0.986
+loop unresolved_within_uncertainty 0.976
+xorshift win_over_all_measured_configs 4.055
+pressure unresolved_within_uncertainty 0.991
+affine_add32 unresolved_within_uncertainty 0.987
+affine_add64 unresolved_within_uncertainty 0.965
+lcg32 unresolved_within_uncertainty 0.953
+lcg64 unresolved_within_uncertainty 0.963
+bitmix32 loss_to_a_measured_config 0.882
+bitmix64 unresolved_within_uncertainty 0.896
+idempotent_and32 unresolved_within_uncertainty 0.957
+idempotent_or64 unresolved_within_uncertainty 0.85
+xor_repeated32 unresolved_within_uncertainty 0.982
+rotate32 unresolved_within_uncertainty 1.032
+rotate64 unresolved_within_uncertainty 0.987
+unpredictable_cfg unresolved_within_uncertainty 0.893
+xorshift64 win_over_all_measured_configs 3.772
+xorshift_bias32 win_over_all_measured_configs 4.343
+sarxor64 win_over_all_measured_configs 1.922
+masked_mix32 win_over_all_measured_configs 2.818
+{"win_over_all_measured_configs": 5, "loss_to_a_measured_config": 1, "unresolved_within_uncertainty": 14}

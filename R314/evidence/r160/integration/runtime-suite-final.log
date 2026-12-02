@@ -1,0 +1,13 @@
+Kru current native source/SSA/Machine/object/link and R75 CLI stages verified
+PASS numeric41
+PASS numeric42
+PASS numeric43
+PASS numeric44
+PASS numeric45
+PASS numeric48
+FAIL numeric49 (see build/test-logs/numeric49.log)
+build/.r49-verify.5c6oAVhU/libkru_lowp49.o: OK
+Traceback (most recent call last):
+  File "/workspace/scratch/b6c22ab17477/work/Kru-R159/tests/numeric49/oracle.py", line 5, in <module>
+    import ctypes as C, numpy as np, ml_dtypes as ml, random, sys, time
+ModuleNotFoundError: No module named 'ml_dtypes'

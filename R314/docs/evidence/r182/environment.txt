@@ -1,0 +1,7 @@
+Linux 9f95090d9593 6.18.57 #1 SMP Tue Oct 20 21:56:04 UTC 2026 x86_64 GNU/Linux
+model name	: AMD EPYC 9V74 80-Core Processor
+0e70ea1ecd5ab1995e777283bca7465d5958cc81f28e1a6ba11472cb0919cab5  /mnt/data/r181work/Kru-R180-Experimental/kru-wide180
+3bad646eada09efced36e30cfcd0023ea269c63d677c7eeee225ac40e0ae1232  /mnt/data/Kru-R182-Experimental/kru-wide180
+25 compiles per batch, 8 alternating paired batches per workload; file unlink per compile included.
+Includes process launch, read, verify, compile, publication; hot source and filesystem caches; one compiler subprocess at a time.
+Shell timing for entire batches; compiler and CPU scheduling not pinned. Not a hardware-competitor claim.

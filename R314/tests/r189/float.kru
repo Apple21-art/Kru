@@ -1,0 +1,10 @@
+fn sum(a:f64,b:f64)->f64 { ret a+b; }
+fn main()->i32 {
+    let x:f64 = float64(3);
+    let y:f64 = float64(4);
+    let z:f64 = sum(x,y);
+    if z==float64(7) { 
+       if z<=float64(7) && z>=float64(7) { ret 77; }
+    }
+    ret 0;
+}

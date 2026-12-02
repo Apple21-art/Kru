@@ -1,0 +1,2 @@
+Kru current native source/SSA/Machine/object/link and R75 CLI stages verified
+R83 PASS: 16 functions, native direct/linked/deterministic, grouped leaf imports, SSA replay, no host development toolchain

@@ -1,0 +1,1 @@
+fn main()->i32 {let a:buffer=buf64(64); let v:buffer=subbuf64(a,0,64); v[0]=91; ret releasebuf(a);}

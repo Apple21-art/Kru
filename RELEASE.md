@@ -1,40 +1,45 @@
-# Kru — October development snapshot
+# Kru v0.4.0-alpha.0 — R314
 
-**Version:** `v0.3.0-alpha.0`  
-**Published:** October 25, 2026  
-**Source snapshot:** The archive was named October 7; the included development notes also cover October 8.  
-**Status:** Experimental alpha. This is an older snapshot, not the newest version I'm working on.
+The previous public release was a snapshot from October. Since then, I've been working on the native side of Kru, not just adding syntax. R314 is the revision I'm releasing this time around.
 
-I've still been working on Kru, so I figured I'd put up another version instead of leaving the repository sitting there.
+The old public version still relied on a C compiler to build the compiler itself, even though it could directly emit machine code for supported programs. The current kit has a native assembly frontend, a strict CFG/SSA-to-x86-64 backend, a mature direct IR32 path, native ELF emission and a much larger standard library. The portable build is usable without installing another compiler for ordinary Kru compilation.
 
-This one is from earlier in October. There's been more work since then, but I haven't sorted all of that out into a public release yet. I mainly wanted to keep an actual record of how the compiler has been changing.
+## What changed in R314 itself (from R313)
 
-The biggest difference from the previous upload is how much more of the language can run through the native backend. Kru was already generating Linux x86-64 executables directly, but this version goes quite a bit further. I also spent some time on memory handling, tests, and getting the generated code to run better.
+- Fixed-size scalar arrays: 1–16 `i32`, `u32`, `i64` or `u64` elements. Construction, inferred literals, copying, value parameters, `.len`, mutation and checked runtime indexing.
+- Out-of-bounds indexing exits 101 with a diagnostic; stores check the index before evaluating the right-hand side. A limited proof in the strict emitter removes checks only when the index is demonstrably in range.
+- Newlines can terminate completed statements in the wide frontend. Semicolons remain required for same-line statements and within array types.
+- `std::bytes::adler32`: byte-wise updates and checksum combination with unsigned 64-bit chunk lengths. The resolver lists 93 public modules.
+- Repaired the historical seed/image `native-bootstrap` command. It verifies reconstructed native images against the installed driver, not full source self-hosting.
 
-## What changed
+## What was tested
 
-- Added more native integer types, including `i128`/`u128`, along with `f32`/`f64`, Unicode characters, and checked conversions for the tested cases.
-- Expanded the native support for arrays, structs, enums, slices, length-aware strings, methods, modules, and parts of generics and traits.
-- Added more support for `Option`/`Result`, compile-time evaluation, and ownership cleanup. The borrow and move checks cover more control-flow cases now, but they're still incomplete.
-- Worked on file and string ownership, including owned string reads and explicit cleanup for older allocated string helpers.
-- Added some smaller native code-generation optimizations: shorter instructions, direct integer operations, limited register placement, multiplication simplifications, and self-tail-calls for eligible functions.
-- Expanded the tests around native execution, invalid programs, heap accounting, arithmetic, and compiler errors.
+The original R314 release audit reports 13 reproduced native executables, 35 historical suites, 610 stable-compiler assertions and 545 native integration assertions. Array tests cover 64 type/length shapes and 1,088 runtime selections on each of four compiler routes. The portable package imported and ran all 93 public modules. Across 2,150 compatibility comparisons against R313, all 1,138 previously successful artifacts were reproduced byte for byte, 1,009 retained rejection status and three became successful. These are the supplied release audit results, not a claim that all possible programs work.
 
-The compiler itself is still built from C. The difference is that its **direct-native output path** writes machine code and an ELF executable without handing the user's program to GCC, LLVM, an assembler, or a linker. The C-output path is still available too.
+## A note on speed
 
-## Testing and problems
+One specific array workload on an Intel Xeon Platinum 8573C, medians of 21 shuffled rounds including process startup:
 
-I checked the source again for this upload on October 25:
+| Compiler | Compile (ms) | Run (ms) | Compile peak (KiB) | ELF bytes |
+|---|---:|---:|---:|---:|
+| cfg-native | 0.837 | 5.571 | 424 | 907 |
+| stack-only | 0.735 | 5.688 | 424 | 1,519 |
+| wide-native | 0.601 | 5.624 | 260 | 2,293 |
+| GCC 14.2 -O3 | 29.994 | 0.690 | 15,488 | 498 |
+| Clang 19.1 -O3 | 63.335 | 0.628 | 72,488 | 432 |
 
-- `make` completes successfully.
-- `make test` **does not fully pass** on this snapshot. It recorded 220 `PASS` lines before stopping at `tools/test_bootstrap_string_cleanup.sh`.
-- The failing case comes from generated C for the string cleanup test. Some `str_concat` results are emitted with an integer type and then passed to string functions, causing compilation errors. This is a real limitation in the archived C-output path, not evidence that every native test failed.
-- Later test commands weren't reached by `make test`, so I'm not calling the full suite green.
+Kru has the advantage in compile time and measured compiler memory in this test. GCC and Clang have the advantage in execution time and executable size. R314 was also slightly slower than R313 in three paired compile workloads. I still have work to do on runtime indexing and code generation.
 
-Some old reports inside the source archive describe results from other runs or environments. They're kept as part of the development record, not new verification for this upload.
+## What isn't finished
 
-## Still not finished
+The full stage4 and stage5 compiler fixtures still reject. Ten stage4 array functions work, but this isn't full native self-hosting. Nested arrays, array returns, slices in this array feature, array references, reference iteration, packed runtime addressing and general aggregate ABI parity remain open. The historical compiler retirement gate remains blocked. This is not a production compiler or a guarantee of memory safety.
 
-The typed HIR/MIR compiler pipeline, general register allocation, full borrowing and ownership rules, arenas, closures, complete language features, self-hosting, and other CPU targets still need work. Native performance has improved in certain cases, but I wouldn't call Kru generally faster than an optimized C compiler.
+## Downloads
 
-That's about it for this upload. It's an older version I'm keeping around while I continue working on the newer compiler. There are still plenty of problems to sort out, and I'm not calling it done anytime soon.
+- `Kru-R314-Portable-Linux-x86_64.tar.gz` — the smaller compiler distribution for using Kru.
+- `Kru-R314-Full-Working-Kit.zip` — compiler development sources, historical generations and full regression tools. Extract with symbolic links and executable permissions preserved on Linux.
+- `Kru-R314-Engineering-Report.md` — detailed engineering results.
+- `R314-Verification-and-Benchmarks.zip` — underlying verification evidence.
+- `R314-Release-SHA256.txt` — SHA-256 checksums for the four original release artifacts.
+
+The public version number follows the previous alpha release series; the internal compiler revision stays R314.

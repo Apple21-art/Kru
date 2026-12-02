@@ -1,0 +1,18 @@
+// Exact composition of n steps x <- a*x+b in Z/(2^32).
+// O(log2(n+1)) modular operations, no allocation, all state explicit.
+// Valid for all u32 a,b,x,n, including a=0 and modulo overflow.
+fn math::u32::affine_advance(x: u32, a: u32, b: u32, n: u32) -> u32 {
+    var result := x
+    var mul := a
+    var add := b
+    var count := n
+    while count > 0u32 {
+        if (count & 1u32) != 0u32 {
+            result = result * mul + add
+        }
+        add = add * (mul + 1u32)
+        mul = mul * mul
+        count = count >> 1u32
+    }
+    ret result
+}

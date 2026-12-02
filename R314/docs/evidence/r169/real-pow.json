@@ -1,0 +1,44 @@
+{
+  "oracle": "mpmath 120 decimal digits",
+  "results": [
+    {
+      "mode": "fast-build",
+      "exact_cases": 4365,
+      "samples": 20684,
+      "max_ulp": 1,
+      "worst": {
+        "x": "0x4b3678220b1d3dcb",
+        "y": "0xc00a70607893c7c2",
+        "actual": "0x1aa6b13e4274515a",
+        "reference": "0x1aa6b13e4274515b"
+      },
+      "elf_bytes": 15293
+    },
+    {
+      "mode": "build",
+      "exact_cases": 4365,
+      "samples": 20684,
+      "max_ulp": 1,
+      "worst": {
+        "x": "0x4b3678220b1d3dcb",
+        "y": "0xc00a70607893c7c2",
+        "actual": "0x1aa6b13e4274515a",
+        "reference": "0x1aa6b13e4274515b"
+      },
+      "elf_bytes": 15293
+    },
+    {
+      "mode": "explicit",
+      "exact_cases": 4365,
+      "samples": 20684,
+      "max_ulp": 1,
+      "worst": {
+        "x": "0x4b3678220b1d3dcb",
+        "y": "0xc00a70607893c7c2",
+        "actual": "0x1aa6b13e4274515a",
+        "reference": "0x1aa6b13e4274515b"
+      },
+      "elf_bytes": 15293
+    }
+  ]
+}

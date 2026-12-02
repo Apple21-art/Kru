@@ -1,0 +1,7 @@
+use std::math::disc160::comb as comb;
+pub fn main()->i32 {
+    assert_equal(comb::binomial(66u64,33u64),7219428434016265740u64)
+    assert_equal(comb::fibonacci(93u64),12200160415121876738u64)
+    assert_equal(comb::catalan(36u64),11959798385860453492u64)
+    ret 0
+}

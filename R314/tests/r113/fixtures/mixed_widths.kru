@@ -1,0 +1,11 @@
+struct Mixed { width: i64, mask: u64, count: u32, delta: i32 }
+pub fn main() -> i32 {
+    var original := 4294967297i64
+    let row := Mixed { count: 4000000000u32, delta: -17, mask: 18446744073709551615u64, width: original }
+    original = 99i64
+    assert_equal(row.width, 4294967297i64)
+    assert_equal(row.mask, 18446744073709551615u64)
+    assert_equal(row.count, 4000000000u32)
+    assert_equal(row.delta, -17)
+    ret 0
+}

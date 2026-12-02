@@ -1,0 +1,20 @@
+struct Point { x: i64, y: u32, z: i32 }
+pub fn main() -> i32 {
+ var n := 7i64
+ var original := Point { x:n,y:42u32,z:-17 }
+ let saved: Point := original
+ original.x=100i64
+ original.y=0u32
+ n=5i64
+ assert_equal(saved.x,7i64)
+ assert_equal(saved.y,42u32)
+ assert_equal(original.x,100i64)
+ var newer: Point := saved
+ newer=original
+ assert_equal(newer.x,100i64)
+ assert_equal(newer.y,0u32)
+ newer=saved
+ assert_equal(newer.z,-17)
+ assert_equal(newer.x,7i64)
+ ret 0
+}

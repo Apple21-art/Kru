@@ -1,0 +1,1 @@
+R68 native PASS: CFG branches, multiple returns, safe loop fallback, observable traps; 3 -> 1 calls; no host tools

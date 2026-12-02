@@ -1,0 +1,56 @@
+{
+  "phase": "compile",
+  "mode": "fast-build",
+  "batch": 0,
+  "stderr": "kru: source error at 24:9 (compiler capacity: maximum 511 IR instructions)\n",
+  "cases": [
+    {
+      "module": "power",
+      "name": "powi",
+      "args": [
+        0,
+        -3
+      ],
+      "types": [
+        "u64",
+        "i64"
+      ],
+      "expected": 9218868437227405312,
+      "rtol": 2e-14,
+      "atol": 0.0,
+      "integer": false
+    },
+    {
+      "module": "power",
+      "name": "powi",
+      "args": [
+        9223372036854775808,
+        -3
+      ],
+      "types": [
+        "u64",
+        "i64"
+      ],
+      "expected": 18442240474082181120,
+      "rtol": 2e-14,
+      "atol": 0.0,
+      "integer": false
+    },
+    {
+      "module": "power",
+      "name": "powi",
+      "args": [
+        9223372036854775808,
+        3
+      ],
+      "types": [
+        "u64",
+        "i64"
+      ],
+      "expected": 9223372036854775808,
+      "rtol": 2e-14,
+      "atol": 0.0,
+      "integer": false
+    }
+  ]
+}

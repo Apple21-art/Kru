@@ -1,0 +1,194 @@
+{
+  "seed": 1600160,
+  "cases": 142,
+  "passed": 41,
+  "builds": 46,
+  "api_count": 12,
+  "modes": [
+    "fast-build"
+  ],
+  "failures": [
+    {
+      "phase": "execute",
+      "mode": "fast-build",
+      "batch": 2,
+      "returncode": 1,
+      "stderr": "",
+      "failed_case": {
+        "module": "hyperbolic",
+        "name": "sinh",
+        "args": [
+          13872828478719524864
+        ],
+        "types": [
+          "u64"
+        ],
+        "expected": 18438829901860898810,
+        "rtol": 4e-13,
+        "atol": 5e-324,
+        "integer": false
+      },
+      "cases": [
+        {
+          "module": "hyperbolic",
+          "name": "sinh",
+          "args": [
+            13872828478719524864
+          ],
+          "types": [
+            "u64"
+          ],
+          "expected": 18438829901860898810,
+          "rtol": 4e-13,
+          "atol": 5e-324,
+          "integer": false
+        }
+      ]
+    },
+    {
+      "phase": "execute",
+      "mode": "fast-build",
+      "batch": 11,
+      "returncode": 1,
+      "stderr": "",
+      "failed_case": {
+        "module": "hyperbolic",
+        "name": "sinh",
+        "args": [
+          4649456441864749056
+        ],
+        "types": [
+          "u64"
+        ],
+        "expected": 9215457865006123002,
+        "rtol": 4e-13,
+        "atol": 5e-324,
+        "integer": false
+      },
+      "cases": [
+        {
+          "module": "hyperbolic",
+          "name": "sinh",
+          "args": [
+            4649456441864749056
+          ],
+          "types": [
+            "u64"
+          ],
+          "expected": 9215457865006123002,
+          "rtol": 4e-13,
+          "atol": 5e-324,
+          "integer": false
+        }
+      ]
+    },
+    {
+      "phase": "execute",
+      "mode": "fast-build",
+      "batch": 17,
+      "returncode": 1,
+      "stderr": "",
+      "failed_case": {
+        "module": "hyperbolic",
+        "name": "cosh",
+        "args": [
+          13872828478719524864
+        ],
+        "types": [
+          "u64"
+        ],
+        "expected": 9215457865006123002,
+        "rtol": 4e-13,
+        "atol": 5e-324,
+        "integer": false
+      },
+      "cases": [
+        {
+          "module": "hyperbolic",
+          "name": "cosh",
+          "args": [
+            13872828478719524864
+          ],
+          "types": [
+            "u64"
+          ],
+          "expected": 9215457865006123002,
+          "rtol": 4e-13,
+          "atol": 5e-324,
+          "integer": false
+        }
+      ]
+    },
+    {
+      "phase": "execute",
+      "mode": "fast-build",
+      "batch": 26,
+      "returncode": 1,
+      "stderr": "",
+      "failed_case": {
+        "module": "hyperbolic",
+        "name": "cosh",
+        "args": [
+          4649456441864749056
+        ],
+        "types": [
+          "u64"
+        ],
+        "expected": 9215457865006123002,
+        "rtol": 4e-13,
+        "atol": 5e-324,
+        "integer": false
+      },
+      "cases": [
+        {
+          "module": "hyperbolic",
+          "name": "cosh",
+          "args": [
+            4649456441864749056
+          ],
+          "types": [
+            "u64"
+          ],
+          "expected": 9215457865006123002,
+          "rtol": 4e-13,
+          "atol": 5e-324,
+          "integer": false
+        }
+      ]
+    },
+    {
+      "phase": "compile",
+      "mode": "fast-build",
+      "batch": 45,
+      "stderr": "kru: source error at 91:130 (compiler capacity: maximum 511 IR instructions)\n",
+      "cases": [
+        {
+          "module": "mix",
+          "name": "lerp",
+          "args": [
+            4607182418800017408,
+            4613937818241073152,
+            4598175219545276416
+          ],
+          "types": [
+            "u64",
+            "u64",
+            "u64"
+          ],
+          "expected": 4609434218613702656,
+          "rtol": 5e-16,
+          "atol": 0.0,
+          "integer": false
+        }
+      ]
+    }
+  ],
+  "elf_bytes": {
+    "hyperbolic": {
+      "min": 3544,
+      "max": 3583
+    }
+  },
+  "oracle": "Python standard-library math / exact bit and integer expectations",
+  "note": "Actual compiled Kru executables; finite comparisons use independently computed intervals."
+}

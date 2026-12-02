@@ -1,0 +1,41 @@
+// First-party i64 integer helpers, written in Kru; no allocation.
+// Clamp the mathematical result to the type range; never wrap on overflow.
+fn math::i64::saturating::add(a: i64, b: i64) -> i64 {
+    let r := a + b
+    if b > 0i64 { if r < a { ret 9223372036854775807i64 } }
+    if b < 0i64 { if r > a { ret ((0i64-9223372036854775807i64)-1i64) } }
+    ret r
+}
+fn math::i64::saturating::sub(a: i64, b: i64) -> i64 {
+    let r := a - b
+    if b > 0i64 { if r > a { ret ((0i64-9223372036854775807i64)-1i64) } }
+    if b < 0i64 { if r < a { ret 9223372036854775807i64 } }
+    ret r
+}
+fn math::i64::saturating::mul(a: i64, b: i64) -> i64 {
+    // Every divisor below is nonzero. MIN / -1 is never evaluated.
+    if a == 0i64 || b == 0i64 { ret 0i64 }
+    if a > 0i64 {
+        if b > 0i64 {
+            if a > 9223372036854775807i64 / b { ret 9223372036854775807i64 }
+        } else {
+            if b < ((0i64-9223372036854775807i64)-1i64) / a { ret ((0i64-9223372036854775807i64)-1i64) }
+        }
+    } else {
+        if b > 0i64 {
+            if a < ((0i64-9223372036854775807i64)-1i64) / b { ret ((0i64-9223372036854775807i64)-1i64) }
+        } else {
+            if a < 9223372036854775807i64 / b { ret 9223372036854775807i64 }
+        }
+    }
+    ret a * b
+}
+fn math::i64::saturating::abs(a: i64) -> i64 {
+    if a == ((0i64-9223372036854775807i64)-1i64) { ret 9223372036854775807i64 }
+    if a < 0i64 { ret -a }
+    ret a
+}
+fn math::i64::saturating::neg(a: i64) -> i64 {
+    if a == ((0i64-9223372036854775807i64)-1i64) { ret 9223372036854775807i64 }
+    ret -a
+}

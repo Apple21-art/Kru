@@ -1,0 +1,9 @@
+# Scalar SSA workspace dimensions
+
+The native scalar CFG compiler packs each block's source-variable row directly after the preceding row. Every use/definition, live-in, PHI and outgoing-value access uses the function's declared variable count as its stride. Successor propagation, renaming, allocation, PHI edge scheduling, loop-summary selection, coalescing and audit serialization all use the same indexing rule. This also preserves the on-disk row order in existing SSA reports.
+
+A function may declare 1 through 1,024 source virtual registers and have up to 256 blocks. Before accessing any cell, the compiler checks that the product of those two dimensions fits 65,536 cells. Unreachable blocks count toward this bound. Both operands have been range-checked before the multiplication. A 1,024-register graph can therefore have 64 blocks. A 256-register graph can still use all 256. The same fixed capacity applies to each matrix.
+
+Up to 1,024 raw Machine instructions are accepted per function. Module normalization introduces an entry, formal-parameter definitions and explicit copies of call arguments. Its working arrays allow 2,048 normalized records. The module format, public reports and System V calling convention retain their existing definitions. The R304 inlining policy retains its budgets of 24 raw callee records, 64 extra caller records, 256 variables and 1,024 normalized instructions in an expanded caller. Larger functions can use the ordinary direct-call path. Aggregate audit and ELF output retain the 8 MiB cap.
+
+The compiler's record-indexed scratch buffers grow with the new normalized-record budget. The per-block source-variable matrices keep their prior maximum cell count. Process virtual size and resident memory are recorded independently. The source-language, total-module and other resource limits continue to apply.

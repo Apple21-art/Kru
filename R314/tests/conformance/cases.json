@@ -1,0 +1,547 @@
+{
+  "schema": 1,
+  "description": "Representative implementation witnesses and tracked gaps, not full 1.0 conformance",
+  "cases": [
+    {
+      "id": "l0_modular",
+      "level": "L0",
+      "expect": "implemented",
+      "source": "tests/conformance/fixtures/l0_modular.kru",
+      "args": [],
+      "exit": 0,
+      "requirements": [
+        "A13"
+      ]
+    },
+    {
+      "id": "l0_signed",
+      "level": "L0",
+      "expect": "implemented",
+      "source": "tests/conformance/fixtures/l0_signed.kru",
+      "args": [],
+      "exit": 0,
+      "requirements": [
+        "A13"
+      ]
+    },
+    {
+      "id": "mixed_integers",
+      "level": "L0",
+      "expect": "implemented",
+      "source": "examples/showcase/01_mixed_integers.kru",
+      "args": [],
+      "exit": 0,
+      "requirements": [
+        "A13"
+      ]
+    },
+    {
+      "id": "signed_constants",
+      "level": "L0",
+      "expect": "implemented",
+      "source": "examples/showcase/07_signed_constants.kru",
+      "args": [],
+      "exit": 0,
+      "requirements": [
+        "A13"
+      ]
+    },
+    {
+      "id": "l1_control",
+      "level": "L1",
+      "expect": "implemented",
+      "source": "tests/conformance/fixtures/l1_control.kru",
+      "args": [],
+      "exit": 0,
+      "requirements": [
+        "C2"
+      ]
+    },
+    {
+      "id": "l1_trap",
+      "level": "L1",
+      "expect": "implemented",
+      "source": "tests/conformance/fixtures/l1_trap.kru",
+      "args": [],
+      "exit": 101,
+      "requirements": [
+        "A11"
+      ]
+    },
+    {
+      "id": "control_flow",
+      "level": "L1",
+      "expect": "implemented",
+      "source": "examples/showcase/04_control_flow.kru",
+      "args": [],
+      "exit": 0,
+      "requirements": [
+        "C2"
+      ]
+    },
+    {
+      "id": "l2_sysv_argc1",
+      "level": "L2",
+      "expect": "implemented",
+      "source": "tests/conformance/fixtures/l2_sysv.kru",
+      "args": [],
+      "exit": 42,
+      "requirements": [
+        "D5"
+      ]
+    },
+    {
+      "id": "l2_sysv_argc3",
+      "level": "L2",
+      "expect": "implemented",
+      "source": "tests/conformance/fixtures/l2_sysv.kru",
+      "args": [
+        "alpha",
+        "beta"
+      ],
+      "exit": 44,
+      "requirements": [
+        "D5"
+      ]
+    },
+    {
+      "id": "l2_recursion",
+      "level": "L2",
+      "expect": "implemented",
+      "source": "tests/conformance/fixtures/l2_recursion.kru",
+      "args": [],
+      "exit": 0,
+      "requirements": [
+        "D5"
+      ]
+    },
+    {
+      "id": "recursion",
+      "level": "L2",
+      "expect": "implemented",
+      "source": "examples/showcase/02_recursion.kru",
+      "args": [],
+      "exit": 0,
+      "requirements": [
+        "D5"
+      ]
+    },
+    {
+      "id": "composition",
+      "level": "L2",
+      "expect": "implemented",
+      "source": "examples/showcase/08_function_composition.kru",
+      "args": [],
+      "exit": 0,
+      "requirements": [
+        "D5"
+      ]
+    },
+    {
+      "id": "stdlib_scalar",
+      "level": "L2",
+      "expect": "implemented",
+      "source": "examples/showcase/05_standard_library.kru",
+      "args": [],
+      "exit": 0,
+      "requirements": [
+        "E1"
+      ]
+    },
+    {
+      "id": "static_layout",
+      "level": "L3",
+      "expect": "implemented",
+      "source": "examples/showcase/03_compile_time_layout.kru",
+      "args": [],
+      "exit": 0,
+      "requirements": [
+        "B13"
+      ]
+    },
+    {
+      "id": "runtime_aggregate",
+      "level": "L3",
+      "expect": "implemented",
+      "source": "tests/conformance/gaps/l3_runtime_aggregate.kru",
+      "args": [],
+      "exit": 42,
+      "requirements": [
+        "A3"
+      ]
+    },
+    {
+      "id": "region_reference",
+      "level": "L4",
+      "expect": "implemented",
+      "source": "tests/conformance/gaps/l4_reference.kru",
+      "args": [],
+      "exit": 42,
+      "requirements": [
+        "A14"
+      ]
+    },
+    {
+      "id": "mixed_width_local_aggregate",
+      "level": "L3",
+      "expect": "implemented",
+      "source": "tests/r113/fixtures/mixed_widths.kru",
+      "args": [],
+      "exit": 0,
+      "requirements": [
+        "A3"
+      ]
+    },
+    {
+      "id": "immutable_field_borrows",
+      "level": "L4",
+      "expect": "implemented",
+      "source": "tests/r113/fixtures/field_borrows.kru",
+      "args": [],
+      "exit": 0,
+      "requirements": [
+        "A14"
+      ]
+    },
+    {
+      "id": "mutable_local_aggregate",
+      "level": "L3",
+      "expect": "implemented",
+      "source": "tests/r113/fixtures/mutable_fields.kru",
+      "args": [],
+      "exit": 0,
+      "requirements": [
+        "A3",
+        "A14"
+      ]
+    },
+    {
+      "id": "trait_dispatch",
+      "level": "L5",
+      "expect": "gap",
+      "source": "tests/conformance/gaps/l5_trait.kru",
+      "args": [],
+      "exit": null,
+      "requirements": [
+        "B6"
+      ]
+    },
+    {
+      "id": "runtime_string",
+      "level": "L6",
+      "expect": "gap",
+      "source": "tests/conformance/gaps/l6_runtime_string.kru",
+      "args": [],
+      "exit": null,
+      "requirements": [
+        "E1"
+      ]
+    },
+    {
+      "id": "integer_library",
+      "level": "L2",
+      "expect": "implemented",
+      "source": "examples/showcase/11_integer_library.kru",
+      "args": [],
+      "exit": 0,
+      "requirements": [
+        "A13",
+        "E9",
+        "E10"
+      ]
+    },
+    {
+      "id": "cfg_integer_facts",
+      "level": "L2",
+      "expect": "implemented",
+      "source": "examples/showcase/12_cfg_integer_facts.kru",
+      "args": [],
+      "exit": 0,
+      "requirements": [
+        "A13",
+        "C2"
+      ]
+    },
+    {
+      "id": "unsigned_bitops",
+      "level": "L2",
+      "expect": "implemented",
+      "source": "examples/showcase/13_bit_operations.kru",
+      "args": [],
+      "exit": 0,
+      "requirements": [
+        "E10",
+        "A13"
+      ]
+    },
+    {
+      "id": "l2_function_capacity_64",
+      "level": "L2",
+      "expect": "implemented",
+      "source": "tests/conformance/fixtures/l2_function_capacity_64.kru",
+      "args": [],
+      "exit": 0,
+      "requirements": []
+    },
+    {
+      "id": "l3_packed_32_bit_aggregate_abi",
+      "level": "L3",
+      "expect": "implemented",
+      "source": "tests/r120/fixtures/codex_pair_i32.kru",
+      "args": [],
+      "exit": 42,
+      "requirements": [
+        "A3",
+        "D5"
+      ]
+    },
+    {
+      "id": "l3_two_gpr_aggregate_return_r128",
+      "level": "L3",
+      "expect": "implemented",
+      "source": "tests/conformance/fixtures/l3_two_gpr_aggregate_return_r128.kru",
+      "args": [],
+      "exit": 0,
+      "requirements": [
+        "A3",
+        "D5"
+      ]
+    },
+    {
+      "id": "l3_mixed_width_aggregate_return",
+      "level": "L3",
+      "expect": "implemented",
+      "source": "tests/conformance/fixtures/l3_mixed_width_aggregate_return_r129.kru",
+      "args": [],
+      "exit": 0,
+      "requirements": [
+        "A3",
+        "D5"
+      ]
+    },
+    {
+      "id": "reference_parameter",
+      "level": "L4",
+      "expect": "gap",
+      "source": "tests/conformance/gaps/l4_reference_parameter.kru",
+      "args": [],
+      "exit": null,
+      "requirements": [
+        "A14"
+      ]
+    },
+    {
+      "id": "l3_aggregate_value_copy",
+      "level": "L3",
+      "expect": "implemented",
+      "source": "tests/r114/fixtures/value_copy.kru",
+      "args": [],
+      "exit": 0,
+      "requirements": [
+        "A3"
+      ]
+    },
+    {
+      "id": "l3_aggregate_typed_copy",
+      "level": "L3",
+      "expect": "implemented",
+      "source": "tests/r114/fixtures/shadowing.kru",
+      "args": [],
+      "exit": 0,
+      "requirements": [
+        "A3"
+      ]
+    },
+    {
+      "id": "l3_aggregate_single_field_abi",
+      "level": "L3",
+      "expect": "implemented",
+      "source": "tests/r114/fixtures/single_field_abi.kru",
+      "args": [],
+      "exit": 0,
+      "requirements": [
+        "A3",
+        "D5"
+      ]
+    },
+    {
+      "id": "l3_single_field_aggregate_return",
+      "level": "L3",
+      "expect": "implemented",
+      "source": "tests/r115/fixtures/return_i64.kru",
+      "args": [],
+      "exit": 0,
+      "requirements": [
+        "A3",
+        "D5"
+      ]
+    },
+    {
+      "id": "l3_single_field_aggregate_forwarding",
+      "level": "L3",
+      "expect": "implemented",
+      "source": "tests/r115/fixtures/forward_return.kru",
+      "args": [],
+      "exit": 0,
+      "requirements": [
+        "A3",
+        "D5"
+      ]
+    },
+    {
+      "id": "l3_nested_single_field_abi",
+      "level": "L3",
+      "expect": "implemented",
+      "source": "tests/r116/fixtures/nested_i64.kru",
+      "args": [],
+      "exit": 0,
+      "requirements": [
+        "A3",
+        "D5"
+      ]
+    },
+    {
+      "id": "l3_return_field_projection",
+      "level": "L3",
+      "expect": "implemented",
+      "source": "tests/r116/fixtures/projection_i64.kru",
+      "args": [],
+      "exit": 0,
+      "requirements": [
+        "A3",
+        "D5"
+      ]
+    },
+    {
+      "id": "l3_two_register_aggregate_abi",
+      "level": "L3",
+      "expect": "implemented",
+      "source": "tests/r117/fixtures/pair_mixed.kru",
+      "args": [],
+      "exit": 0,
+      "requirements": [
+        "A3",
+        "D5"
+      ]
+    },
+    {
+      "id": "l3_two_register_aggregate_argument_offsets",
+      "level": "L3",
+      "expect": "implemented",
+      "source": "tests/r117/fixtures/pair_many.kru",
+      "args": [],
+      "exit": 0,
+      "requirements": [
+        "A3",
+        "D5"
+      ]
+    },
+    {
+      "id": "l2_sysv_stack_pair_r118",
+      "level": "L2",
+      "expect": "implemented",
+      "source": "tests/r118/fixtures/stack_pair_mixed.kru",
+      "args": [],
+      "exit": 0,
+      "requirements": [
+        "D5"
+      ]
+    },
+    {
+      "id": "l3_packed_32_bit_aggregate_return",
+      "level": "L3",
+      "expect": "implemented",
+      "source": "tests/r121/fixtures/return_packed.kru",
+      "args": [],
+      "exit": 0,
+      "requirements": [
+        "A3",
+        "D5"
+      ]
+    },
+    {
+      "id": "l3_packed_32_bit_aggregate_nested",
+      "level": "L3",
+      "expect": "implemented",
+      "source": "tests/r121/fixtures/nested_packed.kru",
+      "args": [],
+      "exit": 0,
+      "requirements": [
+        "A3",
+        "D5"
+      ]
+    },
+    {
+      "id": "l3_sysv_aggregate_hole_one_word_r127",
+      "level": "L3",
+      "expect": "implemented",
+      "source": "tests/r127/fixtures/single_wrapper_hole.kru",
+      "args": [],
+      "exit": 0,
+      "requirements": [
+        "A3",
+        "D5"
+      ]
+    },
+    {
+      "id": "l3_sysv_aggregate_hole_packed_r127",
+      "level": "L3",
+      "expect": "implemented",
+      "source": "tests/r127/fixtures/packed_wrapper_hole.kru",
+      "args": [],
+      "exit": 0,
+      "requirements": [
+        "A3",
+        "D5"
+      ]
+    },
+    {
+      "id": "l3_sysv_aggregate_hole_second_spill_r127",
+      "level": "L3",
+      "expect": "implemented",
+      "source": "tests/r127/fixtures/two_spilled_pairs_then_hole.kru",
+      "args": [],
+      "exit": 0,
+      "requirements": [
+        "A3",
+        "D5"
+      ]
+    },
+    {
+      "id": "native_unsigned_rotates",
+      "level": "L2",
+      "expect": "implemented",
+      "source": "examples/showcase/15_native_rotates.kru",
+      "args": [],
+      "exit": 0,
+      "requirements": [
+        "E10",
+        "A13"
+      ]
+    },
+    {
+      "id": "native_unsigned_bit_operations",
+      "level": "L2",
+      "expect": "implemented",
+      "source": "examples/showcase/16_native_bit_operations.kru",
+      "args": [],
+      "exit": 0,
+      "requirements": [
+        "E10",
+        "A13"
+      ]
+    },
+    {
+      "id": "bounded_count_casts",
+      "level": "L2",
+      "expect": "implemented",
+      "source": "examples/showcase/17_bounded_count_casts.kru",
+      "args": [],
+      "exit": 0,
+      "requirements": [
+        "E10",
+        "A13"
+      ]
+    }
+  ]
+}

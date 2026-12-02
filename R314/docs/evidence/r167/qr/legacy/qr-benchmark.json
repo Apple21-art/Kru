@@ -1,0 +1,67 @@
+{
+  "observer": "developer C direct native calls; C is not a production originator",
+  "utc": "2026-11-11T18:22:28.540105+00:00",
+  "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+  "cpu_affinity": [
+    3
+  ],
+  "object_sha256": "95a6877b7d9671312d0de4eb442cb27c25a087cbb9b69f19e0c7be863736389f",
+  "observer_sha256": "f3097ceda91622e4bd313350aba394e5e50b40cc5bcf31e5373eee9c8aa65141",
+  "compiler": "cc (Debian 14.2.0-19) 14.2.0",
+  "platform": "x86_64",
+  "threads": {
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "BLIS_NUM_THREADS": "1"
+  },
+  "libraries": {
+    "liblapack.so.3": {
+      "path": "/usr/lib/x86_64-linux-gnu/lapack/liblapack.so.3.12.1",
+      "sha256": "7efae004d2cafae3d37c7690bbf3c1ad9e4cd01db01c125755d2db74f7a565b1"
+    },
+    "libblas.so.3": {
+      "path": "/usr/lib/x86_64-linux-gnu/blas/libblas.so.3.12.1",
+      "sha256": "2b3fdbf8e9daa85ce62e449b9738cad4c8b50ba220342f51501c9ade19670895"
+    }
+  },
+  "contract": "same input shape and dtype; preallocated workspace; input copy included for LAPACK destructive factor/thin-Q and b copy for apply/solve; native includes validation, full span checks, finite scans, workspace copy and atomic output commit; LAPACK uses column-major prepacked input/factors; layout packing excluded on both sides; apply/solve/thin-Q use identical compact factors; median alternating-order batches; no Python wrapper timed",
+  "results": [
+    {
+      "m": 8,
+      "n": 4,
+      "dtype": "binary64",
+      "iterations": 0,
+      "samples": 5,
+      "max_lapack_difference": 2.220446049250313e-16,
+      "results": []
+    },
+    {
+      "m": 32,
+      "n": 16,
+      "dtype": "binary64",
+      "iterations": 0,
+      "samples": 5,
+      "max_lapack_difference": 4.440892098500626e-16,
+      "results": []
+    },
+    {
+      "m": 64,
+      "n": 32,
+      "dtype": "binary64",
+      "iterations": 0,
+      "samples": 5,
+      "max_lapack_difference": 8.881784197001252e-16,
+      "results": []
+    },
+    {
+      "m": 128,
+      "n": 32,
+      "dtype": "binary64",
+      "iterations": 0,
+      "samples": 5,
+      "max_lapack_difference": 1.141448047192739e-15,
+      "results": []
+    }
+  ]
+}

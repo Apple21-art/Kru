@@ -1,0 +1,67 @@
+{
+  "native_full_word_results": 1576,
+  "gcc_clang_comparisons": 0,
+  "compiler_configurations": 0,
+  "compilers": {},
+  "profiles": [
+    {
+      "intrinsic": "popcount32",
+      "full_width_results": 197,
+      "elf_bytes": 698,
+      "optional_cpu_mnemonics": false,
+      "reference_c": "#include <stdint.h>\nuint64_t kernel(uint64_t x){return __builtin_popcount((uint32_t)x);}\n"
+    },
+    {
+      "intrinsic": "popcount64",
+      "full_width_results": 197,
+      "elf_bytes": 736,
+      "optional_cpu_mnemonics": false,
+      "reference_c": "#include <stdint.h>\nuint64_t kernel(uint64_t x){return __builtin_popcountll(x);}\n"
+    },
+    {
+      "intrinsic": "clz32",
+      "full_width_results": 197,
+      "elf_bytes": 662,
+      "optional_cpu_mnemonics": false,
+      "reference_c": "#include <stdint.h>\nuint64_t kernel(uint64_t x){return ((uint32_t)x?__builtin_clz((uint32_t)x):32);}\n"
+    },
+    {
+      "intrinsic": "clz64",
+      "full_width_results": 197,
+      "elf_bytes": 663,
+      "optional_cpu_mnemonics": false,
+      "reference_c": "#include <stdint.h>\nuint64_t kernel(uint64_t x){return (x?__builtin_clzll(x):64);}\n"
+    },
+    {
+      "intrinsic": "ctz32",
+      "full_width_results": 197,
+      "elf_bytes": 657,
+      "optional_cpu_mnemonics": false,
+      "reference_c": "#include <stdint.h>\nuint64_t kernel(uint64_t x){return ((uint32_t)x?__builtin_ctz((uint32_t)x):32);}\n"
+    },
+    {
+      "intrinsic": "ctz64",
+      "full_width_results": 197,
+      "elf_bytes": 658,
+      "optional_cpu_mnemonics": false,
+      "reference_c": "#include <stdint.h>\nuint64_t kernel(uint64_t x){return (x?__builtin_ctzll(x):64);}\n"
+    },
+    {
+      "intrinsic": "bswap32",
+      "full_width_results": 197,
+      "elf_bytes": 649,
+      "optional_cpu_mnemonics": false,
+      "reference_c": "#include <stdint.h>\nuint64_t kernel(uint64_t x){return __builtin_bswap32((uint32_t)x);}\n"
+    },
+    {
+      "intrinsic": "bswap64",
+      "full_width_results": 197,
+      "elf_bytes": 650,
+      "optional_cpu_mnemonics": false,
+      "reference_c": "#include <stdint.h>\nuint64_t kernel(uint64_t x){return __builtin_bswap64(x);}\n"
+    }
+  ],
+  "seed": 1380138,
+  "failures": [],
+  "scope": "typed reachable native helper; zero/all-ones/powers and complements/random words; full run exhausts low16-bit inputs and top16-bit inputs on64-bit forms;32-bit dirty upper arguments checked; not exhaustive32/64-bit input spaces"
+}

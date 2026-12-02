@@ -1,0 +1,19 @@
+{
+  "status": "PASS",
+  "path": "/nonexistent",
+  "daily_cli_sha256": "91bd4405c84a0b7d54807d7fd6152866ae9b31c1112ec066d5c69a4c364df9c0",
+  "checks": [
+    {
+      "runtime": "science164",
+      "object_sha256": "95a6877b7d9671312d0de4eb442cb27c25a087cbb9b69f19e0c7be863736389f",
+      "linked_elf_bytes": 12288,
+      "exit": 0
+    },
+    {
+      "runtime": "science160",
+      "object_sha256": "68700ecfa22663a46d200b8f487bbb6a1a6f06d998d9d24fb39d864129d89149",
+      "linked_elf_bytes": 20720,
+      "exit": 0
+    }
+  ]
+}

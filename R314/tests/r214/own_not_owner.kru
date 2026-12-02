@@ -1,0 +1,1 @@
+fn main()->i32 {let a:buffer=buf(8); own b:buffer=a; ret 0;}

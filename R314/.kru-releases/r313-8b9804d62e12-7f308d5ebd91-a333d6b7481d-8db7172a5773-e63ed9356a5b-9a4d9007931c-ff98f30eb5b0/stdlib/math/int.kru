@@ -1,0 +1,36 @@
+// Kru first-party pure i32 math, authored in Kru, not a native ABI wrapper.
+// All operations use Codex i32 wrapping arithmetic. Neither signed magnitude
+// nor arbitrary-precision semantics are implied by this module.
+fn math::min(a: i32, b: i32) -> i32 {
+    if a < b { ret a; } else { ret b; }
+}
+fn math::max(a: i32, b: i32) -> i32 {
+    if a > b { ret a; } else { ret b; }
+}
+fn math::abs_wrapping(x: i32) -> i32 {
+    if x < 0 { ret -x; } else { ret x; }
+}
+fn math::sign(x: i32) -> i32 {
+    if x < 0 { ret -1; } else {
+        if x > 0 { ret 1; } else { ret 0; }
+    }
+}
+fn math::square_wrapping(x: i32) -> i32 { ret x*x; }
+fn math::clamp_ordered(x: i32, lo: i32, hi: i32) -> i32 {
+    // Precondition: lo <= hi. Checked range contracts need typed panic edges.
+    if x < lo { ret lo; } else {
+        if x > hi { ret hi; } else { ret x; }
+    }
+}
+fn math::pow_wrapping_nonneg(x: i32, exp: i32) -> i32 {
+    // Precondition: exp >= 0. Multiplication wraps modulo 2^32.
+    var power := x;
+    var exponent := exp;
+    var result := 1;
+    while exponent > 0 {
+        if (exponent & 1) == 1 { result = result * power; }
+        exponent = exponent >> 1;
+        power = power * power;
+    }
+    ret result;
+}

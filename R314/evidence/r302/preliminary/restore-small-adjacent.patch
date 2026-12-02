@@ -1,0 +1,29 @@
+--- a/compiler/machine/wide302_const_mul.S
++++ b/compiler/machine/wide302_const_mul.S
+@@ -112,23 +112,12 @@
+     mov [rip+c302_shift],ecx
+     ret
+ c302_choose_plus:
+-    mov ecx,6
++    mov dword ptr [rip+c302_kind],6
+     jmp 1f
+ c302_choose_minus:
+-    mov ecx,7
+-1:  /* Keep compact IMUL for small adjacent coefficients. Only expand
+-     * word64 values that otherwise need a full MOVABS materialization. */
+-    cmp r13d,2
+-    je 2f
+-    cmp r13d,3
+-    jne 9f
+-2:  mov r9d,-1
+-    cmp rax,r9
+-    jbe 9f
+-    mov [rip+c302_kind],ecx
+-    bsf rcx,rdx
++    mov dword ptr [rip+c302_kind],7
++1:  bsf rcx,rdx
+     mov [rip+c302_shift],ecx
+-9:
+     ret
+ /* Emit a self-register ModRM. EAX=group/opcode high field. */
+ c302_self_modrm:

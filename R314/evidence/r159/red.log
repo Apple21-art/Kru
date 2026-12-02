@@ -1,0 +1,28 @@
+test_divide64_in355_words (tests.r159.test_budget.Budget.test_divide64_in355_words) ... FAIL
+test_public_queries_meet_literal_resource_budget (tests.r159.test_budget.Budget.test_public_queries_meet_literal_resource_budget) ... FAIL
+test_saturated_estimate32_in259_words (tests.r159.test_budget.Budget.test_saturated_estimate32_in259_words) ... ok
+
+======================================================================
+FAIL: test_divide64_in355_words (tests.r159.test_budget.Budget.test_divide64_in355_words)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/cba11bfbf5bc/Kru-R159/tests/r159/test_budget.py", line 22, in test_divide64_in355_words
+    b=g.getrandbits(64*n)|(D//2);r=g.randrange(b);self.check(lib,2,n,355,b*q+r,b)
+                                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/cba11bfbf5bc/Kru-R159/tests/r159/test_budget.py", line 13, in check
+    self.assertEqual(rc,0,f'valid {kind}n division must fit {cap} scratch words')
+AssertionError: -4 != 0 : valid 2n division must fit 355 scratch words
+
+======================================================================
+FAIL: test_public_queries_meet_literal_resource_budget (tests.r159.test_budget.Budget.test_public_queries_meet_literal_resource_budget)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/cba11bfbf5bc/Kru-R159/tests/r159/test_budget.py", line 41, in test_public_queries_meet_literal_resource_budget
+    sc=query(an,bn);self.assertLessEqual(sc*8,budget)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 76984 not less than or equal to 72632
+
+----------------------------------------------------------------------
+Ran 3 tests in 3.123s
+
+FAILED (failures=2)

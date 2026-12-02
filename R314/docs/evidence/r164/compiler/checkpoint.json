@@ -1,0 +1,28 @@
+{
+  "production_source_sha256": {
+    "compiler/frontend/source37.S": "4641309c700938008538d0a345e0da6ae9fa34c025d4356ed5962eade9ae586d",
+    "compiler/ssa/ssa37.S": "15c8febf5ea29ef1038df97bd0b24302a6aefa767eacdd257d2cddfc1c236c11",
+    "compiler/ssa/ssa_demand.S": "df48a19f70177e912d870eb96a07c092aadf184d47a34a8f5cd57d5443556318",
+    "compiler/ssa/rewrite_prune.S": "f172187803d1b411b8ab57122c0408a8bff4459257c222c6a8a30e7fecbc7ddc",
+    "compiler/machine/machine37.S": "2cc335cd74d6a1f83f70443f5cca5b2f05efee023c94d31c3905a132aad07f07"
+  },
+  "private_images_sha256": {
+    "source37.elf": "6d7a9d6f3a44a01ce4cd6cfa7dc0541e13adcc2913750678d44b8ab87a51fbfa",
+    "ssa37.elf": "fbb0d0ddae0b9b7b48f9ffd6c0f190d27f47ba911789adc0ffc07ccce55449f4",
+    "machine37.elf": "80463ee27ba4bfe5abf1ba86704e0faa75f3feaf9288c6478f4102d41e8f5a81",
+    "fused.elf": "c1e4f94b90bcaea5aa29a20eba37c041f2d41f1e9197e5d20e6bf08428e9542a",
+    "ssa-onepass.elf": "b85741a0b55286260361ec25233c617b7628e8c32d057ee65ab0dd889cbc3000"
+  },
+  "red_controls": [
+    "frozenR163 frontend rejects mul_hi_u64",
+    "frozenR163 backend rejects nested mixed pair PHI function",
+    "frozenR163 SSA rejects307HIR integer-only aggregate Machine expansion"
+  ],
+  "new_native_executions": 2338,
+  "strict_intrinsic_negatives": {
+    "source": 13,
+    "wire": 41
+  },
+  "additional_promoted_wire_negatives": 2,
+  "source_stable": true
+}

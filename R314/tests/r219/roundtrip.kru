@@ -1,0 +1,14 @@
+fn handle(a:buffer, fd:i64)->i64 {
+  let count:i64=readfd64(a,fd,4);
+  if count!=4 {ret count;}
+  ret writefd64(a,2,count);
+}
+fn main()->i32 {
+  own data:buffer=buf64(16);
+  let view:buffer=subbuf64(data,2,8);
+  let n:i64=handle(view,0);
+  if n!=4 {ret 1;}
+  if get64(data,2)!=65 {ret 2;}
+  if get64(data,5)!=68 {ret 3;}
+  ret 81;
+}

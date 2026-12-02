@@ -1,0 +1,4106 @@
+{
+  "revision": "R82",
+  "seed": 535798,
+  "programs": 512,
+  "native_calls": 81920,
+  "changed_ssa": 290,
+  "results": [
+    {
+      "type": "i32",
+      "index": 0,
+      "source_sha256": "1430a65c2b603de68a897a2dd9a71e791eb61c1dd87cb8cb36140093d8288c0f",
+      "hir_records": 89,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "i32",
+      "index": 1,
+      "source_sha256": "fd3a75db1dcabf4ac44985f4817b4be78c06f8d88f7c0b2df966bb1cedd88fc4",
+      "hir_records": 89,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "i32",
+      "index": 2,
+      "source_sha256": "487e14c8f67f3665769f4a9b5d03dc2ba377724f125da6e2f4b60de0b8639262",
+      "hir_records": 95,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "i32",
+      "index": 3,
+      "source_sha256": "581f1f6bbfdd2eca06956999e7c5cf0deadeb9eac18c1c77636f374f6a2107aa",
+      "hir_records": 88,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "i32",
+      "index": 4,
+      "source_sha256": "14f57f4fcfcff8ebbc3a4861084483be8c28c0b45797385d60f9e7e1ff07f410",
+      "hir_records": 87,
+      "ssa_changed": false,
+      "calls": 160
+    },
+    {
+      "type": "i32",
+      "index": 5,
+      "source_sha256": "77298b498e76841d05e2c6108fdfe4c492c1d3077e13f171ea7f9f9ac25b8afc",
+      "hir_records": 93,
+      "ssa_changed": false,
+      "calls": 160
+    },
+    {
+      "type": "i32",
+      "index": 6,
+      "source_sha256": "2138ad85dec36f93212819043a1310e960000309508db1a75d1e53ca95f8aa3d",
+      "hir_records": 91,
+      "ssa_changed": false,
+      "calls": 160
+    },
+    {
+      "type": "i32",
+      "index": 7,
+      "source_sha256": "094a5bbf25d63819b227744cf0064cb2fb4295abb38b942ee6b34274c2060b15",
+      "hir_records": 93,
+      "ssa_changed": false,
+      "calls": 160
+    },
+    {
+      "type": "i32",
+      "index": 8,
+      "source_sha256": "986e70c4250b4012c5409369d20a0af695b960bb131b6c9d8895afde16f4e693",
+      "hir_records": 91,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "i32",
+      "index": 9,
+      "source_sha256": "5c7d03df05b3ea8d11a4283db4e4693eb04dda1f37eaa5b6b6b59bf7e795b809",
+      "hir_records": 88,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "i32",
+      "index": 10,
+      "source_sha256": "f3632d611b7641850069cc8a510f2596558ddd3166efc83ed716c796c3ff6303",
+      "hir_records": 95,
+      "ssa_changed": false,
+      "calls": 160
+    },
+    {
+      "type": "i32",
+      "index": 11,
+      "source_sha256": "c69ff6ab844e4876f26af264d42273f70f119859341c79adaffbc963bc90a708",
+      "hir_records": 91,
+      "ssa_changed": false,
+      "calls": 160
+    },
+    {
+      "type": "i32",
+      "index": 12,
+      "source_sha256": "4ddcda72b9ec8078875f580e0545414f2f64abde826557d0d10c0275c92da145",
+      "hir_records": 90,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "i32",
+      "index": 13,
+      "source_sha256": "7a05f579340b676d53bf3f720f3151fec1de77e9f09baf60471c76227e87d256",
+      "hir_records": 92,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "i32",
+      "index": 14,
+      "source_sha256": "e5dbccfd991ebfb9b3ed8b02a115adf7cdd529c0457999bc7c3f4001877eae14",
+      "hir_records": 91,
+      "ssa_changed": false,
+      "calls": 160
+    },
+    {
+      "type": "i32",
+      "index": 15,
+      "source_sha256": "f614aa0698e43a204738085d092b2b9fa2df405daed057bdd72ed406176d704e",
+      "hir_records": 93,
+      "ssa_changed": false,
+      "calls": 160
+    },
+    {
+      "type": "i32",
+      "index": 16,
+      "source_sha256": "0cef69bb145dec37246fcbbeae3775e2f373df9a9bf6f90e41ba52c7b262b056",
+      "hir_records": 88,
+      "ssa_changed": false,
+      "calls": 160
+    },
+    {
+      "type": "i32",
+      "index": 17,
+      "source_sha256": "9ea06a413770367eefe73a2690bbf7641fcca99d426519d7748f74ca15bb1a5c",
+      "hir_records": 87,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "i32",
+      "index": 18,
+      "source_sha256": "9eb05c8b4abcf803a3c7b4e57e64638359c5d5850c10619679b59164247c990c",
+      "hir_records": 91,
+      "ssa_changed": false,
+      "calls": 160
+    },
+    {
+      "type": "i32",
+      "index": 19,
+      "source_sha256": "e72af4f3595e4bd048743afd9129aeb61c23c76ac469a290d56c7f2b1710b619",
+      "hir_records": 90,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "i32",
+      "index": 20,
+      "source_sha256": "80fb03dba55a7d01298cd8ae7253a51d8a124ff5f20f9638debcbe0e0e15f573",
+      "hir_records": 93,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "i32",
+      "index": 21,
+      "source_sha256": "3b81a1e03f36c9beb1d886a77e03cae88109282b6d6a9d5a0ff93fffc8c84f90",
+      "hir_records": 90,
+      "ssa_changed": false,
+      "calls": 160
+    },
+    {
+      "type": "i32",
+      "index": 22,
+      "source_sha256": "834b7cc3e6858b306d50d91da7c17371dad3dbbe55e592b8ff940d9084348e36",
+      "hir_records": 89,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "i32",
+      "index": 23,
+      "source_sha256": "a7014e41b0d4f09027a980b665794dc0a22bd111ac34ae65c76b72b8326a40aa",
+      "hir_records": 92,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "i32",
+      "index": 24,
+      "source_sha256": "3279b18ccbfc3ac2c9c28abbb2930ae3f29dd68168a6889a6d6cbb20446841d3",
+      "hir_records": 93,
+      "ssa_changed": false,
+      "calls": 160
+    },
+    {
+      "type": "i32",
+      "index": 25,
+      "source_sha256": "eb765231b7c3e2e262cfdcf5864998a156f10efcf8b5651176e3305dfd8540e8",
+      "hir_records": 88,
+      "ssa_changed": false,
+      "calls": 160
+    },
+    {
+      "type": "i32",
+      "index": 26,
+      "source_sha256": "c3a204c0b144122e8dd6b4fc5d1d8384a77f7f23a98237e13c20e4f273831db1",
+      "hir_records": 89,
+      "ssa_changed": false,
+      "calls": 160
+    },
+    {
+      "type": "i32",
+      "index": 27,
+      "source_sha256": "660f6449a2d037625097aeee063d074f2146fb2b3a89a8620a82056fe38ff171",
+      "hir_records": 83,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "i32",
+      "index": 28,
+      "source_sha256": "194e6b06e4ddd8cb3a6f3eb8a74ace0496e13a47ab898f837701143fce0076d4",
+      "hir_records": 94,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "i32",
+      "index": 29,
+      "source_sha256": "45e24ce3ebf6d99c4e290334fa95b5418367507e513dc862020317eb75e68bb5",
+      "hir_records": 89,
+      "ssa_changed": false,
+      "calls": 160
+    },
+    {
+      "type": "i32",
+      "index": 30,
+      "source_sha256": "c1bcd5eb6f36e42e19cc60015f4fe2bf775ff536e183c1ff88d0c48b15e6f1fe",
+      "hir_records": 86,
+      "ssa_changed": false,
+      "calls": 160
+    },
+    {
+      "type": "i32",
+      "index": 31,
+      "source_sha256": "897afb036a3de4d245d57345c8e2c13eff7a62ae203ffc0fe2a6fb3f25d4be89",
+      "hir_records": 90,
+      "ssa_changed": false,
+      "calls": 160
+    },
+    {
+      "type": "i32",
+      "index": 32,
+      "source_sha256": "b604132630b9c2eb0f00319bf0d1c092aae7c020fb5dfa2f45c8c879c8c988ec",
+      "hir_records": 86,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "i32",
+      "index": 33,
+      "source_sha256": "abe55a43ae59ef91fff39e927edd8475745cfa9fc08b321d5229d4010ca93b26",
+      "hir_records": 94,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "i32",
+      "index": 34,
+      "source_sha256": "c6e0c4ce8b3dee6d08327ad03883277ed56c566f39a81673e1cee6444a32ebce",
+      "hir_records": 90,
+      "ssa_changed": false,
+      "calls": 160
+    },
+    {
+      "type": "i32",
+      "index": 35,
+      "source_sha256": "27a9b380800e8a7885c1dff5bfbbf359add529bd2d1ab9d04f3a819c6337af36",
+      "hir_records": 90,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "i32",
+      "index": 36,
+      "source_sha256": "1d4e0c9dec5ede88cf2ad241aef933b2b7a56fbb4c56f740f2e6db081b5d8973",
+      "hir_records": 87,
+      "ssa_changed": false,
+      "calls": 160
+    },
+    {
+      "type": "i32",
+      "index": 37,
+      "source_sha256": "2996e43ed5576ba58a3d5279cf68295a84fc5d677530c9a7aebc0eda74454e29",
+      "hir_records": 94,
+      "ssa_changed": false,
+      "calls": 160
+    },
+    {
+      "type": "i32",
+      "index": 38,
+      "source_sha256": "019691a017e47791f9295449f75c147a39785e2c7db219723059aa2f5bf56e58",
+      "hir_records": 89,
+      "ssa_changed": false,
+      "calls": 160
+    },
+    {
+      "type": "i32",
+      "index": 39,
+      "source_sha256": "b9eb219c231bf6ce28912ae05dfe6b74c7630a30a914720fe2b19e47deed9d7c",
+      "hir_records": 86,
+      "ssa_changed": false,
+      "calls": 160
+    },
+    {
+      "type": "i32",
+      "index": 40,
+      "source_sha256": "5c41e21c6785aedf0d27d2c9083da9a79fc0d92ec6a022914de1bfc3fd1d9584",
+      "hir_records": 92,
+      "ssa_changed": false,
+      "calls": 160
+    },
+    {
+      "type": "i32",
+      "index": 41,
+      "source_sha256": "cd2241399cb02198b5a586f7424fc8503d621f952b22d5fe687437aab483a846",
+      "hir_records": 88,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "i32",
+      "index": 42,
+      "source_sha256": "ebeda47967e246237434f9f59daeffb3536d764ff24bdbb6b632f0c3aa4e71a9",
+      "hir_records": 84,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "i32",
+      "index": 43,
+      "source_sha256": "f5690160d7104727b8ec50e96b814ace724cd344c5d95c3ac545b9aee86f51fb",
+      "hir_records": 90,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "i32",
+      "index": 44,
+      "source_sha256": "e821c7a9c36909a7a672244e38ca355c0a7d21e05c7fdaa93d6bade0645bf0d8",
+      "hir_records": 92,
+      "ssa_changed": false,
+      "calls": 160
+    },
+    {
+      "type": "i32",
+      "index": 45,
+      "source_sha256": "d9f96e03e77841a38cc61983ace70da29137764e0ba86c15c5f2fc94e182e5cf",
+      "hir_records": 91,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "i32",
+      "index": 46,
+      "source_sha256": "6cff088705e3e14819e484539ad5419969d0d8d810bbac2f0277b27e03eb344a",
+      "hir_records": 92,
+      "ssa_changed": false,
+      "calls": 160
+    },
+    {
+      "type": "i32",
+      "index": 47,
+      "source_sha256": "3704c7673dcf7d75a40d602d70b89aa733a3e35ce1199e917e8fbcf757094099",
+      "hir_records": 90,
+      "ssa_changed": false,
+      "calls": 160
+    },
+    {
+      "type": "i32",
+      "index": 48,
+      "source_sha256": "d3bb6a7cdc2bd8d5c8dda6f130061827601e756388995270680b799685e00572",
+      "hir_records": 93,
+      "ssa_changed": false,
+      "calls": 160
+    },
+    {
+      "type": "i32",
+      "index": 49,
+      "source_sha256": "1221fb198e1120b7504a64c6d66c7ad7c0d46349314c151356356394ec6e5532",
+      "hir_records": 91,
+      "ssa_changed": false,
+      "calls": 160
+    },
+    {
+      "type": "i32",
+      "index": 50,
+      "source_sha256": "57db271aded5c246fb50138691c462d97599f07417dbafbf99a127af513aabd6",
+      "hir_records": 89,
+      "ssa_changed": false,
+      "calls": 160
+    },
+    {
+      "type": "i32",
+      "index": 51,
+      "source_sha256": "1a2153c85991f3b9a6a9c1379057403a27b2f3e0a13f84203571fca7dfbf5c71",
+      "hir_records": 89,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "i32",
+      "index": 52,
+      "source_sha256": "b1caaf39e24304c9d470e35be55f4890246a89ba189d3faa8e9b95163c98b8da",
+      "hir_records": 91,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "i32",
+      "index": 53,
+      "source_sha256": "e52200ae83e714abd83ddb35f79e0102dcf4cb30e7dcf8250d60b5b34652ac89",
+      "hir_records": 95,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "i32",
+      "index": 54,
+      "source_sha256": "2bf7d14ecc616cbeb6ead2d3576c2faa5db4a60f04f62847ebd5b211f354c3be",
+      "hir_records": 93,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "i32",
+      "index": 55,
+      "source_sha256": "e155aed9cca996a23d9747b201ad899dcd654fb70145acecceed2b39738275e3",
+      "hir_records": 91,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "i32",
+      "index": 56,
+      "source_sha256": "0dcd2307b06173e1213d365c048ec387eda7089de5a3290d9a6b80b979486ac3",
+      "hir_records": 89,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "i32",
+      "index": 57,
+      "source_sha256": "ed438c798431c487f5940a1b18ed834ced1f2b5997b0a3d636034693d9bf89fd",
+      "hir_records": 92,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "i32",
+      "index": 58,
+      "source_sha256": "a73d609cf4cdeea9b4bbb9b0a3b1e5a3bb063e53e210debf9045a01e1b000b26",
+      "hir_records": 91,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "i32",
+      "index": 59,
+      "source_sha256": "d4d44a373062d3786fe5297a3277d0a7c33562397ba28bd7e20d58c1f3ccfbd8",
+      "hir_records": 91,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "i32",
+      "index": 60,
+      "source_sha256": "2d4e310288c838428cfec1d2200040b7c94268b819d94e163f4fd49931f33680",
+      "hir_records": 93,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "i32",
+      "index": 61,
+      "source_sha256": "bb1e83d6f2092cb605ec85dce3a7fd19d30bbb9801df20b803c4c56c7a32a846",
+      "hir_records": 92,
+      "ssa_changed": false,
+      "calls": 160
+    },
+    {
+      "type": "i32",
+      "index": 62,
+      "source_sha256": "742762e59b0796ff75202b445a53a5548355789554d1e07262de27c909cfc458",
+      "hir_records": 96,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "i32",
+      "index": 63,
+      "source_sha256": "64a8d5d82634ed86476eae72f56b61c33ca8c20f7fd238185f5d60675d9d4db3",
+      "hir_records": 92,
+      "ssa_changed": false,
+      "calls": 160
+    },
+    {
+      "type": "i32",
+      "index": 64,
+      "source_sha256": "53957669e5dd7a441591f25af0cd8b47f136bffd81401d369d7a26a53e35bf33",
+      "hir_records": 86,
+      "ssa_changed": false,
+      "calls": 160
+    },
+    {
+      "type": "i32",
+      "index": 65,
+      "source_sha256": "488206035ffc12b36da6f7c253e7bdee34e9a040594cf781c23e584a818f4c44",
+      "hir_records": 84,
+      "ssa_changed": false,
+      "calls": 160
+    },
+    {
+      "type": "i32",
+      "index": 66,
+      "source_sha256": "d915a1bb41e76fb484d7eedaa299f28a486252612921a868f0c04e59d0fb6d44",
+      "hir_records": 91,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "i32",
+      "index": 67,
+      "source_sha256": "71d90f0b2dd5a277827223c6f1334a7d95a841a125da93d6f538193c58b5cc05",
+      "hir_records": 92,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "i32",
+      "index": 68,
+      "source_sha256": "9af972039a85d2d16542de0f50c2b9dbb345512edf50579b627fc3bf759f91d7",
+      "hir_records": 92,
+      "ssa_changed": false,
+      "calls": 160
+    },
+    {
+      "type": "i32",
+      "index": 69,
+      "source_sha256": "d878e51e77380cb03533151580eac13ed2c49d8481e98b1c1cf27c3100cfa8b1",
+      "hir_records": 91,
+      "ssa_changed": false,
+      "calls": 160
+    },
+    {
+      "type": "i32",
+      "index": 70,
+      "source_sha256": "295549d19d1866c0489a9ef767c9edf3ce75012b1fcc40d1a118395620b1b879",
+      "hir_records": 94,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "i32",
+      "index": 71,
+      "source_sha256": "ac5ec19cab6164058e467106be224d0fb395bea640cca1ac422c75744e3caa41",
+      "hir_records": 93,
+      "ssa_changed": false,
+      "calls": 160
+    },
+    {
+      "type": "i32",
+      "index": 72,
+      "source_sha256": "9f6e2b8f5b499187ed2db077884049ddc89def38a9a9a48f5bafcd9d128c36fa",
+      "hir_records": 93,
+      "ssa_changed": false,
+      "calls": 160
+    },
+    {
+      "type": "i32",
+      "index": 73,
+      "source_sha256": "36242b3ad9b0a481004bc4fb7a56b4db705589655109d8c6051803908d9b1f57",
+      "hir_records": 86,
+      "ssa_changed": false,
+      "calls": 160
+    },
+    {
+      "type": "i32",
+      "index": 74,
+      "source_sha256": "5f6e7a6393b2385dcdfb6a18406861250da3d358fd122a0654934dfe9185241b",
+      "hir_records": 87,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "i32",
+      "index": 75,
+      "source_sha256": "677e8e6f3d2e81ab35e29b05e0360a3347c4c19945d7e41710dba82b0007ad2c",
+      "hir_records": 93,
+      "ssa_changed": false,
+      "calls": 160
+    },
+    {
+      "type": "i32",
+      "index": 76,
+      "source_sha256": "1c1c5d8eb974f86eb60dcfd938e64b3ea952e275afff99ba8baa07550a2fe240",
+      "hir_records": 92,
+      "ssa_changed": false,
+      "calls": 160
+    },
+    {
+      "type": "i32",
+      "index": 77,
+      "source_sha256": "cf790cb1855d56e6256e8c569d69b8e78bc578fde8d0dc9b7c6d5a0e4900597c",
+      "hir_records": 91,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "i32",
+      "index": 78,
+      "source_sha256": "b4ca02dfb6a98e705357d6669501dbf3b4460a7c9c1f96711b7ded334b8690ff",
+      "hir_records": 90,
+      "ssa_changed": false,
+      "calls": 160
+    },
+    {
+      "type": "i32",
+      "index": 79,
+      "source_sha256": "25f817bf065fdafa7db21371487bd8d037a9d3fa5e471be1584ab8de96dd8a6d",
+      "hir_records": 84,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "i32",
+      "index": 80,
+      "source_sha256": "82be52d14d3601c0d831814d40734b2095bf7b78408dbf17895a58901d8d3785",
+      "hir_records": 87,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "i32",
+      "index": 81,
+      "source_sha256": "2eba80a801b90d839e6ccafd3fc685eda37ea10be420ef3dcf02f633779427c3",
+      "hir_records": 87,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "i32",
+      "index": 82,
+      "source_sha256": "8530e693035bfb86428b116289a86c3382a105aa9dabe8fa7ad6c1d23e65ae09",
+      "hir_records": 88,
+      "ssa_changed": false,
+      "calls": 160
+    },
+    {
+      "type": "i32",
+      "index": 83,
+      "source_sha256": "8c11b8ad11b3d7d7f58cba6a8d9262ff97de72805158ca1f47d966677be30264",
+      "hir_records": 88,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "i32",
+      "index": 84,
+      "source_sha256": "8d49ec6ef23e6e8e62d1eab64b4f250da820056d691438f8bd94a4071495d11e",
+      "hir_records": 89,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "i32",
+      "index": 85,
+      "source_sha256": "6eca2f892bddd2bd2429a20bfaef4e9107de08ea6180cd50d53a0ee01a101092",
+      "hir_records": 89,
+      "ssa_changed": false,
+      "calls": 160
+    },
+    {
+      "type": "i32",
+      "index": 86,
+      "source_sha256": "d64d49d8965797cd0209dc2147f6937a0eb9ff9f7f9ade61118347b9cbcb3a5d",
+      "hir_records": 88,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "i32",
+      "index": 87,
+      "source_sha256": "dc86103f794eaabd5d7ec70c016e2af5f8ae7c5fa58588b9f2268242ac3df1a9",
+      "hir_records": 92,
+      "ssa_changed": false,
+      "calls": 160
+    },
+    {
+      "type": "i32",
+      "index": 88,
+      "source_sha256": "a09c6e3e1b8fd7f7f5d287514a752df660160c069151088b50cfc0a800606494",
+      "hir_records": 93,
+      "ssa_changed": false,
+      "calls": 160
+    },
+    {
+      "type": "i32",
+      "index": 89,
+      "source_sha256": "99048e3f31e630e94df4bf3edb82a0ef4824b6b5e893686530a12b35a893629b",
+      "hir_records": 93,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "i32",
+      "index": 90,
+      "source_sha256": "652880a22125b6488b20048f3cdece222d0284f8d44218c889f7ee7275a896a1",
+      "hir_records": 90,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "i32",
+      "index": 91,
+      "source_sha256": "94b3c731793dbb1974e684e1202506f0c8f9afcc1880fea65b902b76fd52cb76",
+      "hir_records": 86,
+      "ssa_changed": false,
+      "calls": 160
+    },
+    {
+      "type": "i32",
+      "index": 92,
+      "source_sha256": "aa4ff09cccaa31423ff596af8b534268b61e67084654392b379a758cc2fda3eb",
+      "hir_records": 91,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "i32",
+      "index": 93,
+      "source_sha256": "cf7bd02f2687cb16242bc29eb349ffdf5e11ed60159b96bd8164390872ea0a5f",
+      "hir_records": 93,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "i32",
+      "index": 94,
+      "source_sha256": "e5fdfb6eac6b9f0d77ee97b2bd64ae9f01d926c5b910fd6d6639d7723d9d949b",
+      "hir_records": 94,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "i32",
+      "index": 95,
+      "source_sha256": "f7c45c63a3d6ab933ece1dd6274c1546932fed6eea7c8f93dd542080a7b0a25b",
+      "hir_records": 87,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "i32",
+      "index": 96,
+      "source_sha256": "b9ac5b78d269b0a5e730d57e0fe0a4344b05aacf105e923714bd10cc807c60bb",
+      "hir_records": 93,
+      "ssa_changed": false,
+      "calls": 160
+    },
+    {
+      "type": "i32",
+      "index": 97,
+      "source_sha256": "fb7d32675ec6a39d3436d60cea8e92a7d7f6312546e38d4851776cfc5f4b8e6e",
+      "hir_records": 87,
+      "ssa_changed": false,
+      "calls": 160
+    },
+    {
+      "type": "i32",
+      "index": 98,
+      "source_sha256": "c7d5b7804994179f64c68a77e0bc74446b7f937a323cb8980425420bc5d9b535",
+      "hir_records": 92,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "i32",
+      "index": 99,
+      "source_sha256": "b398aaa6d6e97a2dcb1972803070a8eeaf164e50ec4dc6623f37530ea08fde08",
+      "hir_records": 91,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "i32",
+      "index": 100,
+      "source_sha256": "acc972316abe4a0cad47262aa3270db37b811c35dc4c72ef04ae97acd2ef97ff",
+      "hir_records": 95,
+      "ssa_changed": false,
+      "calls": 160
+    },
+    {
+      "type": "i32",
+      "index": 101,
+      "source_sha256": "e076774902cb97d7efaf3d460f39bc1723b47aab4d95fcd651f1c528c83f41cb",
+      "hir_records": 92,
+      "ssa_changed": false,
+      "calls": 160
+    },
+    {
+      "type": "i32",
+      "index": 102,
+      "source_sha256": "5f948e87dade1bfee47a09b4057fc5dceba5769ba5b82952453f84366f71b626",
+      "hir_records": 92,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "i32",
+      "index": 103,
+      "source_sha256": "d8934b46a062e75e6f077b64bf32b6ea8ec804b4f9de31f9c54124bb50425ac6",
+      "hir_records": 92,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "i32",
+      "index": 104,
+      "source_sha256": "a89fd64463d9f7e1634362be70dc98f83fcf4ad2a197e95de219ff798bb0ac65",
+      "hir_records": 90,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "i32",
+      "index": 105,
+      "source_sha256": "4bbf72950ef2b6dc15cbb79156f3f1654f983adfcdb656023722a250e3217278",
+      "hir_records": 87,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "i32",
+      "index": 106,
+      "source_sha256": "ab18dd197ee843a83a1b07db1a59b2d08d9a266ff7b9ea61f6e1614fde61068a",
+      "hir_records": 88,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "i32",
+      "index": 107,
+      "source_sha256": "74b49b1df6c5b45891f9003fbfa6edba7a10374232d6f628bfb68532e1eadc8e",
+      "hir_records": 87,
+      "ssa_changed": false,
+      "calls": 160
+    },
+    {
+      "type": "i32",
+      "index": 108,
+      "source_sha256": "958246d8d0f2c5b5bf89ae8bae3beb2ee41b7910655ffaee45ae3de8fbd93fc4",
+      "hir_records": 88,
+      "ssa_changed": false,
+      "calls": 160
+    },
+    {
+      "type": "i32",
+      "index": 109,
+      "source_sha256": "ba6c0eaf35e5d49cdad5cb983019309bce948387ebf9a9de5caa211b9a7fce03",
+      "hir_records": 90,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "i32",
+      "index": 110,
+      "source_sha256": "90410cef049c218d8df47df80d363e695997b78d1082b00fce6212882cb43eac",
+      "hir_records": 94,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "i32",
+      "index": 111,
+      "source_sha256": "b7a6f911477f0ea13724922402bbac9bb8a946d09ab5bca088d28783ec4513da",
+      "hir_records": 87,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "i32",
+      "index": 112,
+      "source_sha256": "12f92031554e7fe73205318e92a2fbb3af984dd36e15c131b060747c7cec2076",
+      "hir_records": 89,
+      "ssa_changed": false,
+      "calls": 160
+    },
+    {
+      "type": "i32",
+      "index": 113,
+      "source_sha256": "b576e6fea050223f270b856be835b57d648851f6739111768b1b2fa225c44c47",
+      "hir_records": 93,
+      "ssa_changed": false,
+      "calls": 160
+    },
+    {
+      "type": "i32",
+      "index": 114,
+      "source_sha256": "63d808239be2e70e31d4d8865f3c3d4cc907b15cb59a5ce025aa9cbf26224f96",
+      "hir_records": 94,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "i32",
+      "index": 115,
+      "source_sha256": "f77f37a43a488ce716a84efcd25896cdd85fac88426e3fce77d86db0a16277cc",
+      "hir_records": 89,
+      "ssa_changed": false,
+      "calls": 160
+    },
+    {
+      "type": "i32",
+      "index": 116,
+      "source_sha256": "e9f0df608f33f2c040bc717851377c22a30d8cf2f5b414bcd9b61477976a28e8",
+      "hir_records": 90,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "i32",
+      "index": 117,
+      "source_sha256": "fbd51020f5f73aa94780ace1ba9979518933b9055865b819946d805eebd891e3",
+      "hir_records": 91,
+      "ssa_changed": false,
+      "calls": 160
+    },
+    {
+      "type": "i32",
+      "index": 118,
+      "source_sha256": "e1a9432e07fddc1b225853f01ffde10efd9a6d2e01b54958d75469a48ab66883",
+      "hir_records": 84,
+      "ssa_changed": false,
+      "calls": 160
+    },
+    {
+      "type": "i32",
+      "index": 119,
+      "source_sha256": "61ed414928858991e0d99aacc5736e7dab2841db88cc6448c22cca134ac4902d",
+      "hir_records": 85,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "i32",
+      "index": 120,
+      "source_sha256": "789615f6a402886ddb2fbbb9d27cfeb271b0acbdd69ea7eed022f2e36fd1edfd",
+      "hir_records": 93,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "i32",
+      "index": 121,
+      "source_sha256": "9cb3dabfab4e10ef40398dd7d28189d6be1d71c068669df14219b36c0a0276dd",
+      "hir_records": 92,
+      "ssa_changed": false,
+      "calls": 160
+    },
+    {
+      "type": "i32",
+      "index": 122,
+      "source_sha256": "a2af6fc1bdd3e9064515ddf5801c053b0a119c5477c106b3169f0995a5fa7a54",
+      "hir_records": 93,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "i32",
+      "index": 123,
+      "source_sha256": "ccc690418d5f8cd1746095e42025d2943992e6c0f026116d6c241abed022a3d2",
+      "hir_records": 89,
+      "ssa_changed": false,
+      "calls": 160
+    },
+    {
+      "type": "i32",
+      "index": 124,
+      "source_sha256": "3f20f07bc6dd50e2f9748e30bb11ad90c77819b0577453dcd16b1bd375efa217",
+      "hir_records": 94,
+      "ssa_changed": false,
+      "calls": 160
+    },
+    {
+      "type": "i32",
+      "index": 125,
+      "source_sha256": "036688163c09f2be500267dbf298101df7a1c73d202fbf4103fad650cf70205e",
+      "hir_records": 87,
+      "ssa_changed": false,
+      "calls": 160
+    },
+    {
+      "type": "i32",
+      "index": 126,
+      "source_sha256": "f1f4c8af3e9b860127e19cd509c55cd2500295c5e178101016db00be0d3759d0",
+      "hir_records": 91,
+      "ssa_changed": false,
+      "calls": 160
+    },
+    {
+      "type": "i32",
+      "index": 127,
+      "source_sha256": "389d439c3acbfc07a9f9cecc6b72ead738e6664d0f1c87f09231b425e0870eb5",
+      "hir_records": 93,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "u32",
+      "index": 0,
+      "source_sha256": "ceeae77d7fd2da713e1a7cfb7c8ed82efd74156d6c60b7f9a77c5f217be9f7b9",
+      "hir_records": 90,
+      "ssa_changed": false,
+      "calls": 160
+    },
+    {
+      "type": "u32",
+      "index": 1,
+      "source_sha256": "4bc46e7bdfe8db0e0a3fc329844440dc4ee4a8e81811432924b4e6ca4bb14a3b",
+      "hir_records": 88,
+      "ssa_changed": false,
+      "calls": 160
+    },
+    {
+      "type": "u32",
+      "index": 2,
+      "source_sha256": "48c91113a0de22e498622485ce82c01d1eece7ed166d52e3ec58fb9b947bff40",
+      "hir_records": 88,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "u32",
+      "index": 3,
+      "source_sha256": "42c99c3a2662f429f688f15cb4387689ff8c4b603327d99a422dc2dc726dd851",
+      "hir_records": 88,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "u32",
+      "index": 4,
+      "source_sha256": "aabeedfc8fb1b44bbac0eaf0dd7633ebd8f969aaf672ac7ca8e7b9d1bd57a683",
+      "hir_records": 88,
+      "ssa_changed": false,
+      "calls": 160
+    },
+    {
+      "type": "u32",
+      "index": 5,
+      "source_sha256": "9e0f175009b318449511b9be5d1c8d47ba7b5a478c26c40de61d208ea055d97b",
+      "hir_records": 89,
+      "ssa_changed": false,
+      "calls": 160
+    },
+    {
+      "type": "u32",
+      "index": 6,
+      "source_sha256": "c941fee30a052ba47750a35983a481d3a77dd5e9d12ab00d8aed5a062ece0213",
+      "hir_records": 89,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "u32",
+      "index": 7,
+      "source_sha256": "88ed28e7ef96b66a8c210219c3ad158b41c5ea07fe5304964dc4a6d390acedfd",
+      "hir_records": 88,
+      "ssa_changed": false,
+      "calls": 160
+    },
+    {
+      "type": "u32",
+      "index": 8,
+      "source_sha256": "5706c3d5517e83e4e6162523508c6d2d161da2e006916992ce87fd28cd3b9483",
+      "hir_records": 90,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "u32",
+      "index": 9,
+      "source_sha256": "9db4afdfd37ec7396282cfcaa8459dd1df86d78ad7cf7b17d0c0032160290536",
+      "hir_records": 89,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "u32",
+      "index": 10,
+      "source_sha256": "f9a88389c48ee81823d4e4c5b42d6a201e9280797ecbca2e1b3759d9682611eb",
+      "hir_records": 98,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "u32",
+      "index": 11,
+      "source_sha256": "dd1e1e9438b907b16e2e7334e7975748a4b7229c56b0d43b06d94627307a090b",
+      "hir_records": 90,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "u32",
+      "index": 12,
+      "source_sha256": "3c52ff45239612500f95c98b76eb595478a3d79f26efdbab602c309522432d97",
+      "hir_records": 88,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "u32",
+      "index": 13,
+      "source_sha256": "cab5e6eb542b0f4b0426d2a9872621178132ecad9239daeb10e00377db6378f4",
+      "hir_records": 92,
+      "ssa_changed": false,
+      "calls": 160
+    },
+    {
+      "type": "u32",
+      "index": 14,
+      "source_sha256": "60bb9b4df3f4450f177a947d3a0b42518e155b69ad01c84a7d0de5e22c568cee",
+      "hir_records": 88,
+      "ssa_changed": false,
+      "calls": 160
+    },
+    {
+      "type": "u32",
+      "index": 15,
+      "source_sha256": "ed28843198cf9b3fe5a330f276d4990d02d6798df414497769842982b546b6e8",
+      "hir_records": 92,
+      "ssa_changed": false,
+      "calls": 160
+    },
+    {
+      "type": "u32",
+      "index": 16,
+      "source_sha256": "079baa57b8a557820498f26c76f23757c1fc6e134f27a34c49045da02f15ea53",
+      "hir_records": 91,
+      "ssa_changed": false,
+      "calls": 160
+    },
+    {
+      "type": "u32",
+      "index": 17,
+      "source_sha256": "2420901e155281f353f26d8e8b6520c5b93e7c5e82fc970d0b0abdb414910968",
+      "hir_records": 92,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "u32",
+      "index": 18,
+      "source_sha256": "3057d475f8af684702cc6e55f7868ac707ebd2c8517e23ec981635737e93485f",
+      "hir_records": 92,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "u32",
+      "index": 19,
+      "source_sha256": "8417efb3b5b6fa5aeffa5b4d725ff8708ace2710e334002122ecce9a2128d456",
+      "hir_records": 89,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "u32",
+      "index": 20,
+      "source_sha256": "712dac35476dcb3c15b9ec9b767fd7169ab493849c018bea8dc532349579900e",
+      "hir_records": 92,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "u32",
+      "index": 21,
+      "source_sha256": "a3d1f2e6c72af386914531ea0c25b30f11f1ae272f5a7be9559f95b6df2e70f1",
+      "hir_records": 93,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "u32",
+      "index": 22,
+      "source_sha256": "ac41c13060e4720f936bdc5c71c7c4ba788133dd2fde9dd1323f2efd140eea77",
+      "hir_records": 91,
+      "ssa_changed": false,
+      "calls": 160
+    },
+    {
+      "type": "u32",
+      "index": 23,
+      "source_sha256": "f1583841a403ad341d00f1f569d59ca5a7d28c3d59a2c8ecebde5488af9b4390",
+      "hir_records": 91,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "u32",
+      "index": 24,
+      "source_sha256": "52fdc5a8bac1239617faa2a373abb59e98381df2b2bb74cd62eafb38f14147fd",
+      "hir_records": 91,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "u32",
+      "index": 25,
+      "source_sha256": "21c1a40f1a3f4580cf85a451305c59db7f56286537f6f30fe82d20b404ee68a2",
+      "hir_records": 89,
+      "ssa_changed": false,
+      "calls": 160
+    },
+    {
+      "type": "u32",
+      "index": 26,
+      "source_sha256": "01cbe73260ddd71c2c91ca9c3a0172afdef8951745f6c0c9413aeddba7b70edf",
+      "hir_records": 89,
+      "ssa_changed": false,
+      "calls": 160
+    },
+    {
+      "type": "u32",
+      "index": 27,
+      "source_sha256": "aba052b75bf65df7b18de4c2a3772fdee371113b613405c271da0dc294899f31",
+      "hir_records": 92,
+      "ssa_changed": false,
+      "calls": 160
+    },
+    {
+      "type": "u32",
+      "index": 28,
+      "source_sha256": "62cca4cb19b962287cd02d1de77f82bd6f1ab20699986ffb25f47f6f8a74177c",
+      "hir_records": 90,
+      "ssa_changed": false,
+      "calls": 160
+    },
+    {
+      "type": "u32",
+      "index": 29,
+      "source_sha256": "c590b4c1b5a8e2cbcfa214c8286984fc28ed68c768cb517a890986a954e9322d",
+      "hir_records": 89,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "u32",
+      "index": 30,
+      "source_sha256": "306bd1b276077a7a799230429703d82708cc3f13deec9365ffbb71d8a3e48b1d",
+      "hir_records": 88,
+      "ssa_changed": false,
+      "calls": 160
+    },
+    {
+      "type": "u32",
+      "index": 31,
+      "source_sha256": "901b830672a2fcf0d9e60b69973b1ed1afcd0de962c66dfdaac4b1f82b967ee6",
+      "hir_records": 92,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "u32",
+      "index": 32,
+      "source_sha256": "f880230527d534430e148c0f49995165141f015cac6a4bd78d6570b5d268334e",
+      "hir_records": 87,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "u32",
+      "index": 33,
+      "source_sha256": "0d389ddb0af077453e1fe9e4fc0d82ed8b4c2547734ac264ec8fe38558eb562e",
+      "hir_records": 90,
+      "ssa_changed": false,
+      "calls": 160
+    },
+    {
+      "type": "u32",
+      "index": 34,
+      "source_sha256": "7b691d67b96f10f8ff08d98c06338aa60ed2b2ffb8a2c5756304d1339ac5c728",
+      "hir_records": 89,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "u32",
+      "index": 35,
+      "source_sha256": "bfa1ab91019ea07473eca517c8e398756bc461b3baf2c87131dccb1b47f01bee",
+      "hir_records": 93,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "u32",
+      "index": 36,
+      "source_sha256": "edd96647747819c2f0338eace3431a459c0ef6f86c29ccf9f6d16957dcf4ff5b",
+      "hir_records": 92,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "u32",
+      "index": 37,
+      "source_sha256": "143cca32a2b40a51abd2cf1711dae860da1ec0bdad50840ddce74b0c19e339b5",
+      "hir_records": 90,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "u32",
+      "index": 38,
+      "source_sha256": "46cc8453de2fcbd2e2ad1aeed103a1e8bf6ba11956c54a51bd9a9a44013ddbf7",
+      "hir_records": 91,
+      "ssa_changed": false,
+      "calls": 160
+    },
+    {
+      "type": "u32",
+      "index": 39,
+      "source_sha256": "7c37d6cd62eff0f24d2da7e9bbf2236582838cb5bc146d3e0450b9f90f820838",
+      "hir_records": 88,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "u32",
+      "index": 40,
+      "source_sha256": "14ffa8f1ab30b0b1462df77ce6a8de7699fe3e1004ce29dbf67c7d96ad9301e3",
+      "hir_records": 92,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "u32",
+      "index": 41,
+      "source_sha256": "074158d1d0836330343310620d6a72705c3d325e5984ef47bdfef66074a79b97",
+      "hir_records": 87,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "u32",
+      "index": 42,
+      "source_sha256": "4388e13a5ab081c177bb8c5daf2403995db4f8738443c9d6f84dcae3132169f3",
+      "hir_records": 92,
+      "ssa_changed": false,
+      "calls": 160
+    },
+    {
+      "type": "u32",
+      "index": 43,
+      "source_sha256": "f4f78ab6af48ecbe43e05cb2d7bf67b8e7f3da2a1bfa3471085824445fbf7017",
+      "hir_records": 88,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "u32",
+      "index": 44,
+      "source_sha256": "015d3114be710e0400da236040c0003d74c63946818391d3f1c810867a98e5c9",
+      "hir_records": 88,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "u32",
+      "index": 45,
+      "source_sha256": "0fe14fc7fe14ef2b679030e05221f7973fd5c427c417a46858e40680610377f7",
+      "hir_records": 89,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "u32",
+      "index": 46,
+      "source_sha256": "38d62a3a5380e9a66c8ca76731f72d880e8ab3dd04583ba2b7e0ce52e9e623a4",
+      "hir_records": 92,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "u32",
+      "index": 47,
+      "source_sha256": "793f2b1b77273748acd7135f380b2341542d409e0e42046784980473c5a46c1f",
+      "hir_records": 94,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "u32",
+      "index": 48,
+      "source_sha256": "3c561a145f4b5d2198eb9617104a6814f2a44a4181c021071534fed94254fcfa",
+      "hir_records": 93,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "u32",
+      "index": 49,
+      "source_sha256": "0e5fa65a45bf0aa8e49aba33c83a4a0b3ad59cb2c5e5ffbad328d03f2c940f69",
+      "hir_records": 94,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "u32",
+      "index": 50,
+      "source_sha256": "6fa464b75321e8a9d7d1d31ba4c28cd7b84439d1c86199842828255580902007",
+      "hir_records": 91,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "u32",
+      "index": 51,
+      "source_sha256": "4f695ac4ba6173725244a3d7f8587d35be0c139bfaa0ebcc10be9fda4de9fc95",
+      "hir_records": 94,
+      "ssa_changed": false,
+      "calls": 160
+    },
+    {
+      "type": "u32",
+      "index": 52,
+      "source_sha256": "b6fc72653fd58d34409e02fac1a7aba43ee842be2b970292bf918d8e191858f5",
+      "hir_records": 93,
+      "ssa_changed": false,
+      "calls": 160
+    },
+    {
+      "type": "u32",
+      "index": 53,
+      "source_sha256": "915256f6844e23f79d6a95749e1e8c2781fa5dcf730a55d6d984c5870cfe2378",
+      "hir_records": 89,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "u32",
+      "index": 54,
+      "source_sha256": "9c47878648b9c85c02e7cdd8dbda9d1b2c40d71c33ca45af3ea6aec224b64976",
+      "hir_records": 87,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "u32",
+      "index": 55,
+      "source_sha256": "4b56f6219951bedff5e1d7254a271f9cf2c3adf1fa67a4d7163702ae143ee3f6",
+      "hir_records": 88,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "u32",
+      "index": 56,
+      "source_sha256": "e01ab873eac59cc15ac7b9eb43390dec6d20b3af6173a2cfd12ae283d3de514a",
+      "hir_records": 94,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "u32",
+      "index": 57,
+      "source_sha256": "6f6787fd8aae5e94a601e0700662bc05a472c17201b162b68b0024b328a7fb4a",
+      "hir_records": 90,
+      "ssa_changed": false,
+      "calls": 160
+    },
+    {
+      "type": "u32",
+      "index": 58,
+      "source_sha256": "89a5d494acd5b8450e60826686be5f00b75115ca32dc8e6c682e4e786c0f0b8b",
+      "hir_records": 90,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "u32",
+      "index": 59,
+      "source_sha256": "1acf14f6165781892a7e692844075feaccf6ddfd7c6d7fa54f0d107726bce420",
+      "hir_records": 90,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "u32",
+      "index": 60,
+      "source_sha256": "a734958f9298e2ebf6dc5182f2a2868b3076b8f0238c75aab82ad09e60e49e28",
+      "hir_records": 86,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "u32",
+      "index": 61,
+      "source_sha256": "25d5bdf52192efa048331f09a5f0071a854df4d2037f1ab82c7414ef99def8d5",
+      "hir_records": 92,
+      "ssa_changed": false,
+      "calls": 160
+    },
+    {
+      "type": "u32",
+      "index": 62,
+      "source_sha256": "c030666d66d698552911ca2400f6f5f844e4a5eb9a60420d9c69ed172b7c0d9b",
+      "hir_records": 92,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "u32",
+      "index": 63,
+      "source_sha256": "27790640f0d5b1095b4debd560bf1bae392d04c608a8f5e6dc4fc1dc765fcfee",
+      "hir_records": 87,
+      "ssa_changed": false,
+      "calls": 160
+    },
+    {
+      "type": "u32",
+      "index": 64,
+      "source_sha256": "e9c5b6b23b51c9ebee5a1493f9f71ca82328c076501a4c8e8734aab993a5b090",
+      "hir_records": 88,
+      "ssa_changed": false,
+      "calls": 160
+    },
+    {
+      "type": "u32",
+      "index": 65,
+      "source_sha256": "26727b8d1f99df0de97ca78261d1df07e905bef209fdfcea0ed848601f2b8b8e",
+      "hir_records": 90,
+      "ssa_changed": false,
+      "calls": 160
+    },
+    {
+      "type": "u32",
+      "index": 66,
+      "source_sha256": "5f64c23f5c7fcc7c85c885e3bdf9031d50551c3110a1c94c3806bb62093b7c86",
+      "hir_records": 95,
+      "ssa_changed": false,
+      "calls": 160
+    },
+    {
+      "type": "u32",
+      "index": 67,
+      "source_sha256": "b705e44f126bdf7633f115291cb6a905b543eea83058d3d916d40eaf642662c2",
+      "hir_records": 94,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "u32",
+      "index": 68,
+      "source_sha256": "1320ad0100a85c3da25a723be6c992cde3f0fda7c61c57ff657c681d04ca3425",
+      "hir_records": 94,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "u32",
+      "index": 69,
+      "source_sha256": "5c5a7c84437f2fcf63864d19bc425bfa52fddfea1d4c85989f40c58d054b98f4",
+      "hir_records": 90,
+      "ssa_changed": false,
+      "calls": 160
+    },
+    {
+      "type": "u32",
+      "index": 70,
+      "source_sha256": "c53634fdbd1647575d8d2308822b7153a07a0a00e00f120c18bd186a578d4f8e",
+      "hir_records": 93,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "u32",
+      "index": 71,
+      "source_sha256": "ffe4fef4c5a59955353a0164b48fe20882af34d7eec3644befbaf48006e3e21e",
+      "hir_records": 93,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "u32",
+      "index": 72,
+      "source_sha256": "f7d2c1cafe941dc99454bbc7eeae834936c6c67aef0ec59b20765bddcdf674dc",
+      "hir_records": 89,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "u32",
+      "index": 73,
+      "source_sha256": "45f7dc1fdb5d4390d1b66869b903c60c3962586d9c760f08fcb50f6a1660ed3c",
+      "hir_records": 92,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "u32",
+      "index": 74,
+      "source_sha256": "cbfc67284570fd63e46e177bc100ef6ac487c200466662b983abcb7fa8ccfac4",
+      "hir_records": 89,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "u32",
+      "index": 75,
+      "source_sha256": "43e5548dc8b4100f7fc5e1d53e2753c7d46ed28795b9fb3f689898cc8994a896",
+      "hir_records": 92,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "u32",
+      "index": 76,
+      "source_sha256": "4d948b8b231313352357dc058ed87a6da9cbcd5efa19dabb97ac3f9d5e42d45f",
+      "hir_records": 88,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "u32",
+      "index": 77,
+      "source_sha256": "e442b9a28f8cb1fb05069e44a2e7891c9f18b69d38b8cbb33a312bca4234d9e5",
+      "hir_records": 91,
+      "ssa_changed": false,
+      "calls": 160
+    },
+    {
+      "type": "u32",
+      "index": 78,
+      "source_sha256": "58354a33f953acc64521cf19131e66b549948656e267c8b61a44d658c532a847",
+      "hir_records": 88,
+      "ssa_changed": false,
+      "calls": 160
+    },
+    {
+      "type": "u32",
+      "index": 79,
+      "source_sha256": "167fd0984eefb2af6022fdf6c30096756e7709349879c2f61b7a6d58ba8430de",
+      "hir_records": 95,
+      "ssa_changed": false,
+      "calls": 160
+    },
+    {
+      "type": "u32",
+      "index": 80,
+      "source_sha256": "1f9f41a90d8b266c8c5d18324e57548bf3c52e757c5ec7c2c19f36284aedc18b",
+      "hir_records": 93,
+      "ssa_changed": false,
+      "calls": 160
+    },
+    {
+      "type": "u32",
+      "index": 81,
+      "source_sha256": "a36df47d6b061b33454bf868690435ad5de2e851fd63c905468799f02abced76",
+      "hir_records": 92,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "u32",
+      "index": 82,
+      "source_sha256": "83a483995894ae883ac33ca258ca5d6756f516ceca49abc36baf0fb08245f988",
+      "hir_records": 87,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "u32",
+      "index": 83,
+      "source_sha256": "edbe8d8d7473b8816437ff517cb32cc16e4176d763e152c231363be49ac7c80a",
+      "hir_records": 91,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "u32",
+      "index": 84,
+      "source_sha256": "7ca9ac341533e18ea4c4ac16b8c53e7560fad9e01ff74752dbe0d13ccec3ffd2",
+      "hir_records": 90,
+      "ssa_changed": false,
+      "calls": 160
+    },
+    {
+      "type": "u32",
+      "index": 85,
+      "source_sha256": "c098ec6dba1bebc4bb48e21a49a079fe2954e94f45faa14c83699e8875b301f2",
+      "hir_records": 90,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "u32",
+      "index": 86,
+      "source_sha256": "94053ac2d25c4bff54b24515d4c218239eb3ce1ec4f3739dac7461fe2935aa92",
+      "hir_records": 91,
+      "ssa_changed": false,
+      "calls": 160
+    },
+    {
+      "type": "u32",
+      "index": 87,
+      "source_sha256": "15f7d72c53023bb146abd2b3160d483d16eddd55f1c9f5f30441ea05bdbccd2d",
+      "hir_records": 90,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "u32",
+      "index": 88,
+      "source_sha256": "30845d172fce3f00fecb33b40e54f1cb0c1363a46d6ea663aebe20f09a2966cb",
+      "hir_records": 93,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "u32",
+      "index": 89,
+      "source_sha256": "824547dc3498385dae701ef2905a1c5886c6df41246f68afbc190ce47746cde5",
+      "hir_records": 84,
+      "ssa_changed": false,
+      "calls": 160
+    },
+    {
+      "type": "u32",
+      "index": 90,
+      "source_sha256": "3db76d927e15de0617627a1513b2fa1e19fd772543159a2e90daf6e2d5d9ca07",
+      "hir_records": 91,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "u32",
+      "index": 91,
+      "source_sha256": "9421037cc08a129f56a5fae3d5f927b1147b3d252cda6b12794934645c14638e",
+      "hir_records": 93,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "u32",
+      "index": 92,
+      "source_sha256": "1b448672608c14e5f3e58abb6bf707db2763143e653e2eeedf979d83bf453917",
+      "hir_records": 86,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "u32",
+      "index": 93,
+      "source_sha256": "9d99524daff70798b52aba190f524d787fd5bcf79c1df0ff6e8e875920c98356",
+      "hir_records": 93,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "u32",
+      "index": 94,
+      "source_sha256": "43717b7383a48e680eddaa17b3b0effdfb5a1ff3c5a4ac0de1fbce833f5a0132",
+      "hir_records": 92,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "u32",
+      "index": 95,
+      "source_sha256": "fca0bdaa6bde6ea81df3045cf1e7b4acff78954acc3520cc30a3876c94753629",
+      "hir_records": 89,
+      "ssa_changed": false,
+      "calls": 160
+    },
+    {
+      "type": "u32",
+      "index": 96,
+      "source_sha256": "f93c2a1987b49f5dcb5d3dd5b32be7eec4a4d08858bc82534b396eab49f015ab",
+      "hir_records": 91,
+      "ssa_changed": false,
+      "calls": 160
+    },
+    {
+      "type": "u32",
+      "index": 97,
+      "source_sha256": "3176349e0b7f098e9221ef7ee5497546f47d1a30c94cc9058f00675743f6464f",
+      "hir_records": 89,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "u32",
+      "index": 98,
+      "source_sha256": "b526c5ec294c5ea4794a14164da1a1f6bd047093843cb4c8a65f6e91f1419a88",
+      "hir_records": 87,
+      "ssa_changed": false,
+      "calls": 160
+    },
+    {
+      "type": "u32",
+      "index": 99,
+      "source_sha256": "9c623082718d72729271d81530a561b653ca3667f097e457a11d790c592c2028",
+      "hir_records": 88,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "u32",
+      "index": 100,
+      "source_sha256": "2b528855570f5e48428b50b518b774900f691c3f3fc2f6da282a2ec4b534da4e",
+      "hir_records": 90,
+      "ssa_changed": false,
+      "calls": 160
+    },
+    {
+      "type": "u32",
+      "index": 101,
+      "source_sha256": "992425b414f0c40520de72118c88b0173e6f7f24383d8b5e919d7d3d69fcc6c7",
+      "hir_records": 88,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "u32",
+      "index": 102,
+      "source_sha256": "2905d70d2fdfb016e58a40936caaaff1ea66c823e0548b7cc0f97226d4271649",
+      "hir_records": 89,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "u32",
+      "index": 103,
+      "source_sha256": "e4916a0c69b0e8d93554e972d6f5f59fbe60c43bc3e38d84fcac7c49ae1941fe",
+      "hir_records": 95,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "u32",
+      "index": 104,
+      "source_sha256": "859ddb5e3f0eddb153cb4c9aaf35290f10660493007808e8fa8380b89bf1c03e",
+      "hir_records": 94,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "u32",
+      "index": 105,
+      "source_sha256": "02a8dbcbc396f74249dc8ee9a86661cac12ef3cfb43f37816dda16b1e3336ca6",
+      "hir_records": 92,
+      "ssa_changed": false,
+      "calls": 160
+    },
+    {
+      "type": "u32",
+      "index": 106,
+      "source_sha256": "47b2a618cd4722da4169bcad00023ff6445f4db67433633d0d4651363921546e",
+      "hir_records": 89,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "u32",
+      "index": 107,
+      "source_sha256": "08e159d7cf88cec6a8882b5c23d82ba3097685afe50e871e48c9a82e20ae7974",
+      "hir_records": 93,
+      "ssa_changed": false,
+      "calls": 160
+    },
+    {
+      "type": "u32",
+      "index": 108,
+      "source_sha256": "55242e169c007c0bf01e05d1c692622a57d6a2399a57756632acd30900ff06ff",
+      "hir_records": 87,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "u32",
+      "index": 109,
+      "source_sha256": "64dd24fbf58514d1a214f4cb487881b65c21e92ac1787e244108a4561e917716",
+      "hir_records": 92,
+      "ssa_changed": false,
+      "calls": 160
+    },
+    {
+      "type": "u32",
+      "index": 110,
+      "source_sha256": "71bcf2c406fbda7c4b235bfba1fa88cbd02942626f59e7dfe840a4648a86ecbe",
+      "hir_records": 94,
+      "ssa_changed": false,
+      "calls": 160
+    },
+    {
+      "type": "u32",
+      "index": 111,
+      "source_sha256": "65cde8f2caddeb14b81a532291c0a4d5cf8af750295cbe296459288b79da210f",
+      "hir_records": 91,
+      "ssa_changed": false,
+      "calls": 160
+    },
+    {
+      "type": "u32",
+      "index": 112,
+      "source_sha256": "2c4f284a5a3f11af411cc7cc7edf393ef622a737240ec7331885e7f458d6acfd",
+      "hir_records": 89,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "u32",
+      "index": 113,
+      "source_sha256": "097a550b853e733539895b1aeebf5765aa85c1a26356807349af8daff18aeadc",
+      "hir_records": 91,
+      "ssa_changed": false,
+      "calls": 160
+    },
+    {
+      "type": "u32",
+      "index": 114,
+      "source_sha256": "aadfdc4293a29bbbb08dc8d8aca61bd6315366e925056686287de4ec3e7c360a",
+      "hir_records": 90,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "u32",
+      "index": 115,
+      "source_sha256": "e11111d309cc24ddace7fbe9a07ccc3df8b9732ed97aa33613f5c4e1c6a996b3",
+      "hir_records": 94,
+      "ssa_changed": false,
+      "calls": 160
+    },
+    {
+      "type": "u32",
+      "index": 116,
+      "source_sha256": "58e8e9e3a92243864040b5d9df6341f74bf80725018ae4c53db1cfe78d3b0aa8",
+      "hir_records": 89,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "u32",
+      "index": 117,
+      "source_sha256": "b99ecf4371740e5bfbfe04f75e900f3e9ca4fccc57ee6befe24cabf84082ae53",
+      "hir_records": 95,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "u32",
+      "index": 118,
+      "source_sha256": "8c26169c8b727ba7ae1173e3b34d1cbe4937164f1cafc64b7102a5a59db98c9b",
+      "hir_records": 84,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "u32",
+      "index": 119,
+      "source_sha256": "ddefbee94f95232905917fcb30ac728d9df760ee2808202ccce200831e999314",
+      "hir_records": 88,
+      "ssa_changed": false,
+      "calls": 160
+    },
+    {
+      "type": "u32",
+      "index": 120,
+      "source_sha256": "b3755f865c6818c2de18b21f003098ab63a44521efc93c3f707f4839395c3bf2",
+      "hir_records": 92,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "u32",
+      "index": 121,
+      "source_sha256": "1f5d72630d928a99f156b80fae6af8b4e1a6d149e72f7b2aa2048db8526b03b5",
+      "hir_records": 90,
+      "ssa_changed": false,
+      "calls": 160
+    },
+    {
+      "type": "u32",
+      "index": 122,
+      "source_sha256": "fdd1f4743e9737bdad54aa0454abb1281b1d85db1bf965b7260eea34bcf02219",
+      "hir_records": 91,
+      "ssa_changed": false,
+      "calls": 160
+    },
+    {
+      "type": "u32",
+      "index": 123,
+      "source_sha256": "d6f97222550347ff9d635e0a38844f2d727babdf333040f5bf7981473f89064b",
+      "hir_records": 92,
+      "ssa_changed": false,
+      "calls": 160
+    },
+    {
+      "type": "u32",
+      "index": 124,
+      "source_sha256": "0465acb0b9f22d84b481b4d22023c16f40b9d99d36c2003c8ea0bbb06b10408d",
+      "hir_records": 90,
+      "ssa_changed": false,
+      "calls": 160
+    },
+    {
+      "type": "u32",
+      "index": 125,
+      "source_sha256": "0a75ef337420cbc47b965f8a0434c772b8a80aed7dacc83838d9cfd03177eb12",
+      "hir_records": 89,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "u32",
+      "index": 126,
+      "source_sha256": "d06c242c7465585595dd9fb20fdbd7e31a66923661f344cf7ea63b987486831c",
+      "hir_records": 89,
+      "ssa_changed": false,
+      "calls": 160
+    },
+    {
+      "type": "u32",
+      "index": 127,
+      "source_sha256": "a4de42398ca2b57081f8e1e67291e73d665a64b1b5a1084ee964d79e0118d0b2",
+      "hir_records": 89,
+      "ssa_changed": false,
+      "calls": 160
+    },
+    {
+      "type": "i64",
+      "index": 0,
+      "source_sha256": "e06c2e2b00ba7d2766229e7442abd726e6b625e77b301fbc233a7c38537f76e7",
+      "hir_records": 90,
+      "ssa_changed": false,
+      "calls": 160
+    },
+    {
+      "type": "i64",
+      "index": 1,
+      "source_sha256": "fc6e334cdd4a66524c166ce3613557af2949a8b461551207b86d98806949e909",
+      "hir_records": 87,
+      "ssa_changed": false,
+      "calls": 160
+    },
+    {
+      "type": "i64",
+      "index": 2,
+      "source_sha256": "6840c6d947471e88d606503d8026ec56fe2098e468feb0d2075927fcf64fa55d",
+      "hir_records": 93,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "i64",
+      "index": 3,
+      "source_sha256": "826c321614e50fb8402826d486beeb370401744c2cf3c8db1856f8941830ceff",
+      "hir_records": 91,
+      "ssa_changed": false,
+      "calls": 160
+    },
+    {
+      "type": "i64",
+      "index": 4,
+      "source_sha256": "c2476be081b6770ac52ee6ef384d094bf8a7728e1473bdd0d750649583499a5c",
+      "hir_records": 90,
+      "ssa_changed": false,
+      "calls": 160
+    },
+    {
+      "type": "i64",
+      "index": 5,
+      "source_sha256": "1f01bde549b822ff7a4f12205169fd8c2cf1e82cc73a09a8c3b2c0f9f2045d07",
+      "hir_records": 89,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "i64",
+      "index": 6,
+      "source_sha256": "c89b420902f730c0a5ffea7e12166cf6096deb944aa089c320e0c93a4a76635c",
+      "hir_records": 92,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "i64",
+      "index": 7,
+      "source_sha256": "3c0d2375672d051aff30971041f1a5bea052154449145527c7389199d029b3a0",
+      "hir_records": 89,
+      "ssa_changed": false,
+      "calls": 160
+    },
+    {
+      "type": "i64",
+      "index": 8,
+      "source_sha256": "827e878e283a6a012b9cb71bd916f54f7ed9a6170609aa8b684037ee82794e56",
+      "hir_records": 89,
+      "ssa_changed": false,
+      "calls": 160
+    },
+    {
+      "type": "i64",
+      "index": 9,
+      "source_sha256": "d0fb46e7cdc0c36ee49f2a9e44b022cb35ebf349f7c07e35c45e6caf53c464a3",
+      "hir_records": 96,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "i64",
+      "index": 10,
+      "source_sha256": "5f408ea8f2a7faa82610a74cd7bce7770156356bf0e6c12c459cd687b7930288",
+      "hir_records": 94,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "i64",
+      "index": 11,
+      "source_sha256": "5edcfabdda4fa6656d86782d85eab03e38fec88bd960a7825b1bc4a76a9aeea4",
+      "hir_records": 92,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "i64",
+      "index": 12,
+      "source_sha256": "1f8ad9c33b3c3ec33ae15f24e0d72922da11cf30e28300d798f9af7ac49a4f2e",
+      "hir_records": 88,
+      "ssa_changed": false,
+      "calls": 160
+    },
+    {
+      "type": "i64",
+      "index": 13,
+      "source_sha256": "c192b40b5b42df4cf6fa11ceca944cbe801cf05845e19eac4d021872f654aa6b",
+      "hir_records": 89,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "i64",
+      "index": 14,
+      "source_sha256": "8f67a6179179008d125f4df0dad90214e4f0f91fd8b8fd9d16002baf446faff1",
+      "hir_records": 93,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "i64",
+      "index": 15,
+      "source_sha256": "cb1a8d7fef820744473e534542dfb0cdc37e991bde30718bad623dbd4fb09167",
+      "hir_records": 91,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "i64",
+      "index": 16,
+      "source_sha256": "bd24419a32cd76781e30df246f1abeeeba3035d9d42f0b385c150a78de49e19e",
+      "hir_records": 94,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "i64",
+      "index": 17,
+      "source_sha256": "f98e2256b1b36e188150627b5123d58e8ed8d7292be5b80168b01c85a91ad1b9",
+      "hir_records": 92,
+      "ssa_changed": false,
+      "calls": 160
+    },
+    {
+      "type": "i64",
+      "index": 18,
+      "source_sha256": "3e40ebb760ad1e0d75e1b8753885ba3d079dca5a01acec344b2d9c090e2ef1c3",
+      "hir_records": 91,
+      "ssa_changed": false,
+      "calls": 160
+    },
+    {
+      "type": "i64",
+      "index": 19,
+      "source_sha256": "851821abcd18890d520d931c7ac2f3dc0b4b34ccabe0aa274f8d40b5f687f3f0",
+      "hir_records": 88,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "i64",
+      "index": 20,
+      "source_sha256": "2b78061e4b0ab63faff4b1e4e351309beb7772290d867e7ba55893524204aea9",
+      "hir_records": 89,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "i64",
+      "index": 21,
+      "source_sha256": "4b56c5a30e426a3d3d146091f9415d384407c92a784a3d1e1cae2bdff54271cf",
+      "hir_records": 92,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "i64",
+      "index": 22,
+      "source_sha256": "df5ce1f737c68b5631fb970eb28065ff0316505a46ff9f36ef25ff490116ed84",
+      "hir_records": 89,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "i64",
+      "index": 23,
+      "source_sha256": "7438ea4d31468378a435abab9a61042f10dd24622b4541918d51b7080a31ad32",
+      "hir_records": 88,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "i64",
+      "index": 24,
+      "source_sha256": "ce7bb62d7666b22fd2546fcd6466662fbe1f88241d429e10de05d4327b24191a",
+      "hir_records": 93,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "i64",
+      "index": 25,
+      "source_sha256": "8e6cb46cba6de4b65cf932cb49904b447a125db01520c590f68173474d854359",
+      "hir_records": 92,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "i64",
+      "index": 26,
+      "source_sha256": "3290df1564cc11557b5f04485743e6b8af5cf2b34d2fffeb949cc4887def1425",
+      "hir_records": 88,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "i64",
+      "index": 27,
+      "source_sha256": "2591934b34b99bb1b8722497ed04f6af63c0b4922d376591798759087db9923e",
+      "hir_records": 90,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "i64",
+      "index": 28,
+      "source_sha256": "cb51cbb06e7a9208ea46d67d9ceb15e43e544f6e61d75b04684baacca78f0275",
+      "hir_records": 89,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "i64",
+      "index": 29,
+      "source_sha256": "a38fd40672b27efaa89150876daf2414a415372b406809d363d17abc8d878b24",
+      "hir_records": 93,
+      "ssa_changed": false,
+      "calls": 160
+    },
+    {
+      "type": "i64",
+      "index": 30,
+      "source_sha256": "e2d2ad57a25440f28ad965edddbd0b3153b59e634a7263cffb4015400b97ab0c",
+      "hir_records": 89,
+      "ssa_changed": false,
+      "calls": 160
+    },
+    {
+      "type": "i64",
+      "index": 31,
+      "source_sha256": "66f4794549dc10c2a04468dea48edd501f3de5052cf2ed069177637c8daaeacd",
+      "hir_records": 90,
+      "ssa_changed": false,
+      "calls": 160
+    },
+    {
+      "type": "i64",
+      "index": 32,
+      "source_sha256": "f9defa6a8eaa59cad190de0f068f37436881ecd27483dd1db1dc92e301264cea",
+      "hir_records": 94,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "i64",
+      "index": 33,
+      "source_sha256": "2cbc5787ae881a51d7413196745d17a75ce6e4299933c81aecd7a6e629524fb1",
+      "hir_records": 93,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "i64",
+      "index": 34,
+      "source_sha256": "f2ee7e82f3a5fbc148aff1645a85578fd6649222a2247b2cf56e4d37bf513957",
+      "hir_records": 91,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "i64",
+      "index": 35,
+      "source_sha256": "3000602c6f46f47b0242a8178edac065e8bf4f423da86bb4043aba7efe77ea7d",
+      "hir_records": 90,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "i64",
+      "index": 36,
+      "source_sha256": "21ebba6c70acf4c82240536aec6fa1dd5136e572bbdc3f2bcc2b43a2a51b53c4",
+      "hir_records": 89,
+      "ssa_changed": false,
+      "calls": 160
+    },
+    {
+      "type": "i64",
+      "index": 37,
+      "source_sha256": "01f82f9672288ae555d0789c0883dde0671f48e7eb9b3afbc54d3cf6ea9c40cd",
+      "hir_records": 93,
+      "ssa_changed": false,
+      "calls": 160
+    },
+    {
+      "type": "i64",
+      "index": 38,
+      "source_sha256": "bbd45f2838142a31067b204f6eadb756b2315aec754225beb5b9e9bac077a7df",
+      "hir_records": 89,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "i64",
+      "index": 39,
+      "source_sha256": "76bf70f4c68cc896532ca62b47853e380d48e8a8066b430bc5c82da126323f48",
+      "hir_records": 93,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "i64",
+      "index": 40,
+      "source_sha256": "702977a8d927e9997b1f8651c940d611cb03aa429c5305e861c6ca4c1b170cf7",
+      "hir_records": 91,
+      "ssa_changed": false,
+      "calls": 160
+    },
+    {
+      "type": "i64",
+      "index": 41,
+      "source_sha256": "f16ac4db362eab0634c84ebbedcbc01063f88748bb604763f1a92cbc86efd523",
+      "hir_records": 92,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "i64",
+      "index": 42,
+      "source_sha256": "3306e89342de9b815653544934fb9f94ccfb84cc97af7da32b4141f936f0a88a",
+      "hir_records": 90,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "i64",
+      "index": 43,
+      "source_sha256": "f82a9eb28446bad6d72acd60fe6c20dbb5ec7e8752ff1bc02ef606a27970f836",
+      "hir_records": 88,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "i64",
+      "index": 44,
+      "source_sha256": "c567afd900c6bc666f97c657e5a2ee7799722d82d03ebcdf0ff40d2818f8593f",
+      "hir_records": 86,
+      "ssa_changed": false,
+      "calls": 160
+    },
+    {
+      "type": "i64",
+      "index": 45,
+      "source_sha256": "abc2a25fd527344751ab202a2f28fb5d60ec8a822dd18e3aeda12ff6c18c0ab7",
+      "hir_records": 93,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "i64",
+      "index": 46,
+      "source_sha256": "85d45c110becf84e010c88a16d96e3c9435ce461aea0168cf89ee24f5243033d",
+      "hir_records": 96,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "i64",
+      "index": 47,
+      "source_sha256": "bf128a0f3318d24d716d2b3e0e776379868354ce97c647ec1d9c6ac0e4299338",
+      "hir_records": 92,
+      "ssa_changed": false,
+      "calls": 160
+    },
+    {
+      "type": "i64",
+      "index": 48,
+      "source_sha256": "6f57451918c948c8148aa4858dbc5686b5baec9dad2687f159c22cf5d29c33b2",
+      "hir_records": 93,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "i64",
+      "index": 49,
+      "source_sha256": "698b394a13ee363b53f53c89c5446bca66d147d005304fbd98a3630cafe94ad0",
+      "hir_records": 93,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "i64",
+      "index": 50,
+      "source_sha256": "6f8578cda6835f111c964d866ceccc56646fb20f5eb31e340613655844fd8cc7",
+      "hir_records": 93,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "i64",
+      "index": 51,
+      "source_sha256": "6ade8c7c2aebc4993db946c23faff331d15292a16282a85023e365c187a6dda4",
+      "hir_records": 89,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "i64",
+      "index": 52,
+      "source_sha256": "6413f0202f7d092fb41689b752f5a643eed6169dc7696015cecca73b3836f089",
+      "hir_records": 90,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "i64",
+      "index": 53,
+      "source_sha256": "dbe2656ce02d6aa0f3465184200426a73b2074aa8d8b064303deb023fce14610",
+      "hir_records": 89,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "i64",
+      "index": 54,
+      "source_sha256": "e1c48102c7bacd0e01240c918c860c5c04ad4a57d40727a5e1aa9d60f153d844",
+      "hir_records": 94,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "i64",
+      "index": 55,
+      "source_sha256": "47ceb694e7a54712d6b423467391e1a14ca3d360740a5fcd59cba5c61a94febd",
+      "hir_records": 86,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "i64",
+      "index": 56,
+      "source_sha256": "55244bceb83f7aedbb13445d104228047838b1fdbdd4b3f700827ffe632d5036",
+      "hir_records": 86,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "i64",
+      "index": 57,
+      "source_sha256": "18be1d95d051c16e03710a6ff0f21adc07c3894bca87fcd654d1613e43165440",
+      "hir_records": 93,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "i64",
+      "index": 58,
+      "source_sha256": "7ba8aed3e88de9aa20b40d0e229ca77246cffc6b4d6f3c631489c8f159f77fd9",
+      "hir_records": 88,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "i64",
+      "index": 59,
+      "source_sha256": "01803fefb231dd3ef751b3cae8e6332f5d9c364b12db6280c6f4cefb492c3f37",
+      "hir_records": 88,
+      "ssa_changed": false,
+      "calls": 160
+    },
+    {
+      "type": "i64",
+      "index": 60,
+      "source_sha256": "dd0cb944e8f315cba27c163afc6af84aade54c7b29a10d0fab35eb969f134645",
+      "hir_records": 91,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "i64",
+      "index": 61,
+      "source_sha256": "3cf91d37ad7027d9f71769adbaf9e65fec01e90ed622f602418008c6362f233a",
+      "hir_records": 91,
+      "ssa_changed": false,
+      "calls": 160
+    },
+    {
+      "type": "i64",
+      "index": 62,
+      "source_sha256": "ebd0be0d390af3710417a5f0a14d273eaeef1576f24405bd143bf890dc6ce228",
+      "hir_records": 93,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "i64",
+      "index": 63,
+      "source_sha256": "d4a0315eccae7f12043c0efd31bd4e5bd1e02d8b08a3be68d5e898239d71c733",
+      "hir_records": 92,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "i64",
+      "index": 64,
+      "source_sha256": "7751b849c615c5d1cdbffb2f06c87c1827eb79042b3d3b3b7d8d3dc6959e6b55",
+      "hir_records": 88,
+      "ssa_changed": false,
+      "calls": 160
+    },
+    {
+      "type": "i64",
+      "index": 65,
+      "source_sha256": "243d5b97e436b8f760a37bf5d4ba67c40b275d2a2730d1639eac378d6122d69a",
+      "hir_records": 90,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "i64",
+      "index": 66,
+      "source_sha256": "0212295d850513ac5760c500aaa38426a7b4605cd5e352092c1b20ec35c1dd62",
+      "hir_records": 87,
+      "ssa_changed": false,
+      "calls": 160
+    },
+    {
+      "type": "i64",
+      "index": 67,
+      "source_sha256": "35e8b6cf4ff34791c9bae5cc8bc5db791db5cb1547362d174246295d2e27c6f1",
+      "hir_records": 89,
+      "ssa_changed": false,
+      "calls": 160
+    },
+    {
+      "type": "i64",
+      "index": 68,
+      "source_sha256": "4769e87e0a75988135c5ec9fbd7f05aee5bf7d2f4ac311b1fdfe847bef8c3252",
+      "hir_records": 91,
+      "ssa_changed": false,
+      "calls": 160
+    },
+    {
+      "type": "i64",
+      "index": 69,
+      "source_sha256": "8aa54b177d9517c2e194a6a678f111b37d0da306277b4ab8b628cd2f0cdcc21c",
+      "hir_records": 90,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "i64",
+      "index": 70,
+      "source_sha256": "59b2e47112838ee0c90195d5dcd2ee0c24b48a9f9b1f1a77dc0f9f9e1c43211c",
+      "hir_records": 89,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "i64",
+      "index": 71,
+      "source_sha256": "737db414a990dc390d543f4ebcf50e585375b120353189f6aff02f67d0298df3",
+      "hir_records": 89,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "i64",
+      "index": 72,
+      "source_sha256": "fa7b180e18962d33aa62c361417254230ab3fa92d9cc83eebbeebfa5db068e4f",
+      "hir_records": 88,
+      "ssa_changed": false,
+      "calls": 160
+    },
+    {
+      "type": "i64",
+      "index": 73,
+      "source_sha256": "626e12befe1bca09b0aaa9b46fe8d60778ce7e3e28f2d465114cd234f86d9719",
+      "hir_records": 94,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "i64",
+      "index": 74,
+      "source_sha256": "3b28848ddb751ad04149ec5172f36b48f640a071e6f5789085726b1aad2eea19",
+      "hir_records": 90,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "i64",
+      "index": 75,
+      "source_sha256": "b9422ea006cc829de931e69aff2f4f78bb0870c8ea19d012ed81b6684e8a850d",
+      "hir_records": 92,
+      "ssa_changed": false,
+      "calls": 160
+    },
+    {
+      "type": "i64",
+      "index": 76,
+      "source_sha256": "adbb215d0c77da60e064248a4009aa319cb6c5b1702b202b986275fb654de51f",
+      "hir_records": 90,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "i64",
+      "index": 77,
+      "source_sha256": "730bc5c22dde80aae962fa59276116cff744d332e1d3fdedb3a39ba97628a965",
+      "hir_records": 85,
+      "ssa_changed": false,
+      "calls": 160
+    },
+    {
+      "type": "i64",
+      "index": 78,
+      "source_sha256": "c6dcd846346c316c6ddf17a05c66ed12fb2178c317f0d21941b2b6198d5cb33c",
+      "hir_records": 90,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "i64",
+      "index": 79,
+      "source_sha256": "0e48c0d05a41305d163f61bac0d3cdcc3ae09988a3edc409f5e188b94baba942",
+      "hir_records": 92,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "i64",
+      "index": 80,
+      "source_sha256": "a7433a3b5e50ad9c527f1a6f845714d3b06b2c010d677dfa7755740f23b9efed",
+      "hir_records": 90,
+      "ssa_changed": false,
+      "calls": 160
+    },
+    {
+      "type": "i64",
+      "index": 81,
+      "source_sha256": "686618d2464f501aa6f5e5d60719960630884f7a8e2c7cff53b9672dd8d8d9a9",
+      "hir_records": 87,
+      "ssa_changed": false,
+      "calls": 160
+    },
+    {
+      "type": "i64",
+      "index": 82,
+      "source_sha256": "cba91981678a03779875706a9bd41e9a79d50e463e941dcec8dc0eb78f268651",
+      "hir_records": 93,
+      "ssa_changed": false,
+      "calls": 160
+    },
+    {
+      "type": "i64",
+      "index": 83,
+      "source_sha256": "2b6a3dbaaf0a3aa83bcdf635b0b711c1dac0d88460f04c7bf4dd982dbb09ea25",
+      "hir_records": 89,
+      "ssa_changed": false,
+      "calls": 160
+    },
+    {
+      "type": "i64",
+      "index": 84,
+      "source_sha256": "e5046efd2269ac21e0faa62ba43fbe377ef59b6c8064540c3bcd45e7af1e6bf4",
+      "hir_records": 93,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "i64",
+      "index": 85,
+      "source_sha256": "48a7cde1cb25277e8a0992ba55a9a2508872c3df256f2ef12b0bd7af40763fc6",
+      "hir_records": 91,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "i64",
+      "index": 86,
+      "source_sha256": "386baa4fe997e0f0803315637e144d4a558bbbb32e63ab711f8e598e274d5a13",
+      "hir_records": 88,
+      "ssa_changed": false,
+      "calls": 160
+    },
+    {
+      "type": "i64",
+      "index": 87,
+      "source_sha256": "30876d6e1ab215296109f9b44d8744ac6bcbbe1b0567b1f1912f55ed50459723",
+      "hir_records": 91,
+      "ssa_changed": false,
+      "calls": 160
+    },
+    {
+      "type": "i64",
+      "index": 88,
+      "source_sha256": "c6a95fb326891399c60cf2eb2fc425a0e81a7fdee1b784ffce5e318e311cc59a",
+      "hir_records": 91,
+      "ssa_changed": false,
+      "calls": 160
+    },
+    {
+      "type": "i64",
+      "index": 89,
+      "source_sha256": "fc48fa76e5cb1e8c56986df09772d9efa5f7d49fd8e045303199d0c6180c4f14",
+      "hir_records": 91,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "i64",
+      "index": 90,
+      "source_sha256": "7dda5b858e317fb79d747096909c8d32b7a3432756afe03890b9a20df57da895",
+      "hir_records": 91,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "i64",
+      "index": 91,
+      "source_sha256": "eb2020703819d7bc0c6c89e9243331f3e0990773ef9986ae654062c7247fd9ec",
+      "hir_records": 89,
+      "ssa_changed": false,
+      "calls": 160
+    },
+    {
+      "type": "i64",
+      "index": 92,
+      "source_sha256": "0ef8a7083ffb370230589d58a12ace3e5eee6a81e6df4d0872d59924c0c5c2f7",
+      "hir_records": 89,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "i64",
+      "index": 93,
+      "source_sha256": "6edac1944d1e75ad386d7cb6d6ca711fc528312e3f1983a7d1f6f650980ef81c",
+      "hir_records": 90,
+      "ssa_changed": false,
+      "calls": 160
+    },
+    {
+      "type": "i64",
+      "index": 94,
+      "source_sha256": "b606d862f7bdc471c2ee15e1ac9245bc3863102e2839cb4bb297bbb60c59317a",
+      "hir_records": 91,
+      "ssa_changed": false,
+      "calls": 160
+    },
+    {
+      "type": "i64",
+      "index": 95,
+      "source_sha256": "771fa02944ecd522de1eb129f661313809fd0391ac7927721de6e6f2ce223026",
+      "hir_records": 91,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "i64",
+      "index": 96,
+      "source_sha256": "fd93ee99384a42d014002ddddacb7e6b6dcc3d4e5bd8987b83afcc47b37bbfa7",
+      "hir_records": 89,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "i64",
+      "index": 97,
+      "source_sha256": "1ac2a83a2bab5bbd79737ef6b8ca2c134b949e1752e9d3cd338bdcd99bbcc20a",
+      "hir_records": 93,
+      "ssa_changed": false,
+      "calls": 160
+    },
+    {
+      "type": "i64",
+      "index": 98,
+      "source_sha256": "22fdefa17244eb2a363b4e3b571c11e9e5cdd1fb721c1f865ed0cc241ce54360",
+      "hir_records": 89,
+      "ssa_changed": false,
+      "calls": 160
+    },
+    {
+      "type": "i64",
+      "index": 99,
+      "source_sha256": "8f29756371875b5abddbfba622cad216bcfdb68658b16b38c6ada7dee7453fd3",
+      "hir_records": 89,
+      "ssa_changed": false,
+      "calls": 160
+    },
+    {
+      "type": "i64",
+      "index": 100,
+      "source_sha256": "534d6c00402b6a372e557971dced012ef7dd790f8440acda43140b04caa3e0b7",
+      "hir_records": 91,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "i64",
+      "index": 101,
+      "source_sha256": "b6174a6cc7c447974dd4c6d10b46f864cb19d819624b98102b57c3dbd5c0806f",
+      "hir_records": 90,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "i64",
+      "index": 102,
+      "source_sha256": "6b2e23a0e0586a6f53f785e4f444b6561be2d914de0502a003d53c363a3589a4",
+      "hir_records": 88,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "i64",
+      "index": 103,
+      "source_sha256": "7f6defaca5554870b1db70fe82a44e7e6cc5a620a902820c17c5f3c15c714186",
+      "hir_records": 92,
+      "ssa_changed": false,
+      "calls": 160
+    },
+    {
+      "type": "i64",
+      "index": 104,
+      "source_sha256": "18c6659f710a2bdd3c462739f183c3fdfea14b8f6e737b841a1724964d184139",
+      "hir_records": 95,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "i64",
+      "index": 105,
+      "source_sha256": "07486a6d3b98e8d607ce23f6b2127bc482923fc23898a21883ae67f26d6b7d45",
+      "hir_records": 95,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "i64",
+      "index": 106,
+      "source_sha256": "f691b5a8348e1baf36917a39b950384daa6f199e94d56f84d8a165fc1f08eb44",
+      "hir_records": 94,
+      "ssa_changed": false,
+      "calls": 160
+    },
+    {
+      "type": "i64",
+      "index": 107,
+      "source_sha256": "b7e505f8019675c524d916d7589ce6854b735c81e1b65ff46accddc1f3edbd4f",
+      "hir_records": 88,
+      "ssa_changed": false,
+      "calls": 160
+    },
+    {
+      "type": "i64",
+      "index": 108,
+      "source_sha256": "c65ea67193b0cfc721a4cfcf8205a4949171242470fb07a71f00150a68be81e4",
+      "hir_records": 91,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "i64",
+      "index": 109,
+      "source_sha256": "36dd9dc7014a8484c76781adaed1b1dc0e779f2466f3205c8f6ccf9d0c881441",
+      "hir_records": 88,
+      "ssa_changed": false,
+      "calls": 160
+    },
+    {
+      "type": "i64",
+      "index": 110,
+      "source_sha256": "7e96e71f2c86dd7884e2a08a411ff5e00abce9e1f382c65200192e3ea692230c",
+      "hir_records": 90,
+      "ssa_changed": false,
+      "calls": 160
+    },
+    {
+      "type": "i64",
+      "index": 111,
+      "source_sha256": "4db1945587bc6a3abe76c681a93e4aef5dbb612e32dad63fa8555a215d3b8e9d",
+      "hir_records": 94,
+      "ssa_changed": false,
+      "calls": 160
+    },
+    {
+      "type": "i64",
+      "index": 112,
+      "source_sha256": "a21aed7b88071c0a583dd5fdc3a89fcef8dff30fac30494d25355ca666ae3cd3",
+      "hir_records": 91,
+      "ssa_changed": false,
+      "calls": 160
+    },
+    {
+      "type": "i64",
+      "index": 113,
+      "source_sha256": "eb19318f0b189ed46eff31f9a1f6a7c0ece0a2366b7f585c0e606db34bb47ff2",
+      "hir_records": 86,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "i64",
+      "index": 114,
+      "source_sha256": "b8ca1924be77436a519c5b4280232838158c1df32eb15f0480358762edcc2b9e",
+      "hir_records": 86,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "i64",
+      "index": 115,
+      "source_sha256": "e57e6687dc207d967b0c0bc586844e2766d7edb5757c46bb1076961112077c99",
+      "hir_records": 91,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "i64",
+      "index": 116,
+      "source_sha256": "1e9dfbeae6c41a9e01f9c821d9681016a5cb3f10036aa5f917e26e78af7f9e82",
+      "hir_records": 94,
+      "ssa_changed": false,
+      "calls": 160
+    },
+    {
+      "type": "i64",
+      "index": 117,
+      "source_sha256": "f5146fa878c8ce82710c2b1a360b1a2ce676c3eaaf5ac1e96f141698cb7a43bc",
+      "hir_records": 85,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "i64",
+      "index": 118,
+      "source_sha256": "6707e142ad8f8e40d318c4470714ad6c02958313c857aa904a5b8aeacfd71421",
+      "hir_records": 89,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "i64",
+      "index": 119,
+      "source_sha256": "f65840abf5cbc33e097637788dd617763784f74122a172068e5f593db32769bd",
+      "hir_records": 93,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "i64",
+      "index": 120,
+      "source_sha256": "14e217614a65d6e8c8c9f541a32304471e3999d88c45adbc18577251af03867e",
+      "hir_records": 91,
+      "ssa_changed": false,
+      "calls": 160
+    },
+    {
+      "type": "i64",
+      "index": 121,
+      "source_sha256": "3555db0472094c12e0e0e9b1ec788e37fc1db0e1a54516cb88ee7197d7c38b32",
+      "hir_records": 92,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "i64",
+      "index": 122,
+      "source_sha256": "6611d0c19edbc12a83158df2357922f5f6336b228cf44fa14ad00efdd7a8ed9f",
+      "hir_records": 88,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "i64",
+      "index": 123,
+      "source_sha256": "dfef9e6f0bac5aba0d68cc0f32247dfe9b1ea220c30e62e30b927726ba9d5fcd",
+      "hir_records": 89,
+      "ssa_changed": false,
+      "calls": 160
+    },
+    {
+      "type": "i64",
+      "index": 124,
+      "source_sha256": "0b0952e6210df721d4c47e0e878f3764da29c91708619b6e8bf3717e5b38e7a1",
+      "hir_records": 88,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "i64",
+      "index": 125,
+      "source_sha256": "14bd98a25a5e68510fd11b34c7bad177fef99007ef00a763c9239c3b7ed1aabb",
+      "hir_records": 88,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "i64",
+      "index": 126,
+      "source_sha256": "21cf55d370382e2fa2792a8537e68ead36e04cc239cd5c4483d483201c61333b",
+      "hir_records": 91,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "i64",
+      "index": 127,
+      "source_sha256": "afe14a1c464753d298daa6cba42da07f1e110ac8932d0322df060cd70ff19c03",
+      "hir_records": 88,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "u64",
+      "index": 0,
+      "source_sha256": "24ca315b3fa4b7791c460cf7e6f325eb1b1eabcdecf4aea5fb1888c8403c8826",
+      "hir_records": 89,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "u64",
+      "index": 1,
+      "source_sha256": "eaf0c626aa06af648168b4402e904c4c16cf4f59c2ef860a39eee9057dfdcfa7",
+      "hir_records": 94,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "u64",
+      "index": 2,
+      "source_sha256": "02478bf3a14175e272fd37206993357f3b35298cc54581878619f7f687f90f2e",
+      "hir_records": 91,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "u64",
+      "index": 3,
+      "source_sha256": "a89fc653632de059d0ed3248de4df89220858ae055beb05bd4adde36e35cc709",
+      "hir_records": 87,
+      "ssa_changed": false,
+      "calls": 160
+    },
+    {
+      "type": "u64",
+      "index": 4,
+      "source_sha256": "a9d00a3cc64f0b6a865064e9c2e92149cfaba741d0ba1068ebd07caf0fd8d311",
+      "hir_records": 90,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "u64",
+      "index": 5,
+      "source_sha256": "39e778fd198c234bce14411aeadf439517b12a40c655e335db03003b4f46b184",
+      "hir_records": 94,
+      "ssa_changed": false,
+      "calls": 160
+    },
+    {
+      "type": "u64",
+      "index": 6,
+      "source_sha256": "7f1142f22a7d1207f820081a2849046b9e9529adfcfb03ddc9e2002a339904dd",
+      "hir_records": 88,
+      "ssa_changed": false,
+      "calls": 160
+    },
+    {
+      "type": "u64",
+      "index": 7,
+      "source_sha256": "8fec54a2616c19caabf2f341286b871d270b3d3c2061d7f3f7a3680d215300df",
+      "hir_records": 90,
+      "ssa_changed": false,
+      "calls": 160
+    },
+    {
+      "type": "u64",
+      "index": 8,
+      "source_sha256": "6a2b57e6433442763ebf5a432e45d6f1175ab033f75c805ee1bd1eef57037b80",
+      "hir_records": 93,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "u64",
+      "index": 9,
+      "source_sha256": "acbf6c6a61110c84e5e1a45d2621fb683ef8337ad68a15e1795d1784ff3557eb",
+      "hir_records": 89,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "u64",
+      "index": 10,
+      "source_sha256": "478430987e21f013e0ede2427ac2a1078d16a0925632e5d804d729d97c14f301",
+      "hir_records": 88,
+      "ssa_changed": false,
+      "calls": 160
+    },
+    {
+      "type": "u64",
+      "index": 11,
+      "source_sha256": "ec9b1b10532f979f0f9bcce5dd0a666a18a81c26701b9564c300d24245eb69b7",
+      "hir_records": 94,
+      "ssa_changed": false,
+      "calls": 160
+    },
+    {
+      "type": "u64",
+      "index": 12,
+      "source_sha256": "2046fcfc250552a3b31a9015b41c4f2dff898b92f523665f000891d2db6c2394",
+      "hir_records": 92,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "u64",
+      "index": 13,
+      "source_sha256": "99ad3824bafc5c267960835dfc96fd0e9319a36ac9dab1f087cc364ecf442732",
+      "hir_records": 89,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "u64",
+      "index": 14,
+      "source_sha256": "94cc8259488768a260ed14952c626f1ebf33b68e63af11d111eb082901bb5dba",
+      "hir_records": 92,
+      "ssa_changed": false,
+      "calls": 160
+    },
+    {
+      "type": "u64",
+      "index": 15,
+      "source_sha256": "caf8b9a77b448c41d6ceca1e5b8bc69b21756250a68eeb4577f6bb40e8c05a45",
+      "hir_records": 90,
+      "ssa_changed": false,
+      "calls": 160
+    },
+    {
+      "type": "u64",
+      "index": 16,
+      "source_sha256": "d5171f8c587a70813b99e98a4e834d5d666c865d9e9b10bd8eb6c0097e80a2e3",
+      "hir_records": 95,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "u64",
+      "index": 17,
+      "source_sha256": "10122272974da0df20e26798cf585d3a34fb69be4fb5aacfb56848aadf99ba63",
+      "hir_records": 91,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "u64",
+      "index": 18,
+      "source_sha256": "5dd739e8371f54124b947d77f1280e1eae5753a6e853af58364a8fdf3eb118ed",
+      "hir_records": 89,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "u64",
+      "index": 19,
+      "source_sha256": "a7e188278011a8b93a52cf1fe324cb22d942f4652c947b27d58091d3abc7c39f",
+      "hir_records": 88,
+      "ssa_changed": false,
+      "calls": 160
+    },
+    {
+      "type": "u64",
+      "index": 20,
+      "source_sha256": "3e36ac1d78c9dfd5f190f7b66254548626b05b4ad5145ef0c22b10eae9f807a3",
+      "hir_records": 91,
+      "ssa_changed": false,
+      "calls": 160
+    },
+    {
+      "type": "u64",
+      "index": 21,
+      "source_sha256": "a9f509f9bbd332a639e2500ee2fdb5f2141d6073563892a2938eac5d0307aa7c",
+      "hir_records": 90,
+      "ssa_changed": false,
+      "calls": 160
+    },
+    {
+      "type": "u64",
+      "index": 22,
+      "source_sha256": "5949cfd9a318be4c64b1659e9b5f55be434c7545ef808c60dba842d62a26a4f2",
+      "hir_records": 93,
+      "ssa_changed": false,
+      "calls": 160
+    },
+    {
+      "type": "u64",
+      "index": 23,
+      "source_sha256": "79a6f340fedcbd73e8db1196100412d0e2023347ec3bccdd50f388a572af2203",
+      "hir_records": 87,
+      "ssa_changed": false,
+      "calls": 160
+    },
+    {
+      "type": "u64",
+      "index": 24,
+      "source_sha256": "b5b6b5806c7457659e747cf4ccbce738bff2e7c672bcf2f597b08c5a653e464a",
+      "hir_records": 91,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "u64",
+      "index": 25,
+      "source_sha256": "4112158ae6921f1923d245a737ab7fed83c2f019c098a5c850581984806dba73",
+      "hir_records": 93,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "u64",
+      "index": 26,
+      "source_sha256": "83f63ccce8475ef2a269093ab770781fa5edfc60cad20ee88c97b7c27cb108ef",
+      "hir_records": 93,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "u64",
+      "index": 27,
+      "source_sha256": "aa6b2f66108f0e0c3b2853ec622d66ff6daf2e9e4641a54a53dbed8353ce19d1",
+      "hir_records": 88,
+      "ssa_changed": false,
+      "calls": 160
+    },
+    {
+      "type": "u64",
+      "index": 28,
+      "source_sha256": "e8b5f4ea0a65c5e6a21e9c3030c71523baddcefdfed1ae0b61f703238e0f1ee7",
+      "hir_records": 91,
+      "ssa_changed": false,
+      "calls": 160
+    },
+    {
+      "type": "u64",
+      "index": 29,
+      "source_sha256": "a10e7104af95ba5784bd896cbe7642c1bc18fe14d36fa685f954c1ccce8d6b67",
+      "hir_records": 90,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "u64",
+      "index": 30,
+      "source_sha256": "8f862ea037ed13692ece09786820c85dd549cc98c8a18c95533427b4f51ebc75",
+      "hir_records": 90,
+      "ssa_changed": false,
+      "calls": 160
+    },
+    {
+      "type": "u64",
+      "index": 31,
+      "source_sha256": "8467ae61de2fb6e5d1d28e939b8fc85f1312d333ae3935781be2a666d009bfb1",
+      "hir_records": 90,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "u64",
+      "index": 32,
+      "source_sha256": "4b995d16793990ca8b51d9abbe022c47410bab5fd02780969dad7f8a519a8e75",
+      "hir_records": 89,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "u64",
+      "index": 33,
+      "source_sha256": "fcd324d16aa8860357e3d9125e3dceea1d32dca9a56725c2be0f575207b3c204",
+      "hir_records": 87,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "u64",
+      "index": 34,
+      "source_sha256": "274ea536ec31448001530cc716c06a5d0b0350deabd97e8ff401e966010b26ae",
+      "hir_records": 88,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "u64",
+      "index": 35,
+      "source_sha256": "0577189c294418ebbc5e77bda63f70cb3a5f0014c7734f09f6aceccd3498ef63",
+      "hir_records": 87,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "u64",
+      "index": 36,
+      "source_sha256": "42fcedd3ff6330f9172487230ae0b15faf666e2947c2a0201351dcfeed39b205",
+      "hir_records": 92,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "u64",
+      "index": 37,
+      "source_sha256": "6bd2f33ad7856f58cb8bd24034ca4376d83d20f94d3c25fb3eee21d42652303a",
+      "hir_records": 91,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "u64",
+      "index": 38,
+      "source_sha256": "d9c51a696408dcc629d63316f83f8f5c2ba01e706c37677a600e2931871163ad",
+      "hir_records": 90,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "u64",
+      "index": 39,
+      "source_sha256": "c28f76684c1c57d90816100b2cbe315534866298a660f97604e9ce13ec21dd3e",
+      "hir_records": 91,
+      "ssa_changed": false,
+      "calls": 160
+    },
+    {
+      "type": "u64",
+      "index": 40,
+      "source_sha256": "a769967ecb9fa2aed7d1510f5d34867c0a0ddb7ccfeb5196e834b49c1334f97a",
+      "hir_records": 90,
+      "ssa_changed": false,
+      "calls": 160
+    },
+    {
+      "type": "u64",
+      "index": 41,
+      "source_sha256": "1014d4ccc2e39702709897b21502d591804ad092520754d4217cd3929cbf1b2f",
+      "hir_records": 89,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "u64",
+      "index": 42,
+      "source_sha256": "38dc87e98b8d33353230e2334da9828c2f91e0f8870999a573fd3cf952a33424",
+      "hir_records": 92,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "u64",
+      "index": 43,
+      "source_sha256": "6960e941ab88af840ac0938412bb1ebb2d894c9ba003077593c4519d0db20141",
+      "hir_records": 91,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "u64",
+      "index": 44,
+      "source_sha256": "a5628c8baf875817e06b88ccfb7952297275cbb720b91b37fb2a71dbf2261558",
+      "hir_records": 94,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "u64",
+      "index": 45,
+      "source_sha256": "6cecd4ae60548f29da27c48d95eb283a0a20c4fb124c05b6b43fa08799a2fa6b",
+      "hir_records": 87,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "u64",
+      "index": 46,
+      "source_sha256": "21ee11e8d12511e250a4a4ae32acf469cafb2b43ae2d7d52e28a11567b5ec2e4",
+      "hir_records": 89,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "u64",
+      "index": 47,
+      "source_sha256": "fb70ae6f11b687696a93ff228fd7ee021c9af927b18db69872f654ad197bf8a6",
+      "hir_records": 89,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "u64",
+      "index": 48,
+      "source_sha256": "d28bf81d9eeaead9994709c0a8ab3d3c33afe588393d3f55a6eca6977205574b",
+      "hir_records": 92,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "u64",
+      "index": 49,
+      "source_sha256": "dbeab9735393f7fa2d7c66db6a22cd33bb4dd28ff05a8297ad697e5e379ec2ef",
+      "hir_records": 89,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "u64",
+      "index": 50,
+      "source_sha256": "c59ebbc1a2f140ed7f5149b655fc255e301f9ba9923a212f30193efde67db463",
+      "hir_records": 94,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "u64",
+      "index": 51,
+      "source_sha256": "6154e33014ba501b8564006ab0f7825533cbe07ebb9dfa2cb96b01cd20883ecd",
+      "hir_records": 92,
+      "ssa_changed": false,
+      "calls": 160
+    },
+    {
+      "type": "u64",
+      "index": 52,
+      "source_sha256": "35da99cf59bf93becbb55b3aa4fa3a60f3919df163dd58798ef047f5e93fb95c",
+      "hir_records": 90,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "u64",
+      "index": 53,
+      "source_sha256": "1735bcaba04216ff7b2e17dc780bbbf06f8092dd99fadb0e267b1a8f29351a15",
+      "hir_records": 90,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "u64",
+      "index": 54,
+      "source_sha256": "cf5b886ad4d521a228e62708fa35d5367977bfab949b1409ed30e3d571b1246d",
+      "hir_records": 88,
+      "ssa_changed": false,
+      "calls": 160
+    },
+    {
+      "type": "u64",
+      "index": 55,
+      "source_sha256": "bff073f604426058bf8bda53f9515262e62e51586e5f43a166e0d52c107f5ac0",
+      "hir_records": 89,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "u64",
+      "index": 56,
+      "source_sha256": "229b1d51df737578971bc36474d79835ec5296500b454aaf9b58babc6c7d77f9",
+      "hir_records": 92,
+      "ssa_changed": false,
+      "calls": 160
+    },
+    {
+      "type": "u64",
+      "index": 57,
+      "source_sha256": "756ff0d8cc977fe650e80964ddecdb5edb9daec2eb1c485f24a11f7d1d1d309c",
+      "hir_records": 90,
+      "ssa_changed": false,
+      "calls": 160
+    },
+    {
+      "type": "u64",
+      "index": 58,
+      "source_sha256": "a1bd8ce24a10615abe71c28a9541ca8bb5f5e08920e169ef384cdcfcb602b441",
+      "hir_records": 93,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "u64",
+      "index": 59,
+      "source_sha256": "5b0699783d4cd896ec4e8d9bd631f663de8cf4fdd4156ec309a419bc9194fc97",
+      "hir_records": 89,
+      "ssa_changed": false,
+      "calls": 160
+    },
+    {
+      "type": "u64",
+      "index": 60,
+      "source_sha256": "291a14cdfc75ed7929e8136f048ac8874e284d1f25a012aa81daf300d9c73675",
+      "hir_records": 94,
+      "ssa_changed": false,
+      "calls": 160
+    },
+    {
+      "type": "u64",
+      "index": 61,
+      "source_sha256": "e24ed4f54cc32a1663be181f45d439910f6561e1a55b05b11b32d5253a12a739",
+      "hir_records": 91,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "u64",
+      "index": 62,
+      "source_sha256": "af4127fb693ec7646a5dbe6d73ede8c056dfe809e92fb3cd58d0fd6ebf3e5e32",
+      "hir_records": 94,
+      "ssa_changed": false,
+      "calls": 160
+    },
+    {
+      "type": "u64",
+      "index": 63,
+      "source_sha256": "fa5a32c113f40dabb10fa8eb0e95d98be93ab1a01d0a3eea069ab9976c641e12",
+      "hir_records": 95,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "u64",
+      "index": 64,
+      "source_sha256": "92d3a7cd9890d8f8dc45d57c95074ace7e01c8b2e9c5f957630cc0af67473ac3",
+      "hir_records": 92,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "u64",
+      "index": 65,
+      "source_sha256": "0f5a02ac70e7d9b63c00a826cafd8bda0837f985f7ee0334f410461a45208460",
+      "hir_records": 89,
+      "ssa_changed": false,
+      "calls": 160
+    },
+    {
+      "type": "u64",
+      "index": 66,
+      "source_sha256": "6714911d7e8f97746994ff0d161f8bfab208e5ea912a35e10c0979a8983b7c43",
+      "hir_records": 92,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "u64",
+      "index": 67,
+      "source_sha256": "6aee1e2dd68f9625454f0d457ca3c53a03788dcf313ce9cc6e9f3e99e7d671f0",
+      "hir_records": 93,
+      "ssa_changed": false,
+      "calls": 160
+    },
+    {
+      "type": "u64",
+      "index": 68,
+      "source_sha256": "a81a2d6ae84c8af1d869884e1ede43fd4e4d58fcd28307034374d23a418d9ff9",
+      "hir_records": 92,
+      "ssa_changed": false,
+      "calls": 160
+    },
+    {
+      "type": "u64",
+      "index": 69,
+      "source_sha256": "6aafb36a25983d3a08022722fe4749f2701885534ae3a8ab1fdf82aea429288a",
+      "hir_records": 91,
+      "ssa_changed": false,
+      "calls": 160
+    },
+    {
+      "type": "u64",
+      "index": 70,
+      "source_sha256": "8b918519d4c98e856330f27c911f072632b054afd153a18dacf9782829227d7b",
+      "hir_records": 94,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "u64",
+      "index": 71,
+      "source_sha256": "3d60c460a451c044bb866cd320c7e54f30d65ac96c828cf4b2c2cd86e19e4023",
+      "hir_records": 90,
+      "ssa_changed": false,
+      "calls": 160
+    },
+    {
+      "type": "u64",
+      "index": 72,
+      "source_sha256": "8daa91e69874ae0a52e685ff1590d9745087209d3adb431321be3461a3fc510a",
+      "hir_records": 94,
+      "ssa_changed": false,
+      "calls": 160
+    },
+    {
+      "type": "u64",
+      "index": 73,
+      "source_sha256": "f055951e9d8c3af27ac70030e57dfaa7423afc717a260836f693fdbe1c31648a",
+      "hir_records": 91,
+      "ssa_changed": false,
+      "calls": 160
+    },
+    {
+      "type": "u64",
+      "index": 74,
+      "source_sha256": "7ab9b8e6893c10e47a9fe068d2301632b69d5c682eaf8cd42641c92dd22fe0aa",
+      "hir_records": 93,
+      "ssa_changed": false,
+      "calls": 160
+    },
+    {
+      "type": "u64",
+      "index": 75,
+      "source_sha256": "5339401ed974572be92be823e8ba50cbe23e96c61a0ffbcdc61b69a37f1b7c82",
+      "hir_records": 90,
+      "ssa_changed": false,
+      "calls": 160
+    },
+    {
+      "type": "u64",
+      "index": 76,
+      "source_sha256": "527e6f03bda79fca0efd01953cb40eedcc82c6da66bd2aed4a792365d8233ca7",
+      "hir_records": 89,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "u64",
+      "index": 77,
+      "source_sha256": "0a45227f8c5b48ac212bd2a20e0dca5f3b26dc99ea3ccbecea15b64d599cde54",
+      "hir_records": 93,
+      "ssa_changed": false,
+      "calls": 160
+    },
+    {
+      "type": "u64",
+      "index": 78,
+      "source_sha256": "93a114a9a9109434acf69dc00d2fc6450e4aa2963a971c36540a4c66c584ab08",
+      "hir_records": 91,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "u64",
+      "index": 79,
+      "source_sha256": "0318eb832490eb162f6fee2ef1365232a9c3b12a05c171c54764854433660160",
+      "hir_records": 89,
+      "ssa_changed": false,
+      "calls": 160
+    },
+    {
+      "type": "u64",
+      "index": 80,
+      "source_sha256": "b38cad6ed6d750dae061c145b048cefb0dc20598f73bdcab08928b447efa7f72",
+      "hir_records": 90,
+      "ssa_changed": false,
+      "calls": 160
+    },
+    {
+      "type": "u64",
+      "index": 81,
+      "source_sha256": "7f8afe7cae9f02e8c692765af622241ecd4d446020b7d2fdee7e0cc5899f2602",
+      "hir_records": 91,
+      "ssa_changed": false,
+      "calls": 160
+    },
+    {
+      "type": "u64",
+      "index": 82,
+      "source_sha256": "5cf47bac3d9123cfa74a5007fda2623ce804b0af7c34d8c8451c0ac23b3a4f4e",
+      "hir_records": 93,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "u64",
+      "index": 83,
+      "source_sha256": "b39c4b5e954ad78e634fe07a6cd1d84ec7f795777065c0e9ef83656cbdcc3021",
+      "hir_records": 90,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "u64",
+      "index": 84,
+      "source_sha256": "9978b661d69a787856ead7cf4a9b112179eeca4cdbea4ae2220e70cca6983d1c",
+      "hir_records": 91,
+      "ssa_changed": false,
+      "calls": 160
+    },
+    {
+      "type": "u64",
+      "index": 85,
+      "source_sha256": "d74dd14019fa6fe1e62b37e1725a881e2eedf2b73a99352df3c354fc31660ba6",
+      "hir_records": 92,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "u64",
+      "index": 86,
+      "source_sha256": "273d1694975ae85e38ba1b2b802458273b26a1e67cc82ab4426d31af37680786",
+      "hir_records": 90,
+      "ssa_changed": false,
+      "calls": 160
+    },
+    {
+      "type": "u64",
+      "index": 87,
+      "source_sha256": "fef4414eecc86b5422ba67c1e13c19bb34796d8933d6d46bc5db9a38aab66892",
+      "hir_records": 89,
+      "ssa_changed": false,
+      "calls": 160
+    },
+    {
+      "type": "u64",
+      "index": 88,
+      "source_sha256": "5b4a0b5bbb170b736d60257c7fb4d8a500b511447d1d2b1ad12657db1055495e",
+      "hir_records": 86,
+      "ssa_changed": false,
+      "calls": 160
+    },
+    {
+      "type": "u64",
+      "index": 89,
+      "source_sha256": "72b4a9cef07f45dc326c572b6e1caff38a35c6a644d24fff60ea0b28d3d0f37d",
+      "hir_records": 94,
+      "ssa_changed": false,
+      "calls": 160
+    },
+    {
+      "type": "u64",
+      "index": 90,
+      "source_sha256": "fa3de8404d6d7366eaf9ad3d8f38b98c27426d890008b13578a6bab2b7588e68",
+      "hir_records": 90,
+      "ssa_changed": false,
+      "calls": 160
+    },
+    {
+      "type": "u64",
+      "index": 91,
+      "source_sha256": "65f1e572a9f0474c8fd2afad771b9b007545594ebf5f8e1402f2c1dfb1e822ce",
+      "hir_records": 90,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "u64",
+      "index": 92,
+      "source_sha256": "c7f8ddd99936f5e786c815f60fdb0afc2d333e3cbac3addf7983d4e5016b7102",
+      "hir_records": 87,
+      "ssa_changed": false,
+      "calls": 160
+    },
+    {
+      "type": "u64",
+      "index": 93,
+      "source_sha256": "ea6c0a565b227a4eec5553571678b90a81152ab513bb4b2cd05cb4189c2940d3",
+      "hir_records": 92,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "u64",
+      "index": 94,
+      "source_sha256": "86b5be80eb07b5464ff02b4a8b84d168f12e6fdaef1e7b05dc360028ea0098cb",
+      "hir_records": 95,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "u64",
+      "index": 95,
+      "source_sha256": "62331775a6d831506bf8234a77e3162e3d958b2a78267bf9dd905572c27c7944",
+      "hir_records": 87,
+      "ssa_changed": false,
+      "calls": 160
+    },
+    {
+      "type": "u64",
+      "index": 96,
+      "source_sha256": "74a56235a4ade2cfa6e38b5cd2e6ac0db2c31b1dd488ee5d158e3d4f84236391",
+      "hir_records": 91,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "u64",
+      "index": 97,
+      "source_sha256": "3dfdba41d77ec30ff113ded117b47884d49cf4cde8039112e3a600ee50d026c0",
+      "hir_records": 92,
+      "ssa_changed": false,
+      "calls": 160
+    },
+    {
+      "type": "u64",
+      "index": 98,
+      "source_sha256": "7dbfedd5ec4f8c7ad8464f572d6b588b443181b9a16d1335761a68afb902ba01",
+      "hir_records": 94,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "u64",
+      "index": 99,
+      "source_sha256": "87c51990c6587c1cee092570795a19c006bc17701a8dd082461b15b4a3294be2",
+      "hir_records": 93,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "u64",
+      "index": 100,
+      "source_sha256": "16803a7e612017d4a29c5091e7a1661082344db69f45f2f9d3915ec02d53be80",
+      "hir_records": 91,
+      "ssa_changed": false,
+      "calls": 160
+    },
+    {
+      "type": "u64",
+      "index": 101,
+      "source_sha256": "71b5c19f7954e3a2101c7dce0f67daac811c184c60693d17d409d32e18d10dc7",
+      "hir_records": 92,
+      "ssa_changed": false,
+      "calls": 160
+    },
+    {
+      "type": "u64",
+      "index": 102,
+      "source_sha256": "f14e4e7c1813fb07e44ce313dabdba4f7d03a23ccb0dbf0fbe70293647664e85",
+      "hir_records": 89,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "u64",
+      "index": 103,
+      "source_sha256": "25b841c9b1234f720642a0eb2392106f64372339b35a38d6fbe4b3283a404630",
+      "hir_records": 92,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "u64",
+      "index": 104,
+      "source_sha256": "5f1be895c6d69edf2fa39f92b5da7a3cadf29c874a88ed10343ec5ba7f7de56e",
+      "hir_records": 87,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "u64",
+      "index": 105,
+      "source_sha256": "23bdefba49f2e577b26023c888501b88b93addba1ea1b134e12fde9032eea9cb",
+      "hir_records": 88,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "u64",
+      "index": 106,
+      "source_sha256": "82f0e87aed143fa6828232b95a8baff0942615acee5d814fee51d4987d752e4d",
+      "hir_records": 88,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "u64",
+      "index": 107,
+      "source_sha256": "ccf5b8b3984ade6e9d4b56e6586833144afad2d043cd14f5619140d5830b0010",
+      "hir_records": 89,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "u64",
+      "index": 108,
+      "source_sha256": "7fccf86a074eba41b8e5423da07cf1d9e2e26cd5d2f152a7d6207e12f69cf09b",
+      "hir_records": 86,
+      "ssa_changed": false,
+      "calls": 160
+    },
+    {
+      "type": "u64",
+      "index": 109,
+      "source_sha256": "4fb2c962fff290670cadf629e8f995a606af72b19b89c88551fcc518ad6af13d",
+      "hir_records": 87,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "u64",
+      "index": 110,
+      "source_sha256": "102c95e64b09015f591acbaa4f44331465daca93ee27bcc66b64cef89e19d426",
+      "hir_records": 90,
+      "ssa_changed": false,
+      "calls": 160
+    },
+    {
+      "type": "u64",
+      "index": 111,
+      "source_sha256": "4fbd7259c601a9f356b92b4fe0b74d3e566d4a31997b28f6d62015ac8f37682c",
+      "hir_records": 92,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "u64",
+      "index": 112,
+      "source_sha256": "0044c1860c7681c580eb62f29b4e90bccb20d5161a8a8b02cce4fccf22cfdce3",
+      "hir_records": 89,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "u64",
+      "index": 113,
+      "source_sha256": "5829e40fa3a64a9cd6bde3413fac7a63ba074335f43954dd66690e445e5c4653",
+      "hir_records": 95,
+      "ssa_changed": false,
+      "calls": 160
+    },
+    {
+      "type": "u64",
+      "index": 114,
+      "source_sha256": "28eca714cf720b9c1d34904d1e421e7cd59d5b885786cdecccd4b83fb93dfa36",
+      "hir_records": 90,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "u64",
+      "index": 115,
+      "source_sha256": "ad04c9c8fa06faa2595f8372c9e1c3050730ff69c917c299ef1907818b6d28f7",
+      "hir_records": 92,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "u64",
+      "index": 116,
+      "source_sha256": "2c568ccafe0f87c3b85abf9344512b04dd12c268cddabba3e188b5f27594f693",
+      "hir_records": 93,
+      "ssa_changed": false,
+      "calls": 160
+    },
+    {
+      "type": "u64",
+      "index": 117,
+      "source_sha256": "0ddcbdb0fe3de58398f21d92f6e475b95635923d8649d0bdb5fd7c0291e3ba51",
+      "hir_records": 87,
+      "ssa_changed": false,
+      "calls": 160
+    },
+    {
+      "type": "u64",
+      "index": 118,
+      "source_sha256": "b639059a8879dde474c0b50af10c989e85f7c5f46f6bc88eab696fcb33d37543",
+      "hir_records": 89,
+      "ssa_changed": false,
+      "calls": 160
+    },
+    {
+      "type": "u64",
+      "index": 119,
+      "source_sha256": "1367159783e69585dca6765a24e8dbce8b52097de4b34fc32ef7cf76b9279c8b",
+      "hir_records": 93,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "u64",
+      "index": 120,
+      "source_sha256": "0c52770b4a143eef2f0a46063dca6bf8a1f8153fc9fcf735f77a1f879ebb8809",
+      "hir_records": 83,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "u64",
+      "index": 121,
+      "source_sha256": "101b8195673c68d58ab434b2b77fe5c66b1dd3dd1e0fb4d2f2db2bee3ec2c22d",
+      "hir_records": 90,
+      "ssa_changed": false,
+      "calls": 160
+    },
+    {
+      "type": "u64",
+      "index": 122,
+      "source_sha256": "ca1e8e2579d8c9c413b6f861fc4e9e90609f4dcf72b66da593a387a716683ce8",
+      "hir_records": 84,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "u64",
+      "index": 123,
+      "source_sha256": "9de5c6fd8dddf9289187871ea381de76ec1b20081931a07f4755f9777c88f689",
+      "hir_records": 90,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "u64",
+      "index": 124,
+      "source_sha256": "921566ccfa04cb5f808d40f23ad9a342159d36e1565d251723f4853c073c992e",
+      "hir_records": 92,
+      "ssa_changed": true,
+      "calls": 160
+    },
+    {
+      "type": "u64",
+      "index": 125,
+      "source_sha256": "47de3f2ea3fb041ad0e595d62ef37c2b5939fceb4743b39639308d5201a070a4",
+      "hir_records": 88,
+      "ssa_changed": false,
+      "calls": 160
+    },
+    {
+      "type": "u64",
+      "index": 126,
+      "source_sha256": "75b077aaa3285016793f3c6967964a68ef3ecbbd57bd7be75e5f63187d3cce62",
+      "hir_records": 87,
+      "ssa_changed": false,
+      "calls": 160
+    },
+    {
+      "type": "u64",
+      "index": 127,
+      "source_sha256": "0215ea1afa24eba6d2566d79597e3bf45e5e117f5f20b83644a5a4e3cda56fc6",
+      "hir_records": 91,
+      "ssa_changed": false,
+      "calls": 160
+    }
+  ],
+  "scope": "seeded scalar grammar subset, not the Codex 100k-program gate"
+}

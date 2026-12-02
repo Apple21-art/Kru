@@ -1,0 +1,7 @@
+struct Empty{}
+pub fn main()->i32 {
+ var a:Empty:=Empty{}
+ let b:Empty:=a
+ a=b
+ ret 0
+}

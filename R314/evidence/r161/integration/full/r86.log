@@ -1,0 +1,2 @@
+Kru current native source/SSA/Machine/object/link and R75 CLI stages verified
+R86 PASS: portable baseline encodings, native direct/linked/replay, deterministic builds, no host tools

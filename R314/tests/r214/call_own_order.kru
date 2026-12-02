@@ -1,0 +1,8 @@
+fn set(a:buffer,n:i32)->i32 {a[0]=n; ret 0;}
+fn main()->i32 {
+ if 1==1 {
+  own a:buffer=buf(8);
+  defer set(a,19);
+ }
+ ret 0;
+}

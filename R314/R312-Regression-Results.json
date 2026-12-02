@@ -1,0 +1,32 @@
+{
+  "allocator": {
+    "mode_image_comparisons": 192,
+    "loop_full_width_results": 1344,
+    "pressure_cases": 60,
+    "guest_rebuild_and_execute": 30,
+    "typed_cfg_image_comparisons": 72,
+    "invalid_machine_rejections": 4
+  },
+  "cfg": {
+    "cfg_full_width_executions": 144,
+    "r311_rejections_now_lowered": 9,
+    "cfg_guest_full_width_executions": 30,
+    "simultaneous_move_sets": 937,
+    "sets_requiring_cycle_scratch": 926,
+    "maximum_emitted_moves": 244,
+    "mixed_width_valid_results": 10,
+    "checked_narrowing_traps": 2
+  },
+  "library": {
+    "high_bit_mutations_trapped": 6,
+    "ascii_oracle_results": 783,
+    "public_source_batches": 581,
+    "pack_oracle_results": 214,
+    "crc_oracle_results": 1024,
+    "m32_oracle_results": 891,
+    "m64_oracle_results": 891,
+    "limb_oracle_results": 1967,
+    "stream_checkpoint_results": 66,
+    "chained_128bit_checks": 120
+  }
+}

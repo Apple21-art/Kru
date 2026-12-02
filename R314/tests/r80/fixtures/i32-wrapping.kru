@@ -1,0 +1,8 @@
+use std::math::i32::wrapping as lib;
+pub fn main()->i32 {
+    assert_equal(lib.add(2147483647i32,1i32),((0i32-2147483647i32)-1i32))
+    assert_equal(lib.sub(((0i32-2147483647i32)-1i32),1i32),2147483647i32)
+    assert_equal(lib.mul(2147483647i32,2i32),(0i32-2i32))
+    assert_equal(lib.neg(((0i32-2147483647i32)-1i32)),((0i32-2147483647i32)-1i32))
+    ret 0
+}

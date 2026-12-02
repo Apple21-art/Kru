@@ -1,0 +1,30 @@
+test_dispatch_caps_have_native_kernels (tests.r153.test_portable.Portable.test_dispatch_caps_have_native_kernels) ... ok
+test_each_selected_kernel_is_actually_entered (tests.r153.test_portable.Portable.test_each_selected_kernel_is_actually_entered) ... ok
+test_last_single_column_does_not_pack_unused_slots (tests.r153.test_portable.Portable.test_last_single_column_does_not_pack_unused_slots) ... ok
+test_portable_path_packs_large_panel (tests.r153.test_portable.Portable.test_portable_path_packs_large_panel) ... ok
+test_sandybridge_has_an_avx_without_fma_path (tests.r153.test_portable.Portable.test_sandybridge_has_an_avx_without_fma_path) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.199s
+
+OK
+----------------------------------------------------------------------
+Ran 14 tests in 1.964s
+
+OK
+----------------------------------------------------------------------
+Ran 14 tests in 1.944s
+
+OK
+qemu64 0 0
+core2duo 0 0
+Nehalem 0 0
+SandyBridge 0 1
+Haswell 0 1
+Broadwell 0 1
+Skylake-Client 0 1
+EPYC 0 1
+EPYC-v3 0 1
+Skylake-Server 0 1
+Compiler CPU compatibility PASS: 70 direct fused compile+execute pairs; 130 additional showcase executions
+R153 new-subsystem mutants 7 / 7 detected; skipped 0

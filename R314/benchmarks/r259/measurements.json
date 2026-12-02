@@ -1,0 +1,82 @@
+[
+  {
+    "case": "pure_mutable",
+    "version": "R258",
+    "median_ms": 0.715,
+    "elf_bytes": 319,
+    "sha256": "4840d1f901d4ea866b95a63a25fb845c0e24f34a71b1f10d3d65f1d12660a1c5",
+    "exit": 5
+  },
+  {
+    "case": "pure_mutable",
+    "version": "R259",
+    "median_ms": 0.616,
+    "elf_bytes": 319,
+    "sha256": "4840d1f901d4ea866b95a63a25fb845c0e24f34a71b1f10d3d65f1d12660a1c5",
+    "exit": 5
+  },
+  {
+    "case": "multiple_functions",
+    "version": "R258",
+    "median_ms": 0.617,
+    "elf_bytes": 653,
+    "sha256": "42298857b178a746c2c5c23b66b550704719b84bfa637d9e4e0c077ea5baa1c3",
+    "exit": 51
+  },
+  {
+    "case": "multiple_functions",
+    "version": "R259",
+    "median_ms": 0.664,
+    "elf_bytes": 653,
+    "sha256": "42298857b178a746c2c5c23b66b550704719b84bfa637d9e4e0c077ea5baa1c3",
+    "exit": 51
+  },
+  {
+    "case": "i64_scalar",
+    "version": "R258",
+    "median_ms": 0.65,
+    "elf_bytes": 524,
+    "sha256": "840968b165a851191343573e52d2dc00a6257db377fe7df8779b30af32c35d61",
+    "exit": 44
+  },
+  {
+    "case": "i64_scalar",
+    "version": "R259",
+    "median_ms": 0.622,
+    "elf_bytes": 524,
+    "sha256": "840968b165a851191343573e52d2dc00a6257db377fe7df8779b30af32c35d61",
+    "exit": 44
+  },
+  {
+    "case": "f64_scalar",
+    "version": "R258",
+    "median_ms": 0.599,
+    "elf_bytes": 660,
+    "sha256": "6f69361a4af3b3f1c8d8b592287dec1cc93a9c429b91ea87c7413ada916cbcf8",
+    "exit": 77
+  },
+  {
+    "case": "f64_scalar",
+    "version": "R259",
+    "median_ms": 0.62,
+    "elf_bytes": 660,
+    "sha256": "6f69361a4af3b3f1c8d8b592287dec1cc93a9c429b91ea87c7413ada916cbcf8",
+    "exit": 77
+  },
+  {
+    "case": "branch_fallback",
+    "version": "R258",
+    "median_ms": 0.574,
+    "elf_bytes": 377,
+    "sha256": "02a7bd4fa6f6d4b23ec18c864d7da2a6a62824227679aba91de2b6aee2d94b21",
+    "exit": 12
+  },
+  {
+    "case": "branch_fallback",
+    "version": "R259",
+    "median_ms": 0.576,
+    "elf_bytes": 377,
+    "sha256": "02a7bd4fa6f6d4b23ec18c864d7da2a6a62824227679aba91de2b6aee2d94b21",
+    "exit": 12
+  }
+]

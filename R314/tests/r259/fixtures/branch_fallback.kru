@@ -1,0 +1,5 @@
+fn main()->i32 {
+ var a:i32=3;
+ if a>0 {a=a+9;} else {a=a-9;}
+ ret a;
+}

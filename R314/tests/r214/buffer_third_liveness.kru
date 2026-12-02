@@ -1,0 +1,24 @@
+fn write(a:buffer,n:i32)->i32 {a[0]=n; ret a[0];}
+fn write64(a:buffer,n:i32)->i32 {let q:i32=set64(a,0,n); ret get64(a,0);}
+fn fill(a:buffer,n:i32)->i32 {let q:i32=fillbuf(a,9,n); ret a[5];}
+fn fill64(a:buffer,n:i64)->i32 {let q:i64=fillbuf64(a,7,n); ret a[5];}
+fn copy(a:buffer,b:buffer,n:i32)->i32 {let q:i32=copybuf(a,b,n); ret a[6];}
+fn copy64(a:buffer,b:buffer,n:i64)->i32 {let q:i64=copybuf64(a,b,n); ret get64(a,6);}
+fn view(a:buffer,n:i32)->i32 {let v:buffer=subbuf(a,2,n); ret buflen(v);}
+fn view64(a:buffer,n:i64)->i64 {let v:buffer=subbuf64(a,2,n); ret buflen64(v);}
+fn main()->i32 {
+ let a:buffer=buf(32);
+ let b:buffer=buf(32);
+ b[6]=17;
+ if write(a,74)!=74 {ret 1;}
+ if write64(a,56)!=56 {ret 2;}
+ if fill(a,8)!=9 {ret 3;}
+ if fill64(a,8)!=7 {ret 4;}
+ if copy(a,b,8)!=17 {ret 5;}
+ if copy64(a,b,8)!=17 {ret 6;}
+ if view(a,11)!=11 {ret 7;}
+ if view64(a,12)!=12 {ret 8;}
+ let r:i32=releasebuf(a);
+ let q:i32=releasebuf(b);
+ ret 214;
+}

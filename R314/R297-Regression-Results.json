@@ -1,0 +1,31 @@
+{
+  "release": "R297",
+  "loop_checks": {
+    "cases": 356,
+    "assertions": 4258,
+    "accepted_plans": 344,
+    "rejected_candidates": 13,
+    "r296_executions": 701,
+    "huge_trip_cases": 4
+  },
+  "allocation_checks": {
+    "allocation_reports": 704,
+    "assertions": 522787,
+    "register_assignments": 2667,
+    "spilled_intervals": 2683,
+    "max_live_values": 14,
+    "spill_slots_reused": 811,
+    "stack_only_executions": 702,
+    "r294_executions": 702
+  },
+  "canonical_ssa_checks": {
+    "source_cases": 350,
+    "raw_cases": 2,
+    "executions": 1400,
+    "graphs": 356,
+    "assertions": 95882,
+    "mutation_rejects": 0,
+    "mutation_accepts": 0
+  },
+  "elapsed_seconds": 4.527
+}

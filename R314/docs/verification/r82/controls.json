@@ -1,0 +1,4 @@
+{
+  "budget_fallback": "pass: all48 canonical SSA outputs exactly match frozenR81",
+  "wrong_join": "pass: unsound conflict-to-zero merge is rejected by native oracle"
+}

@@ -1,0 +1,55 @@
+{
+  "faults": [
+    {
+      "mutant": "incoming_staging_alias",
+      "exit": 2,
+      "published_bytes": 0,
+      "diagnostic": "kru: invalid register or spill allocation",
+      "rejected": true
+    },
+    {
+      "mutant": "slot_count_below_staging",
+      "exit": 2,
+      "published_bytes": 0,
+      "diagnostic": "kru: invalid register or spill allocation",
+      "rejected": true
+    },
+    {
+      "mutant": "slot_count_overflow",
+      "exit": 2,
+      "published_bytes": 0,
+      "diagnostic": "kru: invalid register or spill allocation",
+      "rejected": true
+    },
+    {
+      "mutant": "frame_too_small",
+      "exit": 2,
+      "published_bytes": 0,
+      "diagnostic": "kru: invalid register or spill allocation",
+      "rejected": true
+    },
+    {
+      "mutant": "frame_misaligned",
+      "exit": 2,
+      "published_bytes": 0,
+      "diagnostic": "kru: invalid register or spill allocation",
+      "rejected": true
+    },
+    {
+      "mutant": "frame_negative_aligned",
+      "exit": 2,
+      "published_bytes": 0,
+      "diagnostic": "kru: invalid register or spill allocation",
+      "rejected": true
+    },
+    {
+      "mutant": "frame_excessive_aligned",
+      "exit": 2,
+      "published_bytes": 0,
+      "diagnostic": "kru: invalid register or spill allocation",
+      "rejected": true
+    }
+  ],
+  "rejected": 7,
+  "scope": "checker fault-detection boundaries only; accepted corruptions do not establish a defect in normal allocator output"
+}

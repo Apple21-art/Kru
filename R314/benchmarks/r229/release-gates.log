@@ -1,0 +1,36 @@
+R180 native CLI: 44072 bytes; 2 seed parts; sha256 bdae3bcaa4c1bb51305b841f84f8027d7cfb68d03c19d27c01a08a4d4152220b
+R227 native SSA-to-Machine lowering: 89 targeted checks passed
+R226 native SSA dominance/provenance: 545 checks passed
+R226 SSA-proven nonconstant identity codegen: 84 checks passed
+R226 SSA native corruption rejection: 24 checks passed
+R225 native effect SSA: 388 checks passed
+R225 native effect/PHI corruption: 8 fail-closed checks passed
+R224 native SSA-guided codegen: 253 checks passed
+R222 native typed IR boundary: 216 checks passed
+R222 stack-clash guards: 24 checks passed
+PASS baseline ISA mnemonic scan: kru
+PASS baseline ISA mnemonic scan: kru-wide180
+Kru native bootstrap verified: R0 regeneration, R1 image, R2 fixed point and pinned compiler/runtime images
+R227 SSA-to-Machine native lowering, inherited SSA, ISA and bootstrap PASS
+R229 wide scaling: straight-line proof and strict SSA through 1,800 loop values passed
+R229 public driver: pinned wide build accepted and tampered backend rejected
+SHA-256 PASS {"nist_examples": 3, "cavp_short": 65, "cavp_long": 64, "cavp_monte_hashes": 100000, "cavp_monte_checkpoints": 100, "differential": 345, "segmented": 345, "guard_pages": 9, "abi": 10}
+SHA-256 PASS {"nist_examples": 3, "cavp_short": 65, "cavp_long": 64, "cavp_monte_hashes": 100000, "cavp_monte_checkpoints": 100, "differential": 345, "segmented": 345, "guard_pages": 9, "abi": 10}
+R228 CFG lowering: 17 loop inputs, 38 inherited executable pairs, 768 independent generated-program results, typed IR and rejection gates passed
+R228 raw CFG oracle: 2,500 Machine programs matched the interpreter and R226
+R228 memory oracle: 2,800 owned-buffer and overlapping-view executions matched R226
+R228 target corruption, memory-token corruption and cyclic parallel-copy tests passed
+R223 typed SSA graph, PHI-loop oracle, CLI and compatibility: 315 checks passed
+R223 native typed SSA graph: 166 checks passed
+R223 deterministic generated CFG SSA: 96 checks passed
+R213 revocable buffers, stale view guards, ABA and raw verifier: 192 checks passed
+R214 lexical cleanup and escape guards: 364 checks passed
+R215 native owned return contracts, borrow escape guards and live-owner traps: 264 checks passed
+R216 all-path owned-return CFG: 280 checks passed
+R217 owned parameter native ABI, moves, cleanup and rejects: 272 checks passed
+R218 multi-track native F64/XMM/syscall/IR/CLI: 423 checks passed
+R219 checked FD ABI, optimizer effects, ownership and driver fallback: 236 checks passed
+R220 native compiler/console/IR integration: 52 checks passed
+R220 bitset allocator differential: 480 checks; 96 ELF comparisons
+R221 postoptimization proof, fault injection, publication and differential: 140 checks passed
+R229 native block SSA, verification, lowering, SHA and bootstrap PASS

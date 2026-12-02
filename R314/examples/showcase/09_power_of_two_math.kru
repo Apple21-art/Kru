@@ -1,0 +1,25 @@
+// R61: normal Kru operations, now selected as exact x86-64 shifts/masks.
+// Signed quotient rounds toward zero, and remainder keeps the dividend sign.
+fn signed_div8(x:i64) -> i64 {
+    let quotient := x / 8i64;
+    let remainder := x % 8i64;
+    assert_equal(quotient * 8i64 + remainder, x);
+    ret quotient;
+}
+
+fn low10(x:u64) -> u64 {
+    ret x % 1024u64;
+}
+
+fn scale16(x:i32) -> i32 {
+    ret x * 16;
+}
+
+pub fn main() -> i32 {
+    assert_equal(signed_div8(-33i64), -4i64);
+    assert_equal(signed_div8(33i64), 4i64);
+    assert_equal(low10(18446744073709551615u64), 1023u64);
+    assert_equal(scale16(-9), -144);
+    assert_equal(scale16(1073741824), 0); // modular signed 32-bit product
+    ret 0;
+}

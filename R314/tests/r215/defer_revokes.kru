@@ -1,0 +1,9 @@
+fn make()->own buffer {
+ own b:buffer=buf(8);
+ defer releasebuf(b);
+ ret moveown(b);
+}
+fn main()->i32 {
+ own b:buffer=make();
+ ret b[0];
+}

@@ -1,0 +1,8 @@
+fn map_and_release()->i32 {
+  let ptr:i64=linux_syscall(9,0,4096,3,34,-1,0);
+  if ptr<0 {ret 1;}
+  let status:i64=linux_syscall(11,ptr,4096);
+  if status!=0 {ret 2;}
+  ret 83;
+}
+fn main()->i32 {ret map_and_release();}

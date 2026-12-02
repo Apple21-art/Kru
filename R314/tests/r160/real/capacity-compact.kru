@@ -1,0 +1,2 @@
+use std::math::real160::compact as lib;
+pub fn main()->i32 {ret 0}

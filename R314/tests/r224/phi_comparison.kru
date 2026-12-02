@@ -1,0 +1,7 @@
+fn f(seed:i32)->i32 {
+ var x:i32=0;
+ if seed>0 {x=7;} else {x=7;}
+ if (x==7) {ret 17;}
+ ret 41;
+}
+fn main()->i32 {ret f(0)+f(1);}

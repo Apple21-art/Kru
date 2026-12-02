@@ -1,0 +1,7 @@
+fn main()->i32 {
+ let a:buffer=buf64(16);
+ let v:buffer=subbuf64(a,1,4);
+ let released:i32=releasebuf(a);
+ let stale:i64=readfd64(v,0,4);
+ ret 0;
+}

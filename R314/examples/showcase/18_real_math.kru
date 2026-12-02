@@ -1,0 +1,9 @@
+// Pure Kru real operations use explicit IEEE-754 binary64 bit carriers.
+// 3.0 and 4.0 are expressed as their exact u64 encodings until f64 syntax lands.
+use std::math::real160::roots as roots;
+pub fn main()->i32 {
+    let five := roots::hypot(4613937818241073152u64,4616189618054758400u64)
+    assert_equal(five,4617315517961601024u64)
+    assert_equal(roots::sqrt(4616189618054758400u64),4611686018427387904u64)
+    ret 0
+}

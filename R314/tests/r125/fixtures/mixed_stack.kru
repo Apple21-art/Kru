@@ -1,0 +1,15 @@
+struct Pair { small: u32, large: i64 }
+fn select(a: i64, b: i64, c: i64, d: i64, e: i64, p: Pair) -> i64 {
+  assert_equal(a, 1i64)
+  assert_equal(b, 2i64)
+  assert_equal(c, 3i64)
+  assert_equal(d, 4i64)
+  assert_equal(e, 5i64)
+  assert_equal(p.small, 4294967295u32)
+  ret p.large
+}
+pub fn main() -> i32 {
+  let p := Pair { small: 4294967295u32, large: 9223372036854775807i64 }
+  assert_equal(select(1i64, 2i64, 3i64, 4i64, 5i64, p), 9223372036854775807i64)
+  ret 0
+}

@@ -1,0 +1,12 @@
+// R83: first-party bit operations over native unsigned integer types.
+// Each function remains individually importable; no C ABI wrapper.
+use std::math::u32::bitops::popcount as ones;
+use std::math::u64::bitops::rotl as rotate;
+use std::math::u64::bitops::bswap as byteswap;
+
+pub fn main()->i32 {
+    assert_equal(ones(4042322160u32),16u32)
+    assert_equal(rotate(1u64,65u32),2u64)
+    assert_equal(byteswap(81985529216486895u64),17279655951921914625u64)
+    ret 0
+}

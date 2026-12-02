@@ -1,0 +1,38 @@
+[
+  {
+    "large": false,
+    "mode": "fast-build",
+    "exit": 1,
+    "field_corrupted": true
+  },
+  {
+    "large": false,
+    "mode": "build",
+    "exit": 2,
+    "field_corrupted": true
+  },
+  {
+    "large": false,
+    "mode": "object",
+    "exit": 2,
+    "field_corrupted": true
+  },
+  {
+    "large": true,
+    "mode": "fast-build",
+    "exit": 1,
+    "field_corrupted": true
+  },
+  {
+    "large": true,
+    "mode": "build",
+    "exit": 2,
+    "field_corrupted": true
+  },
+  {
+    "large": true,
+    "mode": "object",
+    "exit": 2,
+    "field_corrupted": true
+  }
+]

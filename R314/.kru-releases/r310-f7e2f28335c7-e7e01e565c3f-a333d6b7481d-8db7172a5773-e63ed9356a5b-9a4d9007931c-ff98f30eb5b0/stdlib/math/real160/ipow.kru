@@ -1,0 +1,15 @@
+fn math::real160::ipow::powi(x:u64,n:i64)->u64 {
+    var base := x
+    var count := 0u64
+    if n < 0i64 {
+        base = f64_div_bits(4607182418800017408u64,x)
+        count = cast<u64>(0i64-(n+1i64))+1u64
+    } else { count = cast<u64>(n) }
+    var result := 4607182418800017408u64
+    while count > 0u64 {
+        if (count & 1u64) != 0u64 { result = f64_mul_bits(result,base) }
+        count = count >> 1u64
+        if count != 0u64 { base = f64_mul_bits(base,base) }
+    }
+    ret result
+}

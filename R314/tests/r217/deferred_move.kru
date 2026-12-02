@@ -1,0 +1,7 @@
+fn take(own a:buffer)->i32 {ret a[0];}
+fn main()->i32 {
+    own a:buffer=buf64(8388608);
+    a[0]=42;
+    defer take(moveown(a));
+    ret 56;
+}

@@ -1,0 +1,61 @@
+{
+  "measurement": "local warm-process medians incl. launch, 31 frontend and 39 native tool invocations",
+  "fixtures": [
+    {
+      "case": "branch-true",
+      "source_bytes": 73,
+      "typed_ir32_bytes": 380,
+      "machine_packet_bytes": 620,
+      "mature_elf_bytes": 493,
+      "r287_elf_bytes": 4399,
+      "r289_elf_bytes": 559,
+      "r289_vs_r287_bytes_saved": 3840,
+      "frontend_median_ms": 0.6959,
+      "bridge_median_ms": 0.185,
+      "compact_emitter_median_ms": 0.3522,
+      "r287_emitter_median_ms": 0.2904
+    },
+    {
+      "case": "branch-false",
+      "source_bytes": 73,
+      "typed_ir32_bytes": 380,
+      "machine_packet_bytes": 620,
+      "mature_elf_bytes": 491,
+      "r287_elf_bytes": 4399,
+      "r289_elf_bytes": 559,
+      "r289_vs_r287_bytes_saved": 3840,
+      "frontend_median_ms": 0.6308,
+      "bridge_median_ms": 0.2443,
+      "compact_emitter_median_ms": 0.2205,
+      "r287_emitter_median_ms": 0.2425
+    },
+    {
+      "case": "straight64",
+      "source_bytes": 141,
+      "typed_ir32_bytes": 277,
+      "machine_packet_bytes": 628,
+      "mature_elf_bytes": 436,
+      "r287_elf_bytes": 4406,
+      "r289_elf_bytes": 566,
+      "r289_vs_r287_bytes_saved": 3840,
+      "frontend_median_ms": 0.5196,
+      "bridge_median_ms": 0.2009,
+      "compact_emitter_median_ms": 0.3228,
+      "r287_emitter_median_ms": 0.2965
+    },
+    {
+      "case": "45-update-chain",
+      "source_bytes": 304,
+      "typed_ir32_bytes": 2922,
+      "machine_packet_bytes": 5072,
+      "mature_elf_bytes": 2343,
+      "r287_elf_bytes": 5843,
+      "r289_elf_bytes": 2003,
+      "r289_vs_r287_bytes_saved": 3840,
+      "frontend_median_ms": 0.5527,
+      "bridge_median_ms": 0.2791,
+      "compact_emitter_median_ms": 0.3452,
+      "r287_emitter_median_ms": 0.2679
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+// Trial-division reference algorithms. Full-width exact results, but O(sqrt(n))
+// for prime n: intended for small/moderate inputs, not a factorization engine.
+// mobius returns mu(n)+1 (0/1/2 for -1/0/+1); n=0 returns 0 sentinel.
+fn math::discrete160::divisors::divisor_count(n:u64)->u64 {
+    if n == 0u64 { ret 0u64 }
+    var x := n
+    var p := 2u64
+    var r := 1u64
+    while p <= x / p {
+        var e := 0u64
+        while x % p == 0u64 { x = x / p; e = e + 1u64 }
+        r = r * (e + 1u64)
+        if p == 2u64 { p = 3u64 } else { p = p + 2u64 }
+    }
+    if x > 1u64 { r = r * 2u64 }
+    ret r
+}
+fn math::discrete160::divisors::totient(n:u64)->u64 {
+    if n == 0u64 { ret 0u64 }
+    var x := n
+    var r := n
+    var p := 2u64
+    while p <= x / p {
+        if x % p == 0u64 {
+            r = r - r / p
+            while x % p == 0u64 { x = x / p }
+        }
+        if p == 2u64 { p = 3u64 } else { p = p + 2u64 }
+    }
+    if x > 1u64 { r = r - r / x }
+    ret r
+}
+fn math::discrete160::divisors::mobius(n:u64)->u64 {
+    if n == 0u64 { ret 0u64 }
+    var x := n
+    var sign := 2u64
+    var p := 2u64
+    while p <= x / p {
+        if x % p == 0u64 {
+            x = x / p
+            sign = 2u64 - sign
+            if x % p == 0u64 { ret 1u64 }
+        }
+        if p == 2u64 { p = 3u64 } else { p = p + 2u64 }
+    }
+    if x > 1u64 { sign = 2u64 - sign }
+    ret sign
+}

@@ -1,0 +1,23 @@
+zero32 loss_to_a_measured_config 0.825
+one32 loss_to_a_measured_config 0.776
+negone32 unresolved_within_uncertainty 1.021
+power32 unresolved_within_uncertainty 0.906
+lea32 unresolved_within_uncertainty 1.071
+plus32 loss_to_a_measured_config 0.867
+minus32 loss_to_a_measured_config 0.804
+negpower32 unresolved_within_uncertainty 0.975
+declined32 loss_to_a_measured_config 0.87
+zero64 loss_to_a_measured_config 0.665
+one64 loss_to_a_measured_config 0.674
+negone64 unresolved_within_uncertainty 0.901
+power64 unresolved_within_uncertainty 0.897
+lea64 unresolved_within_uncertainty 0.976
+plus64 loss_to_a_measured_config 0.858
+minus64 loss_to_a_measured_config 0.892
+negpower64 unresolved_within_uncertainty 0.935
+declined64 unresolved_within_uncertainty 0.922
+power_wide64 loss_to_a_measured_config 0.655
+plus_wide64 unresolved_within_uncertainty 0.996
+minus_wide64 unresolved_within_uncertainty 0.943
+declined_wide64 unresolved_within_uncertainty 0.904
+{"win_over_all_measured_configs": 0, "loss_to_a_measured_config": 10, "unresolved_within_uncertainty": 12}

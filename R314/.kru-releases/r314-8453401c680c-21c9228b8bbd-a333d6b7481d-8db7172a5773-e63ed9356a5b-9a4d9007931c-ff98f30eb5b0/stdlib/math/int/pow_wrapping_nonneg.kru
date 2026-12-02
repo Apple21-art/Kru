@@ -1,0 +1,13 @@
+// Standalone first-party math operation. Same implementation as math/int.kru.
+fn math::pow_wrapping_nonneg(x: i32, exp: i32) -> i32 {
+    // Precondition: exp >= 0. Multiplication wraps modulo 2^32.
+    var power := x;
+    var exponent := exp;
+    var result := 1;
+    while exponent > 0 {
+        if (exponent & 1) == 1 { result = result * power; }
+        exponent = exponent >> 1;
+        power = power * power;
+    }
+    ret result;
+}

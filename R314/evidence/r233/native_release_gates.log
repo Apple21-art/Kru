@@ -1,0 +1,17 @@
+R180 native CLI: 44096 bytes; 2 seed parts; sha256 1e117e5d21551975fee5e948919eb81be817fc99c49cd8a42e13b754f14e4581
+PASS baseline ISA mnemonic scan: kru
+PASS baseline ISA mnemonic scan: kru-wide180
+R230 automatic SSE2 byte reduction/fill, bounds, alignment, tails and overflow passed
+R230 automatic SSE2 byte copy and ordered overlapping aliases passed
+R230 signed i64 SIMD bounds and revoked descriptor checks passed
+R230 native scalar unroll: repeated code, dynamic trip counts and exact trap parity passed
+R230 direct comparison branches: equality, signed/unsigned ordering and alternate edges passed
+R231/R232: three vector loops, dual unrolling, mixed/nested loops, 64-backedge SIMD cap/fallback, tails/traps and public/packet parity PASS
+R231 deterministic multi-loop differential: 72 programs, 864 paired executions, seed 0x231c0de, PASS
+R232/R233 mixed schedule: SSE2 fill/copy/sum + 2 scalar unrolls, 579 paired executions, 32 scalar/64 vector backedges, reversed loop ordering, trap/bounds, driver and Machine replay PASS
+R232 unrolled shift counts: {1: 2, 7: 14, 8: 16, 16: 32, 17: 34, 24: 48, 32: 64, 33: 65}
+R233: 454 optimized-vs-scalar paired executions, 64 SIMD / 32 scalar accepted-loop budget, late discovery, bounds/traps, multi-function reset, public driver, typed Machine replay PASS
+R233 literal SIMD: 164 optimized-vs-scalar executions, i32, invalid-byte traps, short/tail/full spans, consecutive fills, public driver and typed Machine replay PASS
+R229 wide scaling: straight-line proof and strict SSA through 1,800 loop values passed
+R229 public driver: pinned wide build accepted and tampered backend rejected
+R233 assembly-native optimization, SSA regression, pinned driver, baseline ISA PASS

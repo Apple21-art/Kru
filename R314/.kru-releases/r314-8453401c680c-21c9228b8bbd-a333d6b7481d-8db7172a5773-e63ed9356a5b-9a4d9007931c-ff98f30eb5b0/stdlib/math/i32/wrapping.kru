@@ -1,0 +1,14 @@
+// First-party i32 integer helpers, written in Kru; no allocation.
+// Exact modular arithmetic, as specified by Revised 6 Chapter 9.
+fn math::i32::wrapping::add(a: i32, b: i32) -> i32 {
+    ret a + b
+}
+fn math::i32::wrapping::sub(a: i32, b: i32) -> i32 {
+    ret a - b
+}
+fn math::i32::wrapping::mul(a: i32, b: i32) -> i32 {
+    ret a * b
+}
+fn math::i32::wrapping::neg(a: i32) -> i32 {
+    ret -a
+}

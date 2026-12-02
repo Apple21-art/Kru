@@ -1,0 +1,17 @@
+struct Pair { x: i64, y: u64 }
+fn take_x(a:i64,b:i64,c:i64,d:i64,e:i64,p:Pair,z:i64)->i64 {
+ assert_equal(a,11i64)
+ assert_equal(e,55i64)
+ assert_equal(z,66i64)
+ ret p.x
+}
+fn take_y(a:i64,b:i64,c:i64,d:i64,e:i64,p:Pair,z:i64)->u64 {
+ assert_equal(z,66i64)
+ ret p.y
+}
+pub fn main()->i32 {
+ let p:=Pair{x:-9223372036854775807i64,y:18446744073709551615u64}
+ assert_equal(take_x(11i64,22i64,33i64,44i64,55i64,p,66i64),-9223372036854775807i64)
+ assert_equal(take_y(11i64,22i64,33i64,44i64,55i64,p,66i64),18446744073709551615u64)
+ ret 0
+}

@@ -1,0 +1,8 @@
+struct Item{n:i64, flag:u32}
+pub fn main()->i32 {
+  var x := 4294967297i64
+  {let item:=Item{n:x,flag:4294967295u32};let r:=ref item.n;assert_equal(r@,4294967297i64)}
+  x=1i64
+  assert_equal(x,1i64)
+  ret 0
+}

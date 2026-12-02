@@ -1,0 +1,272 @@
+{
+  "release": "R302",
+  "standing_requirement": "Test the whole changed feature with tough, varied positive, negative, boundary and interaction tests; retain independent evidence and explicit gaps.",
+  "schema_check_is_not_semantic_proof": true,
+  "required_dimensions": [
+    "values",
+    "types",
+    "control_flow",
+    "effects_traps",
+    "allocation_abi",
+    "invalid_input",
+    "publication",
+    "oracles"
+  ],
+  "features": [
+    {
+      "id": "counted_word_transformations",
+      "status": "implemented_bounded",
+      "scope": "One zero-arg integer function; signed-i32 positive constant induction without final-increment overflow; one accumulator and one body block. R299 adds a GF2-affine fallback with explicit profitability gates.",
+      "dimensions": {
+        "values": "Zero, one, non-divisible ranges, signed endpoints, full-span trip count, coefficient immediate boundaries and full result bytes. Thirty-six huge-trip cases include nonunit and non-divisible strides. XOR/mask/bias compositions, all valid logical/arithmetic shifts, threshold boundaries and huge bit maps.",
+        "types": "i32/u32/i64/u64 accumulators; i32 induction.",
+        "control_flow": "Forward/backward exits, source comparison forms, nesting, conditional entry, both add orders and rejected body CFGs. Nested/mixed compact and matrix plans with 32/64-bit appendices.",
+        "effects_traps": "GETC/PUTC ordering, invalid shifts, zero trips and unsupported effects reject removal.",
+        "allocation_abi": "GPR and stack-only execution; up to 37 live values including original inputs and full-i32 signatures; reserved syscall scratch. R300 phased reads/writes are independently checked; canonical SSA and loop decisions remain fixed.",
+        "invalid_input": "Zero/negative/unknown strides, overflow, malformed records/types and exact capacity limits.",
+        "publication": "All four compiler/audit publication modes.",
+        "oracles": "Independent exact-byte Python programs, modular matrices, bit-function composition, canonical SSA interpreter and frozen R296/R297/mature references."
+      },
+      "tests": [
+        "tests/r299/test_bit_linear.py",
+        "tests/r299/test_matrix_packets.py",
+        "tests/r298/test_adversarial_loops.py",
+        "tests/r298/test_contracts_and_proofs.py",
+        "tests/r297/test_loop_summary.py"
+      ],
+      "uncovered": [
+        "General loop CFG summarization",
+        "Dynamic strides/bounds",
+        "Decreasing-loop summarization",
+        "Other induction types",
+        "Calls, ownership and FP in this SSA route",
+        "Physical CPU generations and full-language QEMU compatibility",
+        "General nonlinear recurrence optimization"
+      ]
+    },
+    {
+      "id": "independent_loop_plan_checker",
+      "status": "implemented_bounded",
+      "scope": "Host tool validates KSSA294/KREG295/KLOP297 v1/v2 proposals and GF2 row powers; no arbitrary-ELF or complete-inventory proof.",
+      "dimensions": {
+        "values": "Affine matrix powers and independent per-bit permutation/Boolean composition. Independent GF2 row-matrix powers and affine parity.",
+        "types": "Typed SSA opcode domains, PHI/outgoing types and signed comparisons.",
+        "control_flow": "Reachability/dominance, exact terminator edges, two-block loop and escape proof.",
+        "effects_traps": "No effectful body/header removal; invalid shifts and wrapped induction reject.",
+        "allocation_abi": "Inherited independent liveness/interference and spill-slot proof, typed alias equations.",
+        "invalid_input": "Every bit of one full nontrivial plan packet; corrupt/truncated graph, allocation and loop headers; unsafe forged plans; deep dependency chain at 1024 records. Every bit of two matrix packets; appendix offsets/truncation/widths, legacy v1 controls and no executable input acceptance.",
+        "oracles": "Independent algebra plus real compiler export/execution tests."
+      },
+      "not_applicable": {
+        "publication": "Read-only verifier emits a report on stdout, never writes executable output."
+      },
+      "tests": [
+        "tests/r298/test_contracts_and_proofs.py",
+        "tests/r298/test_adversarial_loops.py",
+        "tests/r297/test_loop_summary.py",
+        "tests/r299/test_matrix_packets.py",
+        "tests/r299/test_bit_linear.py"
+      ],
+      "uncovered": [
+        "Arbitrary ELF byte verification",
+        "Frontend correctness proof",
+        "Complete inventory correspondence with an ELF",
+        "Formal proof of the whole compiler"
+      ]
+    },
+    {
+      "id": "atomic_publication",
+      "status": "implemented_bounded",
+      "scope": "Linux atomic no-overwrite compiler/audit outputs; anonymous-inode CFG publisher and inherited mature/unified publication paths.",
+      "dimensions": {
+        "values": "Different producers and different output contents; expected complete-byte winner.",
+        "types": "ELF, SSA, allocation and loop audit outputs. Matrix appendices and inline ELF tables are included in the four output modes.",
+        "control_flow": "Commit barrier, abort before commit, resource-limited partial writes.",
+        "effects_traps": "Existing regular files, symlinks, dangling links and directories survive a post-check competitor.",
+        "invalid_input": "Unsupported options/source/packets produce no artifact.",
+        "publication": "Four umasks, 16 deterministic post-check races, four kill-before-commit tests and distinct concurrent publishers. The deterministic publisher suite also runs with a matrix-generating primary source.",
+        "oracles": "Independent sentinel bytes, expected output sets, stat modes and deterministic native fault injection."
+      },
+      "not_applicable": {
+        "allocation_abi": "Filesystem transaction contract; compiler execution/ABI is tested separately."
+      },
+      "tests": [
+        "tests/r299/test_matrix_packets.py",
+        "tests/r298/test_publication_adversarial.py",
+        "tests/r294/test_publication.py",
+        "tests/r293/test_native_unified.py"
+      ],
+      "uncovered": [
+        "Filesystems without O_TMPFILE support are expected to fail closed",
+        "Exhaustive kernel/filesystem fault schedules",
+        "Power-loss durability guarantees"
+      ]
+    },
+    {
+      "id": "profile_boundaries_and_integration",
+      "status": "implemented_bounded",
+      "scope": "Experimental integer SSA limits and explicit rejection; mature/unified controls for calls, FP, ownership and pair recursion.",
+      "dimensions": {
+        "values": "1024/1025 records, 256/257 vregs and blocks.",
+        "types": "Malformed typed transport and unsupported call/aggregate/FP/owner forms.",
+        "control_flow": "Nested and conditional loops, comparison normalization, recursive full-language controls.",
+        "effects_traps": "Semantic outputs and existing full-feature regression gates.",
+        "allocation_abi": "Full mature ABI/ownership/FP/debug regression suites remain active; strict route does not claim their implementation.",
+        "invalid_input": "Every truncation of a small packet plus structural/type corruption; strict route never silently falls back.",
+        "publication": "Rejected unsupported programs publish nothing.",
+        "oracles": "Source math, canonical interpreter, frozen executables and explicit unified route provenance."
+      },
+      "tests": [
+        "tests/r298/test_contracts_and_proofs.py",
+        "tests/r295/test_register_allocation.py",
+        "tools/development/run_r293_checks.sh"
+      ],
+      "uncovered": [
+        "Full-language SSA replacement parity",
+        "General call-aware register allocation",
+        "Ownership/aggregate ABI in the scalar SSA path",
+        "Complete FP/debug parity in that path"
+      ]
+    },
+    {
+      "id": "new_kernel_qemu_compatibility",
+      "status": "implemented_bounded",
+      "scope": "Direct integer backend and emitted matrix kernels under five simulated x86-64 CPU models; not physical cross-generation performance or full-language compatibility.",
+      "dimensions": {
+        "values": "Both word widths, high bits, affine constants, counters and full input signatures.",
+        "types": "All four integer accumulator types and both register/stack allocation.",
+        "control_flow": "Backward exits and final predicate/exit-state behavior.",
+        "effects_traps": "Ordered byte outputs, full/partial stdin and EOF.",
+        "allocation_abi": "Persistent bank, scratch registers, stack homes and frame base under each model.",
+        "publication": "Guest backend publishes complete images, compared byte-for-byte with native output.",
+        "oracles": "Independent exact-word oracle and native/guest compilation parity."
+      },
+      "not_applicable": {
+        "invalid_input": "Malformed-input/publication-fault suites run separately; this emulator matrix tests valid kernel compatibility."
+      },
+      "tests": [
+        "tests/r299/test_qemu_compat.py"
+      ],
+      "uncovered": [
+        "Physical CPU generations",
+        "Other architectures",
+        "All full-language/ownership/FP/debug programs",
+        "Exhaustive QEMU/kernel/filesystem combinations"
+      ]
+    },
+    {
+      "id": "competitor_and_v1",
+      "status": "blocked",
+      "scope": "Twenty broad full-state GCC/Clang kernels plus twenty-two constant-coefficient probes, with generic and host-ISA configurations; complete competition and v1 remain open.",
+      "dimensions": {},
+      "not_applicable": {
+        "values": "Blocked/unimplemented or unmeasured; no current completeness claim.",
+        "types": "Blocked/unimplemented or unmeasured; no current completeness claim.",
+        "control_flow": "Blocked/unimplemented or unmeasured; no current completeness claim.",
+        "effects_traps": "Blocked/unimplemented or unmeasured; no current completeness claim.",
+        "allocation_abi": "Blocked/unimplemented or unmeasured; no current completeness claim.",
+        "invalid_input": "Blocked/unimplemented or unmeasured; no current completeness claim.",
+        "publication": "Blocked/unimplemented or unmeasured; no current completeness claim.",
+        "oracles": "Blocked/unimplemented or unmeasured; no current completeness claim."
+      },
+      "tests": [
+        "benchmarks/r302/scorecard.py",
+        "benchmarks/r302/feature_scorecard.py",
+        "tools/development/run_r302_checks.sh"
+      ],
+      "uncovered": [
+        "Native self-hosting",
+        "Full-language replacement",
+        "General register allocation/ABI parity",
+        "Full library comparisons including GMP/Goose",
+        "Cold cache and comparable total memory",
+        "Full-language cross-generation CPU/QEMU matrix",
+        "All-program/all-metric competitor superiority",
+        "LTO/PGO and all possible compiler flag combinations"
+      ]
+    },
+    {
+      "id": "phased_operand_reuse",
+      "status": "implemented_bounded",
+      "scope": "Read/write phases and safe two-address operand reuse in the existing zero-arg scalar integer SSA profile; KREG v3 with legacy v1/v2 verification.",
+      "dimensions": {
+        "values": "Random/high/all-one/zero words, input survival, exact result bytes; valid and invalid variable counts.",
+        "types": "i32/u32/i64/u64 and all ALU/shift classes.",
+        "control_flow": "PHI entry and exit boundaries, backward loops and alternate paths in inherited tests.",
+        "effects_traps": "EOF, ordered outputs, invalid variable shift traps; no operation/effect removal.",
+        "allocation_abi": "LHS, RHS, same-root reuse; RCX preservation; GPR, spill home reuse and parallel PHI transfers; unchanged persistent bank.",
+        "invalid_input": "Forged overlapping locations and phased-table version downgrades rejected; old v1/v2 controls accepted.",
+        "publication": "Inherited deterministic four-mode output-race/resource/abort suite still mandatory.",
+        "oracles": "Python exact-word operations, typed SSA interpreter, independent live sets/interval hulls and frozen native R299."
+      },
+      "tests": [
+        "tests/r300/test_operand_reuse.py",
+        "tests/r300/test_qemu_reuse.py",
+        "tests/r295/test_register_allocation.py",
+        "tools/development/run_r300_checks.sh"
+      ],
+      "uncovered": [
+        "General call-aware allocation",
+        "Ownership/aggregate/FP/debug parity in this scalar route",
+        "Arbitrary ELF proof",
+        "Physical cross-generation performance"
+      ]
+    },
+    {
+      "id": "physical_loop_layout",
+      "status": "implemented_bounded",
+      "scope": "Entry-preserving physical permutation of scalar SSA blocks, guarded rotation policy and safe conditional-edge inversion. SSA, KREG v3 and loop plans remain unchanged.",
+      "dimensions": {
+        "values": "Zero/one/many trips, exact result/counter words, runtime input and EOF.",
+        "types": "i32/u32/i64/u64 payloads; signed/unsigned/equality loop guards.",
+        "control_flow": "Actual reported permutations; forward/backward exits, multiple-entry cycles, nested loops, guard-derived acceptance and accumulator-dependent refusal.",
+        "effects_traps": "Header GETC/PUTC ordering and invalid-shift traps even on zero trips; no speculation/removal.",
+        "allocation_abi": "Frozen allocation reports exactly match R300; register/stack paths, real PHI-edge copies and condition flags.",
+        "invalid_input": "Inherited typed graph, lifetime, malformed-packet and boundary suites; unreachable and skipped summary blocks.",
+        "publication": "Inherited four-mode deterministic post-check races, aborts and partial-write failures.",
+        "oracles": "Python whole-word interpreter, canonical SSA interpreter, frozen R300, test-only permutation reporting, guest/native byte parity."
+      },
+      "tests": [
+        "tests/r301/test_layout.py",
+        "tests/r301/test_qemu_layout.py",
+        "tools/development/run_r301_checks.sh"
+      ],
+      "uncovered": [
+        "Global layout optimization/all CFGs",
+        "Universal profitability or code-size improvement",
+        "Physical CPU cross-generation speed",
+        "General calls/ownership/FP/debug in this scalar route",
+        "Formal proof of emitted ELF"
+      ]
+    },
+    {
+      "id": "constant_multiply_selection",
+      "status": "implemented_bounded",
+      "scope": "Word-modular constant multiplication selection in the existing native scalar profile; IMUL retained outside explicit families. No SSA or allocation changes.",
+      "dimensions": {
+        "values": "Every power boundary, adjacent coefficients, modular negatives, zero/one/min/max words, deterministic random coefficients/seeds and overflow wrapping.",
+        "types": "i32/u32/i64/u64, literal on either side and folded wide constants.",
+        "control_flow": "Runtime seed PHIs, loops, immediate following comparisons, deep record-cap chains and frozen packet parity.",
+        "effects_traps": "GETC consumption and shift traps survive multiplication by zero; EOF and exact bytes.",
+        "allocation_abi": "All eight persistent GPRs plus RAX/spills; source live/dead, RCX scratch and LEA RBP/R13 displacement encoding.",
+        "invalid_input": "1025 records rejected by all modes and profile; inherited typed/malformed/ownership/FP rejection gates.",
+        "publication": "Inherited four-output no-overwrite races, aborts and resource failures.",
+        "oracles": "Python modular products and family enumeration, canonical SSA interpreter, frozen R301, exact GNU assembler byte references and QEMU/native parity."
+      },
+      "tests": [
+        "tests/r302/test_const_multiply.py",
+        "tests/r302/test_qemu_multiply.py",
+        "tools/development/run_r302_checks.sh"
+      ],
+      "uncovered": [
+        "Arbitrary coefficient addition-chain optimization",
+        "Universal latency/code-size profitability",
+        "Physical CPU cross-generation performance",
+        "Calls/ownership/FP/debug in this scalar route",
+        "Formal proof of arbitrary emitted ELF"
+      ]
+    }
+  ],
+  "v1_retirement_gate": "BLOCKED",
+  "all_competitor_gate": "BLOCKED"
+}

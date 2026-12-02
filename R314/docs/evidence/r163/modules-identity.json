@@ -1,0 +1,47 @@
+{
+  "reproduction": "PASS; offline rebuild reproduced all executable bytes and pin",
+  "build_command": "python3 tools/development/build_modules163.py",
+  "runtime_dependencies": "Linux x86-64 syscalls only; Bash resolver uses existing sha256sum once when selected",
+  "files": [
+    {
+      "path": "compiler/modules163/copy.S",
+      "bytes": 6837,
+      "sha256": "a5cd2ee4bd4c82deee9aad5ef4d4a241082e0738988a26fca289ba26b640764c"
+    },
+    {
+      "path": "compiler/modules163/layout.ld",
+      "bytes": 219,
+      "sha256": "241fc39a0dc2a7b0d08d7fcf2aa99d0f0bd374d566b5a0b21dde0ddd103f9c2f"
+    },
+    {
+      "path": "compiler/modules163/pins.sh",
+      "bytes": 146,
+      "sha256": "375150f7497f6e074ba8b2bb14ce1868f0e61b1bd5c3ed776a32e3fef65001c1"
+    },
+    {
+      "path": "tools/development/build_modules163.py",
+      "bytes": 1133,
+      "sha256": "7557e030cd00c596601e7bf49e88fb1e70e3eb9fadc4c83c3efa3931c7daee94"
+    },
+    {
+      "path": "compiler/prebuilt/kru-modules163.elf",
+      "bytes": 1115,
+      "sha256": "f4c134b57ebcaf1df55a74c11512e1de6f5692abf8038297863395d0ba67443e"
+    },
+    {
+      "path": "tools/modules/resolve.sh",
+      "bytes": 14001,
+      "sha256": "1a94778a23b9efc82327762d5766f6258917e4205cf10ac28ac447f5be8384e1"
+    },
+    {
+      "path": "tests/r163/modules.py",
+      "bytes": 9676,
+      "sha256": "b3d6d2c9d5c938581e36f644360ea3473624c5dcef0f3e1514a3e4b2045ac79e"
+    },
+    {
+      "path": "tests/r163/baseline/resolve162.sh",
+      "bytes": 12003,
+      "sha256": "271949887e3b3e3ab5c9b424b60f9c367c555e8fc801813ea089d70cd2e47446"
+    }
+  ]
+}

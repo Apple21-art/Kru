@@ -1,0 +1,88 @@
+{
+  "examples": {
+    "call16": {
+      "format": "KRMAC178",
+      "functions": [
+        {
+          "call_argument_reservation": 16,
+          "distinct_used_registers": 33,
+          "function": 0,
+          "narrow_slots_used": 32,
+          "peak_live": 16,
+          "records": 34,
+          "wide_register_slots": 2201
+        },
+        {
+          "call_argument_reservation": 0,
+          "distinct_used_registers": 17,
+          "function": 1,
+          "narrow_slots_used": 16,
+          "peak_live": 16,
+          "records": 16,
+          "wide_register_slots": 3011
+        }
+      ],
+      "narrow_verifier": {
+        "format": "KRMAC161",
+        "function_count": 2,
+        "peak_live": 16,
+        "reachable_records": 50,
+        "record_count": 50
+      },
+      "peak_live": 16,
+      "records": 50
+    },
+    "nonoverlap_480": {
+      "format": "KRMAC178",
+      "functions": [
+        {
+          "call_argument_reservation": 0,
+          "distinct_used_registers": 480,
+          "function": 0,
+          "narrow_slots_used": 1,
+          "peak_live": 1,
+          "records": 481,
+          "wide_register_slots": 781
+        }
+      ],
+      "narrow_verifier": {
+        "format": "KRMAC161",
+        "function_count": 1,
+        "peak_live": 1,
+        "reachable_records": 481,
+        "record_count": 481
+      },
+      "peak_live": 1,
+      "records": 481
+    },
+    "pressure_253": {
+      "format": "KRMAC178",
+      "functions": [
+        {
+          "call_argument_reservation": 0,
+          "distinct_used_registers": 254,
+          "function": 0,
+          "narrow_slots_used": 253,
+          "peak_live": 253,
+          "records": 506,
+          "wide_register_slots": 1901
+        }
+      ],
+      "narrow_verifier": {
+        "format": "KRMAC161",
+        "function_count": 1,
+        "peak_live": 253,
+        "reachable_records": 506,
+        "record_count": 506
+      },
+      "peak_live": 253,
+      "records": 506
+    }
+  },
+  "max_distinct_registers": 480,
+  "max_live": 253,
+  "max_wide_id": 4000,
+  "mutations_rejected": 7,
+  "oracle_native_comparisons": 210,
+  "wide_cases": 105
+}

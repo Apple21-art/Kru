@@ -1,0 +1,2 @@
+fn f()->buffer {let a:buffer=buf(2); defer releasebuf(a); ret a;}
+fn main()->i32 {let x:buffer=f(); ret buflen(x);}

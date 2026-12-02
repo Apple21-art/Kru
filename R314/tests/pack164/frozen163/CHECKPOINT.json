@@ -1,0 +1,78 @@
+{
+  "math164.kpack": {
+    "bytes": 81056,
+    "sha256": "3634b5dc601dde1ccbc6a77f32a1e15b512d3c594c04590f6feddf26ae84a21d"
+  },
+  "catalog.inc": {
+    "bytes": 328,
+    "sha256": "aa510b5906eaa6768e00c75d4c08ae5b782d5682f4b4e7665d1952a1cd868d51"
+  },
+  "provider.kru": {
+    "bytes": 11492,
+    "sha256": "176c1f450f1747fa8984a06bdef1c773a00190f3a485a8669061098ba0297953"
+  },
+  "SHA256SUMS": {
+    "bytes": 157,
+    "sha256": "26018eaed107159480d8e48167ef3b91caf8170e17c9f9ae1c45b02a03c161a8"
+  },
+  "catalog.json": {
+    "bytes": 75608,
+    "sha256": "c9cdf5d3f3cdbf2fc5ffdf16df900d08c9ff2c444a71222fc0af38a354cf7a93"
+  },
+  "loader.elf": {
+    "bytes": 13704,
+    "sha256": "58265001d3a4dcd855a1dbc74a70de096867c154e1a63bd6611e4549b3a4d923"
+  },
+  "FUNCTIONS.tsv": {
+    "bytes": 2246,
+    "sha256": "5e85e66263983a5416539668824e1aff893230c4fa9314f671341345b923f93a"
+  },
+  "control-origin.json": {
+    "bytes": 930,
+    "sha256": "2449a539a17fbc4659d5e4f109609c3f5860ea112afebb637f7ca79dff516ca0"
+  },
+  "loader.S": {
+    "bytes": 19360,
+    "sha256": "7d754ac9ec0777f931bbd2be02d79578f0cc9202942112d3a478c18bce08c936"
+  },
+  "provider.elf": {
+    "bytes": 46775,
+    "sha256": "48f0c50c48e5e9a60297e1eb5aa92abedd0ffb8c2506ed70fa3b6bcdc9847244"
+  },
+  "evidence/pack-io.json": {
+    "bytes": 23022,
+    "sha256": "d029f9447352b391196b204d3020a070b2cc0110e7fc0b02eb1a94df61a805ec"
+  },
+  "evidence/pack-format-red.json": {
+    "bytes": 132,
+    "sha256": "f54aec081a9070d257baa072df69d8e7f8600e2c855c249ecbb2aa641fc5466c"
+  },
+  "evidence/pack-fixtures.json": {
+    "bytes": 6948,
+    "sha256": "70557c2cf8699108d5b2fc75a476e27351386ab23f22059ddd98c92573972011"
+  },
+  "evidence/pack-format-identity.json": {
+    "bytes": 43564,
+    "sha256": "e848c229561c7e3b32628b32d6d3e199d1c057b19706a68c5040761662cb67c8"
+  },
+  "evidence/pack-regression.json": {
+    "bytes": 383,
+    "sha256": "af600564055555de09e6926a3cf44a16848c01c8138a656e022cdfc5f6baa0d2"
+  },
+  "evidence/pack-memory.json": {
+    "bytes": 7506,
+    "sha256": "b6c952bd57918712b38656fc9853c80aa99a408a63a9fad08037363b45bb6767"
+  },
+  "evidence/pack-lifetime.json": {
+    "bytes": 956,
+    "sha256": "097473f2bcafe6f4e7d03de7c5956eb1358eb117a2064a7fae82c7609bd795de"
+  },
+  "evidence/pack-identity/identity.json": {
+    "bytes": 769,
+    "sha256": "f802aa8ebcefd43f81622a839bcbc051ba145c9978acebb56ea309eaa27c020b"
+  },
+  "evidence/pack-producer/producer.json": {
+    "bytes": 84743,
+    "sha256": "e2c1897eca6f8fee8029cd4e9fcf722d79831051bbf0c606410149ca9fdac90a"
+  }
+}

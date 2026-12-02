@@ -1,0 +1,13 @@
+// Imports compile editable Kru source through the ordinary native pipeline.
+use std::math::int::max;
+use std::math::number_theory;
+use std::math::bits;
+
+pub fn main() -> i32 {
+    assert_equal(math.max(-9, 17), 17)
+    assert_equal(math.gcd_nonnegative(1071, 462), 21)
+    assert_equal(math.isqrt_nonnegative(123456789), 11111)
+    assert_equal(bits.popcount32(0x55aa), 8)
+    assert_equal(bits.is_power_of_two_positive(1024), 1)
+    ret 0
+}

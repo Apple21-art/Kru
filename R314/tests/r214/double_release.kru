@@ -1,0 +1,6 @@
+fn main()->i32 {
+ let a:buffer=buf(8);
+ defer releasebuf(a);
+ defer releasebuf(a);
+ ret 0;
+}

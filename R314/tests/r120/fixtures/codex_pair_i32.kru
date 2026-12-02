@@ -1,0 +1,3 @@
+struct Point { x: i32, y: i32 }
+fn sum(p: Point) -> i32 { ret p.x + p.y }
+pub fn main() -> i32 { let p := Point { x: 20, y: 22 }; ret sum(p) }

@@ -1,0 +1,268 @@
+{
+  "source_programs": 52,
+  "native_executions": 156,
+  "panic_executions": 69,
+  "profiles": [
+    {
+      "label": "popcount32->i32",
+      "status": 0,
+      "paths": 3
+    },
+    {
+      "label": "popcount32->u32",
+      "status": 0,
+      "paths": 3
+    },
+    {
+      "label": "popcount32->i64",
+      "status": 0,
+      "paths": 3
+    },
+    {
+      "label": "popcount32->u64",
+      "status": 0,
+      "paths": 3
+    },
+    {
+      "label": "popcount32-dead-producer-divide",
+      "status": 101,
+      "paths": 3
+    },
+    {
+      "label": "popcount32-producer-shift",
+      "status": 101,
+      "paths": 3
+    },
+    {
+      "label": "popcount64->i32",
+      "status": 0,
+      "paths": 3
+    },
+    {
+      "label": "popcount64->u32",
+      "status": 0,
+      "paths": 3
+    },
+    {
+      "label": "popcount64->i64",
+      "status": 0,
+      "paths": 3
+    },
+    {
+      "label": "popcount64->u64",
+      "status": 0,
+      "paths": 3
+    },
+    {
+      "label": "popcount64-dead-producer-divide",
+      "status": 101,
+      "paths": 3
+    },
+    {
+      "label": "popcount64-producer-shift",
+      "status": 101,
+      "paths": 3
+    },
+    {
+      "label": "clz32->i32",
+      "status": 0,
+      "paths": 3
+    },
+    {
+      "label": "clz32->u32",
+      "status": 0,
+      "paths": 3
+    },
+    {
+      "label": "clz32->i64",
+      "status": 0,
+      "paths": 3
+    },
+    {
+      "label": "clz32->u64",
+      "status": 0,
+      "paths": 3
+    },
+    {
+      "label": "clz32-dead-producer-divide",
+      "status": 101,
+      "paths": 3
+    },
+    {
+      "label": "clz32-producer-shift",
+      "status": 101,
+      "paths": 3
+    },
+    {
+      "label": "clz64->i32",
+      "status": 0,
+      "paths": 3
+    },
+    {
+      "label": "clz64->u32",
+      "status": 0,
+      "paths": 3
+    },
+    {
+      "label": "clz64->i64",
+      "status": 0,
+      "paths": 3
+    },
+    {
+      "label": "clz64->u64",
+      "status": 0,
+      "paths": 3
+    },
+    {
+      "label": "clz64-dead-producer-divide",
+      "status": 101,
+      "paths": 3
+    },
+    {
+      "label": "clz64-producer-shift",
+      "status": 101,
+      "paths": 3
+    },
+    {
+      "label": "ctz32->i32",
+      "status": 0,
+      "paths": 3
+    },
+    {
+      "label": "ctz32->u32",
+      "status": 0,
+      "paths": 3
+    },
+    {
+      "label": "ctz32->i64",
+      "status": 0,
+      "paths": 3
+    },
+    {
+      "label": "ctz32->u64",
+      "status": 0,
+      "paths": 3
+    },
+    {
+      "label": "ctz32-dead-producer-divide",
+      "status": 101,
+      "paths": 3
+    },
+    {
+      "label": "ctz32-producer-shift",
+      "status": 101,
+      "paths": 3
+    },
+    {
+      "label": "ctz64->i32",
+      "status": 0,
+      "paths": 3
+    },
+    {
+      "label": "ctz64->u32",
+      "status": 0,
+      "paths": 3
+    },
+    {
+      "label": "ctz64->i64",
+      "status": 0,
+      "paths": 3
+    },
+    {
+      "label": "ctz64->u64",
+      "status": 0,
+      "paths": 3
+    },
+    {
+      "label": "ctz64-dead-producer-divide",
+      "status": 101,
+      "paths": 3
+    },
+    {
+      "label": "ctz64-producer-shift",
+      "status": 101,
+      "paths": 3
+    },
+    {
+      "label": "guarded-cast-u32-good",
+      "status": 0,
+      "paths": 3
+    },
+    {
+      "label": "guarded-cast-u32-bad",
+      "status": 101,
+      "paths": 3
+    },
+    {
+      "label": "guarded-cast-i32-good",
+      "status": 0,
+      "paths": 3
+    },
+    {
+      "label": "guarded-cast-i32-bad",
+      "status": 101,
+      "paths": 3
+    },
+    {
+      "label": "guarded-cast-i64-good",
+      "status": 0,
+      "paths": 3
+    },
+    {
+      "label": "guarded-cast-i64-bad",
+      "status": 101,
+      "paths": 3
+    },
+    {
+      "label": "overwrite",
+      "status": 101,
+      "paths": 3
+    },
+    {
+      "label": "branch-merge",
+      "status": 101,
+      "paths": 3
+    },
+    {
+      "label": "loop-merge",
+      "status": 101,
+      "paths": 3
+    },
+    {
+      "label": "arithmetic",
+      "status": 101,
+      "paths": 3
+    },
+    {
+      "label": "byte-swap",
+      "status": 101,
+      "paths": 3
+    },
+    {
+      "label": "signed-negative",
+      "status": 101,
+      "paths": 3
+    },
+    {
+      "label": "signed-small-negative",
+      "status": 101,
+      "paths": 3
+    },
+    {
+      "label": "unsigned-high",
+      "status": 101,
+      "paths": 3
+    },
+    {
+      "label": "spill-recursion-live-input",
+      "status": 0,
+      "paths": 3
+    },
+    {
+      "label": "nested-count-casts",
+      "status": 0,
+      "paths": 3
+    }
+  ],
+  "failures": []
+}

@@ -1,0 +1,16 @@
+{
+  "result": "PASS",
+  "counts": {
+    "direct": 18,
+    "stdlib": 80,
+    "stdlib_direct_copy": 70,
+    "stdlib_direct_fallback": 10,
+    "seeded": 160,
+    "integration": 13,
+    "integrity": 9
+  },
+  "helper_bytes": 1115,
+  "helper_sha256": "f4c134b57ebcaf1df55a74c11512e1de6f5692abf8038297863395d0ba67443e",
+  "baseline": "tests/r163/baseline/resolve162.sh",
+  "seed": 163
+}

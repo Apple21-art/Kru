@@ -1,0 +1,7 @@
+{
+  "in_use_permission_repair": "passed",
+  "rounds": 2,
+  "workers": 8,
+  "native_object_reconstructions": 16,
+  "failures": []
+}

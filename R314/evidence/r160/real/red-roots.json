@@ -1,0 +1,65 @@
+{
+  "seed": 1600160,
+  "cases": 39,
+  "passed": 0,
+  "builds": 1,
+  "api_count": 2,
+  "modes": [
+    "fast-build"
+  ],
+  "failures": [
+    {
+      "phase": "compile",
+      "mode": "fast-build",
+      "batch": 0,
+      "stderr": "Kru: library not found: std::math::real160::roots (expected .kru or folder/mod.kru)\n",
+      "cases": [
+        {
+          "module": "roots",
+          "name": "sqrt",
+          "args": [
+            0
+          ],
+          "types": [
+            "u64"
+          ],
+          "expected": 0,
+          "rtol": 4e-16,
+          "atol": 0.0,
+          "integer": false
+        },
+        {
+          "module": "roots",
+          "name": "sqrt",
+          "args": [
+            0
+          ],
+          "types": [
+            "u64"
+          ],
+          "expected": 0,
+          "rtol": 4e-16,
+          "atol": 0.0,
+          "integer": false
+        },
+        {
+          "module": "roots",
+          "name": "sqrt",
+          "args": [
+            1
+          ],
+          "types": [
+            "u64"
+          ],
+          "expected": 2188749418902061056,
+          "rtol": 4e-16,
+          "atol": 0.0,
+          "integer": false
+        }
+      ]
+    }
+  ],
+  "elf_bytes": {},
+  "oracle": "Python standard-library math / exact bit and integer expectations",
+  "note": "Actual compiled Kru executables; finite comparisons use independently computed intervals."
+}

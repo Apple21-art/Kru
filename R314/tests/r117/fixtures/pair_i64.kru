@@ -1,0 +1,7 @@
+struct Pair { a: i64, b: i64 }
+fn add(p: Pair) -> i64 { ret p.a + p.b }
+pub fn main() -> i32 {
+    let v := Pair { a: 4294967297i64, b: 22i64 }
+    assert_equal(add(v), 4294967319i64)
+    ret 0
+}

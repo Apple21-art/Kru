@@ -1,0 +1,7 @@
+use std::math::u32::abs_diff as lib;
+pub fn main()->i32 {
+    assert_equal(lib(0u32,4294967295u32),4294967295u32)
+    assert_equal(lib(4294967295u32,0u32),4294967295u32)
+    assert_equal(lib(4294967295u32,4294967295u32),0u32)
+    ret 0
+}

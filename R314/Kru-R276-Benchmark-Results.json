@@ -1,0 +1,48 @@
+{
+  "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+  "runs": "28 warm randomized CLI invocations per mode per fixture (includes process spawn and output ELF write)",
+  "measurements": {
+    "simple_loop": {
+      "wide-native": {
+        "sample_count": 28,
+        "median_ms": 0.777,
+        "p95_ms": 0.986,
+        "min_ms": 0.528
+      },
+      "ssa-pair-native": {
+        "sample_count": 28,
+        "median_ms": 0.802,
+        "p95_ms": 1.154,
+        "min_ms": 0.554
+      }
+    },
+    "nested_loop": {
+      "wide-native": {
+        "sample_count": 28,
+        "median_ms": 0.641,
+        "p95_ms": 0.978,
+        "min_ms": 0.537
+      },
+      "ssa-pair-native": {
+        "sample_count": 28,
+        "median_ms": 0.748,
+        "p95_ms": 1.094,
+        "min_ms": 0.558
+      }
+    },
+    "pair_call_in_loop": {
+      "wide-native": {
+        "sample_count": 28,
+        "median_ms": 0.664,
+        "p95_ms": 1.103,
+        "min_ms": 0.5
+      },
+      "ssa-pair-native": {
+        "sample_count": 28,
+        "median_ms": 0.651,
+        "p95_ms": 0.946,
+        "min_ms": 0.551
+      }
+    }
+  }
+}

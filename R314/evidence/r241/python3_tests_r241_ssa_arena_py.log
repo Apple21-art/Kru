@@ -1,0 +1,5 @@
+PASS: exact 64 KiB node/edge commit boundaries, 200..5,300 assignments
+PASS: runtime results and R240 byte-exact generated ELF comparison
+PASS: strict 2 MiB SSA commit budget and no partial ELF on exhaustion
+PASS: assembler rejects invalid memory budgets
+PASS: SSA graph export and SSA-CFG/native lowering byte parity

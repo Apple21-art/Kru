@@ -1,0 +1,13 @@
+// R62 constant division. Every result is checked at its full integer width.
+// No runtime libm, host C compiler, or target-specific CPU extension needed.
+pub fn main() -> i32 {
+    let very_big := 18446744073709551615u64
+    assert_equal(very_big / 3u64, 6148914691236517205u64)
+    assert_equal(very_big % 10u64, 5u64)
+    assert_equal(very_big / 2147483647u64, 8589934596u64)
+
+    let below_zero := 0i64 - 123456789i64
+    assert_equal(below_zero / (-8i64), 15432098i64)
+    assert_equal(below_zero % (-8i64), -5i64)
+    ret 0
+}

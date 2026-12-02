@@ -1,0 +1,26 @@
+// First-party i64 integer helpers, written in Kru; no allocation.
+// All helpers preserve Codex zero and signed MIN/-1 panics.
+fn math::i64::division::div_floor(a: i64, b: i64) -> i64 {
+    let q := a / b
+    let r := a % b
+    if r != 0i64 {
+        if (a < 0i64) != (b < 0i64) { ret q - 1i64 }
+    }
+    ret q
+}
+fn math::i64::division::div_euclid(a: i64, b: i64) -> i64 {
+    let q := a / b
+    let r := a % b
+    if r < 0i64 {
+        if b > 0i64 { ret q - 1i64 } else { ret q + 1i64 }
+    }
+    ret q
+}
+fn math::i64::division::rem_euclid(a: i64, b: i64) -> i64 {
+    let r := a % b
+    if r < 0i64 {
+        // Subtraction handles MIN divisor without forming abs(MIN).
+        if b > 0i64 { ret r + b } else { ret r - b }
+    }
+    ret r
+}

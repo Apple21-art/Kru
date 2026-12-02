@@ -1,0 +1,16 @@
+
+fn kernel(n:i32, seed:i32)->i32 {
+    var x:i32=seed;
+    var y:i32=17;
+    var i:i32=0;
+    while i<n {
+        x=x^(x<<13);
+        x=x^(x>>17);
+        x=x^(x<<5);
+        y=y+x;
+        if (y&1)==0 {y=y^i;} else {y+=i;}
+        i+=1;
+    }
+    ret x^y;
+}
+fn main()->i32 {ret kernel(5000000,getc());}

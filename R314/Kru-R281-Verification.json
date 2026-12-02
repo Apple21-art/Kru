@@ -1,0 +1,44 @@
+{
+  "release": "Kru R281",
+  "base": "Kru R280",
+  "date": "2026-11-18",
+  "release_status": "native assembly 64-bit CALL result width repair; v1 incomplete",
+  "production_paths_changed": false,
+  "changed_production_source": "compiler/machine/wide246_native_ir32.S",
+  "reproduction": {
+    "R280_exit_code": 7,
+    "R281_exit_code": 8,
+    "expected_exit_code": 8,
+    "R280_ELF_bytes": 561,
+    "R281_ELF_bytes": 561,
+    "R280_ELF_sha256": "aa254550825f2890335d7498407f36add1580da109b4ae3f1b117c198289dcde",
+    "R281_ELF_sha256": "e391581de01558c428a81145b16e9ff5a8e5bf6999f4714378341293a0cf193d"
+  },
+  "tests": {
+    "r281_independent_semantic_assertions": 2781,
+    "r280_ssa_edge_pipeline_assertions": 17470,
+    "r279_parallel_copy_assertions": 187135,
+    "r276_cyclic_ssa_assertions": 1296,
+    "r277_dce_assertions": 3108,
+    "r278_forward_dce_assertions": 747,
+    "r281_publication_assertions": 37,
+    "historical_regressions": {
+      "passed_scripts": 35,
+      "total_scripts": 35,
+      "record": "R281-Historical-Results.json"
+    },
+    "shared_writer_lock": {
+      "passed_entrypoints": 90,
+      "total_entrypoints": 90
+    }
+  },
+  "semantics": "R281 fixes the primary 64-bit CALL result store; R280 KSED280 and R279 KPMV279 protocols unchanged",
+  "remaining_gates": [
+    "full SSA-to-Machine direct lowering",
+    "physical GPR/XMM register allocation and spills",
+    "critical edge splitting and PHI copy insertion",
+    "ownership/FFI ABI/DWARF/full FP parity",
+    "CPU-adaptive performance and bootstrap parity"
+  ],
+  "legacy_retirement": "blocked"
+}

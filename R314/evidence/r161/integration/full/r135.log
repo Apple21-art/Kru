@@ -1,0 +1,9 @@
+Kru current native source/SSA/Machine/object/link and R75 CLI stages verified
+{"fail_closed_checks": 268, "failures": []}
+R135 inline PASS: 4 rotate wrappers, no remaining main CALL
+R135 direct rotate PASS: both widths/directions execute in allocated GPRs
+{"source_programs": 72, "compile_execute_checks": 216, "paths": ["fused", "standalone", "linked"], "failures": []}
+{"source_programs": 8, "full_width_checks": 384, "paths": ["fused", "standalone", "linked"], "profiles": [{"rotate": "rotl32", "bank": "caller", "rotates": 3, "allocated": 3, "rax_fallback": 0}, {"rotate": "rotl32", "bank": "callee", "rotates": 3, "allocated": 2, "rax_fallback": 1}, {"rotate": "rotr32", "bank": "caller", "rotates": 3, "allocated": 3, "rax_fallback": 0}, {"rotate": "rotr32", "bank": "callee", "rotates": 3, "allocated": 2, "rax_fallback": 1}, {"rotate": "rotl64", "bank": "caller", "rotates": 3, "allocated": 3, "rax_fallback": 0}, {"rotate": "rotl64", "bank": "callee", "rotates": 3, "allocated": 2, "rax_fallback": 1}, {"rotate": "rotr64", "bank": "caller", "rotates": 3, "allocated": 3, "rax_fallback": 0}, {"rotate": "rotr64", "bank": "callee", "rotates": 3, "allocated": 2, "rax_fallback": 1}], "failures": [], "seed": 135031}
+{"native_programs": 28, "full_width_checks": 17328, "failures": [], "seed": 135}
+{"cases": 300, "seed_base": 1268480, "stride": 1999, "accepted_mutations": {"0": 1, "1": 0, "2": 1}, "scope": "source rotate operations seed HIR/SSA/Machine interfaces; accepted mutations may remain valid, not an invalid-input completeness proof"} failures 0
+R135 PASS: typed unsigned rotates, register codegen, inlining, library API, malformed IR and context checks

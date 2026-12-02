@@ -1,0 +1,49 @@
+{
+  "release": "R293",
+  "host": "this Linux x86-64 container",
+  "measurement": "warm full-command wall time includes startup, not generated code runtime",
+  "results": {
+    "pair_loop": {
+      "native_unified": {
+        "median_ms": 2.68,
+        "p95_ms": 5.773,
+        "median_elf_bytes": 766,
+        "samples": 60
+      },
+      "r292_shell": {
+        "median_ms": 20.507,
+        "p95_ms": 28.386,
+        "median_elf_bytes": 766,
+        "samples": 60
+      }
+    },
+    "owner": {
+      "native_unified": {
+        "median_ms": 2.381,
+        "p95_ms": 5.45,
+        "median_elf_bytes": 932,
+        "samples": 60
+      },
+      "r292_shell": {
+        "median_ms": 15.646,
+        "p95_ms": 26.328,
+        "median_elf_bytes": 932,
+        "samples": 60
+      }
+    },
+    "runtime_input": {
+      "native_unified": {
+        "median_ms": 2.898,
+        "p95_ms": 7.015,
+        "median_elf_bytes": 482,
+        "samples": 60
+      },
+      "r292_shell": {
+        "median_ms": 15.438,
+        "p95_ms": 23.849,
+        "median_elf_bytes": 482,
+        "samples": 60
+      }
+    }
+  }
+}

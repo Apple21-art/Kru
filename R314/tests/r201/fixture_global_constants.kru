@@ -1,0 +1,9 @@
+fn calc(y:i32)->i32 {
+ let a:i32=12;
+ let b:i32=a*2;
+ if y>0 {putc(65);} else {putc(66);}
+ let c:i32=b+7;
+ if c==31 {ret 93;}
+ ret 5;
+}
+fn main()->i32 {ret calc(2);}

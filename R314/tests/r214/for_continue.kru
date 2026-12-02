@@ -1,0 +1,12 @@
+fn main()->i32 {
+ var s:i32=0;
+ for i in 0..17 {
+  let a:buffer=buf(10);
+  defer releasebuf(a);
+  a[0]=i;
+  if i==5 {continue;}
+  if i==16 {break;}
+  s+=a[0];
+ }
+ ret s;
+}

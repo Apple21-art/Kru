@@ -1,0 +1,8 @@
+fn adjust(b:buffer)->i32 { b[0]=b[0]+3;ret 0; }
+fn make(n:i32)->own buffer {
+  own a:buffer=buf(128);
+  defer adjust(a);
+  if n==0 {a[0]=20;ret moveown(a);}
+  else {a[0]=30;ret moveown(a);}
+}
+fn main()->i32 { own x:buffer=make(0);own y:buffer=make(1);ret x[0]+y[0]; }

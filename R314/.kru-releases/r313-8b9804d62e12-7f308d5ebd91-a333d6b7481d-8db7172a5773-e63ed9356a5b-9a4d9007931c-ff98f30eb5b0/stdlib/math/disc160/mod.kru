@@ -1,0 +1,98 @@
+use std::math::nt164::reduce;
+use std::math::nt164::mont;
+// Exact unsigned modular arithmetic across the complete u64 range.
+// Modulus zero returns zero. Inverse returns zero when no inverse exists.
+// Variable time; not a constant-time cryptographic API.
+fn math::disc160::mod::add(a:u64,b:u64,m:u64)->u64 {
+    if m == 0u64 { ret 0u64 }
+    let x := a % m
+    let y := b % m
+    if x >= m - y { ret x - (m - y) }
+    ret x + y
+}
+fn math::disc160::mod::sub(a:u64,b:u64,m:u64)->u64 {
+    if m == 0u64 { ret 0u64 }
+    let x := a % m
+    let y := b % m
+    if x >= y { ret x - y }
+    ret m - (y - x)
+}
+fn math::disc160::mod::mul(a:u64,b:u64,m:u64)->u64 {
+    if m == 0u64 { ret 0u64 }
+    let x := a % m
+    let y := b % m
+    let hi := mul_hi_u64(x,y)
+    let lo := x * y
+    // Retain the native-word product/remainder path for small products.
+    if hi == 0u64 { ret lo % m }
+    ret math::nt164::reduce::normalized(hi,lo,m,clz64(m))
+}
+fn math::disc160::mod::pow(a:u64,e:u64,m:u64)->u64 {
+    if m < 2u64 { ret 0u64 }
+    if e == 0u64 { ret 1u64 }
+    // Large moduli amortize context setup. Small exponents and small
+    // moduli keep native reduction.
+    if m > 4294967296u64 {
+        if (m & 1u64) != 0u64 {
+            if e > 3u64 { ret math::nt164::mont::pow(a,e,m) }
+        } else {
+            if e > 3u64 { ret math::disc160::mod::pow_even(a,e,m) }
+        }
+    }
+    var r := 1u64
+    var x := a % m
+    var n := e
+    while n != 0u64 {
+        if (n & 1u64) != 0u64 { r = math::disc160::mod::mul(r,x,m) }
+        n = n >> 1u64
+        if n != 0u64 { x = math::disc160::mod::mul(x,x,m) }
+    }
+    ret r
+}
+fn math::disc160::mod::inverse(a:u64,m:u64)->u64 {
+    if m < 2u64 { ret 0u64 }
+    var r0 := m
+    var r1 := a % m
+    var t0 := 0u64
+    var t1 := 1u64
+    while r1 != 0u64 {
+        let q := r0 / r1
+        let r2 := r0 % r1
+        let p := math::disc160::mod::mul(q,t1,m)
+        let t2 := math::disc160::mod::sub(t0,p,m)
+        r0 = r1
+        r1 = r2
+        t0 = t1
+        t1 = t2
+    }
+    if r0 == 1u64 { ret t0 }
+    ret 0u64
+}
+// CRT for positive even m = odd * 2^k, k>0. Only the odd factor needs Montgomery
+// reduction. The other power uses word wrap and a low-bit mask.
+fn math::disc160::mod::pow_even(a:u64,e:u64,m:u64)->u64 {
+    let k := ctz64(m)
+    let odd := m >> k
+    let mask := (1u64 << k)-1u64
+    var exponent := e
+    var low := 1u64
+    if (a & 1u64) == 0u64 {
+        if e >= k { low = 0u64; exponent = 0u64 }
+    } else {
+        // The unit group has exponent 1, 2, or 2^(k-2).
+        if k < 3u64 { exponent = e & (k-1u64) }
+        else { exponent = e & ((1u64 << (k-2u64))-1u64) }
+    }
+    var x := a
+    while exponent != 0u64 {
+        if (exponent & 1u64) != 0u64 { low = low * x }
+        exponent = exponent >> 1u64
+        x = x * x
+    }
+    if odd == 1u64 { ret low & mask }
+    let high := math::nt164::mont::pow(a,e,odd)
+    let np := math::nt164::mont::nprime(odd)
+    // high + odd*t is in [0,m); t fixes its residue modulo 2^k.
+    let t := ((high-low) * np) & mask
+    ret high + odd * t
+}

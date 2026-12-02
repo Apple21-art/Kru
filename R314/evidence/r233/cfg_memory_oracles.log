@@ -1,0 +1,3 @@
+R228 raw CFG oracle: 2,500 Machine programs matched the interpreter and R226
+R228 memory oracle: 2,800 owned-buffer and overlapping-view executions matched R226
+R228 CFG lowering: 17 loop inputs, 38 inherited executable pairs, 768 independent generated-program results, typed IR and rejection gates passed

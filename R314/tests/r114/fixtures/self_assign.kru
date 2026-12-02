@@ -1,0 +1,8 @@
+struct T{a:i32,b:i64}
+pub fn main()->i32 {
+ var p:=T{a:12,b:4294967297i64}
+ p=p
+ assert_equal(p.a,12)
+ assert_equal(p.b,4294967297i64)
+ ret 0
+}

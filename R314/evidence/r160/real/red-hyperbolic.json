@@ -1,0 +1,65 @@
+{
+  "seed": 1600160,
+  "cases": 45,
+  "passed": 0,
+  "builds": 1,
+  "api_count": 3,
+  "modes": [
+    "fast-build"
+  ],
+  "failures": [
+    {
+      "phase": "compile",
+      "mode": "fast-build",
+      "batch": 0,
+      "stderr": "Kru: library not found: std::math::real160::hyperbolic (expected .kru or folder/mod.kru)\n",
+      "cases": [
+        {
+          "module": "hyperbolic",
+          "name": "sinh",
+          "args": [
+            18442240474082181120
+          ],
+          "types": [
+            "u64"
+          ],
+          "expected": 18442240474082181120,
+          "rtol": 4e-13,
+          "atol": 5e-324,
+          "integer": false
+        },
+        {
+          "module": "hyperbolic",
+          "name": "sinh",
+          "args": [
+            13872837274812547072
+          ],
+          "types": [
+            "u64"
+          ],
+          "expected": 18442240474082181120,
+          "rtol": 4e-13,
+          "atol": 5e-324,
+          "integer": false
+        },
+        {
+          "module": "hyperbolic",
+          "name": "sinh",
+          "args": [
+            13872828478719524864
+          ],
+          "types": [
+            "u64"
+          ],
+          "expected": 18438829901860898810,
+          "rtol": 4e-13,
+          "atol": 5e-324,
+          "integer": false
+        }
+      ]
+    }
+  ],
+  "elf_bytes": {},
+  "oracle": "Python standard-library math / exact bit and integer expectations",
+  "note": "Actual compiled Kru executables; finite comparisons use independently computed intervals."
+}

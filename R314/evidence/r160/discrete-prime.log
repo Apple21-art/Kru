@@ -1,0 +1,6 @@
+test_deterministic_u64_primality (tests.r160.test_discrete.Discrete.test_deterministic_u64_primality) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 6.788s
+
+OK

@@ -1,0 +1,2 @@
+R125 ABI matrix PASS: 64/64 complete signed/unsigned and 32/64-bit argument layouts, four SysV register/stack placements
+R125 PASS: 6 mixed-width source fixtures x direct/linked/SSA replay; 4 preserved-output reject gates; legacy R117/R120/R121/R124 compatibility

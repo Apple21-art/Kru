@@ -1,0 +1,30 @@
+{
+  "release": "R301",
+  "scope": "instrumented backend only, no CLI; after complete codegen before atomic publication; four fixtures, not worst-case memory",
+  "cases": {
+    "branch": {
+      "VmPeak_kib": 49944,
+      "VmSize_kib": 49944,
+      "VmHWM_kib": 528,
+      "VmRSS_kib": 528
+    },
+    "xorshift": {
+      "VmPeak_kib": 49944,
+      "VmSize_kib": 49944,
+      "VmHWM_kib": 584,
+      "VmRSS_kib": 584
+    },
+    "xorshift64": {
+      "VmPeak_kib": 49944,
+      "VmSize_kib": 49944,
+      "VmHWM_kib": 584,
+      "VmRSS_kib": 584
+    },
+    "pressure": {
+      "VmPeak_kib": 49944,
+      "VmSize_kib": 49944,
+      "VmHWM_kib": 592,
+      "VmRSS_kib": 592
+    }
+  }
+}

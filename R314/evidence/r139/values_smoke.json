@@ -1,0 +1,191 @@
+{
+  "native_full_word_results": 5910,
+  "gcc_clang_comparisons": 0,
+  "compiler_configurations": 0,
+  "compilers": {},
+  "seed": 1390139,
+  "profiles": [
+    {
+      "intrinsic": "popcount32",
+      "target": "i32",
+      "full_word_values": 197,
+      "elf_bytes": 658
+    },
+    {
+      "intrinsic": "popcount32",
+      "target": "u32",
+      "full_word_values": 197,
+      "elf_bytes": 655
+    },
+    {
+      "intrinsic": "popcount32",
+      "target": "i64",
+      "full_word_values": 197,
+      "elf_bytes": 658
+    },
+    {
+      "intrinsic": "popcount32",
+      "target": "u64",
+      "full_word_values": 197,
+      "elf_bytes": 658
+    },
+    {
+      "intrinsic": "popcount32",
+      "target": "library-u32",
+      "full_word_values": 197,
+      "elf_bytes": 713
+    },
+    {
+      "intrinsic": "clz32",
+      "target": "i32",
+      "full_word_values": 197,
+      "elf_bytes": 622
+    },
+    {
+      "intrinsic": "clz32",
+      "target": "u32",
+      "full_word_values": 197,
+      "elf_bytes": 619
+    },
+    {
+      "intrinsic": "clz32",
+      "target": "i64",
+      "full_word_values": 197,
+      "elf_bytes": 622
+    },
+    {
+      "intrinsic": "clz32",
+      "target": "u64",
+      "full_word_values": 197,
+      "elf_bytes": 622
+    },
+    {
+      "intrinsic": "clz32",
+      "target": "library-u32",
+      "full_word_values": 197,
+      "elf_bytes": 641
+    },
+    {
+      "intrinsic": "ctz32",
+      "target": "i32",
+      "full_word_values": 197,
+      "elf_bytes": 617
+    },
+    {
+      "intrinsic": "ctz32",
+      "target": "u32",
+      "full_word_values": 197,
+      "elf_bytes": 614
+    },
+    {
+      "intrinsic": "ctz32",
+      "target": "i64",
+      "full_word_values": 197,
+      "elf_bytes": 617
+    },
+    {
+      "intrinsic": "ctz32",
+      "target": "u64",
+      "full_word_values": 197,
+      "elf_bytes": 617
+    },
+    {
+      "intrinsic": "ctz32",
+      "target": "library-u32",
+      "full_word_values": 197,
+      "elf_bytes": 631
+    },
+    {
+      "intrinsic": "popcount64",
+      "target": "i32",
+      "full_word_values": 197,
+      "elf_bytes": 696
+    },
+    {
+      "intrinsic": "popcount64",
+      "target": "u32",
+      "full_word_values": 197,
+      "elf_bytes": 696
+    },
+    {
+      "intrinsic": "popcount64",
+      "target": "i64",
+      "full_word_values": 197,
+      "elf_bytes": 696
+    },
+    {
+      "intrinsic": "popcount64",
+      "target": "u64",
+      "full_word_values": 197,
+      "elf_bytes": 693
+    },
+    {
+      "intrinsic": "popcount64",
+      "target": "library-u32",
+      "full_word_values": 197,
+      "elf_bytes": 800
+    },
+    {
+      "intrinsic": "clz64",
+      "target": "i32",
+      "full_word_values": 197,
+      "elf_bytes": 623
+    },
+    {
+      "intrinsic": "clz64",
+      "target": "u32",
+      "full_word_values": 197,
+      "elf_bytes": 623
+    },
+    {
+      "intrinsic": "clz64",
+      "target": "i64",
+      "full_word_values": 197,
+      "elf_bytes": 623
+    },
+    {
+      "intrinsic": "clz64",
+      "target": "u64",
+      "full_word_values": 197,
+      "elf_bytes": 620
+    },
+    {
+      "intrinsic": "clz64",
+      "target": "library-u32",
+      "full_word_values": 197,
+      "elf_bytes": 654
+    },
+    {
+      "intrinsic": "ctz64",
+      "target": "i32",
+      "full_word_values": 197,
+      "elf_bytes": 618
+    },
+    {
+      "intrinsic": "ctz64",
+      "target": "u32",
+      "full_word_values": 197,
+      "elf_bytes": 618
+    },
+    {
+      "intrinsic": "ctz64",
+      "target": "i64",
+      "full_word_values": 197,
+      "elf_bytes": 618
+    },
+    {
+      "intrinsic": "ctz64",
+      "target": "u64",
+      "full_word_values": 197,
+      "elf_bytes": 615
+    },
+    {
+      "intrinsic": "ctz64",
+      "target": "library-u32",
+      "full_word_values": 197,
+      "elf_bytes": 644
+    }
+  ],
+  "failures": [],
+  "scope": "all24 count-cast combinations plus six unchanged library wrappers; zero/ones/powers/complements/random, low16 exhaustive and high16 on64-bit, dirty high32 args; complete canonical return bits; not exhaustive32/64-bit input spaces"
+}

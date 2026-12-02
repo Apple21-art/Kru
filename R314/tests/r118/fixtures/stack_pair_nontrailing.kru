@@ -1,0 +1,9 @@
+struct Pair { a: u64, b: i64 }
+fn f(a:i64,b:i64,c:i64,d:i64,e:i64,g:i64,p:Pair,tail:i64)->i64 {
+    ret tail + p.b
+}
+pub fn main() -> i32 {
+    let p:=Pair{a:18446744073709551615u64,b:4294967297i64}
+    assert_equal(f(1i64,2i64,3i64,4i64,5i64,6i64,p,45i64),4294967342i64)
+    ret 0
+}

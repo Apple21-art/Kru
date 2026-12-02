@@ -1,0 +1,7 @@
+use std::math::u64::isqrt as lib;
+pub fn main()->i32 {
+    assert_equal(lib(0u64),0u64)
+    assert_equal(lib(18446744073709551615u64),4294967295u64)
+    assert_equal(lib(2u64),1u64)
+    ret 0
+}

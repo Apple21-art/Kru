@@ -1,0 +1,16 @@
+// R128 positive: independently typed full-width RAX/RDX, caller projections and forwarding.
+struct Pair { x: i64, y: u64 }
+fn make() -> Pair {
+    let p := Pair { x: -9223372036854775807i64, y: 18446744073709551615u64 }
+    ret p
+}
+fn forward() -> Pair { ret make() }
+fn take(p: Pair) -> u64 { ret p.y }
+pub fn main() -> i32 {
+    let p := forward()
+    assert_equal(p.x, -9223372036854775807i64)
+    assert_equal(p.y, 18446744073709551615u64)
+    assert_equal(take(make()), 18446744073709551615u64)
+    assert_equal(make().x, -9223372036854775807i64)
+    ret 0
+}

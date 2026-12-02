@@ -1,0 +1,4 @@
+R41_NUMERIC_ORACLE_PASS cases=454 large_f64_elements=8388608 large_data_bytes=201326592
+kru-numeric: invalid input or I/O
+R41_STREAMING_ORACLE_PASS cases=95, chunk_size=1048576
+R41 numeric source, kernel and streaming tests passed

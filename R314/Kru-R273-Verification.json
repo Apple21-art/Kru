@@ -1,0 +1,67 @@
+{
+  "version": "R273",
+  "date": "2026-11-17",
+  "status": "incremental_rebuild_integrity_not_v1",
+  "native_backend_byte_identical_to_R272": true,
+  "distinct_inherited_scripts_r242_to_r271_passed": 35,
+  "adapter_script_passed": true,
+  "r273_transaction_script_passed": true,
+  "injected_abort_points": [
+    76,
+    77,
+    78,
+    79
+  ],
+  "concurrent_lock_exit": 75,
+  "pair_return_adapter_assertions": 605,
+  "r271_source_pair_assertions": 2255,
+  "r270_direct_ir32_pair_assertions": 1291,
+  "ir32_mutation_packets": 3200,
+  "retirement_gate_exit": 1,
+  "legacy_preserved": true,
+  "benchmarks": [
+    {
+      "source": "scalar",
+      "r272": {
+        "median_ms": 0.9463,
+        "samples": 12,
+        "elf_size": 347
+      },
+      "r273": {
+        "median_ms": 0.7163,
+        "samples": 12,
+        "elf_size": 347
+      },
+      "elf_byte_identical": true
+    },
+    {
+      "source": "pair",
+      "r272": {
+        "median_ms": 0.7965,
+        "samples": 12,
+        "elf_size": 501
+      },
+      "r273": {
+        "median_ms": 0.6718,
+        "samples": 12,
+        "elf_size": 501
+      },
+      "elf_byte_identical": true
+    },
+    {
+      "source": "composed",
+      "r272": {
+        "median_ms": 0.726,
+        "samples": 12,
+        "elf_size": 549
+      },
+      "r273": {
+        "median_ms": 0.5967,
+        "samples": 12,
+        "elf_size": 549
+      },
+      "elf_byte_identical": true
+    }
+  ],
+  "caveat": "no new language or backend SSA features; QEMU not run"
+}

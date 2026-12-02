@@ -1,0 +1,3 @@
+fn triple_speed(speed: i32) -> i32 {
+    ret speed * 3
+}

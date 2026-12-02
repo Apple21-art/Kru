@@ -1,0 +1,32 @@
+{
+  "oracle": "Python unbounded integer product >>64",
+  "seed": 1460753,
+  "edge_pairs": 121,
+  "random_pairs": 192,
+  "source_shapes": [
+    "literal",
+    "call+commuted",
+    "branch PHI",
+    "loop PHI+operand overwrite",
+    "two-GPR return",
+    "eight live args+call+spill"
+  ],
+  "executions": 626,
+  "source_negatives": 13,
+  "wire_negatives": 41,
+  "large_carrier": {
+    "functions": 77,
+    "HIR_records": 1168
+  },
+  "flows": [
+    "fused one-pass",
+    "standalone HIR->SSA->Machine->native"
+  ],
+  "source_sha256": {
+    "compiler/frontend/source37.S": "763ba55f7af89ee6a2bfefd4f3e31c4ae23f84cc473a5e8f6e37db20bfb0ad8b",
+    "compiler/ssa/ssa37.S": "c161bfef8436714e9c6dcad116a26ca513c99f8a5eabde1dcd678ef8636fc0f9",
+    "compiler/ssa/ssa_demand.S": "df48a19f70177e912d870eb96a07c092aadf184d47a34a8f5cd57d5443556318",
+    "compiler/ssa/rewrite_prune.S": "f172187803d1b411b8ab57122c0408a8bff4459257c222c6a8a30e7fecbc7ddc",
+    "compiler/machine/machine37.S": "3d57b966e9d7ec782bb30fff5c2eb1bfc6e0e15d6ad5cd3c32b038d28fc3ce9c"
+  }
+}

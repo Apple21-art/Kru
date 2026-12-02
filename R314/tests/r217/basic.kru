@@ -1,0 +1,9 @@
+fn take(own b:buffer)->i32 {
+    let x:i32 = b[0];
+    ret x;
+}
+fn main()->i32 {
+    own a:buffer=buf(256);
+    a[0]=75;
+    ret take(moveown(a));
+}

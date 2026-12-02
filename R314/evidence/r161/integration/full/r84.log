@@ -1,0 +1,2 @@
+Kru current native source/SSA/Machine/object/link and R75 CLI stages verified
+R84 PASS: four scalar widths, direct and linked native builds, deterministic binaries, canonical SSA replay, first-party bootstrap, host compilers blocked

@@ -1,0 +1,2 @@
+fn read_value(r: ref i32) -> i32 { ret r@ }
+pub fn main() -> i32 { let value := 42; ret read_value(ref value) }

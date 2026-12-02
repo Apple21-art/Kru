@@ -1,0 +1,1 @@
+R38 PASS: 8 source cases, signed checked div/rem/shift, precedence, short-circuit, SSA roundtrip, recycled stack slots (frame=0), deterministic output

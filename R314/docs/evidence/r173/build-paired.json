@@ -1,0 +1,2677 @@
+{
+  "cpu": "AMD EPYC 9V74 80-Core Processor",
+  "host": "sandbox",
+  "timing_boundary": "subprocess launch + compiler + output publication; warm filesystem cache; no execution",
+  "source": "fn main()->i32 {var s:=0; var i:=0; while i<10 {s+=i; i+=1;} ret s}",
+  "samples": [
+    {
+      "iteration": 0,
+      "release": "R172",
+      "command": "build",
+      "elapsed_ns": 3569252
+    },
+    {
+      "iteration": 0,
+      "release": "R173",
+      "command": "fast-build",
+      "elapsed_ns": 2590859
+    },
+    {
+      "iteration": 0,
+      "release": "R173",
+      "command": "build",
+      "elapsed_ns": 3431064
+    },
+    {
+      "iteration": 0,
+      "release": "R172",
+      "command": "fast-build",
+      "elapsed_ns": 2513963
+    },
+    {
+      "iteration": 1,
+      "release": "R172",
+      "command": "fast-build",
+      "elapsed_ns": 2746153
+    },
+    {
+      "iteration": 1,
+      "release": "R172",
+      "command": "build",
+      "elapsed_ns": 3454479
+    },
+    {
+      "iteration": 1,
+      "release": "R173",
+      "command": "fast-build",
+      "elapsed_ns": 2414995
+    },
+    {
+      "iteration": 1,
+      "release": "R173",
+      "command": "build",
+      "elapsed_ns": 3482571
+    },
+    {
+      "iteration": 2,
+      "release": "R173",
+      "command": "build",
+      "elapsed_ns": 3428379
+    },
+    {
+      "iteration": 2,
+      "release": "R172",
+      "command": "build",
+      "elapsed_ns": 3559576
+    },
+    {
+      "iteration": 2,
+      "release": "R173",
+      "command": "fast-build",
+      "elapsed_ns": 2515466
+    },
+    {
+      "iteration": 2,
+      "release": "R172",
+      "command": "fast-build",
+      "elapsed_ns": 2462226
+    },
+    {
+      "iteration": 3,
+      "release": "R172",
+      "command": "build",
+      "elapsed_ns": 3547699
+    },
+    {
+      "iteration": 3,
+      "release": "R173",
+      "command": "fast-build",
+      "elapsed_ns": 2602206
+    },
+    {
+      "iteration": 3,
+      "release": "R172",
+      "command": "fast-build",
+      "elapsed_ns": 2429937
+    },
+    {
+      "iteration": 3,
+      "release": "R173",
+      "command": "build",
+      "elapsed_ns": 3605371
+    },
+    {
+      "iteration": 4,
+      "release": "R172",
+      "command": "fast-build",
+      "elapsed_ns": 2468745
+    },
+    {
+      "iteration": 4,
+      "release": "R172",
+      "command": "build",
+      "elapsed_ns": 3693168
+    },
+    {
+      "iteration": 4,
+      "release": "R173",
+      "command": "fast-build",
+      "elapsed_ns": 2469897
+    },
+    {
+      "iteration": 4,
+      "release": "R173",
+      "command": "build",
+      "elapsed_ns": 3586617
+    },
+    {
+      "iteration": 5,
+      "release": "R173",
+      "command": "fast-build",
+      "elapsed_ns": 2535535
+    },
+    {
+      "iteration": 5,
+      "release": "R172",
+      "command": "fast-build",
+      "elapsed_ns": 2495015
+    },
+    {
+      "iteration": 5,
+      "release": "R172",
+      "command": "build",
+      "elapsed_ns": 3447693
+    },
+    {
+      "iteration": 5,
+      "release": "R173",
+      "command": "build",
+      "elapsed_ns": 3439466
+    },
+    {
+      "iteration": 6,
+      "release": "R172",
+      "command": "fast-build",
+      "elapsed_ns": 2508555
+    },
+    {
+      "iteration": 6,
+      "release": "R173",
+      "command": "build",
+      "elapsed_ns": 3676683
+    },
+    {
+      "iteration": 6,
+      "release": "R172",
+      "command": "build",
+      "elapsed_ns": 3503202
+    },
+    {
+      "iteration": 6,
+      "release": "R173",
+      "command": "fast-build",
+      "elapsed_ns": 2585861
+    },
+    {
+      "iteration": 7,
+      "release": "R172",
+      "command": "fast-build",
+      "elapsed_ns": 2934966
+    },
+    {
+      "iteration": 7,
+      "release": "R173",
+      "command": "build",
+      "elapsed_ns": 3517234
+    },
+    {
+      "iteration": 7,
+      "release": "R172",
+      "command": "build",
+      "elapsed_ns": 3527860
+    },
+    {
+      "iteration": 7,
+      "release": "R173",
+      "command": "fast-build",
+      "elapsed_ns": 2561866
+    },
+    {
+      "iteration": 8,
+      "release": "R172",
+      "command": "fast-build",
+      "elapsed_ns": 2566002
+    },
+    {
+      "iteration": 8,
+      "release": "R172",
+      "command": "build",
+      "elapsed_ns": 3509502
+    },
+    {
+      "iteration": 8,
+      "release": "R173",
+      "command": "fast-build",
+      "elapsed_ns": 2463157
+    },
+    {
+      "iteration": 8,
+      "release": "R173",
+      "command": "build",
+      "elapsed_ns": 3469892
+    },
+    {
+      "iteration": 9,
+      "release": "R172",
+      "command": "build",
+      "elapsed_ns": 3958557
+    },
+    {
+      "iteration": 9,
+      "release": "R173",
+      "command": "fast-build",
+      "elapsed_ns": 2727846
+    },
+    {
+      "iteration": 9,
+      "release": "R173",
+      "command": "build",
+      "elapsed_ns": 4059399
+    },
+    {
+      "iteration": 9,
+      "release": "R172",
+      "command": "fast-build",
+      "elapsed_ns": 2586813
+    },
+    {
+      "iteration": 10,
+      "release": "R173",
+      "command": "build",
+      "elapsed_ns": 3597263
+    },
+    {
+      "iteration": 10,
+      "release": "R173",
+      "command": "fast-build",
+      "elapsed_ns": 2557348
+    },
+    {
+      "iteration": 10,
+      "release": "R172",
+      "command": "fast-build",
+      "elapsed_ns": 2296786
+    },
+    {
+      "iteration": 10,
+      "release": "R172",
+      "command": "build",
+      "elapsed_ns": 3749713
+    },
+    {
+      "iteration": 11,
+      "release": "R172",
+      "command": "fast-build",
+      "elapsed_ns": 2443377
+    },
+    {
+      "iteration": 11,
+      "release": "R172",
+      "command": "build",
+      "elapsed_ns": 3580258
+    },
+    {
+      "iteration": 11,
+      "release": "R173",
+      "command": "build",
+      "elapsed_ns": 3439166
+    },
+    {
+      "iteration": 11,
+      "release": "R173",
+      "command": "fast-build",
+      "elapsed_ns": 3043089
+    },
+    {
+      "iteration": 12,
+      "release": "R172",
+      "command": "fast-build",
+      "elapsed_ns": 2401504
+    },
+    {
+      "iteration": 12,
+      "release": "R173",
+      "command": "fast-build",
+      "elapsed_ns": 2448114
+    },
+    {
+      "iteration": 12,
+      "release": "R172",
+      "command": "build",
+      "elapsed_ns": 4095493
+    },
+    {
+      "iteration": 12,
+      "release": "R173",
+      "command": "build",
+      "elapsed_ns": 3563342
+    },
+    {
+      "iteration": 13,
+      "release": "R172",
+      "command": "build",
+      "elapsed_ns": 3455250
+    },
+    {
+      "iteration": 13,
+      "release": "R173",
+      "command": "fast-build",
+      "elapsed_ns": 2447614
+    },
+    {
+      "iteration": 13,
+      "release": "R172",
+      "command": "fast-build",
+      "elapsed_ns": 2523598
+    },
+    {
+      "iteration": 13,
+      "release": "R173",
+      "command": "build",
+      "elapsed_ns": 3696723
+    },
+    {
+      "iteration": 14,
+      "release": "R172",
+      "command": "fast-build",
+      "elapsed_ns": 2525681
+    },
+    {
+      "iteration": 14,
+      "release": "R173",
+      "command": "build",
+      "elapsed_ns": 3376261
+    },
+    {
+      "iteration": 14,
+      "release": "R172",
+      "command": "build",
+      "elapsed_ns": 3528580
+    },
+    {
+      "iteration": 14,
+      "release": "R173",
+      "command": "fast-build",
+      "elapsed_ns": 2366130
+    },
+    {
+      "iteration": 15,
+      "release": "R172",
+      "command": "build",
+      "elapsed_ns": 4627955
+    },
+    {
+      "iteration": 15,
+      "release": "R173",
+      "command": "build",
+      "elapsed_ns": 3558767
+    },
+    {
+      "iteration": 15,
+      "release": "R173",
+      "command": "fast-build",
+      "elapsed_ns": 2500573
+    },
+    {
+      "iteration": 15,
+      "release": "R172",
+      "command": "fast-build",
+      "elapsed_ns": 2650870
+    },
+    {
+      "iteration": 16,
+      "release": "R173",
+      "command": "build",
+      "elapsed_ns": 3596172
+    },
+    {
+      "iteration": 16,
+      "release": "R173",
+      "command": "fast-build",
+      "elapsed_ns": 2339190
+    },
+    {
+      "iteration": 16,
+      "release": "R172",
+      "command": "build",
+      "elapsed_ns": 3495191
+    },
+    {
+      "iteration": 16,
+      "release": "R172",
+      "command": "fast-build",
+      "elapsed_ns": 2557549
+    },
+    {
+      "iteration": 17,
+      "release": "R172",
+      "command": "fast-build",
+      "elapsed_ns": 2608316
+    },
+    {
+      "iteration": 17,
+      "release": "R172",
+      "command": "build",
+      "elapsed_ns": 3745797
+    },
+    {
+      "iteration": 17,
+      "release": "R173",
+      "command": "build",
+      "elapsed_ns": 3984907
+    },
+    {
+      "iteration": 17,
+      "release": "R173",
+      "command": "fast-build",
+      "elapsed_ns": 2512721
+    },
+    {
+      "iteration": 18,
+      "release": "R172",
+      "command": "fast-build",
+      "elapsed_ns": 2383687
+    },
+    {
+      "iteration": 18,
+      "release": "R172",
+      "command": "build",
+      "elapsed_ns": 3641250
+    },
+    {
+      "iteration": 18,
+      "release": "R173",
+      "command": "build",
+      "elapsed_ns": 3695762
+    },
+    {
+      "iteration": 18,
+      "release": "R173",
+      "command": "fast-build",
+      "elapsed_ns": 2544840
+    },
+    {
+      "iteration": 19,
+      "release": "R173",
+      "command": "build",
+      "elapsed_ns": 3597865
+    },
+    {
+      "iteration": 19,
+      "release": "R172",
+      "command": "build",
+      "elapsed_ns": 4080691
+    },
+    {
+      "iteration": 19,
+      "release": "R173",
+      "command": "fast-build",
+      "elapsed_ns": 2753814
+    },
+    {
+      "iteration": 19,
+      "release": "R172",
+      "command": "fast-build",
+      "elapsed_ns": 2507664
+    },
+    {
+      "iteration": 20,
+      "release": "R172",
+      "command": "build",
+      "elapsed_ns": 3667469
+    },
+    {
+      "iteration": 20,
+      "release": "R172",
+      "command": "fast-build",
+      "elapsed_ns": 2528395
+    },
+    {
+      "iteration": 20,
+      "release": "R173",
+      "command": "build",
+      "elapsed_ns": 3538866
+    },
+    {
+      "iteration": 20,
+      "release": "R173",
+      "command": "fast-build",
+      "elapsed_ns": 2658852
+    },
+    {
+      "iteration": 21,
+      "release": "R172",
+      "command": "build",
+      "elapsed_ns": 4968478
+    },
+    {
+      "iteration": 21,
+      "release": "R173",
+      "command": "fast-build",
+      "elapsed_ns": 2344288
+    },
+    {
+      "iteration": 21,
+      "release": "R172",
+      "command": "fast-build",
+      "elapsed_ns": 2630899
+    },
+    {
+      "iteration": 21,
+      "release": "R173",
+      "command": "build",
+      "elapsed_ns": 3800820
+    },
+    {
+      "iteration": 22,
+      "release": "R172",
+      "command": "build",
+      "elapsed_ns": 3784937
+    },
+    {
+      "iteration": 22,
+      "release": "R172",
+      "command": "fast-build",
+      "elapsed_ns": 3794761
+    },
+    {
+      "iteration": 22,
+      "release": "R173",
+      "command": "build",
+      "elapsed_ns": 3673248
+    },
+    {
+      "iteration": 22,
+      "release": "R173",
+      "command": "fast-build",
+      "elapsed_ns": 2531930
+    },
+    {
+      "iteration": 23,
+      "release": "R172",
+      "command": "fast-build",
+      "elapsed_ns": 2612692
+    },
+    {
+      "iteration": 23,
+      "release": "R173",
+      "command": "fast-build",
+      "elapsed_ns": 2580444
+    },
+    {
+      "iteration": 23,
+      "release": "R173",
+      "command": "build",
+      "elapsed_ns": 3438034
+    },
+    {
+      "iteration": 23,
+      "release": "R172",
+      "command": "build",
+      "elapsed_ns": 3832087
+    },
+    {
+      "iteration": 24,
+      "release": "R173",
+      "command": "fast-build",
+      "elapsed_ns": 2761406
+    },
+    {
+      "iteration": 24,
+      "release": "R173",
+      "command": "build",
+      "elapsed_ns": 3544544
+    },
+    {
+      "iteration": 24,
+      "release": "R172",
+      "command": "build",
+      "elapsed_ns": 3674459
+    },
+    {
+      "iteration": 24,
+      "release": "R172",
+      "command": "fast-build",
+      "elapsed_ns": 3546418
+    },
+    {
+      "iteration": 25,
+      "release": "R172",
+      "command": "build",
+      "elapsed_ns": 3429851
+    },
+    {
+      "iteration": 25,
+      "release": "R173",
+      "command": "fast-build",
+      "elapsed_ns": 2590809
+    },
+    {
+      "iteration": 25,
+      "release": "R172",
+      "command": "fast-build",
+      "elapsed_ns": 2694195
+    },
+    {
+      "iteration": 25,
+      "release": "R173",
+      "command": "build",
+      "elapsed_ns": 3965999
+    },
+    {
+      "iteration": 26,
+      "release": "R172",
+      "command": "build",
+      "elapsed_ns": 3669282
+    },
+    {
+      "iteration": 26,
+      "release": "R172",
+      "command": "fast-build",
+      "elapsed_ns": 2818817
+    },
+    {
+      "iteration": 26,
+      "release": "R173",
+      "command": "fast-build",
+      "elapsed_ns": 3795407
+    },
+    {
+      "iteration": 26,
+      "release": "R173",
+      "command": "build",
+      "elapsed_ns": 4379651
+    },
+    {
+      "iteration": 27,
+      "release": "R173",
+      "command": "build",
+      "elapsed_ns": 3942073
+    },
+    {
+      "iteration": 27,
+      "release": "R173",
+      "command": "fast-build",
+      "elapsed_ns": 2657940
+    },
+    {
+      "iteration": 27,
+      "release": "R172",
+      "command": "fast-build",
+      "elapsed_ns": 2584910
+    },
+    {
+      "iteration": 27,
+      "release": "R172",
+      "command": "build",
+      "elapsed_ns": 3918757
+    },
+    {
+      "iteration": 28,
+      "release": "R173",
+      "command": "build",
+      "elapsed_ns": 3515450
+    },
+    {
+      "iteration": 28,
+      "release": "R173",
+      "command": "fast-build",
+      "elapsed_ns": 2565791
+    },
+    {
+      "iteration": 28,
+      "release": "R172",
+      "command": "build",
+      "elapsed_ns": 4653273
+    },
+    {
+      "iteration": 28,
+      "release": "R172",
+      "command": "fast-build",
+      "elapsed_ns": 2729588
+    },
+    {
+      "iteration": 29,
+      "release": "R172",
+      "command": "fast-build",
+      "elapsed_ns": 2461765
+    },
+    {
+      "iteration": 29,
+      "release": "R173",
+      "command": "build",
+      "elapsed_ns": 3734680
+    },
+    {
+      "iteration": 29,
+      "release": "R172",
+      "command": "build",
+      "elapsed_ns": 3591465
+    },
+    {
+      "iteration": 29,
+      "release": "R173",
+      "command": "fast-build",
+      "elapsed_ns": 2648255
+    },
+    {
+      "iteration": 30,
+      "release": "R173",
+      "command": "build",
+      "elapsed_ns": 3657604
+    },
+    {
+      "iteration": 30,
+      "release": "R173",
+      "command": "fast-build",
+      "elapsed_ns": 2521810
+    },
+    {
+      "iteration": 30,
+      "release": "R172",
+      "command": "build",
+      "elapsed_ns": 3445626
+    },
+    {
+      "iteration": 30,
+      "release": "R172",
+      "command": "fast-build",
+      "elapsed_ns": 2726333
+    },
+    {
+      "iteration": 31,
+      "release": "R173",
+      "command": "build",
+      "elapsed_ns": 4910530
+    },
+    {
+      "iteration": 31,
+      "release": "R173",
+      "command": "fast-build",
+      "elapsed_ns": 2718691
+    },
+    {
+      "iteration": 31,
+      "release": "R172",
+      "command": "build",
+      "elapsed_ns": 3840354
+    },
+    {
+      "iteration": 31,
+      "release": "R172",
+      "command": "fast-build",
+      "elapsed_ns": 3714931
+    },
+    {
+      "iteration": 32,
+      "release": "R172",
+      "command": "build",
+      "elapsed_ns": 3741962
+    },
+    {
+      "iteration": 32,
+      "release": "R173",
+      "command": "build",
+      "elapsed_ns": 3911432
+    },
+    {
+      "iteration": 32,
+      "release": "R172",
+      "command": "fast-build",
+      "elapsed_ns": 2577399
+    },
+    {
+      "iteration": 32,
+      "release": "R173",
+      "command": "fast-build",
+      "elapsed_ns": 2645131
+    },
+    {
+      "iteration": 33,
+      "release": "R173",
+      "command": "fast-build",
+      "elapsed_ns": 2740775
+    },
+    {
+      "iteration": 33,
+      "release": "R172",
+      "command": "fast-build",
+      "elapsed_ns": 5320638
+    },
+    {
+      "iteration": 33,
+      "release": "R172",
+      "command": "build",
+      "elapsed_ns": 4283847
+    },
+    {
+      "iteration": 33,
+      "release": "R173",
+      "command": "build",
+      "elapsed_ns": 3884672
+    },
+    {
+      "iteration": 34,
+      "release": "R172",
+      "command": "build",
+      "elapsed_ns": 3656738
+    },
+    {
+      "iteration": 34,
+      "release": "R173",
+      "command": "fast-build",
+      "elapsed_ns": 2561154
+    },
+    {
+      "iteration": 34,
+      "release": "R173",
+      "command": "build",
+      "elapsed_ns": 3660128
+    },
+    {
+      "iteration": 34,
+      "release": "R172",
+      "command": "fast-build",
+      "elapsed_ns": 2445440
+    },
+    {
+      "iteration": 35,
+      "release": "R173",
+      "command": "build",
+      "elapsed_ns": 3633328
+    },
+    {
+      "iteration": 35,
+      "release": "R173",
+      "command": "fast-build",
+      "elapsed_ns": 2563308
+    },
+    {
+      "iteration": 35,
+      "release": "R172",
+      "command": "fast-build",
+      "elapsed_ns": 2528065
+    },
+    {
+      "iteration": 35,
+      "release": "R172",
+      "command": "build",
+      "elapsed_ns": 3520698
+    },
+    {
+      "iteration": 36,
+      "release": "R172",
+      "command": "build",
+      "elapsed_ns": 3681730
+    },
+    {
+      "iteration": 36,
+      "release": "R172",
+      "command": "fast-build",
+      "elapsed_ns": 3067406
+    },
+    {
+      "iteration": 36,
+      "release": "R173",
+      "command": "build",
+      "elapsed_ns": 3410723
+    },
+    {
+      "iteration": 36,
+      "release": "R173",
+      "command": "fast-build",
+      "elapsed_ns": 2769948
+    },
+    {
+      "iteration": 37,
+      "release": "R172",
+      "command": "fast-build",
+      "elapsed_ns": 2644961
+    },
+    {
+      "iteration": 37,
+      "release": "R173",
+      "command": "fast-build",
+      "elapsed_ns": 2552722
+    },
+    {
+      "iteration": 37,
+      "release": "R172",
+      "command": "build",
+      "elapsed_ns": 3578606
+    },
+    {
+      "iteration": 37,
+      "release": "R173",
+      "command": "build",
+      "elapsed_ns": 3678956
+    },
+    {
+      "iteration": 38,
+      "release": "R172",
+      "command": "build",
+      "elapsed_ns": 3643073
+    },
+    {
+      "iteration": 38,
+      "release": "R172",
+      "command": "fast-build",
+      "elapsed_ns": 2523577
+    },
+    {
+      "iteration": 38,
+      "release": "R173",
+      "command": "fast-build",
+      "elapsed_ns": 2459671
+    },
+    {
+      "iteration": 38,
+      "release": "R173",
+      "command": "build",
+      "elapsed_ns": 3845201
+    },
+    {
+      "iteration": 39,
+      "release": "R172",
+      "command": "build",
+      "elapsed_ns": 3555931
+    },
+    {
+      "iteration": 39,
+      "release": "R172",
+      "command": "fast-build",
+      "elapsed_ns": 2481124
+    },
+    {
+      "iteration": 39,
+      "release": "R173",
+      "command": "build",
+      "elapsed_ns": 3493888
+    },
+    {
+      "iteration": 39,
+      "release": "R173",
+      "command": "fast-build",
+      "elapsed_ns": 2515636
+    },
+    {
+      "iteration": 40,
+      "release": "R172",
+      "command": "build",
+      "elapsed_ns": 3969534
+    },
+    {
+      "iteration": 40,
+      "release": "R173",
+      "command": "build",
+      "elapsed_ns": 3730575
+    },
+    {
+      "iteration": 40,
+      "release": "R173",
+      "command": "fast-build",
+      "elapsed_ns": 2534815
+    },
+    {
+      "iteration": 40,
+      "release": "R172",
+      "command": "fast-build",
+      "elapsed_ns": 2341704
+    },
+    {
+      "iteration": 41,
+      "release": "R172",
+      "command": "fast-build",
+      "elapsed_ns": 2377738
+    },
+    {
+      "iteration": 41,
+      "release": "R173",
+      "command": "fast-build",
+      "elapsed_ns": 2359721
+    },
+    {
+      "iteration": 41,
+      "release": "R172",
+      "command": "build",
+      "elapsed_ns": 3410803
+    },
+    {
+      "iteration": 41,
+      "release": "R173",
+      "command": "build",
+      "elapsed_ns": 3668401
+    },
+    {
+      "iteration": 42,
+      "release": "R173",
+      "command": "fast-build",
+      "elapsed_ns": 2448444
+    },
+    {
+      "iteration": 42,
+      "release": "R172",
+      "command": "build",
+      "elapsed_ns": 3631155
+    },
+    {
+      "iteration": 42,
+      "release": "R172",
+      "command": "fast-build",
+      "elapsed_ns": 2436977
+    },
+    {
+      "iteration": 42,
+      "release": "R173",
+      "command": "build",
+      "elapsed_ns": 3561520
+    },
+    {
+      "iteration": 43,
+      "release": "R173",
+      "command": "fast-build",
+      "elapsed_ns": 2476126
+    },
+    {
+      "iteration": 43,
+      "release": "R172",
+      "command": "fast-build",
+      "elapsed_ns": 2505711
+    },
+    {
+      "iteration": 43,
+      "release": "R173",
+      "command": "build",
+      "elapsed_ns": 3596683
+    },
+    {
+      "iteration": 43,
+      "release": "R172",
+      "command": "build",
+      "elapsed_ns": 3613068
+    },
+    {
+      "iteration": 44,
+      "release": "R172",
+      "command": "fast-build",
+      "elapsed_ns": 2415856
+    },
+    {
+      "iteration": 44,
+      "release": "R172",
+      "command": "build",
+      "elapsed_ns": 3484293
+    },
+    {
+      "iteration": 44,
+      "release": "R173",
+      "command": "build",
+      "elapsed_ns": 3537023
+    },
+    {
+      "iteration": 44,
+      "release": "R173",
+      "command": "fast-build",
+      "elapsed_ns": 2513603
+    },
+    {
+      "iteration": 45,
+      "release": "R173",
+      "command": "build",
+      "elapsed_ns": 3620649
+    },
+    {
+      "iteration": 45,
+      "release": "R172",
+      "command": "build",
+      "elapsed_ns": 3764756
+    },
+    {
+      "iteration": 45,
+      "release": "R173",
+      "command": "fast-build",
+      "elapsed_ns": 2738401
+    },
+    {
+      "iteration": 45,
+      "release": "R172",
+      "command": "fast-build",
+      "elapsed_ns": 2598591
+    },
+    {
+      "iteration": 46,
+      "release": "R173",
+      "command": "fast-build",
+      "elapsed_ns": 2407202
+    },
+    {
+      "iteration": 46,
+      "release": "R172",
+      "command": "build",
+      "elapsed_ns": 3968613
+    },
+    {
+      "iteration": 46,
+      "release": "R173",
+      "command": "build",
+      "elapsed_ns": 3643823
+    },
+    {
+      "iteration": 46,
+      "release": "R172",
+      "command": "fast-build",
+      "elapsed_ns": 2547944
+    },
+    {
+      "iteration": 47,
+      "release": "R173",
+      "command": "build",
+      "elapsed_ns": 3717274
+    },
+    {
+      "iteration": 47,
+      "release": "R172",
+      "command": "fast-build",
+      "elapsed_ns": 2353753
+    },
+    {
+      "iteration": 47,
+      "release": "R173",
+      "command": "fast-build",
+      "elapsed_ns": 2435114
+    },
+    {
+      "iteration": 47,
+      "release": "R172",
+      "command": "build",
+      "elapsed_ns": 3468050
+    },
+    {
+      "iteration": 48,
+      "release": "R172",
+      "command": "fast-build",
+      "elapsed_ns": 2450107
+    },
+    {
+      "iteration": 48,
+      "release": "R173",
+      "command": "build",
+      "elapsed_ns": 3756703
+    },
+    {
+      "iteration": 48,
+      "release": "R172",
+      "command": "build",
+      "elapsed_ns": 3553788
+    },
+    {
+      "iteration": 48,
+      "release": "R173",
+      "command": "fast-build",
+      "elapsed_ns": 2530588
+    },
+    {
+      "iteration": 49,
+      "release": "R173",
+      "command": "build",
+      "elapsed_ns": 3525325
+    },
+    {
+      "iteration": 49,
+      "release": "R172",
+      "command": "fast-build",
+      "elapsed_ns": 2609512
+    },
+    {
+      "iteration": 49,
+      "release": "R172",
+      "command": "build",
+      "elapsed_ns": 3572086
+    },
+    {
+      "iteration": 49,
+      "release": "R173",
+      "command": "fast-build",
+      "elapsed_ns": 2462466
+    },
+    {
+      "iteration": 50,
+      "release": "R173",
+      "command": "build",
+      "elapsed_ns": 4113776
+    },
+    {
+      "iteration": 50,
+      "release": "R172",
+      "command": "fast-build",
+      "elapsed_ns": 2610499
+    },
+    {
+      "iteration": 50,
+      "release": "R172",
+      "command": "build",
+      "elapsed_ns": 3572397
+    },
+    {
+      "iteration": 50,
+      "release": "R173",
+      "command": "fast-build",
+      "elapsed_ns": 2431039
+    },
+    {
+      "iteration": 51,
+      "release": "R172",
+      "command": "build",
+      "elapsed_ns": 3587279
+    },
+    {
+      "iteration": 51,
+      "release": "R173",
+      "command": "build",
+      "elapsed_ns": 3593478
+    },
+    {
+      "iteration": 51,
+      "release": "R172",
+      "command": "fast-build",
+      "elapsed_ns": 2474854
+    },
+    {
+      "iteration": 51,
+      "release": "R173",
+      "command": "fast-build",
+      "elapsed_ns": 2384979
+    },
+    {
+      "iteration": 52,
+      "release": "R173",
+      "command": "fast-build",
+      "elapsed_ns": 2452191
+    },
+    {
+      "iteration": 52,
+      "release": "R173",
+      "command": "build",
+      "elapsed_ns": 3419516
+    },
+    {
+      "iteration": 52,
+      "release": "R172",
+      "command": "fast-build",
+      "elapsed_ns": 2426171
+    },
+    {
+      "iteration": 52,
+      "release": "R172",
+      "command": "build",
+      "elapsed_ns": 3548891
+    },
+    {
+      "iteration": 53,
+      "release": "R173",
+      "command": "fast-build",
+      "elapsed_ns": 2409957
+    },
+    {
+      "iteration": 53,
+      "release": "R172",
+      "command": "build",
+      "elapsed_ns": 3429281
+    },
+    {
+      "iteration": 53,
+      "release": "R173",
+      "command": "build",
+      "elapsed_ns": 3412226
+    },
+    {
+      "iteration": 53,
+      "release": "R172",
+      "command": "fast-build",
+      "elapsed_ns": 2432220
+    },
+    {
+      "iteration": 54,
+      "release": "R172",
+      "command": "fast-build",
+      "elapsed_ns": 2499291
+    },
+    {
+      "iteration": 54,
+      "release": "R173",
+      "command": "build",
+      "elapsed_ns": 3511724
+    },
+    {
+      "iteration": 54,
+      "release": "R173",
+      "command": "fast-build",
+      "elapsed_ns": 2542436
+    },
+    {
+      "iteration": 54,
+      "release": "R172",
+      "command": "build",
+      "elapsed_ns": 3456952
+    },
+    {
+      "iteration": 55,
+      "release": "R173",
+      "command": "build",
+      "elapsed_ns": 3503463
+    },
+    {
+      "iteration": 55,
+      "release": "R172",
+      "command": "fast-build",
+      "elapsed_ns": 2348945
+    },
+    {
+      "iteration": 55,
+      "release": "R172",
+      "command": "build",
+      "elapsed_ns": 3597294
+    },
+    {
+      "iteration": 55,
+      "release": "R173",
+      "command": "fast-build",
+      "elapsed_ns": 2430959
+    },
+    {
+      "iteration": 56,
+      "release": "R173",
+      "command": "build",
+      "elapsed_ns": 3691495
+    },
+    {
+      "iteration": 56,
+      "release": "R173",
+      "command": "fast-build",
+      "elapsed_ns": 2646412
+    },
+    {
+      "iteration": 56,
+      "release": "R172",
+      "command": "fast-build",
+      "elapsed_ns": 2335434
+    },
+    {
+      "iteration": 56,
+      "release": "R172",
+      "command": "build",
+      "elapsed_ns": 3472536
+    },
+    {
+      "iteration": 57,
+      "release": "R173",
+      "command": "fast-build",
+      "elapsed_ns": 2531630
+    },
+    {
+      "iteration": 57,
+      "release": "R172",
+      "command": "build",
+      "elapsed_ns": 3527418
+    },
+    {
+      "iteration": 57,
+      "release": "R172",
+      "command": "fast-build",
+      "elapsed_ns": 2599592
+    },
+    {
+      "iteration": 57,
+      "release": "R173",
+      "command": "build",
+      "elapsed_ns": 3752352
+    },
+    {
+      "iteration": 58,
+      "release": "R173",
+      "command": "fast-build",
+      "elapsed_ns": 2338590
+    },
+    {
+      "iteration": 58,
+      "release": "R172",
+      "command": "build",
+      "elapsed_ns": 4774885
+    },
+    {
+      "iteration": 58,
+      "release": "R173",
+      "command": "build",
+      "elapsed_ns": 3574069
+    },
+    {
+      "iteration": 58,
+      "release": "R172",
+      "command": "fast-build",
+      "elapsed_ns": 2557889
+    },
+    {
+      "iteration": 59,
+      "release": "R173",
+      "command": "fast-build",
+      "elapsed_ns": 2449817
+    },
+    {
+      "iteration": 59,
+      "release": "R173",
+      "command": "build",
+      "elapsed_ns": 3432195
+    },
+    {
+      "iteration": 59,
+      "release": "R172",
+      "command": "build",
+      "elapsed_ns": 4813734
+    },
+    {
+      "iteration": 59,
+      "release": "R172",
+      "command": "fast-build",
+      "elapsed_ns": 2620363
+    },
+    {
+      "iteration": 60,
+      "release": "R173",
+      "command": "build",
+      "elapsed_ns": 4600774
+    },
+    {
+      "iteration": 60,
+      "release": "R172",
+      "command": "fast-build",
+      "elapsed_ns": 2464129
+    },
+    {
+      "iteration": 60,
+      "release": "R173",
+      "command": "fast-build",
+      "elapsed_ns": 2408244
+    },
+    {
+      "iteration": 60,
+      "release": "R172",
+      "command": "build",
+      "elapsed_ns": 3409696
+    },
+    {
+      "iteration": 61,
+      "release": "R172",
+      "command": "fast-build",
+      "elapsed_ns": 2426962
+    },
+    {
+      "iteration": 61,
+      "release": "R173",
+      "command": "build",
+      "elapsed_ns": 3411815
+    },
+    {
+      "iteration": 61,
+      "release": "R173",
+      "command": "fast-build",
+      "elapsed_ns": 2472341
+    },
+    {
+      "iteration": 61,
+      "release": "R172",
+      "command": "build",
+      "elapsed_ns": 3570223
+    },
+    {
+      "iteration": 62,
+      "release": "R172",
+      "command": "build",
+      "elapsed_ns": 3520418
+    },
+    {
+      "iteration": 62,
+      "release": "R172",
+      "command": "fast-build",
+      "elapsed_ns": 2419621
+    },
+    {
+      "iteration": 62,
+      "release": "R173",
+      "command": "fast-build",
+      "elapsed_ns": 2330818
+    },
+    {
+      "iteration": 62,
+      "release": "R173",
+      "command": "build",
+      "elapsed_ns": 3460177
+    },
+    {
+      "iteration": 63,
+      "release": "R173",
+      "command": "build",
+      "elapsed_ns": 3562341
+    },
+    {
+      "iteration": 63,
+      "release": "R172",
+      "command": "fast-build",
+      "elapsed_ns": 2448745
+    },
+    {
+      "iteration": 63,
+      "release": "R172",
+      "command": "build",
+      "elapsed_ns": 3602362
+    },
+    {
+      "iteration": 63,
+      "release": "R173",
+      "command": "fast-build",
+      "elapsed_ns": 2400263
+    },
+    {
+      "iteration": 64,
+      "release": "R173",
+      "command": "build",
+      "elapsed_ns": 3481339
+    },
+    {
+      "iteration": 64,
+      "release": "R172",
+      "command": "build",
+      "elapsed_ns": 3454789
+    },
+    {
+      "iteration": 64,
+      "release": "R172",
+      "command": "fast-build",
+      "elapsed_ns": 2317427
+    },
+    {
+      "iteration": 64,
+      "release": "R173",
+      "command": "fast-build",
+      "elapsed_ns": 2412000
+    },
+    {
+      "iteration": 65,
+      "release": "R173",
+      "command": "build",
+      "elapsed_ns": 3395109
+    },
+    {
+      "iteration": 65,
+      "release": "R172",
+      "command": "fast-build",
+      "elapsed_ns": 2260733
+    },
+    {
+      "iteration": 65,
+      "release": "R173",
+      "command": "fast-build",
+      "elapsed_ns": 2410587
+    },
+    {
+      "iteration": 65,
+      "release": "R172",
+      "command": "build",
+      "elapsed_ns": 3402290
+    },
+    {
+      "iteration": 66,
+      "release": "R173",
+      "command": "build",
+      "elapsed_ns": 3705006
+    },
+    {
+      "iteration": 66,
+      "release": "R173",
+      "command": "fast-build",
+      "elapsed_ns": 3483122
+    },
+    {
+      "iteration": 66,
+      "release": "R172",
+      "command": "build",
+      "elapsed_ns": 3970134
+    },
+    {
+      "iteration": 66,
+      "release": "R172",
+      "command": "fast-build",
+      "elapsed_ns": 2356446
+    },
+    {
+      "iteration": 67,
+      "release": "R173",
+      "command": "fast-build",
+      "elapsed_ns": 2479040
+    },
+    {
+      "iteration": 67,
+      "release": "R173",
+      "command": "build",
+      "elapsed_ns": 4783629
+    },
+    {
+      "iteration": 67,
+      "release": "R172",
+      "command": "build",
+      "elapsed_ns": 3481369
+    },
+    {
+      "iteration": 67,
+      "release": "R172",
+      "command": "fast-build",
+      "elapsed_ns": 2317578
+    },
+    {
+      "iteration": 68,
+      "release": "R172",
+      "command": "fast-build",
+      "elapsed_ns": 2319330
+    },
+    {
+      "iteration": 68,
+      "release": "R173",
+      "command": "build",
+      "elapsed_ns": 3394348
+    },
+    {
+      "iteration": 68,
+      "release": "R172",
+      "command": "build",
+      "elapsed_ns": 3339967
+    },
+    {
+      "iteration": 68,
+      "release": "R173",
+      "command": "fast-build",
+      "elapsed_ns": 3863123
+    },
+    {
+      "iteration": 69,
+      "release": "R172",
+      "command": "fast-build",
+      "elapsed_ns": 3025593
+    },
+    {
+      "iteration": 69,
+      "release": "R172",
+      "command": "build",
+      "elapsed_ns": 3481289
+    },
+    {
+      "iteration": 69,
+      "release": "R173",
+      "command": "build",
+      "elapsed_ns": 3444353
+    },
+    {
+      "iteration": 69,
+      "release": "R173",
+      "command": "fast-build",
+      "elapsed_ns": 2320122
+    },
+    {
+      "iteration": 70,
+      "release": "R172",
+      "command": "build",
+      "elapsed_ns": 3505075
+    },
+    {
+      "iteration": 70,
+      "release": "R173",
+      "command": "build",
+      "elapsed_ns": 3325745
+    },
+    {
+      "iteration": 70,
+      "release": "R173",
+      "command": "fast-build",
+      "elapsed_ns": 2493713
+    },
+    {
+      "iteration": 70,
+      "release": "R172",
+      "command": "fast-build",
+      "elapsed_ns": 2532161
+    },
+    {
+      "iteration": 71,
+      "release": "R172",
+      "command": "fast-build",
+      "elapsed_ns": 2428995
+    },
+    {
+      "iteration": 71,
+      "release": "R173",
+      "command": "build",
+      "elapsed_ns": 3560739
+    },
+    {
+      "iteration": 71,
+      "release": "R172",
+      "command": "build",
+      "elapsed_ns": 3382881
+    },
+    {
+      "iteration": 71,
+      "release": "R173",
+      "command": "fast-build",
+      "elapsed_ns": 2497919
+    },
+    {
+      "iteration": 72,
+      "release": "R172",
+      "command": "build",
+      "elapsed_ns": 3450883
+    },
+    {
+      "iteration": 72,
+      "release": "R172",
+      "command": "fast-build",
+      "elapsed_ns": 2448976
+    },
+    {
+      "iteration": 72,
+      "release": "R173",
+      "command": "build",
+      "elapsed_ns": 3718215
+    },
+    {
+      "iteration": 72,
+      "release": "R173",
+      "command": "fast-build",
+      "elapsed_ns": 2386982
+    },
+    {
+      "iteration": 73,
+      "release": "R173",
+      "command": "fast-build",
+      "elapsed_ns": 2513994
+    },
+    {
+      "iteration": 73,
+      "release": "R172",
+      "command": "fast-build",
+      "elapsed_ns": 2907676
+    },
+    {
+      "iteration": 73,
+      "release": "R172",
+      "command": "build",
+      "elapsed_ns": 3459396
+    },
+    {
+      "iteration": 73,
+      "release": "R173",
+      "command": "build",
+      "elapsed_ns": 3437193
+    },
+    {
+      "iteration": 74,
+      "release": "R173",
+      "command": "fast-build",
+      "elapsed_ns": 2414724
+    },
+    {
+      "iteration": 74,
+      "release": "R172",
+      "command": "build",
+      "elapsed_ns": 3559187
+    },
+    {
+      "iteration": 74,
+      "release": "R173",
+      "command": "build",
+      "elapsed_ns": 3554549
+    },
+    {
+      "iteration": 74,
+      "release": "R172",
+      "command": "fast-build",
+      "elapsed_ns": 2495555
+    },
+    {
+      "iteration": 75,
+      "release": "R173",
+      "command": "fast-build",
+      "elapsed_ns": 2413151
+    },
+    {
+      "iteration": 75,
+      "release": "R172",
+      "command": "fast-build",
+      "elapsed_ns": 2385880
+    },
+    {
+      "iteration": 75,
+      "release": "R172",
+      "command": "build",
+      "elapsed_ns": 3601931
+    },
+    {
+      "iteration": 75,
+      "release": "R173",
+      "command": "build",
+      "elapsed_ns": 3963395
+    },
+    {
+      "iteration": 76,
+      "release": "R173",
+      "command": "fast-build",
+      "elapsed_ns": 2307122
+    },
+    {
+      "iteration": 76,
+      "release": "R172",
+      "command": "fast-build",
+      "elapsed_ns": 2453402
+    },
+    {
+      "iteration": 76,
+      "release": "R173",
+      "command": "build",
+      "elapsed_ns": 3787059
+    },
+    {
+      "iteration": 76,
+      "release": "R172",
+      "command": "build",
+      "elapsed_ns": 3368269
+    },
+    {
+      "iteration": 77,
+      "release": "R173",
+      "command": "fast-build",
+      "elapsed_ns": 2514073
+    },
+    {
+      "iteration": 77,
+      "release": "R172",
+      "command": "fast-build",
+      "elapsed_ns": 2535325
+    },
+    {
+      "iteration": 77,
+      "release": "R173",
+      "command": "build",
+      "elapsed_ns": 3411634
+    },
+    {
+      "iteration": 77,
+      "release": "R172",
+      "command": "build",
+      "elapsed_ns": 3509391
+    },
+    {
+      "iteration": 78,
+      "release": "R173",
+      "command": "fast-build",
+      "elapsed_ns": 2492321
+    },
+    {
+      "iteration": 78,
+      "release": "R172",
+      "command": "build",
+      "elapsed_ns": 3464434
+    },
+    {
+      "iteration": 78,
+      "release": "R172",
+      "command": "fast-build",
+      "elapsed_ns": 2380432
+    },
+    {
+      "iteration": 78,
+      "release": "R173",
+      "command": "build",
+      "elapsed_ns": 3375951
+    },
+    {
+      "iteration": 79,
+      "release": "R172",
+      "command": "fast-build",
+      "elapsed_ns": 2354593
+    },
+    {
+      "iteration": 79,
+      "release": "R173",
+      "command": "fast-build",
+      "elapsed_ns": 2372200
+    },
+    {
+      "iteration": 79,
+      "release": "R173",
+      "command": "build",
+      "elapsed_ns": 3530774
+    },
+    {
+      "iteration": 79,
+      "release": "R172",
+      "command": "build",
+      "elapsed_ns": 3602451
+    },
+    {
+      "iteration": 80,
+      "release": "R172",
+      "command": "build",
+      "elapsed_ns": 3395460
+    },
+    {
+      "iteration": 80,
+      "release": "R172",
+      "command": "fast-build",
+      "elapsed_ns": 2332861
+    },
+    {
+      "iteration": 80,
+      "release": "R173",
+      "command": "fast-build",
+      "elapsed_ns": 2386291
+    },
+    {
+      "iteration": 80,
+      "release": "R173",
+      "command": "build",
+      "elapsed_ns": 3961131
+    },
+    {
+      "iteration": 81,
+      "release": "R173",
+      "command": "fast-build",
+      "elapsed_ns": 2341504
+    },
+    {
+      "iteration": 81,
+      "release": "R172",
+      "command": "build",
+      "elapsed_ns": 3659777
+    },
+    {
+      "iteration": 81,
+      "release": "R172",
+      "command": "fast-build",
+      "elapsed_ns": 2900135
+    },
+    {
+      "iteration": 81,
+      "release": "R173",
+      "command": "build",
+      "elapsed_ns": 3831145
+    },
+    {
+      "iteration": 82,
+      "release": "R173",
+      "command": "build",
+      "elapsed_ns": 3562541
+    },
+    {
+      "iteration": 82,
+      "release": "R173",
+      "command": "fast-build",
+      "elapsed_ns": 2369486
+    },
+    {
+      "iteration": 82,
+      "release": "R172",
+      "command": "build",
+      "elapsed_ns": 3437924
+    },
+    {
+      "iteration": 82,
+      "release": "R172",
+      "command": "fast-build",
+      "elapsed_ns": 2417719
+    },
+    {
+      "iteration": 83,
+      "release": "R173",
+      "command": "build",
+      "elapsed_ns": 3536402
+    },
+    {
+      "iteration": 83,
+      "release": "R173",
+      "command": "fast-build",
+      "elapsed_ns": 2605461
+    },
+    {
+      "iteration": 83,
+      "release": "R172",
+      "command": "build",
+      "elapsed_ns": 3594349
+    },
+    {
+      "iteration": 83,
+      "release": "R172",
+      "command": "fast-build",
+      "elapsed_ns": 2521124
+    },
+    {
+      "iteration": 84,
+      "release": "R173",
+      "command": "build",
+      "elapsed_ns": 3670104
+    },
+    {
+      "iteration": 84,
+      "release": "R173",
+      "command": "fast-build",
+      "elapsed_ns": 2355254
+    },
+    {
+      "iteration": 84,
+      "release": "R172",
+      "command": "build",
+      "elapsed_ns": 3547529
+    },
+    {
+      "iteration": 84,
+      "release": "R172",
+      "command": "fast-build",
+      "elapsed_ns": 2388074
+    },
+    {
+      "iteration": 85,
+      "release": "R173",
+      "command": "build",
+      "elapsed_ns": 3568440
+    },
+    {
+      "iteration": 85,
+      "release": "R172",
+      "command": "fast-build",
+      "elapsed_ns": 2332130
+    },
+    {
+      "iteration": 85,
+      "release": "R172",
+      "command": "build",
+      "elapsed_ns": 3489492
+    },
+    {
+      "iteration": 85,
+      "release": "R173",
+      "command": "fast-build",
+      "elapsed_ns": 2535185
+    },
+    {
+      "iteration": 86,
+      "release": "R173",
+      "command": "build",
+      "elapsed_ns": 3419026
+    },
+    {
+      "iteration": 86,
+      "release": "R173",
+      "command": "fast-build",
+      "elapsed_ns": 2650488
+    },
+    {
+      "iteration": 86,
+      "release": "R172",
+      "command": "build",
+      "elapsed_ns": 3386046
+    },
+    {
+      "iteration": 86,
+      "release": "R172",
+      "command": "fast-build",
+      "elapsed_ns": 2422065
+    },
+    {
+      "iteration": 87,
+      "release": "R172",
+      "command": "build",
+      "elapsed_ns": 3320327
+    },
+    {
+      "iteration": 87,
+      "release": "R173",
+      "command": "fast-build",
+      "elapsed_ns": 2380482
+    },
+    {
+      "iteration": 87,
+      "release": "R173",
+      "command": "build",
+      "elapsed_ns": 4762988
+    },
+    {
+      "iteration": 87,
+      "release": "R172",
+      "command": "fast-build",
+      "elapsed_ns": 2578240
+    },
+    {
+      "iteration": 88,
+      "release": "R172",
+      "command": "fast-build",
+      "elapsed_ns": 2475015
+    },
+    {
+      "iteration": 88,
+      "release": "R173",
+      "command": "fast-build",
+      "elapsed_ns": 2548706
+    },
+    {
+      "iteration": 88,
+      "release": "R173",
+      "command": "build",
+      "elapsed_ns": 3797975
+    },
+    {
+      "iteration": 88,
+      "release": "R172",
+      "command": "build",
+      "elapsed_ns": 3540969
+    },
+    {
+      "iteration": 89,
+      "release": "R172",
+      "command": "fast-build",
+      "elapsed_ns": 2460182
+    },
+    {
+      "iteration": 89,
+      "release": "R172",
+      "command": "build",
+      "elapsed_ns": 3316421
+    },
+    {
+      "iteration": 89,
+      "release": "R173",
+      "command": "build",
+      "elapsed_ns": 3375891
+    },
+    {
+      "iteration": 89,
+      "release": "R173",
+      "command": "fast-build",
+      "elapsed_ns": 2335786
+    },
+    {
+      "iteration": 90,
+      "release": "R173",
+      "command": "build",
+      "elapsed_ns": 4572722
+    },
+    {
+      "iteration": 90,
+      "release": "R173",
+      "command": "fast-build",
+      "elapsed_ns": 2329646
+    },
+    {
+      "iteration": 90,
+      "release": "R172",
+      "command": "fast-build",
+      "elapsed_ns": 2516097
+    },
+    {
+      "iteration": 90,
+      "release": "R172",
+      "command": "build",
+      "elapsed_ns": 3347207
+    },
+    {
+      "iteration": 91,
+      "release": "R172",
+      "command": "fast-build",
+      "elapsed_ns": 2469416
+    },
+    {
+      "iteration": 91,
+      "release": "R173",
+      "command": "build",
+      "elapsed_ns": 3374078
+    },
+    {
+      "iteration": 91,
+      "release": "R172",
+      "command": "build",
+      "elapsed_ns": 3616813
+    },
+    {
+      "iteration": 91,
+      "release": "R173",
+      "command": "fast-build",
+      "elapsed_ns": 2529056
+    },
+    {
+      "iteration": 92,
+      "release": "R172",
+      "command": "build",
+      "elapsed_ns": 3499406
+    },
+    {
+      "iteration": 92,
+      "release": "R173",
+      "command": "build",
+      "elapsed_ns": 3841632
+    },
+    {
+      "iteration": 92,
+      "release": "R173",
+      "command": "fast-build",
+      "elapsed_ns": 3833259
+    },
+    {
+      "iteration": 92,
+      "release": "R172",
+      "command": "fast-build",
+      "elapsed_ns": 2379220
+    },
+    {
+      "iteration": 93,
+      "release": "R173",
+      "command": "fast-build",
+      "elapsed_ns": 2605381
+    },
+    {
+      "iteration": 93,
+      "release": "R172",
+      "command": "fast-build",
+      "elapsed_ns": 2636858
+    },
+    {
+      "iteration": 93,
+      "release": "R172",
+      "command": "build",
+      "elapsed_ns": 3935533
+    },
+    {
+      "iteration": 93,
+      "release": "R173",
+      "command": "build",
+      "elapsed_ns": 3473467
+    },
+    {
+      "iteration": 94,
+      "release": "R172",
+      "command": "fast-build",
+      "elapsed_ns": 2601805
+    },
+    {
+      "iteration": 94,
+      "release": "R173",
+      "command": "fast-build",
+      "elapsed_ns": 2822147
+    },
+    {
+      "iteration": 94,
+      "release": "R173",
+      "command": "build",
+      "elapsed_ns": 3371584
+    },
+    {
+      "iteration": 94,
+      "release": "R172",
+      "command": "build",
+      "elapsed_ns": 3539516
+    },
+    {
+      "iteration": 95,
+      "release": "R173",
+      "command": "build",
+      "elapsed_ns": 3670774
+    },
+    {
+      "iteration": 95,
+      "release": "R173",
+      "command": "fast-build",
+      "elapsed_ns": 2294553
+    },
+    {
+      "iteration": 95,
+      "release": "R172",
+      "command": "build",
+      "elapsed_ns": 3546167
+    },
+    {
+      "iteration": 95,
+      "release": "R172",
+      "command": "fast-build",
+      "elapsed_ns": 2298228
+    },
+    {
+      "iteration": 96,
+      "release": "R173",
+      "command": "fast-build",
+      "elapsed_ns": 2678882
+    },
+    {
+      "iteration": 96,
+      "release": "R173",
+      "command": "build",
+      "elapsed_ns": 3689353
+    },
+    {
+      "iteration": 96,
+      "release": "R172",
+      "command": "build",
+      "elapsed_ns": 3621190
+    },
+    {
+      "iteration": 96,
+      "release": "R172",
+      "command": "fast-build",
+      "elapsed_ns": 2787225
+    },
+    {
+      "iteration": 97,
+      "release": "R172",
+      "command": "build",
+      "elapsed_ns": 3393517
+    },
+    {
+      "iteration": 97,
+      "release": "R173",
+      "command": "fast-build",
+      "elapsed_ns": 2526912
+    },
+    {
+      "iteration": 97,
+      "release": "R173",
+      "command": "build",
+      "elapsed_ns": 3629743
+    },
+    {
+      "iteration": 97,
+      "release": "R172",
+      "command": "fast-build",
+      "elapsed_ns": 2409526
+    },
+    {
+      "iteration": 98,
+      "release": "R173",
+      "command": "build",
+      "elapsed_ns": 3452506
+    },
+    {
+      "iteration": 98,
+      "release": "R172",
+      "command": "build",
+      "elapsed_ns": 4569917
+    },
+    {
+      "iteration": 98,
+      "release": "R172",
+      "command": "fast-build",
+      "elapsed_ns": 2376497
+    },
+    {
+      "iteration": 98,
+      "release": "R173",
+      "command": "fast-build",
+      "elapsed_ns": 2672381
+    },
+    {
+      "iteration": 99,
+      "release": "R172",
+      "command": "build",
+      "elapsed_ns": 3506727
+    },
+    {
+      "iteration": 99,
+      "release": "R173",
+      "command": "build",
+      "elapsed_ns": 3817485
+    },
+    {
+      "iteration": 99,
+      "release": "R173",
+      "command": "fast-build",
+      "elapsed_ns": 2524739
+    },
+    {
+      "iteration": 99,
+      "release": "R172",
+      "command": "fast-build",
+      "elapsed_ns": 2542877
+    },
+    {
+      "iteration": 100,
+      "release": "R172",
+      "command": "fast-build",
+      "elapsed_ns": 2592582
+    },
+    {
+      "iteration": 100,
+      "release": "R173",
+      "command": "fast-build",
+      "elapsed_ns": 2405140
+    },
+    {
+      "iteration": 100,
+      "release": "R173",
+      "command": "build",
+      "elapsed_ns": 3405805
+    },
+    {
+      "iteration": 100,
+      "release": "R172",
+      "command": "build",
+      "elapsed_ns": 3331754
+    },
+    {
+      "iteration": 101,
+      "release": "R173",
+      "command": "fast-build",
+      "elapsed_ns": 2429446
+    },
+    {
+      "iteration": 101,
+      "release": "R173",
+      "command": "build",
+      "elapsed_ns": 3644164
+    },
+    {
+      "iteration": 101,
+      "release": "R172",
+      "command": "build",
+      "elapsed_ns": 3489552
+    },
+    {
+      "iteration": 101,
+      "release": "R172",
+      "command": "fast-build",
+      "elapsed_ns": 2716838
+    },
+    {
+      "iteration": 102,
+      "release": "R173",
+      "command": "build",
+      "elapsed_ns": 3616893
+    },
+    {
+      "iteration": 102,
+      "release": "R172",
+      "command": "build",
+      "elapsed_ns": 3458585
+    },
+    {
+      "iteration": 102,
+      "release": "R172",
+      "command": "fast-build",
+      "elapsed_ns": 2618315
+    },
+    {
+      "iteration": 102,
+      "release": "R173",
+      "command": "fast-build",
+      "elapsed_ns": 2509586
+    },
+    {
+      "iteration": 103,
+      "release": "R172",
+      "command": "build",
+      "elapsed_ns": 3532356
+    },
+    {
+      "iteration": 103,
+      "release": "R173",
+      "command": "fast-build",
+      "elapsed_ns": 2612497
+    },
+    {
+      "iteration": 103,
+      "release": "R173",
+      "command": "build",
+      "elapsed_ns": 3385745
+    },
+    {
+      "iteration": 103,
+      "release": "R172",
+      "command": "fast-build",
+      "elapsed_ns": 2491319
+    },
+    {
+      "iteration": 104,
+      "release": "R172",
+      "command": "build",
+      "elapsed_ns": 3585135
+    },
+    {
+      "iteration": 104,
+      "release": "R172",
+      "command": "fast-build",
+      "elapsed_ns": 2539602
+    },
+    {
+      "iteration": 104,
+      "release": "R173",
+      "command": "build",
+      "elapsed_ns": 3793289
+    },
+    {
+      "iteration": 104,
+      "release": "R173",
+      "command": "fast-build",
+      "elapsed_ns": 2452331
+    },
+    {
+      "iteration": 105,
+      "release": "R173",
+      "command": "fast-build",
+      "elapsed_ns": 2392220
+    },
+    {
+      "iteration": 105,
+      "release": "R172",
+      "command": "fast-build",
+      "elapsed_ns": 2434915
+    },
+    {
+      "iteration": 105,
+      "release": "R173",
+      "command": "build",
+      "elapsed_ns": 3471805
+    },
+    {
+      "iteration": 105,
+      "release": "R172",
+      "command": "build",
+      "elapsed_ns": 3519041
+    },
+    {
+      "iteration": 106,
+      "release": "R173",
+      "command": "build",
+      "elapsed_ns": 3644394
+    },
+    {
+      "iteration": 106,
+      "release": "R172",
+      "command": "fast-build",
+      "elapsed_ns": 2581350
+    },
+    {
+      "iteration": 106,
+      "release": "R173",
+      "command": "fast-build",
+      "elapsed_ns": 2546893
+    },
+    {
+      "iteration": 106,
+      "release": "R172",
+      "command": "build",
+      "elapsed_ns": 5034908
+    },
+    {
+      "iteration": 107,
+      "release": "R172",
+      "command": "fast-build",
+      "elapsed_ns": 2397959
+    },
+    {
+      "iteration": 107,
+      "release": "R173",
+      "command": "fast-build",
+      "elapsed_ns": 2428434
+    },
+    {
+      "iteration": 107,
+      "release": "R172",
+      "command": "build",
+      "elapsed_ns": 3765767
+    },
+    {
+      "iteration": 107,
+      "release": "R173",
+      "command": "build",
+      "elapsed_ns": 3678996
+    },
+    {
+      "iteration": 108,
+      "release": "R172",
+      "command": "fast-build",
+      "elapsed_ns": 2431479
+    },
+    {
+      "iteration": 108,
+      "release": "R173",
+      "command": "fast-build",
+      "elapsed_ns": 2364208
+    },
+    {
+      "iteration": 108,
+      "release": "R173",
+      "command": "build",
+      "elapsed_ns": 3654810
+    },
+    {
+      "iteration": 108,
+      "release": "R172",
+      "command": "build",
+      "elapsed_ns": 3557894
+    },
+    {
+      "iteration": 109,
+      "release": "R172",
+      "command": "build",
+      "elapsed_ns": 3492937
+    },
+    {
+      "iteration": 109,
+      "release": "R173",
+      "command": "build",
+      "elapsed_ns": 3725997
+    },
+    {
+      "iteration": 109,
+      "release": "R172",
+      "command": "fast-build",
+      "elapsed_ns": 2719543
+    },
+    {
+      "iteration": 109,
+      "release": "R173",
+      "command": "fast-build",
+      "elapsed_ns": 2873114
+    }
+  ],
+  "summary": {
+    "build_R172": {
+      "median_ms": 3.5549,
+      "p90_ms": 3.9701,
+      "min_ms": 3.3164
+    },
+    "build_R173": {
+      "median_ms": 3.597,
+      "p90_ms": 3.9634,
+      "min_ms": 3.3257
+    },
+    "build_paired_ratio": 1.012,
+    "fast-build_R172": {
+      "median_ms": 2.5025,
+      "p90_ms": 2.7872,
+      "min_ms": 2.2607
+    },
+    "fast-build_R173": {
+      "median_ms": 2.5132,
+      "p90_ms": 2.7408,
+      "min_ms": 2.2946
+    },
+    "fast-build_paired_ratio": 1.004
+  },
+  "environment": {
+    "PATH": "/nonexistent",
+    "trials_per_cell": 110,
+    "mixed_order_seed": 173
+  }
+}

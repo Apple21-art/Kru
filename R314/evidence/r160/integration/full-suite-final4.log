@@ -1,0 +1,8 @@
+Kru current native source/SSA/Machine/object/link and R75 CLI stages verified
+PASS cli
+PASS source37
+PASS ssa37
+PASS mach37
+PASS link37
+PASS unified37
+PASS r38

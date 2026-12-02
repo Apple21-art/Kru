@@ -1,0 +1,11 @@
+// First-party u64 integer helpers, written in Kru; no allocation.
+// All helpers preserve Codex zero and signed MIN/-1 panics.
+fn math::u64::division::div_floor(a: u64, b: u64) -> u64 {
+    ret a / b
+}
+fn math::u64::division::div_euclid(a: u64, b: u64) -> u64 {
+    ret a / b
+}
+fn math::u64::division::rem_euclid(a: u64, b: u64) -> u64 {
+    ret a % b
+}

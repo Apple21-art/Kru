@@ -1,0 +1,6 @@
+{
+  "command": "./kru test --runtime",
+  "exit": 0,
+  "suite_groups": 22,
+  "log": "evidence/r160/integration/runtime-suite-final2.log"
+}

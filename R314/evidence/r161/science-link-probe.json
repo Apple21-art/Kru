@@ -1,0 +1,10 @@
+{
+  "status": "UNSUPPORTED_OBJECT_PROFILE",
+  "native_link_exit": 1,
+  "stdout_bytes": 0,
+  "stderr": "",
+  "output_unchanged": true,
+  "object_bytes": 17504,
+  "object_sha256": "887522badd92954b02c49280b8365574b25fdb587122512ea6d191d7c8d0a649",
+  "reason": "science160 contains SHF_MERGE constants and an allocated GNU property NOTE; current first-party linker intentionally rejects these section semantics. Raising its input byte limit alone does not integrate this object."
+}

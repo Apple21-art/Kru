@@ -1,0 +1,507 @@
+{
+  "release": "R296",
+  "host": "Linux-6.18.57-x86_64-with-glibc2.41",
+  "machine": "x86_64",
+  "benchmark_cpu_affinity": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "cpu": "AMD EPYC 9V74 80-Core Processor",
+  "gcc_version": "gcc (Debian 14.2.0-19) 14.2.0",
+  "notes": [
+    "Forty interleaved rounds in deterministic randomized route order, with normal scheduler affinity. Child CPU time is also reported to separate work from scheduling delay. A CPU-0-pinned trial was discarded after large startup/scheduling stalls. Warm wall clock, includes process startup. Compilation excludes assembly rebuild and source-file creation.",
+    "Same algorithms and runtime inputs. GCC reference uses freestanding C and Linux inline syscalls, no libc, no LLVM.",
+    "Memory: /proc VmHWM/RSS of same-profile instrumented native backend stopped at its publication barrier, excludes CLI. Test-only SIGSTOP affects layout slightly. GCC memory was not measured. wait4 values were discarded because inherited Python high-water marks contaminated native samples.",
+    "No GMP or Goose execution benchmark was run. They informed methodology and future gates only.",
+    "Typed constant optimization and destination-aware selection for the scalar profile; same-run stack-only and retained R295 references separate algorithm changes from host variation."
+  ],
+  "cases": {
+    "branch": {
+      "r296_opt": {
+        "compile": {
+          "median_ms": 0.6682,
+          "p95_ms": 0.8618,
+          "samples": 40
+        },
+        "runtime": {
+          "median_ms": 0.2539,
+          "p95_ms": 0.4369,
+          "samples": 40
+        },
+        "runtime_child_cpu": {
+          "median_ms": 0.1405,
+          "p95_ms": 0.262,
+          "samples": 40
+        },
+        "elf_bytes": 379,
+        "exit_status": 7,
+        "native_backend_memory": {
+          "VmPeak_kib": 47876,
+          "VmSize_kib": 47876,
+          "VmHWM_kib": 508,
+          "VmRSS_kib": 508
+        },
+        "generated_stack_frame_bytes": 16
+      },
+      "r296_stack": {
+        "compile": {
+          "median_ms": 0.6949,
+          "p95_ms": 0.9056,
+          "samples": 40
+        },
+        "runtime": {
+          "median_ms": 0.2595,
+          "p95_ms": 0.4439,
+          "samples": 40
+        },
+        "runtime_child_cpu": {
+          "median_ms": 0.131,
+          "p95_ms": 0.292,
+          "samples": 40
+        },
+        "elf_bytes": 424,
+        "exit_status": 7,
+        "native_backend_memory": {
+          "VmPeak_kib": 47876,
+          "VmSize_kib": 47876,
+          "VmHWM_kib": 520,
+          "VmRSS_kib": 520
+        },
+        "generated_stack_frame_bytes": 32
+      },
+      "r295_cfg": {
+        "compile": {
+          "median_ms": 0.7227,
+          "p95_ms": 0.8276,
+          "samples": 40
+        },
+        "runtime": {
+          "median_ms": 0.229,
+          "p95_ms": 0.3501,
+          "samples": 40
+        },
+        "runtime_child_cpu": {
+          "median_ms": 0.129,
+          "p95_ms": 0.225,
+          "samples": 40
+        },
+        "elf_bytes": 462,
+        "exit_status": 7,
+        "native_backend_memory": null,
+        "generated_stack_frame_bytes": 16
+      },
+      "mature_wide": {
+        "compile": {
+          "median_ms": 0.6276,
+          "p95_ms": 0.8495,
+          "samples": 40
+        },
+        "runtime": {
+          "median_ms": 0.2545,
+          "p95_ms": 0.3282,
+          "samples": 40
+        },
+        "runtime_child_cpu": {
+          "median_ms": 0.1385,
+          "p95_ms": 0.223,
+          "samples": 40
+        },
+        "elf_bytes": 591,
+        "exit_status": 7,
+        "native_backend_memory": {
+          "VmPeak_kib": 47896,
+          "VmSize_kib": 47896,
+          "VmHWM_kib": 380,
+          "VmRSS_kib": 380
+        }
+      },
+      "gcc_O2": {
+        "compile": {
+          "median_ms": 20.0516,
+          "p95_ms": 30.6923,
+          "samples": 40
+        },
+        "runtime": {
+          "median_ms": 0.2412,
+          "p95_ms": 0.3445,
+          "samples": 40
+        },
+        "runtime_child_cpu": {
+          "median_ms": 0.1275,
+          "p95_ms": 0.255,
+          "samples": 40
+        },
+        "elf_bytes": 8728,
+        "exit_status": 7,
+        "native_backend_memory": null
+      }
+    },
+    "loop": {
+      "r296_opt": {
+        "compile": {
+          "median_ms": 0.7431,
+          "p95_ms": 1.0487,
+          "samples": 40
+        },
+        "runtime": {
+          "median_ms": 0.7958,
+          "p95_ms": 0.9344,
+          "samples": 40
+        },
+        "runtime_child_cpu": {
+          "median_ms": 0.585,
+          "p95_ms": 0.72,
+          "samples": 40
+        },
+        "elf_bytes": 395,
+        "exit_status": 105,
+        "native_backend_memory": {
+          "VmPeak_kib": 47876,
+          "VmSize_kib": 47876,
+          "VmHWM_kib": 528,
+          "VmRSS_kib": 528
+        },
+        "generated_stack_frame_bytes": 16
+      },
+      "r296_stack": {
+        "compile": {
+          "median_ms": 0.7662,
+          "p95_ms": 0.9461,
+          "samples": 40
+        },
+        "runtime": {
+          "median_ms": 1.2364,
+          "p95_ms": 1.4246,
+          "samples": 40
+        },
+        "runtime_child_cpu": {
+          "median_ms": 1.02,
+          "p95_ms": 1.186,
+          "samples": 40
+        },
+        "elf_bytes": 528,
+        "exit_status": 105,
+        "native_backend_memory": {
+          "VmPeak_kib": 47876,
+          "VmSize_kib": 47876,
+          "VmHWM_kib": 544,
+          "VmRSS_kib": 544
+        },
+        "generated_stack_frame_bytes": 64
+      },
+      "r295_cfg": {
+        "compile": {
+          "median_ms": 0.7416,
+          "p95_ms": 0.973,
+          "samples": 40
+        },
+        "runtime": {
+          "median_ms": 1.4041,
+          "p95_ms": 1.6331,
+          "samples": 40
+        },
+        "runtime_child_cpu": {
+          "median_ms": 1.208,
+          "p95_ms": 1.464,
+          "samples": 40
+        },
+        "elf_bytes": 549,
+        "exit_status": 105,
+        "native_backend_memory": null,
+        "generated_stack_frame_bytes": 16
+      },
+      "mature_wide": {
+        "compile": {
+          "median_ms": 0.6833,
+          "p95_ms": 0.9095,
+          "samples": 40
+        },
+        "runtime": {
+          "median_ms": 1.7876,
+          "p95_ms": 2.3079,
+          "samples": 40
+        },
+        "runtime_child_cpu": {
+          "median_ms": 1.5965,
+          "p95_ms": 1.866,
+          "samples": 40
+        },
+        "elf_bytes": 677,
+        "exit_status": 105,
+        "native_backend_memory": {
+          "VmPeak_kib": 47896,
+          "VmSize_kib": 47896,
+          "VmHWM_kib": 380,
+          "VmRSS_kib": 380
+        }
+      },
+      "gcc_O2": {
+        "compile": {
+          "median_ms": 22.0607,
+          "p95_ms": 27.2083,
+          "samples": 40
+        },
+        "runtime": {
+          "median_ms": 0.7633,
+          "p95_ms": 1.0361,
+          "samples": 40
+        },
+        "runtime_child_cpu": {
+          "median_ms": 0.5755,
+          "p95_ms": 0.769,
+          "samples": 40
+        },
+        "elf_bytes": 8728,
+        "exit_status": 105,
+        "native_backend_memory": null
+      }
+    },
+    "xorshift": {
+      "r296_opt": {
+        "compile": {
+          "median_ms": 0.7296,
+          "p95_ms": 0.8998,
+          "samples": 40
+        },
+        "runtime": {
+          "median_ms": 1.2718,
+          "p95_ms": 2.9682,
+          "samples": 40
+        },
+        "runtime_child_cpu": {
+          "median_ms": 1.069,
+          "p95_ms": 1.939,
+          "samples": 40
+        },
+        "elf_bytes": 419,
+        "exit_status": 66,
+        "native_backend_memory": {
+          "VmPeak_kib": 47876,
+          "VmSize_kib": 47876,
+          "VmHWM_kib": 516,
+          "VmRSS_kib": 516
+        },
+        "generated_stack_frame_bytes": 16
+      },
+      "r296_stack": {
+        "compile": {
+          "median_ms": 0.7189,
+          "p95_ms": 1.0435,
+          "samples": 40
+        },
+        "runtime": {
+          "median_ms": 4.0473,
+          "p95_ms": 5.1236,
+          "samples": 40
+        },
+        "runtime_child_cpu": {
+          "median_ms": 3.8895,
+          "p95_ms": 4.958,
+          "samples": 40
+        },
+        "elf_bytes": 613,
+        "exit_status": 66,
+        "native_backend_memory": {
+          "VmPeak_kib": 47876,
+          "VmSize_kib": 47876,
+          "VmHWM_kib": 536,
+          "VmRSS_kib": 536
+        },
+        "generated_stack_frame_bytes": 64
+      },
+      "r295_cfg": {
+        "compile": {
+          "median_ms": 0.7184,
+          "p95_ms": 1.0962,
+          "samples": 40
+        },
+        "runtime": {
+          "median_ms": 1.7004,
+          "p95_ms": 2.4779,
+          "samples": 40
+        },
+        "runtime_child_cpu": {
+          "median_ms": 1.5205,
+          "p95_ms": 1.824,
+          "samples": 40
+        },
+        "elf_bytes": 638,
+        "exit_status": 66,
+        "native_backend_memory": null,
+        "generated_stack_frame_bytes": 16
+      },
+      "mature_wide": {
+        "compile": {
+          "median_ms": 0.6598,
+          "p95_ms": 0.9975,
+          "samples": 40
+        },
+        "runtime": {
+          "median_ms": 4.4063,
+          "p95_ms": 6.1451,
+          "samples": 40
+        },
+        "runtime_child_cpu": {
+          "median_ms": 4.223,
+          "p95_ms": 5.859,
+          "samples": 40
+        },
+        "elf_bytes": 897,
+        "exit_status": 66,
+        "native_backend_memory": {
+          "VmPeak_kib": 47900,
+          "VmSize_kib": 47900,
+          "VmHWM_kib": 388,
+          "VmRSS_kib": 388
+        }
+      },
+      "gcc_O2": {
+        "compile": {
+          "median_ms": 22.8626,
+          "p95_ms": 25.8698,
+          "samples": 40
+        },
+        "runtime": {
+          "median_ms": 1.3285,
+          "p95_ms": 2.007,
+          "samples": 40
+        },
+        "runtime_child_cpu": {
+          "median_ms": 1.1235,
+          "p95_ms": 1.782,
+          "samples": 40
+        },
+        "elf_bytes": 8728,
+        "exit_status": 66,
+        "native_backend_memory": null
+      }
+    },
+    "pressure": {
+      "r296_opt": {
+        "compile": {
+          "median_ms": 0.7069,
+          "p95_ms": 0.9887,
+          "samples": 40
+        },
+        "runtime": {
+          "median_ms": 0.9957,
+          "p95_ms": 1.2111,
+          "samples": 40
+        },
+        "runtime_child_cpu": {
+          "median_ms": 0.855,
+          "p95_ms": 0.974,
+          "samples": 40
+        },
+        "elf_bytes": 950,
+        "exit_status": 1,
+        "native_backend_memory": {
+          "VmPeak_kib": 47876,
+          "VmSize_kib": 47876,
+          "VmHWM_kib": 532,
+          "VmRSS_kib": 532
+        },
+        "generated_stack_frame_bytes": 80
+      },
+      "r296_stack": {
+        "compile": {
+          "median_ms": 0.7435,
+          "p95_ms": 1.2061,
+          "samples": 40
+        },
+        "runtime": {
+          "median_ms": 1.2052,
+          "p95_ms": 1.4874,
+          "samples": 40
+        },
+        "runtime_child_cpu": {
+          "median_ms": 1.0645,
+          "p95_ms": 1.202,
+          "samples": 40
+        },
+        "elf_bytes": 1200,
+        "exit_status": 1,
+        "native_backend_memory": {
+          "VmPeak_kib": 47876,
+          "VmSize_kib": 47876,
+          "VmHWM_kib": 528,
+          "VmRSS_kib": 528
+        },
+        "generated_stack_frame_bytes": 144
+      },
+      "r295_cfg": {
+        "compile": {
+          "median_ms": 0.745,
+          "p95_ms": 1.1024,
+          "samples": 40
+        },
+        "runtime": {
+          "median_ms": 1.0318,
+          "p95_ms": 1.3202,
+          "samples": 40
+        },
+        "runtime_child_cpu": {
+          "median_ms": 0.8685,
+          "p95_ms": 1.167,
+          "samples": 40
+        },
+        "elf_bytes": 1103,
+        "exit_status": 1,
+        "native_backend_memory": null,
+        "generated_stack_frame_bytes": 96
+      },
+      "mature_wide": {
+        "compile": {
+          "median_ms": 0.677,
+          "p95_ms": 0.8409,
+          "samples": 40
+        },
+        "runtime": {
+          "median_ms": 1.6241,
+          "p95_ms": 2.1427,
+          "samples": 40
+        },
+        "runtime_child_cpu": {
+          "median_ms": 1.477,
+          "p95_ms": 2.046,
+          "samples": 40
+        },
+        "elf_bytes": 1666,
+        "exit_status": 1,
+        "native_backend_memory": {
+          "VmPeak_kib": 47896,
+          "VmSize_kib": 47896,
+          "VmHWM_kib": 384,
+          "VmRSS_kib": 384
+        }
+      },
+      "gcc_O2": {
+        "compile": {
+          "median_ms": 28.1825,
+          "p95_ms": 30.9253,
+          "samples": 40
+        },
+        "runtime": {
+          "median_ms": 0.9885,
+          "p95_ms": 1.2929,
+          "samples": 40
+        },
+        "runtime_child_cpu": {
+          "median_ms": 0.86,
+          "p95_ms": 1.147,
+          "samples": 40
+        },
+        "elf_bytes": 8760,
+        "exit_status": 1,
+        "native_backend_memory": null
+      }
+    }
+  }
+}

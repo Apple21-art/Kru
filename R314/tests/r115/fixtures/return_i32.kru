@@ -1,0 +1,13 @@
+struct Meter { amount: i32 }
+fn grow(v:Meter)->Meter {
+ var w := v
+ w.amount += 9
+ ret w
+}
+pub fn main()->i32 {
+ let v := Meter { amount: 33 }
+ let out := grow(v)
+ assert_equal(out.amount,42)
+ assert_equal(v.amount,33)
+ ret 0
+}

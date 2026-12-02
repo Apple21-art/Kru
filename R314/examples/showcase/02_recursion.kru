@@ -1,0 +1,11 @@
+// Each recursive call has a native scalar argument and return value.
+fn factorial(n: u64) -> u64 {
+    if n <= 1u64 { ret 1u64 }
+    ret n * factorial(n - 1u64)
+}
+
+pub fn main() -> i32 {
+    assert_equal(factorial(12u64), 479_001_600u64)
+    assert_equal(factorial(20u64), 2_432_902_008_176_640_000u64)
+    ret 0
+}

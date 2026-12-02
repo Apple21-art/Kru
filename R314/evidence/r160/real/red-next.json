@@ -1,0 +1,67 @@
+{
+  "seed": 1600160,
+  "cases": 51,
+  "passed": 0,
+  "builds": 1,
+  "api_count": 3,
+  "modes": [
+    "fast-build"
+  ],
+  "failures": [
+    {
+      "phase": "compile",
+      "mode": "fast-build",
+      "batch": 0,
+      "stderr": "Kru: library not found: std::math::real160::next (expected .kru or folder/mod.kru)\n",
+      "cases": [
+        {
+          "module": "next",
+          "name": "next_up",
+          "args": [
+            0
+          ],
+          "types": [
+            "u64"
+          ],
+          "expected": 1,
+          "rtol": 0.0,
+          "atol": 0.0,
+          "integer": false
+        },
+        {
+          "module": "next",
+          "name": "next_down",
+          "args": [
+            0
+          ],
+          "types": [
+            "u64"
+          ],
+          "expected": 9223372036854775809,
+          "rtol": 0.0,
+          "atol": 0.0,
+          "integer": false
+        },
+        {
+          "module": "next",
+          "name": "next_after",
+          "args": [
+            0,
+            18442240474082181120
+          ],
+          "types": [
+            "u64",
+            "u64"
+          ],
+          "expected": 9223372036854775809,
+          "rtol": 0.0,
+          "atol": 0.0,
+          "integer": false
+        }
+      ]
+    }
+  ],
+  "elf_bytes": {},
+  "oracle": "Python standard-library math / exact bit and integer expectations",
+  "note": "Actual compiled Kru executables; finite comparisons use independently computed intervals."
+}

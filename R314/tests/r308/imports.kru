@@ -1,0 +1,10 @@
+use std::math::disc160::comb as comb;
+use std::math::u64::bitops::bitlen as length;
+pub fn main()->i32 {
+    assert_equal(length(0u64),0u32)
+    assert_equal(length(9223372036854775808u64),64u32)
+    assert_equal(comb::fibonacci(93u64),12200160415121876738u64)
+    assert_equal(comb::fibonacci(94u64),0u64)
+    assert_equal(comb::fibonacci_wrapping(94u64),1293530146158671551u64)
+    ret 0
+}

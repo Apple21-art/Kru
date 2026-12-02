@@ -1,0 +1,522 @@
+{
+  "label": "native numeric41 direct vs numeric41 public, numeric42 public separately, C direct/atomic; NOT .kru source-level arrays",
+  "input_bytes_per_file": 33554432,
+  "total_input_bytes": 67108864,
+  "output_bytes": 33554432,
+  "correct_full_output_sha256": "695ebf06e31645144fce11bc143059436ebe9f7e6100cf8b37d1210644d1722d",
+  "reference_compiler_command": [
+    "gcc",
+    "-O2",
+    "-std=c11",
+    "-Wall",
+    "-Wextra",
+    "/mnt/data/Kru-R93-Atlas-Benchmark-Lab/benchmarks/atlas93/stream_i32_reference.c",
+    "-o",
+    "/tmp/kru-r93-stream-gb7iuxjz/reference"
+  ],
+  "warmups": 2,
+  "trials": 9,
+  "environment": {
+    "model": "AMD EPYC 9V74 80-Core Processor",
+    "platform": "Linux-6.18.55-x86_64-with-glibc2.41",
+    "cgroup_cpu_max": "400000 100000"
+  },
+  "implementations": {
+    "kru_public_atomic": {
+      "median_wall_ms": 46.024765,
+      "mad_wall_ms": 0.48106099999999685,
+      "all_ms": [
+        46.505826,
+        46.024765,
+        47.594955,
+        42.330787,
+        45.793143,
+        47.929844,
+        46.088876,
+        45.081459,
+        45.727088
+      ],
+      "median_peak_rss_kib": 3072,
+      "all_peak_rss_kib": [
+        3072,
+        3072,
+        3072,
+        3072,
+        3072,
+        3072,
+        3072,
+        3072,
+        3072
+      ],
+      "throughput_input_mib_s": 1390.5557149504184
+    },
+    "kru_native_direct": {
+      "median_wall_ms": 11.818131,
+      "mad_wall_ms": 0.4938389999999995,
+      "all_ms": [
+        11.818131,
+        11.480275,
+        11.324292,
+        12.406063,
+        11.763931,
+        12.319093,
+        11.766874,
+        12.837662,
+        16.554117
+      ],
+      "median_peak_rss_kib": 3072,
+      "all_peak_rss_kib": [
+        3072,
+        3072,
+        3072,
+        3072,
+        3072,
+        3072,
+        3072,
+        3072,
+        3072
+      ],
+      "throughput_input_mib_s": 5415.407901638593
+    },
+    "kru_numeric42_public": {
+      "median_wall_ms": 44.724234,
+      "mad_wall_ms": 2.629045000000005,
+      "all_ms": [
+        50.265408,
+        44.724234,
+        40.808108,
+        43.930157,
+        42.93468,
+        42.095189,
+        46.158205,
+        54.449054,
+        47.692937
+      ],
+      "median_peak_rss_kib": 3072,
+      "all_peak_rss_kib": [
+        3072,
+        3072,
+        3072,
+        3072,
+        3072,
+        3072,
+        3072,
+        3072,
+        3072
+      ],
+      "throughput_input_mib_s": 1430.9915291114878
+    },
+    "gcc_O2_direct": {
+      "median_wall_ms": 14.826134,
+      "mad_wall_ms": 0.5737699999999997,
+      "all_ms": [
+        14.826134,
+        14.252364,
+        17.846616,
+        13.495864,
+        14.694017,
+        15.831363,
+        15.420146,
+        14.695809,
+        14.983591
+      ],
+      "median_peak_rss_kib": 3456,
+      "all_peak_rss_kib": [
+        3456,
+        3456,
+        3456,
+        3456,
+        3456,
+        3456,
+        3456,
+        3456,
+        3456
+      ],
+      "throughput_input_mib_s": 4316.701845538426
+    },
+    "gcc_O2_atomic": {
+      "median_wall_ms": 15.356461,
+      "mad_wall_ms": 1.3324090000000002,
+      "all_ms": [
+        15.109801,
+        13.746985,
+        14.024052,
+        16.221438,
+        101.732047,
+        23.756294,
+        17.785915,
+        15.356461,
+        14.844813
+      ],
+      "median_peak_rss_kib": 3584,
+      "all_peak_rss_kib": [
+        3584,
+        3584,
+        3584,
+        3584,
+        3584,
+        3584,
+        3584,
+        3584,
+        3584
+      ],
+      "throughput_input_mib_s": 4167.626903099614
+    },
+    "kru_R92_public_atomic": {
+      "median_wall_ms": 44.82181,
+      "mad_wall_ms": 0.9532910000000001,
+      "all_ms": [
+        50.709593,
+        43.868519,
+        46.384074,
+        43.548319,
+        43.893147,
+        41.777372,
+        44.894024,
+        44.82181,
+        45.342601
+      ],
+      "median_peak_rss_kib": 3072,
+      "all_peak_rss_kib": [
+        3072,
+        3072,
+        3072,
+        3072,
+        3072,
+        3072,
+        3072,
+        3072,
+        3072
+      ],
+      "throughput_input_mib_s": 1427.8762950447563
+    }
+  },
+  "trials_raw": [
+    {
+      "trial": 0,
+      "implementation": "kru_R92_public_atomic",
+      "wall_ms": 50.709593,
+      "peak_kib": 3072
+    },
+    {
+      "trial": 0,
+      "implementation": "kru_native_direct",
+      "wall_ms": 11.818131,
+      "peak_kib": 3072
+    },
+    {
+      "trial": 0,
+      "implementation": "gcc_O2_direct",
+      "wall_ms": 14.826134,
+      "peak_kib": 3456
+    },
+    {
+      "trial": 0,
+      "implementation": "kru_public_atomic",
+      "wall_ms": 46.505826,
+      "peak_kib": 3072
+    },
+    {
+      "trial": 0,
+      "implementation": "kru_numeric42_public",
+      "wall_ms": 50.265408,
+      "peak_kib": 3072
+    },
+    {
+      "trial": 0,
+      "implementation": "gcc_O2_atomic",
+      "wall_ms": 15.109801,
+      "peak_kib": 3584
+    },
+    {
+      "trial": 1,
+      "implementation": "gcc_O2_atomic",
+      "wall_ms": 13.746985,
+      "peak_kib": 3584
+    },
+    {
+      "trial": 1,
+      "implementation": "kru_public_atomic",
+      "wall_ms": 46.024765,
+      "peak_kib": 3072
+    },
+    {
+      "trial": 1,
+      "implementation": "kru_numeric42_public",
+      "wall_ms": 44.724234,
+      "peak_kib": 3072
+    },
+    {
+      "trial": 1,
+      "implementation": "kru_native_direct",
+      "wall_ms": 11.480275,
+      "peak_kib": 3072
+    },
+    {
+      "trial": 1,
+      "implementation": "kru_R92_public_atomic",
+      "wall_ms": 43.868519,
+      "peak_kib": 3072
+    },
+    {
+      "trial": 1,
+      "implementation": "gcc_O2_direct",
+      "wall_ms": 14.252364,
+      "peak_kib": 3456
+    },
+    {
+      "trial": 2,
+      "implementation": "kru_native_direct",
+      "wall_ms": 11.324292,
+      "peak_kib": 3072
+    },
+    {
+      "trial": 2,
+      "implementation": "gcc_O2_direct",
+      "wall_ms": 17.846616,
+      "peak_kib": 3456
+    },
+    {
+      "trial": 2,
+      "implementation": "kru_numeric42_public",
+      "wall_ms": 40.808108,
+      "peak_kib": 3072
+    },
+    {
+      "trial": 2,
+      "implementation": "gcc_O2_atomic",
+      "wall_ms": 14.024052,
+      "peak_kib": 3584
+    },
+    {
+      "trial": 2,
+      "implementation": "kru_R92_public_atomic",
+      "wall_ms": 46.384074,
+      "peak_kib": 3072
+    },
+    {
+      "trial": 2,
+      "implementation": "kru_public_atomic",
+      "wall_ms": 47.594955,
+      "peak_kib": 3072
+    },
+    {
+      "trial": 3,
+      "implementation": "kru_native_direct",
+      "wall_ms": 12.406063,
+      "peak_kib": 3072
+    },
+    {
+      "trial": 3,
+      "implementation": "gcc_O2_direct",
+      "wall_ms": 13.495864,
+      "peak_kib": 3456
+    },
+    {
+      "trial": 3,
+      "implementation": "kru_public_atomic",
+      "wall_ms": 42.330787,
+      "peak_kib": 3072
+    },
+    {
+      "trial": 3,
+      "implementation": "gcc_O2_atomic",
+      "wall_ms": 16.221438,
+      "peak_kib": 3584
+    },
+    {
+      "trial": 3,
+      "implementation": "kru_R92_public_atomic",
+      "wall_ms": 43.548319,
+      "peak_kib": 3072
+    },
+    {
+      "trial": 3,
+      "implementation": "kru_numeric42_public",
+      "wall_ms": 43.930157,
+      "peak_kib": 3072
+    },
+    {
+      "trial": 4,
+      "implementation": "gcc_O2_atomic",
+      "wall_ms": 101.732047,
+      "peak_kib": 3584
+    },
+    {
+      "trial": 4,
+      "implementation": "kru_R92_public_atomic",
+      "wall_ms": 43.893147,
+      "peak_kib": 3072
+    },
+    {
+      "trial": 4,
+      "implementation": "gcc_O2_direct",
+      "wall_ms": 14.694017,
+      "peak_kib": 3456
+    },
+    {
+      "trial": 4,
+      "implementation": "kru_native_direct",
+      "wall_ms": 11.763931,
+      "peak_kib": 3072
+    },
+    {
+      "trial": 4,
+      "implementation": "kru_public_atomic",
+      "wall_ms": 45.793143,
+      "peak_kib": 3072
+    },
+    {
+      "trial": 4,
+      "implementation": "kru_numeric42_public",
+      "wall_ms": 42.93468,
+      "peak_kib": 3072
+    },
+    {
+      "trial": 5,
+      "implementation": "gcc_O2_direct",
+      "wall_ms": 15.831363,
+      "peak_kib": 3456
+    },
+    {
+      "trial": 5,
+      "implementation": "kru_public_atomic",
+      "wall_ms": 47.929844,
+      "peak_kib": 3072
+    },
+    {
+      "trial": 5,
+      "implementation": "kru_numeric42_public",
+      "wall_ms": 42.095189,
+      "peak_kib": 3072
+    },
+    {
+      "trial": 5,
+      "implementation": "kru_R92_public_atomic",
+      "wall_ms": 41.777372,
+      "peak_kib": 3072
+    },
+    {
+      "trial": 5,
+      "implementation": "kru_native_direct",
+      "wall_ms": 12.319093,
+      "peak_kib": 3072
+    },
+    {
+      "trial": 5,
+      "implementation": "gcc_O2_atomic",
+      "wall_ms": 23.756294,
+      "peak_kib": 3584
+    },
+    {
+      "trial": 6,
+      "implementation": "kru_numeric42_public",
+      "wall_ms": 46.158205,
+      "peak_kib": 3072
+    },
+    {
+      "trial": 6,
+      "implementation": "kru_public_atomic",
+      "wall_ms": 46.088876,
+      "peak_kib": 3072
+    },
+    {
+      "trial": 6,
+      "implementation": "gcc_O2_atomic",
+      "wall_ms": 17.785915,
+      "peak_kib": 3584
+    },
+    {
+      "trial": 6,
+      "implementation": "kru_R92_public_atomic",
+      "wall_ms": 44.894024,
+      "peak_kib": 3072
+    },
+    {
+      "trial": 6,
+      "implementation": "kru_native_direct",
+      "wall_ms": 11.766874,
+      "peak_kib": 3072
+    },
+    {
+      "trial": 6,
+      "implementation": "gcc_O2_direct",
+      "wall_ms": 15.420146,
+      "peak_kib": 3456
+    },
+    {
+      "trial": 7,
+      "implementation": "gcc_O2_atomic",
+      "wall_ms": 15.356461,
+      "peak_kib": 3584
+    },
+    {
+      "trial": 7,
+      "implementation": "gcc_O2_direct",
+      "wall_ms": 14.695809,
+      "peak_kib": 3456
+    },
+    {
+      "trial": 7,
+      "implementation": "kru_public_atomic",
+      "wall_ms": 45.081459,
+      "peak_kib": 3072
+    },
+    {
+      "trial": 7,
+      "implementation": "kru_R92_public_atomic",
+      "wall_ms": 44.82181,
+      "peak_kib": 3072
+    },
+    {
+      "trial": 7,
+      "implementation": "kru_native_direct",
+      "wall_ms": 12.837662,
+      "peak_kib": 3072
+    },
+    {
+      "trial": 7,
+      "implementation": "kru_numeric42_public",
+      "wall_ms": 54.449054,
+      "peak_kib": 3072
+    },
+    {
+      "trial": 8,
+      "implementation": "kru_native_direct",
+      "wall_ms": 16.554117,
+      "peak_kib": 3072
+    },
+    {
+      "trial": 8,
+      "implementation": "kru_numeric42_public",
+      "wall_ms": 47.692937,
+      "peak_kib": 3072
+    },
+    {
+      "trial": 8,
+      "implementation": "gcc_O2_atomic",
+      "wall_ms": 14.844813,
+      "peak_kib": 3584
+    },
+    {
+      "trial": 8,
+      "implementation": "kru_public_atomic",
+      "wall_ms": 45.727088,
+      "peak_kib": 3072
+    },
+    {
+      "trial": 8,
+      "implementation": "kru_R92_public_atomic",
+      "wall_ms": 45.342601,
+      "peak_kib": 3072
+    },
+    {
+      "trial": 8,
+      "implementation": "gcc_O2_direct",
+      "wall_ms": 14.983591,
+      "peak_kib": 3456
+    }
+  ],
+  "baseline_root": "/mnt/data/Kru-R92-Transactional-Graph",
+  "interpretation": "Matched numeric41 public and direct paths; numeric42 is a distinct ISA-dispatched library and is NEVER used as a numeric41 baseline. Shared VM page cache; file output and process launch included. Public Kru and atomic C use temp-file publish; bare native Kru and direct C do not. Native Kru stdout redirection and C fd writing still have different I/O paths. RSS /usr/bin/time measures process, not filesystem/page-cache memory. C is a development-only baseline."
+}

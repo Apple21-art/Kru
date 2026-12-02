@@ -1,0 +1,39 @@
+{
+  "result": "PASS",
+  "counts": {
+    "new_modules": 4,
+    "direct": 18,
+    "stdlib": 80,
+    "stdlib_direct_copy": 68,
+    "stdlib_direct_fallback": 12,
+    "seeded": 160,
+    "integration": 13,
+    "integrity": 9
+  },
+  "helper_bytes": 1115,
+  "helper_sha256": "f4c134b57ebcaf1df55a74c11512e1de6f5692abf8038297863395d0ba67443e",
+  "baseline": "frozen R162 resolver applied to current legacy standard-library modules; R164 modules have separate mathematical gates",
+  "seed": 163
+}
+{"status": "PASS", "cases": 43, "signed_rejections": 38}
+R163 PASS: module parity/integrity, split proofs, ABI/bounds and compaction
+test_all130_eligible_emits_equal_r162 (__main__.Pack.test_all130_eligible_emits_equal_r162) ... ok
+test_all67_same_assertion_bearing_program (__main__.Pack.test_all67_same_assertion_bearing_program) ... ok
+test_cached_group_root_never_skips_payload_verification (__main__.Pack.test_cached_group_root_never_skips_payload_verification) ... ok
+test_compact_emitted_all67_file (__main__.Pack.test_compact_emitted_all67_file) ... ok
+test_directory_fields_and_padding_tampering (__main__.Pack.test_directory_fields_and_padding_tampering) ... ok
+test_emit_same_all67_program (__main__.Pack.test_emit_same_all67_program) ... ok
+test_exact_integer_subsets (__main__.Pack.test_exact_integer_subsets) ... ok
+test_external_arity_and_numeric_argument_checks (__main__.Pack.test_external_arity_and_numeric_argument_checks) ... ok
+test_fixed_header_tampering_and_wrong_size (__main__.Pack.test_fixed_header_tampering_and_wrong_size) ... ok
+test_modular_subset_full_width_arguments (__main__.Pack.test_modular_subset_full_width_arguments) ... ok
+test_scalar_abs_does_not_need_other_functions (__main__.Pack.test_scalar_abs_does_not_need_other_functions) ... ok
+test_selected_code_header_and_proof_tampering (__main__.Pack.test_selected_code_header_and_proof_tampering) ... ok
+test_shared_upper_proof_tampering (__main__.Pack.test_shared_upper_proof_tampering) ... ok
+test_symlink_and_fifo_rejection (__main__.Pack.test_symlink_and_fifo_rejection) ... ok
+test_unused_payload_and_directory_corruption_is_not_loaded (__main__.Pack.test_unused_payload_and_directory_corruption_is_not_loaded) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 0.225s
+
+OK

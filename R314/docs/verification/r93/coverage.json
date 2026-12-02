@@ -1,0 +1,60 @@
+{
+  "codex_requirements": {
+    "BLOCKER": 131,
+    "SHOULD": 116,
+    "DEFER": 31,
+    "NICE": 25
+  },
+  "requirements_fully_verified": 0,
+  "conformance_results": {
+    "PASS_WITNESS": 17,
+    "GAP_CONFIRMED_NOT_CONFORMANT": 4
+  },
+  "benchmark_domains": {
+    "scalar_source_integer": "MEASURED (six programs; three seeds; sampled native process-wall)",
+    "showcase_13_compile_footprint": "MEASURED (all 13; matched R92 binaries)",
+    "standalone_native_numeric_stream": "MEASURED (32 MiB per input, four matched paths, full SHA)",
+    "native_numeric_kernel_abi": "SEPARATE SUBSYSTEM (not evidence of source-level floats, vectors or BigInt)",
+    "generic_traits_floats_aggregates_refs_strings": "UNSUPPORTED / CONFIRMED GAPS",
+    "gpu_wasm_i586_aarch64": "UNTESTED / UNSUPPORTED TARGETS",
+    "1_tib_stream_24h_soak_100k_programs": "NOT RUN (Codex Ch115 long-haul gates)"
+  },
+  "review_basis_sha256": {
+    "codex_r6": "c072c8d7c83f4dae1e50600196ef406ad8697c4021a897a60b34f663b2c0be99",
+    "atlas_v1": "15b03a69fb44266593520c5cc165c66d4afd951d4f55b0de8e2b9b733afd46e9",
+    "requirements_tsv": "5064b15797c7a3358432c92e9369a732b59d7fcfba77848b0b78a53d96c6d0bf"
+  },
+  "part2_note": "Atlas v2 is provided in this conversation, not embedded in R92 docs/references; map below uses the supplied Part 2 headings without claiming that it is a repository source file.",
+  "host": {
+    "date_utc": "2026-10-28T21:01:23Z",
+    "platform": "Linux-6.18.55-x86_64-with-glibc2.41",
+    "machine": "x86_64",
+    "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+    "logical_cpus": 5,
+    "affinity": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "cgroup_cpu_max": "400000 100000",
+    "cgroup_cpu_stat_before": "usage_usec 1676442560\nuser_usec 1162816419\nsystem_usec 513626140\nnice_usec 0\nnr_periods 45564\nnr_throttled 372\nthrottled_usec 21567128\nnr_bursts 0\nburst_usec 0",
+    "cgroup_v1_cpu_quota_us": null,
+    "cgroup_v1_cpu_period_us": null,
+    "python": "3.13.5 (main, Jul 15 2026, 20:25:40) [GCC 14.2.0]",
+    "python_executable": "/opt/pyvenv/bin/python3",
+    "kru_root": "/mnt/data/Kru-R93-Atlas-Benchmark-Lab",
+    "kru_entry_sha256": "d30efa63b7b217f93bc28b2da4e270603b8b4757e7a6f931929d1093de11c951",
+    "git_revision": "fatal: not a git repository (or any of the parent directories): .git",
+    "c_flags": [
+      "-O2",
+      "-std=c11",
+      "-Wall",
+      "-Wextra"
+    ],
+    "seed": 5814,
+    "cgroup_cpu_stat_after": "usage_usec 1711004876\nuser_usec 1194870968\nsystem_usec 516133908\nnice_usec 0\nnr_periods 45838\nnr_throttled 382\nthrottled_usec 22105619\nnr_bursts 0\nburst_usec 0"
+  },
+  "scope": "R93 is a development benchmark/evidence release. No compiler semantics or native compiler stage changed."
+}

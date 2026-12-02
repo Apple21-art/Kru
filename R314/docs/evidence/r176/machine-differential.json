@@ -1,0 +1,17 @@
+{
+  "cases": 790,
+  "cases_by_type": {
+    "diamond": 10,
+    "literal": 1,
+    "live": 1,
+    "loop": 10,
+    "pressure": 8,
+    "random": 400,
+    "wide": 360
+  },
+  "errors": [],
+  "max_live": 220,
+  "max_records": 440,
+  "mutations_rejected": 5,
+  "paired_checks": 1580
+}

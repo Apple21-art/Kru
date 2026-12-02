@@ -1,0 +1,52 @@
+{
+  "phase": "execute",
+  "mode": "fast-build",
+  "batch": 283,
+  "returncode": 101,
+  "stderr": "kru: invalid integer operation\n",
+  "failed_case": null,
+  "cases": [
+    {
+      "module": "cvt",
+      "name": "from_small",
+      "args": [
+        -9007199254740992
+      ],
+      "types": [
+        "i64"
+      ],
+      "expected": 14069245235905429504,
+      "rtol": 0.0,
+      "atol": 0.0,
+      "integer": false
+    },
+    {
+      "module": "cvt",
+      "name": "from_small",
+      "args": [
+        -4096
+      ],
+      "types": [
+        "i64"
+      ],
+      "expected": 13884597651183239168,
+      "rtol": 0.0,
+      "atol": 0.0,
+      "integer": false
+    },
+    {
+      "module": "cvt",
+      "name": "from_small",
+      "args": [
+        -1023
+      ],
+      "types": [
+        "i64"
+      ],
+      "expected": 13875581655835475968,
+      "rtol": 0.0,
+      "atol": 0.0,
+      "integer": false
+    }
+  ]
+}

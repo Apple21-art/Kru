@@ -1,0 +1,10 @@
+R132 F64: 120 bit-exact executable results; 0 reference discrepancies; 0 errors
+R132 SWARM: 156/156 PASS; 0 FAIL; 6.95s; evidence=evidence/r132/swarm_smoke.json
+R132 IR FUZZ: 300/300 non-crash checks PASS; mutated accepted={'hir': 0, 'ssa': 0, 'machine': 4}; evidence=evidence/r132/ir_fuzz_smoke.json
+R132 CONCURRENCY: 100 unique builds, 100 shared-target attempts, 20 replay checks; 0 corruptions; 0 rejected writers; 0.281s
+R131 PASS: 24/24 executable SSE/SSE ABI cases, 104 CALL2XMM and 96 RET2XMM, 30 fail-closed malformed wires
+R130 PASS: 96/96 source-to-typed-MIR SSE bridge cases, 416 mixed calls/384 mixed returns, 5/5 invalid ABI wires rejected
+R124 typed two-GPR ABI PASS: 60 typed scalar-width cases, 60 spill/full-64-bit cases, 16 rejection cases, 60 distinct ELF images
+R123 tail forwarding PASS: 6 executable branch/stack/swap/adjacency cases and 64 two-register forwarding layers
+R131 PASS: typed XMM0/XMM1 backend, existing mixed INTEGER/SSE backend, two-GPR type checking, and two-GPR tail calls
+R132 PASS: real SSE2 binary64 Machine IR arithmetic and adversarial native compiler tests

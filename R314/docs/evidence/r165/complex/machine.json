@@ -1,0 +1,33 @@
+{
+  "cases_per_shape": 1500,
+  "checks": 6000,
+  "shapes": {
+    "straight": {
+      "baseline_image_bytes": 1405,
+      "candidate_image_bytes": 1312,
+      "cases": 1500,
+      "malformed_carrier_rejected": true
+    },
+    "loop": {
+      "baseline_image_bytes": 1506,
+      "candidate_image_bytes": 1402,
+      "cases": 1500,
+      "malformed_carrier_rejected": true
+    },
+    "join": {
+      "baseline_image_bytes": 1617,
+      "candidate_image_bytes": 1469,
+      "cases": 1500,
+      "malformed_carrier_rejected": true
+    },
+    "call": {
+      "baseline_image_bytes": 1675,
+      "candidate_image_bytes": 1544,
+      "cases": 1500,
+      "malformed_carrier_rejected": true
+    }
+  },
+  "control_and_exception_flags": "complete MXCSR compared for backend-only changes",
+  "failures": [],
+  "candidate_sha256": "1b845c997545fc1d9314226cbfb00a9921f1e7cf83270190dcf39b6f646518e3"
+}

@@ -1,0 +1,13 @@
+fn main()->i32 {
+    let seed:i32=getc();
+    var a:[i32;4]=[17,29,41,53];
+    for i in 0..500000 {
+        let j:i32=(i+seed)&3;
+        let k:i32=(j+1)&3;
+        a[j]=(a[j]+a[k]+i)&65535;
+    }
+    let result:i32=(a[0]+3*a[1]+5*a[2]+7*a[3])&65535;
+    putc(result&255);
+    putc((result>>8)&255);
+    ret 19;
+}

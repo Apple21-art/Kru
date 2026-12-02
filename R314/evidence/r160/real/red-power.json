@@ -1,0 +1,71 @@
+{
+  "seed": 1600160,
+  "cases": 18,
+  "passed": 0,
+  "builds": 1,
+  "api_count": 2,
+  "modes": [
+    "fast-build"
+  ],
+  "failures": [
+    {
+      "phase": "compile",
+      "mode": "fast-build",
+      "batch": 0,
+      "stderr": "Kru: library not found: std::math::real160::power (expected .kru or folder/mod.kru)\n",
+      "cases": [
+        {
+          "module": "power",
+          "name": "powi",
+          "args": [
+            0,
+            -3
+          ],
+          "types": [
+            "u64",
+            "i64"
+          ],
+          "expected": 9218868437227405312,
+          "rtol": 2e-14,
+          "atol": 0.0,
+          "integer": false
+        },
+        {
+          "module": "power",
+          "name": "powi",
+          "args": [
+            9223372036854775808,
+            -3
+          ],
+          "types": [
+            "u64",
+            "i64"
+          ],
+          "expected": 18442240474082181120,
+          "rtol": 2e-14,
+          "atol": 0.0,
+          "integer": false
+        },
+        {
+          "module": "power",
+          "name": "powi",
+          "args": [
+            9223372036854775808,
+            3
+          ],
+          "types": [
+            "u64",
+            "i64"
+          ],
+          "expected": 9223372036854775808,
+          "rtol": 2e-14,
+          "atol": 0.0,
+          "integer": false
+        }
+      ]
+    }
+  ],
+  "elf_bytes": {},
+  "oracle": "Python standard-library math / exact bit and integer expectations",
+  "note": "Actual compiled Kru executables; finite comparisons use independently computed intervals."
+}

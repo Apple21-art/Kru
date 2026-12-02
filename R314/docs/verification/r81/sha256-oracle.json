@@ -1,0 +1,20 @@
+{
+  "revision": "R81",
+  "source_sha256": "a27a41212b70039dd535d80692ca95677855d60b375054e50f9bbbad657b60f1",
+  "seed": 8495702,
+  "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+  "counts": {
+    "nist_examples": 3,
+    "cavp_short": 65,
+    "cavp_long": 64,
+    "cavp_monte_hashes": 100000,
+    "cavp_monte_checkpoints": 100,
+    "differential": 345,
+    "segmented": 345,
+    "guard_pages": 9,
+    "abi": 10
+  },
+  "seconds": 0.551,
+  "length_limit": "2^61-1 bytes; synthetic counter rejection tested, not actually streamed",
+  "validation": "known-answer/differential testing, not formal NIST CAVP validation"
+}

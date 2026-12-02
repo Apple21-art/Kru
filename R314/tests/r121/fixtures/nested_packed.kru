@@ -1,0 +1,10 @@
+struct Pair { a:i32, b:i32 }
+fn make(x:i32)->Pair{let p:=Pair{a:x,b:x+1};ret p}
+fn consume(p:Pair)->i32{ret p.a+p.b}
+fn forward()->Pair{ret make(20)}
+pub fn main()->i32{
+  assert_equal(consume(make(20)),41)
+  assert_equal(forward().a,20)
+  assert_equal(forward().b,21)
+  ret 0
+}

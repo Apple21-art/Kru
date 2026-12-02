@@ -1,0 +1,12 @@
+{
+  "cases": 300,
+  "seed_base": 1268480,
+  "stride": 1999,
+  "failures": [],
+  "accepted_mutations": {
+    "0": 1,
+    "1": 0,
+    "2": 1
+  },
+  "scope": "source rotate operations seed HIR/SSA/Machine interfaces; accepted mutations may remain valid, not an invalid-input completeness proof"
+}

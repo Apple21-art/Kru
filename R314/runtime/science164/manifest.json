@@ -1,0 +1,27 @@
+{
+  "origin": "handwritten x86-64 SysV/SSE2 assembly; GNU as developer assembler only",
+  "assembler": "GNU assembler (GNU Binutils for Debian) 2.44",
+  "assembly_sha256": "a11ec771d453dfa059c2aa115ef94c5fa40748550995d005a5dfa044242bc692",
+  "header_sha256": "d10db73e89955c0874d5f7fa5ef95b847728fcd90ad6fe3eff572e0d81055009",
+  "object_sha256": "95a6877b7d9671312d0de4eb442cb27c25a087cbb9b69f19e0c7be863736389f",
+  "object_bytes": 6312,
+  "sections": {
+    ".text": 4976,
+    ".data": 0,
+    ".bss": 0,
+    ".rodata": 56,
+    ".note.GNU-stack": 0
+  },
+  "exports": [
+    "00000000000000d9 T kru_sci164_qr_apply",
+    "00000000000001a9 T kru_sci164_qr_apply_many",
+    "0000000000000000 T kru_sci164_qr_factor",
+    "0000000000000065 T kru_sci164_qr_solve",
+    "000000000000015a T kru_sci164_qr_solve_many",
+    "0000000000000225 T kru_sci164_qr_thin_q"
+  ],
+  "undefined_symbols": [],
+  "static_stack_bytes": 568,
+  "maximum_stack_bytes_including_internal_call": 576,
+  "registry_row": "science164 runtime/science164/libkru_science164.o.hex runtime/science164/libkru_science164.bundle.hex c95b79bc5cc477ee6d0599dd6b9b411e19d254c8250e0036bd1137f42a007bea 16f85ccc8ef02d983e8f7db8ab6da37711fbd48a26a4725037136ded70e6d3d4 95a6877b7d9671312d0de4eb442cb27c25a087cbb9b69f19e0c7be863736389f"
+}

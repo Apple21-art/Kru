@@ -1,0 +1,7 @@
+struct Large { amount: u64 }
+fn make() -> Large { let c := Large { amount: 18446744073709551615u64 }; ret c }
+fn f(a: u32, b: Large, c: u32) -> u64 { ret b.amount }
+pub fn main() -> i32 {
+    assert_equal(f(1u32, make(), 2u32), 18446744073709551615u64)
+    ret 0
+}

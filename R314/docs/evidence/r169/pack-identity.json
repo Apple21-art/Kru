@@ -1,0 +1,11 @@
+{
+  "status": "PASS",
+  "format_only": false,
+  "all_layouts_and_Merkle_paths_independently_verified": 201,
+  "pack_bytes": 125520,
+  "arena_budget": 89936,
+  "proof_scratch_bytes": 256,
+  "mapping_bytes": 94208,
+  "pack_sha256": "4f5694af91e67e8524c28bc5344b054d74f2876e558aad82d1974e8918857f8d",
+  "root": "ca81b345b4b14e6225bd6186170efc86112f8e13e3c2975395c672779d5a2b4f"
+}

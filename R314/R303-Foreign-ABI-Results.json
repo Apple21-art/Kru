@@ -1,0 +1,11 @@
+{
+  "distinct_module_profiles": 36,
+  "production_image_matches": 36,
+  "foreign_roundtrips": 432,
+  "tail_jumps": 18,
+  "ordinary_calls": 18,
+  "external_compilers": [
+    "gcc (Debian 14.2.0-19) 14.2.0",
+    "Debian clang version 19.1.7 (3+b1)"
+  ]
+}

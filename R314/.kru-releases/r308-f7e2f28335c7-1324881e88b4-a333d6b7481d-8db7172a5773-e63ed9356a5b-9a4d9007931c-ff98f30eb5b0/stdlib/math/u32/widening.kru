@@ -1,0 +1,4 @@
+// First-party u32 integer helpers, written in Kru; no allocation.
+fn math::u32::widening::mul(a: u32, b: u32) -> u64 {
+    ret cast<u64>(a) * cast<u64>(b)
+}

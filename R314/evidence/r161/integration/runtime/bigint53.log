@@ -1,0 +1,5 @@
+R53 Python full-width arithmetic oracle PASS 2451 cases, 0.26 s
+R53 decimal parse/format oracle PASS 2709 total cases
+PASS: exact 1,048,576 / 524,288 bit signed quotient and remainder, 0.056s native division
+R53 resource PASS: 2000 loops maps=23 tasks=1
+R53 PASS: BigInt native ABI; pinned bytes; exact oracle; resource lifecycle

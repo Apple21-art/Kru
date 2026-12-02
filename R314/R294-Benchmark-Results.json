@@ -1,0 +1,190 @@
+{
+  "release": "R294",
+  "host": "Linux-6.18.57-x86_64-with-glibc2.41",
+  "machine": "x86_64",
+  "cpu": "AMD EPYC 9V74 80-Core Processor",
+  "gcc_version": "gcc (Debian 14.2.0-19) 14.2.0",
+  "notes": [
+    "Warm wall clock, includes process startup. Compilation excludes assembly rebuild and source-file creation.",
+    "Same algorithms and runtime inputs. GCC reference uses freestanding C and Linux inline syscalls, no libc, no LLVM.",
+    "Memory: /proc VmHWM/RSS of same-profile instrumented native backend stopped at its publication barrier, excludes CLI. Test-only SIGSTOP affects layout slightly. GCC memory was not measured. wait4 values were discarded because inherited Python high-water marks contaminated native samples.",
+    "No GMP or Goose execution benchmark was run. They informed methodology and future gates only.",
+    "This is a scalar SSA milestone, not a performance win claim."
+  ],
+  "cases": {
+    "branch": {
+      "r294_cfg": {
+        "compile": {
+          "median_ms": 0.6858,
+          "p95_ms": 1.0045,
+          "samples": 40
+        },
+        "runtime": {
+          "median_ms": 0.2952,
+          "p95_ms": 0.4871,
+          "samples": 40
+        },
+        "elf_bytes": 594,
+        "exit_status": 7,
+        "native_backend_memory": {
+          "VmPeak_kib": 42704,
+          "VmSize_kib": 42704,
+          "VmHWM_kib": 440,
+          "VmRSS_kib": 440
+        },
+        "generated_stack_frame_bytes": 176
+      },
+      "mature_wide": {
+        "compile": {
+          "median_ms": 0.6696,
+          "p95_ms": 1.8478,
+          "samples": 40
+        },
+        "runtime": {
+          "median_ms": 0.2554,
+          "p95_ms": 0.3786,
+          "samples": 40
+        },
+        "elf_bytes": 591,
+        "exit_status": 7,
+        "native_backend_memory": {
+          "VmPeak_kib": 42724,
+          "VmSize_kib": 42724,
+          "VmHWM_kib": 372,
+          "VmRSS_kib": 372
+        }
+      },
+      "gcc_O2": {
+        "compile": {
+          "median_ms": 20.2742,
+          "p95_ms": 27.9979,
+          "samples": 40
+        },
+        "runtime": {
+          "median_ms": 0.221,
+          "p95_ms": 0.3942,
+          "samples": 40
+        },
+        "elf_bytes": 8728,
+        "exit_status": 7,
+        "native_backend_memory": null
+      }
+    },
+    "loop": {
+      "r294_cfg": {
+        "compile": {
+          "median_ms": 0.6375,
+          "p95_ms": 0.8524,
+          "samples": 40
+        },
+        "runtime": {
+          "median_ms": 2.468,
+          "p95_ms": 2.8408,
+          "samples": 40
+        },
+        "elf_bytes": 850,
+        "exit_status": 105,
+        "native_backend_memory": {
+          "VmPeak_kib": 42704,
+          "VmSize_kib": 42704,
+          "VmHWM_kib": 452,
+          "VmRSS_kib": 452
+        },
+        "generated_stack_frame_bytes": 304
+      },
+      "mature_wide": {
+        "compile": {
+          "median_ms": 0.5523,
+          "p95_ms": 0.8236,
+          "samples": 40
+        },
+        "runtime": {
+          "median_ms": 1.8309,
+          "p95_ms": 2.2207,
+          "samples": 40
+        },
+        "elf_bytes": 677,
+        "exit_status": 105,
+        "native_backend_memory": {
+          "VmPeak_kib": 42724,
+          "VmSize_kib": 42724,
+          "VmHWM_kib": 372,
+          "VmRSS_kib": 372
+        }
+      },
+      "gcc_O2": {
+        "compile": {
+          "median_ms": 21.2844,
+          "p95_ms": 25.9228,
+          "samples": 40
+        },
+        "runtime": {
+          "median_ms": 0.7745,
+          "p95_ms": 0.9978,
+          "samples": 40
+        },
+        "elf_bytes": 8728,
+        "exit_status": 105,
+        "native_backend_memory": null
+      }
+    },
+    "xorshift": {
+      "r294_cfg": {
+        "compile": {
+          "median_ms": 0.6182,
+          "p95_ms": 0.9489,
+          "samples": 40
+        },
+        "runtime": {
+          "median_ms": 2.798,
+          "p95_ms": 3.0444,
+          "samples": 40
+        },
+        "elf_bytes": 1000,
+        "exit_status": 66,
+        "native_backend_memory": {
+          "VmPeak_kib": 42704,
+          "VmSize_kib": 42704,
+          "VmHWM_kib": 448,
+          "VmRSS_kib": 448
+        },
+        "generated_stack_frame_bytes": 384
+      },
+      "mature_wide": {
+        "compile": {
+          "median_ms": 0.5865,
+          "p95_ms": 0.7693,
+          "samples": 40
+        },
+        "runtime": {
+          "median_ms": 4.2119,
+          "p95_ms": 5.2987,
+          "samples": 40
+        },
+        "elf_bytes": 897,
+        "exit_status": 66,
+        "native_backend_memory": {
+          "VmPeak_kib": 42728,
+          "VmSize_kib": 42728,
+          "VmHWM_kib": 376,
+          "VmRSS_kib": 376
+        }
+      },
+      "gcc_O2": {
+        "compile": {
+          "median_ms": 21.5302,
+          "p95_ms": 26.7923,
+          "samples": 40
+        },
+        "runtime": {
+          "median_ms": 1.1856,
+          "p95_ms": 1.3716,
+          "samples": 40
+        },
+        "elf_bytes": 8728,
+        "exit_status": 66,
+        "native_backend_memory": null
+      }
+    }
+  }
+}

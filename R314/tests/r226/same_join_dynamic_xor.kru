@@ -1,0 +1,7 @@
+fn sample(v:i32)->i32 {
+ var a:i32=0; var b:i32=0;
+ if v>0 {a=v; b=v;} else {a=v; b=v;}
+ var x:i32=a^b;
+ ret x+37;
+}
+fn main()->i32 {ret sample(23)+sample(0);}

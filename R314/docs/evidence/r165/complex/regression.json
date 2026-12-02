@@ -1,0 +1,23 @@
+{
+  "baseline": "/workspace/scratch/b6c22ab17477/work/Kru-R164-Baseline",
+  "corpus_pairs": 4758,
+  "operations": {
+    "add": 4758,
+    "sub": 4758,
+    "scale": 4758,
+    "mul": 4758,
+    "div": 4758,
+    "square": 4758,
+    "reciprocal": 4758,
+    "norm": 4758,
+    "abs": 4758,
+    "abs2": 4758
+  },
+  "helper_checks": {
+    "exact_two_product": 23844,
+    "exact_prepare": 10312,
+    "scalbn_baseline_bits": 23207
+  },
+  "failures": [],
+  "timings": "none"
+}

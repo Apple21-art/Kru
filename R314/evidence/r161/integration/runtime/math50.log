@@ -1,0 +1,15 @@
+build/.math50-test.AuPCNvvn/libkru_mp50.o: OK
+0 limbs passed, 1 trials
+1 limbs passed, 2500 trials
+2 limbs passed, 1200 trials
+4 limbs passed, 1200 trials
+8 limbs passed, 600 trials
+16 limbs passed, 300 trials
+64 limbs passed, 100 trials
+256 limbs passed, 20 trials
+1024 limbs passed, 4 trials
+PASS 23700 oracle operations + pointer/overlap/divzero preflight checks
+R50 1,048,576-bit arithmetic: three full-width comparisons passed
+R50 binary80: 60,000-operation oracle PASS
+R50 C ABI PASS
+R50 PASS: exact multiprecision and freestanding ABI validated

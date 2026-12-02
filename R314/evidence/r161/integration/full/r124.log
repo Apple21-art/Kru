@@ -1,0 +1,2 @@
+R124 typed two-GPR ABI PASS: 60 typed scalar-width cases, 400 spill/full-64-bit cases, 16 rejection cases, 400 distinct ELF images
+R124 PASS: 400 independent typed full-width/spill cases, 60 additional typed cases, fail-closed adversarial ABI witnesses, deep tail chain, R123 compatibility, native bootstrap

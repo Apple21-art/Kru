@@ -1,0 +1,92 @@
+[
+  {
+    "name": "tests/r258/test_capacity_profiles.py",
+    "status": 0,
+    "sec": 1.33,
+    "tail": "R258 SSA CAPACITY PASS: 39 checks, 3 assembly profiles, compiler=144080 bytes\n\n"
+  },
+  {
+    "name": "tests/r259/test_ssa_remap_profiles.py",
+    "status": 0,
+    "sec": 1.03,
+    "tail": "R259 SSA REMAP PROFILES PASS: 120 checks, 3 native compilers, 12 executable cases per profile\n\n"
+  },
+  {
+    "name": "tests/r260/test_local_index.py",
+    "status": 0,
+    "sec": 1.14,
+    "tail": "R260 LEXICAL INDEX PASS: 89 assertions, 3 for-loop scoping checks, shadowing, collisions, epoch reuse, demand-allocation failure\n\n"
+  },
+  {
+    "name": "tests/r260/test_symbol_index.py",
+    "status": 0,
+    "sec": 0.9,
+    "tail": "R260 NATIVE SYMBOL INDEX PASS: 159 assertions; late main, collision chains, 4096-function bound, public CLI, baseline, malformed source\n\n"
+  },
+  {
+    "name": "tests/r261/test_hash_hardening.py",
+    "status": 0,
+    "sec": 3.43,
+    "tail": "R261 HASH HARDENING PASS: 125 assertions, true keyed collisions, old FNV flood, 256-function independent local map, random/fallback/test seeds, reproducible ELF\n\n"
+  },
+  {
+    "name": "tests/r262/test_ir32_import_preflight.py",
+    "status": 0,
+    "sec": 1.39,
+    "tail": "R262 IMPORT PREFLIGHT PASS: 685 assertions; exact 8 MiB boundary, 1-byte-over fail-closed, 9.5 MiB oversized packet, malformed IR, asymmetric profiles, direct wide compilation\n\n"
+  },
+  {
+    "name": "tests/r263/test_native_encoding.py",
+    "status": 0,
+    "sec": 0.97,
+    "tail": "R263 low-ID chain ELF: 180354 bytes\nR263 NATIVE ENCODING PASS: 891 assertions; 223 packet cases; 0 baseline comparisons\n\n"
+  },
+  {
+    "name": "tests/r264/test_sparse_relocations.py",
+    "status": 0,
+    "sec": 0.68,
+    "tail": "R264 RELOCATION ORACLES PASS: 50 assertions; 9 packet cases; untouched-R263 comparison=not provided\n\n"
+  },
+  {
+    "name": "tests/r265/test_flat_aggregates.py",
+    "status": 0,
+    "sec": 1.21,
+    "tail": "R265 FLAT AGGREGATES PASS: 1673 assertions; 138 mature source differentials + 1 independent oracle; 17 invalid samples; 256 mutations\n\n"
+  },
+  {
+    "name": "tests/r266/test_aggregate_parameters.py",
+    "status": 0,
+    "sec": 1.32,
+    "tail": "R266 AGGREGATE CALLS PASS: 2334 assertions; 111 valid programs, 16 invalid cases, 256 source mutations; internal flat-ABI only\n\n"
+  },
+  {
+    "name": "tests/r267/test_scalar_nominal_returns.py",
+    "status": 0,
+    "sec": 1.42,
+    "tail": "R267 SCALAR NOMINAL RETURNS PASS: 2777 assertions; 140 valid, 19 invalid, 256 mutations\n\n"
+  },
+  {
+    "name": "tests/r268/test_nominal_composition.py",
+    "status": 0,
+    "sec": 1.59,
+    "tail": "R268 NOMINAL COMPOSITION PASS: 2735 assertions; 140 valid programs, 11 rejects, 256 mutations\n\n"
+  },
+  {
+    "name": "tests/r269/test_aggregate_literal_args.py",
+    "status": 0,
+    "sec": 1.14,
+    "tail": "R269 aggregate-literal arguments: 1472 checks passed\n\n"
+  },
+  {
+    "name": "tests/r270/test_pair_return_ir32.py",
+    "status": 0,
+    "sec": 1.16,
+    "tail": "R270 strict IR32 pair-return: 1291 checks passed\n\n"
+  },
+  {
+    "name": "tests/r271/test_pair_source.py",
+    "status": 0,
+    "sec": 1.18,
+    "tail": "R271 native wide-source pair return: 2255 checks passed\n\n"
+  }
+]

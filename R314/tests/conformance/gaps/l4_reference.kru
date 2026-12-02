@@ -1,0 +1,5 @@
+pub fn main() -> i32 {
+    var value := 42
+    let r := ref value
+    ret r@
+}

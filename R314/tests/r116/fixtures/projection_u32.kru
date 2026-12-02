@@ -1,0 +1,3 @@
+struct Counter { value: u32 }
+fn make()->Counter{let c:=Counter{value:4000000000u32};ret c}
+pub fn main()->i32{assert_equal(make().value,4000000000u32);ret 0}

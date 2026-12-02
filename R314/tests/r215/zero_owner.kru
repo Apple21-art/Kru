@@ -1,0 +1,8 @@
+fn empty()->own buffer {
+ own b:buffer=buf64(0);
+ ret moveown(b);
+}
+fn main()->i32 {
+ own b:buffer=empty();
+ ret buflen(b);
+}

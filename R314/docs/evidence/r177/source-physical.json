@@ -1,0 +1,13 @@
+{
+  "build_paths": [
+    "build",
+    "fast-build"
+  ],
+  "max_physical_steps": 318,
+  "native_checks": 48,
+  "physical_checks": 48,
+  "runtime_traps": 3,
+  "source_cases": 24,
+  "trap_physical_checks": 6,
+  "unsupported": []
+}

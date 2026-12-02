@@ -1,0 +1,16 @@
+test_cli_full_native_roundtrip_and_atomic_rejection (test_fnir.LocalIR.test_cli_full_native_roundtrip_and_atomic_rejection) ... ok
+test_digest_valid_semantic_corruption_is_rejected (test_fnir.LocalIR.test_digest_valid_semantic_corruption_is_rejected) ... ok
+test_generated_loop_and_parameter_matrix (test_fnir.LocalIR.test_generated_loop_and_parameter_matrix) ... ok
+test_native_produces_and_consumes_local_values (test_fnir.LocalIR.test_native_produces_and_consumes_local_values) ... ok
+test_native_rejects_corruption_before_output (test_fnir.LocalIR.test_native_rejects_corruption_before_output) ... ok
+test_reference_exact_roundtrip (test_fnir.LocalIR.test_reference_exact_roundtrip) ... ok
+test_reference_rejects_damage (test_fnir.LocalIR.test_reference_rejects_damage) ... ok
+test_rejection_harness_detects_native_crash (test_fnir.LocalIR.test_rejection_harness_detects_native_crash) ... ok
+test_source_fixture_matrix (test_fnir.LocalIR.test_source_fixture_matrix) ... ok
+test_tag_boundaries_and_generated_mutations (test_fnir.LocalIR.test_tag_boundaries_and_generated_mutations) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 6.052s
+
+OK
+R150 native source fixtures: 64

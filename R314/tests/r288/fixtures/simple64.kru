@@ -1,0 +1,7 @@
+fn main()->i64 {
+    var value:i64 = 7;
+    let multiplier:i64 = 11;
+    value = value * multiplier;
+    value = value - 3;
+    ret value;
+}

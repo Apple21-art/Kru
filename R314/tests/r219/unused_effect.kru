@@ -1,0 +1,7 @@
+fn main()->i32 {
+ own b:buffer=buf64(16);
+ b[0]=88;
+ b[1]=89;
+ let unused:i64=writefd64(b,2,2);
+ ret 82;
+}

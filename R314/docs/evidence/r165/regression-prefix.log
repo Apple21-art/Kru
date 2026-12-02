@@ -1,0 +1,151 @@
+Kru native bootstrap verified: R0 regeneration, R1 image, R2 fixed point and pinned compiler/runtime images
+PASS cli
+PASS source37
+PASS ssa37
+PASS mach37
+PASS link37
+PASS unified37
+PASS r38
+PASS r39
+PASS r46
+PASS r57
+PASS r58
+PASS r58_1
+PASS r58_2
+PASS r58_3
+PASS r58_4
+PASS r58_5
+PASS r58_6
+PASS r58_7
+PASS r58_8
+PASS r58_9
+PASS r58_10
+PASS r58_11
+PASS r58_12
+PASS r58_13
+PASS r58_14
+PASS math54
+PASS libs55
+PASS libs56
+PASS r60
+PASS r61
+PASS r62
+PASS r63
+PASS r64
+PASS r65
+PASS r66
+PASS r67
+PASS r68
+PASS r69
+PASS r70
+PASS r71
+PASS r72
+PASS r72_1
+PASS r73
+PASS r74
+PASS r75
+PASS r76
+PASS r77
+PASS r78
+PASS r79
+PASS r80
+PASS r81
+PASS r82
+PASS r83
+PASS r84
+PASS r85
+PASS r86
+PASS r87
+PASS r88
+PASS r89
+PASS r90
+PASS r91
+PASS r92
+PASS r93
+PASS r94
+PASS r95
+PASS r96
+PASS r97
+PASS r107
+PASS r109
+PASS r110
+PASS r111
+PASS r112
+PASS r113
+PASS r114
+PASS r115
+PASS r116
+PASS r117
+PASS r118
+PASS r119
+PASS r120
+PASS r121
+PASS r122
+PASS r123
+PASS r124
+PASS r125
+PASS r126
+PASS r127
+PASS r128
+PASS r129
+PASS r130
+PASS r131
+PASS r132
+PASS r133
+PASS r134
+PASS r135
+PASS r136
+PASS r137
+PASS r138
+PASS r139
+PASS r140
+PASS r141
+PASS r143
+PASS r144
+PASS r145
+PASS r146
+PASS r147
+PASS r148
+PASS r149
+PASS r150
+PASS r151
+PASS r152
+PASS r153
+PASS r154
+PASS r155
+PASS r156
+PASS r157
+PASS r158
+PASS r159
+PASS r160
+FAIL r161 (see build/test-logs/r161.log)
+test_small_object_and_link_outputs_match_released_images (__main__.Capacity.test_small_object_and_link_outputs_match_released_images) ... ok
+test_truncated_and_trailing_wire_rejected (__main__.Capacity.test_truncated_and_trailing_wire_rejected) ... ok
+test_two_panic_relocations_per_instruction_and_large_object (__main__.Capacity.test_two_panic_relocations_per_instruction_and_large_object) ... ok
+
+----------------------------------------------------------------------
+Ran 28 tests in 2.137s
+
+OK
+[{"name": "global_records", "functions": 53, "HIR_records": 2820, "Machine_records": 2766, "HIR_bytes": 36690, "SSA_bytes": 38418, "ELF_bytes": 4600, "object_bytes": 4648, "linked_bytes": 4600, "native_exit": 0, "linked_exit": 0}, {"name": "math_all67", "functions": 161, "HIR_records": 6392, "Machine_records": 6702, "HIR_bytes": 93994, "SSA_bytes": 99178, "ELF_bytes": 51556, "object_bytes": 51608, "linked_bytes": 51556, "native_exit": 0, "linked_exit": 0}, {"name": "function255", "functions": 256, "HIR_records": 2307, "Machine_records": 2050, "HIR_bytes": 86584, "SSA_bytes": 94808, "ELF_bytes": 4525, "object_bytes": 4576, "linked_bytes": 4525, "native_exit": 0, "linked_exit": 0}]
+test_all_67_public_apis_across_cli_paths (__main__.CLI.test_all_67_public_apis_across_cli_paths) ... ok
+test_callee_255_and_function_limit (__main__.CLI.test_callee_255_and_function_limit) ... ok
+test_exact_source_wire_boundary (__main__.CLI.test_exact_source_wire_boundary) ... ok
+test_exports_and_replay (__main__.CLI.test_exports_and_replay) ... ok
+test_large_object_and_shell_link (__main__.CLI.test_large_object_and_shell_link) ... ok
+test_local_limit_and_receipt_failure_preserve_output (__main__.CLI.test_local_limit_and_receipt_failure_preserve_output) ... ok
+test_math_with_host_toolchain_blocked (__main__.CLI.test_math_with_host_toolchain_blocked) ... ok
+test_resolver_module_boundary (__main__.CLI.test_resolver_module_boundary) ... FAIL
+
+======================================================================
+FAIL: test_resolver_module_boundary (__main__.CLI.test_resolver_module_boundary)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/b6c22ab17477/work/Kru-R165-Final-Validation/tests/r161/cli_capacity.py", line 99, in test_resolver_module_boundary
+    self.assertIn(b'256 resolved source modules',p.stderr)
+AssertionError: b'256 resolved source modules' not found in b''
+
+----------------------------------------------------------------------
+Ran 8 tests in 1.449s
+
+FAILED (failures=1)

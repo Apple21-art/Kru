@@ -1,0 +1,4 @@
+// Standalone first-party math operation. Same implementation as math/int.kru.
+fn math::max(a: i32, b: i32) -> i32 {
+    if a > b { ret a; } else { ret b; }
+}

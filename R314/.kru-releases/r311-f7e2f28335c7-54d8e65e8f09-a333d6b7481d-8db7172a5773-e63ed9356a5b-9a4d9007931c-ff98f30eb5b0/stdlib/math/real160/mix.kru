@@ -1,0 +1,62 @@
+fn math::real160::mix::nan(x:u64)->u64 {
+    if (x & 9223372036854775807u64) > 9218868437227405312u64 { ret 1u64 }
+    ret 0u64
+}
+fn math::real160::mix::finite(x:u64)->u64 {
+    if (x & 9223372036854775807u64) < 9218868437227405312u64 { ret 1u64 }
+    ret 0u64
+}
+fn math::real160::mix::key(x:u64)->u64 {
+    if (x >> 63u64) != 0u64 { ret x ^ 18446744073709551615u64 }
+    ret x | 9223372036854775808u64
+}
+fn math::real160::mix::clamp(x:u64,lo:u64,hi:u64)->u64 {
+    if math::real160::mix::nan(x) != 0u64 { ret 9221120237041090560u64 }
+    if math::real160::mix::nan(lo) != 0u64 { ret 9221120237041090560u64 }
+    if math::real160::mix::nan(hi) != 0u64 { ret 9221120237041090560u64 }
+    let low := math::real160::mix::key(lo)
+    let high := math::real160::mix::key(hi)
+    let k := math::real160::mix::key(x)
+    if low > high { ret 9221120237041090560u64 }
+    if k < low { ret lo }
+    if k > high { ret hi }
+    ret x
+}
+// Finite endpoints and 0 <= t <= 1. Opposite signs avoid b-a overflow.
+fn math::real160::mix::lerp(a:u64,b:u64,t:u64)->u64 {
+    if math::real160::mix::finite(a) == 0u64 { ret 9221120237041090560u64 }
+    if math::real160::mix::finite(b) == 0u64 { ret 9221120237041090560u64 }
+    let at := t & 9223372036854775807u64
+    if at == 0u64 { ret a }
+    if t > 4607182418800017408u64 { ret 9221120237041090560u64 }
+    if t == 4607182418800017408u64 { ret b }
+    if (a >> 63u64) != (b >> 63u64) {
+        ret f64_add_bits(f64_mul_bits(t,b),f64_mul_bits(f64_sub_bits(4607182418800017408u64,t),a))
+    }
+    ret f64_add_bits(a,f64_mul_bits(t,f64_sub_bits(b,a)))
+}
+fn math::real160::mix::smoothstep(t:u64)->u64 {
+    let a := t & 9223372036854775807u64
+    if a > 9218868437227405312u64 { ret 9221120237041090560u64 }
+    if (t >> 63u64) != 0u64 { ret 0u64 }
+    if t >= 4607182418800017408u64 { ret 4607182418800017408u64 }
+    ret f64_mul_bits(f64_mul_bits(t,t),f64_sub_bits(4613937818241073152u64,f64_add_bits(t,t)))
+}
+fn math::real160::mix::inverse_lerp(x:u64,a:u64,b:u64)->u64 {
+    if math::real160::mix::finite(x) == 0u64 { ret 9221120237041090560u64 }
+    if math::real160::mix::finite(a) == 0u64 { ret 9221120237041090560u64 }
+    if math::real160::mix::finite(b) == 0u64 { ret 9221120237041090560u64 }
+    var numerator := f64_sub_bits(x,a)
+    var denominator := f64_sub_bits(b,a)
+    if (denominator & 9223372036854775807u64) == 0u64 { ret 9221120237041090560u64 }
+    if (numerator & 9223372036854775807u64) == 9218868437227405312u64 {
+        numerator = f64_sub_bits(f64_mul_bits(x,4602678819172646912u64),f64_mul_bits(a,4602678819172646912u64))
+        denominator = f64_sub_bits(f64_mul_bits(b,4602678819172646912u64),f64_mul_bits(a,4602678819172646912u64))
+    } else {
+        if (denominator & 9223372036854775807u64) == 9218868437227405312u64 {
+            numerator = f64_sub_bits(f64_mul_bits(x,4602678819172646912u64),f64_mul_bits(a,4602678819172646912u64))
+            denominator = f64_sub_bits(f64_mul_bits(b,4602678819172646912u64),f64_mul_bits(a,4602678819172646912u64))
+        }
+    }
+    ret f64_div_bits(numerator,denominator)
+}

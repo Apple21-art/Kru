@@ -1,0 +1,22 @@
+use std::math::disc160::mod as m;
+use std::math::disc160::prime as p;
+use std::math::disc160::factor as f;
+use std::math::nt164::reduce as r;
+use std::math::nt164::mont as z;
+// First-party source API composition; all integers and limits are explicit.
+pub fn main()->i32 {
+    assert_equal(m::mul(18446744073709551614u64,18446744073709551614u64,18446744073709551615u64),1u64)
+    assert_equal(m::pow(2u64,18446744073709551615u64,18446744073709551557u64),576460752303423488u64)
+    assert_equal(m::inverse(6u64,15u64),0u64)
+    assert_equal(p::is_prime(18446744073709551557u64),1u64)
+    assert_equal(f::bounded(1000036000099u64,17u64,0u64),0u64)
+    let d := f::bounded(1000036000099u64,17u64,250000u64)
+    assert_equal(1000036000099u64 % d,0u64)
+    assert_equal(p::is_prime(d),1u64)
+    assert_equal(r::wide(1u64,0u64,17u64),1u64)
+    assert_equal(z::nprime(18446744073709551615u64),1u64)
+    assert_equal(f::count(360u64),24u64)
+    assert_equal(f::totient(360u64),96u64)
+    assert_equal(f::mobius(30u64),0u64)
+    ret 0
+}

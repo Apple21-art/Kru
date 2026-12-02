@@ -1,0 +1,1 @@
+R58.5 PASS: pinned native 510-record build, direct 511-record legacy HIR, 512-record source composition, local overflow rejection, PHIs, mixed types, versioned SSA, fail-atomic and late CFG, 509 patches, deterministic ELF (host tools blocked)

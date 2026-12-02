@@ -1,0 +1,3003 @@
+--- /dev/null
++++ b/R308-Coverage-Matrix.json
+@@ -0,0 +1,72 @@
++{
++  "release": "R308",
++  "required_dimensions": [
++    "values",
++    "types",
++    "control_flow",
++    "effects_traps",
++    "allocation_abi",
++    "invalid_input",
++    "publication",
++    "oracles"
++  ],
++  "inherited_coverage": "R307-Coverage-Matrix.json",
++  "schema_check_is_not_semantic_proof": true,
++  "v1_retirement_gate": "BLOCKED",
++  "all_competitor_gate": "BLOCKED",
++  "features": [
++    {
++      "id": "bounded_pure_loop_evaluation",
++      "status": "implemented_bounded",
++      "scope": "Non-entry unary scalar integer functions, at most 64 instructions and 64 registers; guarded 0..31 tables or exact full-domain mask proof.",
++      "dimensions": {
++        "values": "Table indices 0 through 31, misses, boundaries up to the full input width, independent full-word outputs, and four packed table widths.",
++        "types": "All four scalar integer types. Source suite crosses every integer argument and result type. Mixed widths, signedness and narrow ABI padding exercised.",
++        "control_flow": "Counted loops, data-dependent branching, redefined registers, masked inputs, sparse masks and refusal on extra raw uses. Exact record/slot boundaries, step and module limits.",
++        "effects_traps": "Effectful candidates retain generic code. Trap within a candidate interval rejects the table. Traps outside that interval still execute. Full outputs and statuses verified.",
++        "allocation_abi": "Real production body bytes, stack-only reference, initialized-slot tracking, GPR preservation and poisoned upper bits tested with GCC and Clang. Five emulated CPU models.",
++        "invalid_input": "Damaged input directory, dropped bytes and trailing bytes, across four public output modes; previous rejection corpora also run.",
++        "publication": "A near-cap executable is retried, three simultaneous publishers yield one complete image, and an oversized image fails without publishing. Shared post-check race and interruption tests also run.",
++        "oracles": "Python modular arithmetic and independently generated imperative programs, frozen R307, GCC/Clang ABI callers, instruction decoding, equivalent source and IR32, GMP exact Fibonacci cases."
++      },
++      "tests": [
++        "tests/r308/test_tables.py",
++        "tests/r308/test_limits.py",
++        "tests/r308/test_source.py",
++        "tests/r308/test_generated.py",
++        "tests/r298/test_publication_adversarial.py",
++        "benchmarks/r308/loops.py",
++        "benchmarks/r308/kernels.py",
++        "benchmarks/r308/scaling.py"
++      ],
++      "uncovered": [
++        "Unbounded interpretation, arbitrary side-effecting code, cross-target emission, complete language and debug parity, native self-hosting, universal competitor performance."
++      ]
++    },
++    {
++      "id": "pinned_standard_library_and_integer_math",
++      "status": "implemented_bounded",
++      "scope": "Stable build and unified build generation-relative imports; full-width bit length, exact Fibonacci through index 93, wrapping Fibonacci for u64 indices, square root and primality in the long namespace.",
++      "dimensions": {
++        "values": "All 94 exact Fibonacci outputs, the overflow sentinel, 681 integer inputs including powers of two and neighbors and seeded full-width values. Check wrong-high-bit assertion and 4,105 primality cases.",
++        "types": "Public u64 Fibonacci and integer root, u32 and u64 bit length with u32 result, all 85 imported scalar or other modules compiled as supplied.",
++        "control_flow": "Both combinatorics namespaces, multiple co-imports, overflow guard, low exact values, doubling branches and all 64 possible index bit positions.",
++        "effects_traps": "Public programs check full-width values; digest or path violations reject without output. Explicit developer opt-out is excluded from authentication tests.",
++        "allocation_abi": "Public source calls and returns tested through native build and unified-build with byte-identical ELFs; wider language ABIs are outside the changed library signatures.",
++        "invalid_input": "Reject changed source bytes, a symlinked module and a changed resolver executable with no partial ELF.",
++        "publication": "Staged resolver source inventory, exact digests and smoke imports checked before generation activation, and the clean rebuild must reproduce all eight images.",
++        "oracles": "Python integer matrix exponentiation, exact scalar Fibonacci, bit_length and isqrt; separate trial division and Lucas-Lehmer checks, historical code and GMP measurements."
++      },
++      "tests": [
++        "tests/r308/test_library.py",
++        "tests/r308/test_import_inventory.py",
++        "tests/r308/imports.kru",
++        "benchmarks/r308/library.py",
++        "tools/development/rebuild_r308.sh"
++      ],
++      "uncovered": [
++        "Per-operation functional and performance coverage across every standard module, extra architectures, arbitrary-precision Fibonacci results and full backend retirement."
++      ]
++    }
++  ]
++}
+--- /dev/null
++++ b/R308-README.md
+@@ -0,0 +1,29 @@
++# Kru R308 native loop working kit
++
++Use the first-party scalar SSA compiler on x86-64 Linux. The example exercises an unsigned 64-bit input with its top bit set. It exits with status 19 on success.
++
++```sh
++./kru cfg-native tests/r308/masked.kru example.elf
++./example.elf
++echo "$?"
++sh tools/development/rebuild_r308.sh
++sh tools/development/run_r308_checks.sh --full
++```
++
++Extract with Unix modes and symlinks intact. Choose fresh output filenames. The full tests use Python 3, GNU binutils, Perl, GCC, Clang and QEMU x86-64 user mode. The optional specialist benchmark also uses GMP development headers and libraries. KRU_BENCH_GCC, KRU_BENCH_CLANG, KRU_BENCH_CLANG_LD, LD_LIBRARY_PATH and KRU_QEMU_X86_64 select private installations. The current feature, proof and limits are described in compiler/machine/WIDE308.md. Measurements and the tested compiler versions are in Kru-R308-Engineering-Report.md.
++
++## Standard-library imports
++
++Ordinary `kru build` and `kru unified-build` now resolve installed standard modules using the generation's native resolver and physical library directory. Both are selected together by the existing generation pointer. The library inventory covers the 85 source modules in the kit.
++
++```sh
++./kru build tests/r308/imports.kru import-example.elf
++./import-example.elf
++python3 tests/r308/test_import_inventory.py
++```
++
++Both combinatorics namespaces export `fibonacci(n:u64)`, which returns zero above 93, and the new `fibonacci_wrapping(n:u64)`, which returns the low 64 bits at any unsigned 64-bit index. The u32 and u64 bit-length functions return zero for a zero argument. The library benchmark compares the same public operations against pre-R308 source, C and GMP using an independently extracted R307 kit.
++
++```sh
++python3 benchmarks/r308/library.py --baseline-kit /path/to/extracted-R307 --rounds 25 --output lib-timings.json
++```
+--- a/README.md
++++ b/README.md
+@@ -1,6 +1,6 @@
+-# Kru R307 native compiler working kit
+-
+-Start with [R307-README.md](R307-README.md) for the current compiler, build commands, measurements and supported scope.
++# Kru R308 native compiler working kit
++
++Start with [R308-README.md](R307-README.md) for the current compiler, build commands, measurements and supported scope.
+ 
+ # Kru R292 — Integrated compiler development (NOT v1-complete)
+ 
+--- a/VERSION
++++ b/VERSION
+@@ -1 +1 @@
+-R307
++R308
+--- /dev/null
++++ b/benchmarks/r308/kernels.py
+@@ -0,0 +1,139 @@
++"""Hot function comparisons with equal lookup algorithms and GMP exact Fibonacci."""
++import argparse
++import hashlib
++import json
++import os
++from pathlib import Path
++import random
++import statistics
++import struct
++import sys
++import tempfile
++
++ROOT = Path(__file__).resolve().parents[2]
++sys.path.insert(0,str(ROOT/"benchmarks/r307"))
++import kernel
++from test_recurrence import CLI, checked, compile_file, probe_compiler
++
++
++def build_case(directory, name, probe, gcc, clang, rounds):
++    weighted = name == "weighted64"
++    p,q,a0,b0 = (5,3,7,20) if weighted else (1,1,0,1)
++    src = f"""fn seq(n:u64)->u64{{var a:u64={a0};var b:u64={b0};var i:u64=0;
++    while i<n{{let t:u64={p}*b+{q}*a;a=b;b=t;i=i+1;}}ret a;}}
++    fn main()->i32{{if seq(17)==0{{ret 0;}}ret 19;}}"""
++    c = f"""#include <stdint.h>
++uint64_t sequence(uint64_t n){{uint64_t a={a0},b={b0};for(uint64_t i=0;i<n;i++){{uint64_t t={p}*b+{q}*a;a=b;b=t;}}return a;}}"""
++    # Use unbounded Python arithmetic. All Fibonacci inputs here fit in uint64.
++    words = [a0,b0]
++    for _ in range(2,94):
++        words.append(p*words[-1]+q*words[-2])
++    mask = (1<<64)-1
++    words = [x & mask for x in words]
++    table = ",".join(f"UINT64_C({x})" for x in words[:32])
++    # Use the smallest lossless type, including the same cutoff as Kru.
++    bits=next(k for k in (8,16,32,64) if max(words[:32]) < 1<<k)
++    explicit = c.replace("uint64_t a=",f"static const uint{bits}_t table[32]={{{table}}};if(n<32)return table[n];uint64_t a=")
++    gmp = """#include <gmp.h>
++#include <stdint.h>
++static mpz_t value;
++__attribute__((constructor)) static void init_value(void){mpz_init2(value, 128);}
++__attribute__((destructor)) static void clear_value(void){mpz_clear(value);}
++uint64_t sequence(uint64_t n){mpz_fib_ui(value,(unsigned long)n);return mpz_get_ui(value);}
++"""
++    wd = directory/name
++    wd.mkdir()
++    source = wd/"input.kru"
++    source.write_text(src)
++    ir = wd/"input.ir"
++    compile_file(CLI,"emit-ir32",source,ir)
++    image = wd/"production"
++    blob = compile_file(CLI,"cfg-native",source,image)
++    mapped = wd/"mapped"
++    rows = list(struct.iter_unpack("<II",checked([probe,ir,mapped,"--cfg-native"])))
++    assert blob == mapped.read_bytes()
++    off, length = rows[1]
++    old = next((ROOT/".kru-releases").glob("r307-*"))/"kru"
++    previous=wd/"previous"
++    prev_bytes=compile_file(old,"cfg-native",source,previous)
++    # The leaf is last; the entire unchanged caller is a separate cross-check
++    # on its offset. Calls use no other helper and the lookup starts here.
++    assert len(rows)==2 and blob[176:off]==prev_bytes[176:off]
++    assert off+length==len(blob)
++    sources = {}
++    for route, exe, size in (("kru",image,length),("r307",previous,len(prev_bytes)-off)):
++        asm=wd/(route+".S")
++        asm.write_text(f'.text\n.globl sequence\n.type sequence,@function\nsequence:\n.incbin "{exe}",{off},{size}\n.size sequence,.-sequence\n.section .note.GNU-stack,"",@progbits\n')
++        sources[route]=(gcc,asm)
++    for name_,code in (("iter",c),("table",explicit)):
++        file=wd/(name_+".c")
++        file.write_text(code)
++        for route,tool in (("gcc",gcc),("clang",clang)):
++            sources[route+"-"+name_]=(tool,file)
++    if not weighted:
++        file=wd/"gmp.c"
++        file.write_text(gmp)
++        sources["gmp"]=(gcc,file)
++    flags=["-O3","-march=x86-64","-mtune=generic","-fno-lto"]
++    host=wd/"host.c"
++    host.write_text(kernel.HOST.replace("TYPE","uint64_t"))
++    checked([gcc,*flags,"-c",host,"-o",wd/"host.o"])
++    for route,(tool,source_file) in sources.items():
++        obj=wd/(route+".o")
++        checked([tool,*flags,"-c",source_file,"-o",obj])
++        libs=["-lgmp"] if route=="gmp" else []
++        checked([gcc,wd/"host.o",obj,*libs,"-o",wd/route])
++    case={"kru_source":src,"c_source":c,"matched_c_source":explicit,"compiler_flags":flags,
++          "production_image_sha256":hashlib.sha256(blob).hexdigest(),"domains":{}}
++    if not weighted:
++        case["gmp_source"]=gmp
++    for domain,start,end in (("hits",0,32),("mixed",16,48),("misses",32,94)):
++        rng=random.Random(308+start)
++        inputs=[i%(end-start)+start for i in range(2048)]
++        rng.shuffle(inputs)
++        want=[words[n] for n in inputs]
++        binary=struct.pack("<4096Q",*inputs,*want)
++        expected=(16*sum(want)) & mask
++        times={route:[] for route in sources}
++        for i in range(rounds+1):
++            order=list(sources)
++            rng.shuffle(order)
++            for route in order:
++                elapsed,total=struct.unpack("<QQ",checked([wd/route],data=binary))
++                assert expected==total and elapsed>0,(domain,route)
++                if i:
++                    times[route].append(elapsed/32768)
++        case["domains"][domain]={"interval_inclusive":[start,end-1],"sha256_inputs_outputs":hashlib.sha256(binary).hexdigest(),
++                                   "ns_per_call":times,"median_ns_per_call":{k:statistics.median(v) for k,v in times.items()}}
++    return case
++
++
++def main(wd, rounds):
++    cpu=min(os.sched_getaffinity(0))
++    os.sched_setaffinity(0,{cpu})
++    gcc=os.getenv("KRU_BENCH_GCC","gcc")
++    clang=os.getenv("KRU_BENCH_CLANG","clang")
++    probe=probe_compiler(wd)
++    version=wd/"gmp-version.c"
++    version.write_text('#include <stdio.h>\n#include <gmp.h>\nint main(void){puts(gmp_version);}\n')
++    checked([gcc,version,"-lgmp","-o",wd/"gmp-version"])
++    report={"logical_cpu":cpu,"rounds":rounds,"calls_per_region":32768,"clock":"CLOCK_MONOTONIC",
++            "gmp":checked([wd/"gmp-version"]).decode().strip(),
++            "versions":{key:checked([tool,"--version"]).decode().splitlines()[0] for key,tool in (("gcc",gcc),("clang",clang),("kru",CLI))},
++            "scope":"One common separately compiled caller, 2048 full-word oracle checks before timing in every process, 16 passes per timed batch. GMP result object reused; initialization and teardown outside clock. Exact Fibonacci inputs 0..93. Weighted arithmetic is modulo 2^64.",
++            "cases":{}}
++    for name in ("weighted64","fibonacci64"):
++        report["cases"][name]=build_case(wd,name,probe,gcc,clang,rounds)
++    return report
++
++
++if __name__=="__main__":
++    parser=argparse.ArgumentParser(description=__doc__)
++    parser.add_argument("--output",type=Path,required=True)
++    parser.add_argument("--rounds",type=int,default=31)
++    args=parser.parse_args()
++    if args.rounds<1:
++        parser.error("positive rounds required")
++    with tempfile.TemporaryDirectory(prefix="kru308-kernels-") as tmp:
++        report=main(Path(tmp),args.rounds)
++    args.output.write_text(json.dumps(report,indent=2)+"\n")
+--- /dev/null
++++ b/benchmarks/r308/library.py
+@@ -0,0 +1,120 @@
++"""Measure programs using the public standard-library operations."""
++import argparse
++import hashlib
++import json
++import os
++from pathlib import Path
++import random
++import statistics
++import subprocess
++import tempfile
++import time
++
++ROOT=Path(__file__).resolve().parents[2]
++MASK=(1<<64)-1
++COUNT=131072
++CASES={"fib_small":(0,16),"fib_large":(64,30),"fib_domain":(0,94),"bitlen64":(0,0)}
++VALUES=[0,1]
++for _ in range(2,94):
++    VALUES.append(VALUES[-1]+VALUES[-2])
++
++
++def source(case,start,span):
++    bits=case=="bitlen64"
++    module="u64::bitops::bitlen" if bits else "disc160::comb"
++    operation="cast<u64>(lib(n))" if bits else "lib::fibonacci(n)"
++    index="x" if bits else f"{start}u64+x%{span}u64"
++    x=7
++    for _ in range(COUNT):
++        value=x.bit_length() if bits else VALUES[start+x%span]
++        x=((x*6364136223846793005+1442695040888963407)^value)&MASK
++    kru=f"""use std::math::{module} as lib;
++pub fn main()->i32{{var x:=7u64;for i in 0..{COUNT}{{let n:={index};
++let v:={operation};x=(x*6364136223846793005u64+1442695040888963407u64)^v;}}
++assert_equal(x,{x}u64);ret 19;}}"""
++    cmain=f"""int main(void){{init();uint64_t x=7;for(unsigned i=0;i<{COUNT};i++){{
++uint64_t n={'x' if bits else f'{start}u+x%{span}u'};uint64_t v=lib(n);
++x=(x*UINT64_C(6364136223846793005)+UINT64_C(1442695040888963407))^v;}}
++finish();return x==UINT64_C({x})?19:1;}}"""
++    return kru,cmain,x
++
++
++def execute(cmd,expected=0,**kw):
++    env=dict(os.environ)
++    env.pop("KRU_DEV_STDLIB",None)
++    r=subprocess.run(cmd,capture_output=True,env=env,timeout=60,**kw)
++    if r.returncode!=expected or r.stderr:
++        raise RuntimeError((cmd,r.returncode,r.stderr[:600]))
++    return r.stdout
++
++
++def bench(wd,baseline,rounds):
++    cpu=min(os.sched_getaffinity(0))
++    os.sched_setaffinity(0,{cpu})
++    gcc=os.getenv("KRU_BENCH_GCC","gcc")
++    clang=os.getenv("KRU_BENCH_CLANG","clang")
++    rng=random.Random(3089117)
++    roots={"r307":baseline,"r308":ROOT}
++    bins={k:str(v/"kru") for k,v in roots.items()}
++    opts=["-O3","-march=x86-64","-mtune=generic"]
++    report={"cpu":cpu,"rounds":rounds,"calls_per_process":COUNT,
++            "scope":"Warm whole-process timings of deterministic checksum programs. Kru links imported library code. GCC and Clang see reference C with native bit length or a complete constant Fibonacci table. GMP uses mpz_fib_ui and one reused mpz result. The GMP process includes initialization and cleanup. The native R307 resolver was invoked with the physical installation root before compiling its exact expanded source, since its published generation link prevents ordinary imports.",
++            "versions":{k:execute([v,"--version"]).decode().splitlines()[0] for k,v in dict(bins,gcc=gcc,clang=clang).items()},"cases":{}}
++    for case,(start,span) in CASES.items():
++        folder=wd/case
++        folder.mkdir()
++        code,cmain,want=source(case,start,span)
++        src=folder/"input.kru"
++        src.write_text(code)
++        exes={}
++        oldflat=folder/"old-flat.kru"
++        oldflat.write_bytes(execute([baseline/"compiler/prebuilt/kru-resolver165.elf",baseline,src]))
++        for label,tool in bins.items():
++            out=folder/label
++            execute([tool,"build",oldflat if label=="r307" else src,out])
++            exes[label]=out
++        header="#include <stdint.h>\n"
++        empty="static void init(void){} static void finish(void){}\n"
++        if case=="bitlen64":
++            reference="static uint64_t lib(uint64_t x){return x ? 64-__builtin_clzll(x) : 0;}\n"
++        else:
++            reference="static const uint64_t values[]={"+",".join(f"UINT64_C({i})" for i in VALUES)+"};\nstatic uint64_t lib(uint64_t n){return n<94?values[n]:0;}\n"
++        ref=folder/"reference.c"
++        ref.write_text(header+empty+reference+cmain)
++        for label,cc in (("gcc",gcc),("clang",clang)):
++            out=folder/label
++            execute([cc,*opts,ref,"-o",out])
++            exes[label]=out
++        if case!="bitlen64":
++            special=folder/"gmp.c"
++            special.write_text(header+"#include <gmp.h>\nstatic mpz_t val;static void init(void){mpz_init2(val,128);}static void finish(void){mpz_clear(val);}\nstatic uint64_t lib(uint64_t n){mpz_fib_ui(val,n);return mpz_get_ui(val);}\n"+cmain)
++            out=folder/"gmp"
++            execute([gcc,*opts,special,"-lgmp","-o",out])
++            exes["gmp"]=out
++        times={r:[] for r in exes}
++        for rep in range(rounds+1):
++            order=list(exes)
++            rng.shuffle(order)
++            for label in order:
++                tic=time.perf_counter_ns()
++                execute([exes[label]],19)
++                elapsed=time.perf_counter_ns()-tic
++                if rep:
++                    times[label].append(elapsed/1e6)
++        report["cases"][case]={"source":code,"c_control":ref.read_text(),"checksum":want,"compiler_flags":opts,
++                               "rows":{r:{"median_ms":statistics.median(v),"raw_ms":v,"elf_bytes":exes[r].stat().st_size,
++                                           "sha256":hashlib.sha256(exes[r].read_bytes()).hexdigest()} for r,v in times.items()}}
++    return report
++
++
++if __name__=="__main__":
++    parser=argparse.ArgumentParser(description=__doc__)
++    parser.add_argument("--baseline-kit",type=Path,required=True,help="extracted R307 directory")
++    parser.add_argument("--rounds",type=int,default=21)
++    parser.add_argument("--output",type=Path,required=True)
++    args=parser.parse_args()
++    if args.rounds<1:
++        parser.error("positive round count required")
++    with tempfile.TemporaryDirectory(prefix="kru308-libraries-") as tmp:
++        result=bench(Path(tmp),args.baseline_kit.resolve(),args.rounds)
++    args.output.write_text(json.dumps(result,indent=2)+"\n")
+--- /dev/null
++++ b/benchmarks/r308/loops.py
+@@ -0,0 +1,52 @@
++"""Compare warm whole-program costs for table hits, misses and mixed input."""
++import argparse
++import json
++from pathlib import Path
++import sys
++import tempfile
++
++ROOT = Path(__file__).resolve().parents[2]
++sys.path.insert(0, str(ROOT / "benchmarks/r307"))
++import recursion
++
++CASES = {"weighted_iterative": 9, "weighted_mixed": 28, "weighted_misses": 57}
++KERNELS = {}
++for name, start in CASES.items():
++    ks, km, cs, cm = recursion.KERNELS["weighted_iterative"]
++    KERNELS[name] = (ks, km.replace("9+(", f"{start}+("), cs, cm.replace("9+(", f"{start}+("))
++ks,km,cs,cm = KERNELS["weighted_misses"]
++KERNELS["weighted_masked"] = (ks.replace("i<n","i<(n&31)"),km,
++                              cs.replace("i<n","i<(n&31u)"),cm)
++CASES["weighted_masked"] = 57
++for name in ("weighted_logarithmic", "weighted_recursive", "tail_accumulator"):
++    if name in recursion.KERNELS:
++        KERNELS[name] = recursion.KERNELS[name]
++
++
++def oracle(name, byte):
++    if name not in CASES:
++        return recursion.oracle(name, byte)
++    start = CASES[name]
++    values = [7, 20]
++    for _ in range(2, start + 8):
++        values.append((5 * values[-1] + 3 * values[-2]) & 0xffffffff)
++    x = byte & 255
++    for _ in range(8192):
++        permutation = (x >> 19) & 7
++        for j in range(8):
++            x = ((x * 33) ^ values[(start + (permutation ^ j)) & (31 if name=="weighted_masked" else 0xffffffff)]) & 0xffffffff
++    return x
++
++
++if __name__ == "__main__":
++    parser = argparse.ArgumentParser(description=__doc__)
++    parser.add_argument("--rounds", type=int, default=25)
++    parser.add_argument("--output", type=Path, required=True)
++    args = parser.parse_args()
++    if args.rounds < 1:
++        parser.error("positive round count required")
++    with tempfile.TemporaryDirectory(prefix="kru308-score-") as tmp:
++        result = recursion.old.suite.base.compare(Path(tmp), args.rounds, "r307", KERNELS,
++                                                 oracle, recursion.old.suite.memory_at_input)
++    result["weighted_input_counts"] = {name: {str(i): 8192 for i in range(a, a + 8)} for name, a in CASES.items()}
++    args.output.write_text(json.dumps(result, indent=2) + "\n")
+--- /dev/null
++++ b/benchmarks/r308/scaling.py
+@@ -0,0 +1,91 @@
++"""Measure the per-module compiler cost of the bounded evaluation budget."""
++import argparse
++import hashlib
++import json
++import os
++from pathlib import Path
++import random
++import statistics
++import struct
++import subprocess
++import sys
++import tempfile
++import time
++
++ROOT=Path(__file__).resolve().parents[2]
++sys.path.insert(0,str(ROOT/"tests/r308"))
++from test_limits import CLI, PREVIOUS, checked, leaf, near_cap
++
++
++def main(wd,rounds):
++    cpu=min(os.sched_getaffinity(0))
++    os.sched_setaffinity(0,{cpu})
++    rng=random.Random(308155)
++    probe=wd/"probe"
++    obj=wd/"probe.o"
++    budgets={"KRU_MAX_FUNCTIONS":4096,"KRU_MAX_INPUT_MIB":4,"KRU_MAX_OUTPUT_MIB":8,
++             "KRU_MAX_STRING_BYTES":32778,"KRU_MAX_LOCALS":4096,"KRU_SSA_BUDGET_KIB":16384,
++             "KRU_SSA_NODES":131072,"KRU_SSA_EDGES":524288,"C303_TEST_FUNCTION_MAP":1}
++    defs=[arg for k,v in budgets.items() for arg in ("--defsym",f"{k}={v}")]
++    checked(["as","--64",*defs,"-I",ROOT,"-o",obj,ROOT/"compiler/machine/wide179.S"])
++    checked(["ld","-s","-pie","--no-dynamic-linker","--build-id=none","-z","noexecstack","-o",probe,obj])
++    rss=wd/"rss"
++    checked([os.getenv("KRU_BENCH_GCC","gcc"),"-O2",ROOT/"benchmarks/r296/measure_child.c","-o",rss])
++    routes={"r307":PREVIOUS,"r308":CLI}
++    cases={}
++    for count in (1,16,64,256,1024):
++        src=wd/f"{count}.ir"
++        src.write_bytes(near_cap(count,0))
++        data={r:{"times_ms":[],"peak_rss_kib":[]} for r in routes}
++        images={}
++        for iteration in range(rounds+1):
++            order=list(routes)
++            rng.shuffle(order)
++            for label in order:
++                out=wd/"program"
++                start=time.perf_counter_ns()
++                r=subprocess.run([routes[label],"cfg-native",src,out],capture_output=True,timeout=60)
++                elapsed=time.perf_counter_ns()-start
++                assert (r.returncode,r.stdout,r.stderr)==(0,b"",b"")
++                if iteration:
++                    data[label]["times_ms"].append(elapsed/1e6)
++                image=out.read_bytes()
++                digest=hashlib.sha256(image).hexdigest()
++                if label not in images:
++                    _,oracle=leaf(1,"weighted")
++                    for n in (0,17,32,255):
++                        r=subprocess.run([out],input=bytes([n]),capture_output=True,timeout=3)
++                        assert (r.returncode,r.stdout,r.stderr)==(19,oracle(n).to_bytes(4,"little"),b"")
++                    images[label]=digest
++                    data[label].update(elf_bytes=len(image),sha256=digest)
++                assert digest==images[label]
++                out.unlink()
++        for label,tool in routes.items():
++            for _ in range(3):
++                out=wd/"rss.elf"
++                data[label]["peak_rss_kib"].append(int(checked([rss,tool,"cfg-native",src,out])))
++                assert hashlib.sha256(out.read_bytes()).hexdigest()==images[label]
++                out.unlink()
++        out=wd/"map.elf"
++        rows=list(struct.iter_unpack("<II",checked([probe,src,out,"--cfg-native"])))
++        blob=out.read_bytes()
++        assert hashlib.sha256(blob).hexdigest()==images["r308"]
++        selected=sum(blob[o:o+5]==bytes.fromhex("83ff1f0f87") for o,_ in rows[1:1+count])
++        out.unlink()
++        for row in data.values():
++            row["median_compile_ms"]=statistics.median(row["times_ms"])
++            row["median_peak_kib"]=statistics.median(row["peak_rss_kib"])
++        cases[str(count)]={"ir_bytes":src.stat().st_size,"lookup_candidates":count,"selected_tables":selected,"routes":data}
++    return {"pinned_cpu":cpu,"rounds":rounds,"cases":cases,"scope":"Warm typed IR32-to-ELF build of a family of otherwise eligible loops. Same two support functions, one executed leaf, remaining definitions retained in each module. Time from launch to exit, interleaved routes, output removed between runs. RSS is the median of three separately instrumented builds using a native wait4 helper. It is the per-process high-water observation in KiB, not a sum across the compiler process tree."}
++
++
++if __name__=="__main__":
++    parser=argparse.ArgumentParser(description=__doc__)
++    parser.add_argument("--output",type=Path,required=True)
++    parser.add_argument("--rounds",type=int,default=11)
++    args=parser.parse_args()
++    if args.rounds<1:
++        parser.error("positive rounds required")
++    with tempfile.TemporaryDirectory(prefix="kru308-scaling-") as tmp:
++        report=main(Path(tmp),args.rounds)
++    args.output.write_text(json.dumps(report,indent=2)+"\n")
+--- /dev/null
++++ b/compiler/machine/WIDE308.md
+@@ -0,0 +1,19 @@
++# Bounded integer loop evaluation
++
++On Linux x86-64, the scalar SSA module backend can specialize a non-entry integer function with one argument. A candidate has at most 64 normalized instructions and 64 virtual registers. Argument and result may have different types among i32, u32, i64 and u64. The pass runs after graph validation and the pre-existing whole-function emitters. Explicit stack-only compilation uses ordinary lowering.
++
++## How it works
++
++The native assembly pass first checks the entire normalized register program against its supported operations. These include integer literals, high literals, copies, modular arithmetic, checked shifts, bitwise operations, integer comparisons, branches and returns. Calls, memory traffic and I/O in this program disqualify it. Any earlier inlining has already been checked by the compiler.
++
++Starting at the verified entry, the evaluator simulates inputs 0 through 31. Each run begins with just the parameter initialized. The evaluator checks slot use, truncates every narrow result, and applies the actual shift bounds and branch conditions. If any simulated execution traps, reads an unavailable value or runs out of fuel, code generation continues through the ordinary backend. Across the completed samples, a backedge must execute and the work must reach 512 instruction visits. Each input has a 2,048-step limit. The module shares a 262,144-step budget, including abandoned evaluations.
++
++The compiler packs complete results as unsigned 1-, 2-, 4- or 8-byte elements according to their observed bit patterns. The normal specialization checks the argument at its declared width with an unsigned comparison. This sends all negative signed inputs and all other out-of-range inputs to the original compiled body. The lookup uses a zero-extended index, a RIP-relative table and volatile ABI registers. Copying a function preserves all internal relative offsets.
++
++## When the ordinary body can be removed
++
++The verifier supplies raw read and write slots and canonical SSA constants. An additional scan requires that the parameter slot is never reassigned after binding and that its sole direct read is an AND with a proven constant K in the interval 0 through 31. The two operand orders are equivalent. A second raw read, an unknown mask, a larger mask or a reassignment prevents the proof. For any integer n, the only observable use of its bits then computes n AND K. Replacing n by n AND K leaves that operation and the entire execution identical. Because every possible masked input completed during evaluation, the generated function masks the argument and returns the table element directly. It retains K+1 entries, including unaddressed positions when the mask is sparse.
++
++Adding tables can increase image size. If a module reaches its output limit after selecting a table, the compiler diagnoses the retry and recompiles without tables before trying the earlier recursion and inlining retries. The file is published once after successful assembly. The new full-suite boundary test exercises the real 8 MiB limit and concurrent publishers.
++
++General non-integer code, loops doing observable I/O, arbitrary call graphs, floating point, debug information and cross-architecture lowering remain separate work.
+--- a/compiler/machine/wide303_calls.S
++++ b/compiler/machine/wide303_calls.S
+@@ -39,6 +39,7 @@
+ c303_entry_stub_end:
+ .section .text
+ c303_module:
++    mov dword ptr [rip+c308_remaining],OFFSET FLAT:C308_MODULE_STEPS
+     mov dword ptr [rip+c303_active],1
+     mov eax,[rip+c294_mode]
+     mov [rip+c303_mode],eax
+@@ -459,7 +460,9 @@
+     add dword ptr [rip+c295_frame],8
+ 5:  ret
+ c303_prologue:
+-    lea r15,[rip+c294_output]
++    call c308_prefix
++    test eax,eax
++    jnz c303_finish_code
+     mov esi,[rip+c303_saved_mask]
+     xor ecx,ecx
+ 1:  bt esi,ecx
+@@ -843,3 +846,5 @@
+ .include "compiler/machine/wide306_return.S"
+ 
+ .include "compiler/machine/wide307_recursion.S"
++
++.include "compiler/machine/wide308_lookup.S"
+--- a/compiler/machine/wide304_inline.S
++++ b/compiler/machine/wide304_inline.S
+@@ -345,6 +345,14 @@
+ /* An optimization cannot take a previously supported input over the module
+  * output limit. Retry once using the original graph before publication. */
+ c304_retry_size:
++    cmp dword ptr [rip+c308_used],0
++    je .L308_retry_older
++    mov dword ptr [rip+c308_used],0
++    mov dword ptr [rip+c308_remaining],0
++    lea rsi,[rip+c308_size_msg]
++    mov edx,c308_size_msg_end-c308_size_msg
++    jmp .L304_retry_reset
++.L308_retry_older:
+     cmp dword ptr [rip+c307_used],0
+     je .L304_retry_inline
+     /* First restore the exact R306 selection policy. Its inliner may
+--- /dev/null
++++ b/compiler/machine/wide308_lookup.S
+@@ -0,0 +1,415 @@
++/* Bounded partial evaluation of verified unary scalar loop functions.
++ * Run the normalized register program before code emission. The interpreter
++ * has no access to the host through input operations. Every unsupported
++ * instruction rejects the whole candidate, including unreachable arms.
++ * Publish a guarded table only after all entries have completed.
++ */
++.equ C308_ENTRIES, 32
++.equ C308_INDEX_STEPS, 2048
++.equ C308_MODULE_STEPS, 262144
++.section .bss
++.balign 8
++c308_values:    .skip 64*8
++c308_results:   .skip C308_ENTRIES*8
++c308_union:     .skip 8
++c308_remaining: .skip 4
++c308_backedge:  .skip 4
++c308_used:      .skip 4
++c308_mask:      .skip 4      /* -1 for partial coverage */
++.section .rodata
++c308_size_msg: .ascii "kru: module output limit reached with loop lookup tables; retrying without tables\n"
++c308_size_msg_end:
++/* Indexed by verified public opcode. Zero marks unsupported operations. */
++.balign 4
++c308_actions:
++.macro C308_ACTION name
++    .long .L308_\name - c308_actions
++.endm
++    .long 0
++    C308_ACTION literal
++    C308_ACTION add
++    C308_ACTION sub
++    C308_ACTION mul
++    .long 0
++    C308_ACTION result
++    C308_ACTION jump
++    C308_ACTION branch
++    C308_ACTION eq
++    .long 0
++    C308_ACTION copy
++    C308_ACTION slt32
++    .long 0
++    C308_ACTION eq
++    .rept 4
++    .long 0
++    .endr
++    C308_ACTION and
++    C308_ACTION xor
++    C308_ACTION or
++    C308_ACTION shl32
++    C308_ACTION sar32
++    C308_ACTION slt64
++    C308_ACTION high
++    C308_ACTION and
++    C308_ACTION xor
++    C308_ACTION or
++    C308_ACTION shl64
++    C308_ACTION sar64
++    .long 0,0
++    C308_ACTION ult
++    C308_ACTION shr64
++    .long 0,0
++    C308_ACTION ult
++    .long 0,0,0
++    C308_ACTION shr32
++c308_actions_end:
++
++.section .text
++c308_prefix:
++    cmp dword ptr [rip+c295_stack_only],0
++    jne .L308_empty
++    cmp dword ptr [rip+c303_function],0
++    je .L308_empty
++    mov rdx,[rip+c303_fn]
++    cmp dword ptr [rdx+8],1
++    jne .L308_empty
++    mov ecx,[rip+c294_n]
++    cmp ecx,64
++    ja .L308_empty
++    cmp ecx,4
++    jb .L308_empty
++    cmp dword ptr [rip+c294_v],64
++    ja .L308_empty
++    mov r9d,[rip+c308_remaining]
++    cmp r9d,C308_ENTRIES
++    jb .L308_empty
++    mov ebp,r9d
++    mov r14,[rip+c294_tags]
++    mov r13,[rip+c294_records]
++    cmp dword ptr [r13],C303_ENTRY
++    jne .L308_empty
++    cmp dword ptr [r13+20],C303_PARAM
++    jne .L308_empty
++    /* The unary verifier binds formal zero in slot zero. Verify that the
++     * control opcodes throughout the graph cannot jump into this prefix. */
++    xor r8d,r8d
++    mov edi,2
++    lea rsi,[r13+40]
++    lea rbx,[rip+c308_actions]
++.L308_scan:
++    mov eax,[rsi]
++    cmp eax,(c308_actions_end-c308_actions)/4
++    jae .L308_empty
++    cmp dword ptr [rbx+rax*4],0
++    je .L308_empty
++    cmp eax,7
++    je .L308_edge
++    cmp eax,8
++    jne .L308_scanned
++.L308_edge:
++    mov eax,[rsi+16]
++    cmp eax,2
++    jb .L308_empty
++    cmp eax,edi
++    seta dl                       /* fall through or forward is not a cycle */
++    xor dl,1
++    or r8b,dl
++.L308_scanned:
++    inc edi
++    add rsi,20
++    cmp edi,ecx
++    jb .L308_scan
++    test r8d,r8d
++    jz .L308_empty
++    lea r12,[rip+c308_values]
++    xor r11d,r11d
++    mov [rip+c308_union],r11
++    mov [rip+c308_backedge],r11d
++.L308_input:
++    mov [r12],r11
++    mov r10d,1                    /* definitely initialized runtime slots */
++    mov r8d,C308_INDEX_STEPS
++    lea rsi,[r13+40]
++.L308_step:
++    test r9d,r9d
++    jz .L308_decline
++    dec r9d
++    dec r8d
++    js .L308_decline
++    /* Decode just the verified uses. Branch and return have different
++     * operand layouts from binary instructions. No literal is a slot. */
++    mov ecx,[rsi]
++    cmp ecx,6
++    je .L308_result
++    cmp ecx,7
++    je .L308_jump
++    cmp ecx,1
++    je .L308_literal
++    cmp ecx,25
++    je .L308_high
++    mov edx,[rsi+8]
++    bt r10,rdx
++    jnc .L308_decline
++    mov rax,[r12+rdx*8]
++    cmp ecx,8
++    je .L308_branch
++    cmp ecx,11
++    je .L308_copy
++    mov edx,[rsi+12]
++    bt r10,rdx
++    jnc .L308_decline
++    mov rdx,[r12+rdx*8]
++    movsxd rcx,dword ptr [rbx+rcx*4]
++    add rcx,rbx
++    jmp rcx
++.L308_literal:
++    movsxd rax,dword ptr [rsi+16]
++    jmp .L308_store
++.L308_high:
++    mov eax,[rsi+16]
++    shl rax,32
++    jmp .L308_store
++.L308_add:
++    add rax,rdx
++    jmp .L308_store
++.L308_sub:
++    sub rax,rdx
++    jmp .L308_store
++.L308_mul:
++    imul rax,rdx
++    jmp .L308_store
++.L308_and:
++    and rax,rdx
++    jmp .L308_store
++.L308_xor:
++    xor rax,rdx
++    jmp .L308_store
++.L308_or:
++    or rax,rdx
++    jmp .L308_store
++.L308_eq:
++    cmp rax,rdx
++    sete al
++    jmp .L308_bool
++.L308_slt32:
++    cmp eax,edx
++    setl al
++    jmp .L308_bool
++.L308_slt64:
++    cmp rax,rdx
++    setl al
++    jmp .L308_bool
++.L308_ult:
++    cmp rax,rdx
++    setb al
++.L308_bool:
++    movzx eax,al
++    jmp .L308_store
++.macro C308_SHIFT name, op, reg, width
++.L308_\name:
++    cmp rdx,\width
++    jae .L308_decline             /* preserve every checked-shift trap */
++    mov ecx,edx
++    \op \reg,cl
++    jmp .L308_store
++.endm
++C308_SHIFT shl32, shl, eax, 32
++C308_SHIFT sar32, sar, eax, 32
++C308_SHIFT shr32, shr, eax, 32
++C308_SHIFT shl64, shl, rax, 64
++C308_SHIFT sar64, sar, rax, 64
++C308_SHIFT shr64, shr, rax, 64
++.L308_copy:
++.L308_store:
++    mov ecx,[rsi+4]
++    movzx edx,byte ptr [r14+rcx]
++    sub edx,2
++    cmp edx,1
++    jbe 1f
++    mov eax,eax                   /* canonical 32-bit value */
++1:  mov [r12+rcx*8],rax
++    bts r10,rcx
++.L308_next:
++    add rsi,20
++    jmp .L308_step
++.L308_branch:
++    test eax,eax                  /* BRZ requires an i32 condition */
++    jnz .L308_next
++.L308_jump:
++    mov eax,[rsi+16]
++    imul eax,eax,20
++    lea rax,[r13+rax]
++    cmp rax,rsi
++    ja 1f
++    mov dword ptr [rip+c308_backedge],1
++1:  mov rsi,rax
++    jmp .L308_step
++.L308_result:
++    mov ecx,[rsi+4]
++    bt r10,rcx
++    jnc .L308_decline
++    mov rax,[r12+rcx*8]
++    lea rdi,[rip+c308_results]
++    mov [rdi+r11*8],rax
++    or [rip+c308_union],rax
++    inc r11d
++    cmp r11d,C308_ENTRIES
++    jb .L308_input
++    cmp dword ptr [rip+c308_backedge],0
++    je .L308_decline
++    sub ebp,r9d
++    cmp ebp,16*C308_ENTRIES       /* avoid expanding cheap leaf functions */
++    jb .L308_decline
++    mov [rip+c308_remaining],r9d
++    mov dword ptr [rip+c308_used],1
++    call .L308_prove_mask
++    lea rdi,[rip+c308_results]
++    /* The table is position-independent, inside the leaf body. JA covers
++     * negative inputs and all indices outside the completed prefix. */
++    lea r15,[rip+c294_output]
++    mov eax,[rip+c308_mask]
++    cmp eax,-1
++    je .L308_guard
++    C294_BYTE 0x83
++    C294_BYTE 0xe7
++    C294_BYTE al                 /* and edi,mask zero-extends the index */
++    jmp .L308_address
++.L308_guard:
++    movzx eax,byte ptr [r14]
++    sub eax,2
++    cmp eax,1
++    ja 1f
++    C294_BYTE 0x48
++1:  C294_BYTE 0x83
++    C294_BYTE 0xff
++    C294_BYTE C308_ENTRIES-1
++    C294_BYTE 0x0f
++    C294_BYTE 0x87
++    mov r8,r15                    /* rel32 to original body */
++    add r15,4
++.L308_address:
++    C294_BYTE 0x89
++    C294_BYTE 0xf8                /* mov eax,edi; clean ABI padding */
++    C294_BYTE 0x48
++    C294_BYTE 0x8d
++    C294_BYTE 0x0d                /* lea rcx,[rip+table] */
++    mov r9,r15
++    add r15,4
++    mov rax,[rip+c308_union]
++    mov ecx,1
++    cmp rax,255
++    ja 2f
++    C294_BYTE 0x0f
++    C294_BYTE 0xb6
++    C294_BYTE 0x04
++    C294_BYTE 0x01
++    jmp 5f
++2:  mov ecx,2
++    cmp rax,65535
++    ja 3f
++    C294_BYTE 0x0f
++    C294_BYTE 0xb7
++    C294_BYTE 0x04
++    C294_BYTE 0x41
++    jmp 5f
++3:  mov ecx,4
++    mov edx,eax
++    cmp rax,rdx
++    jne 4f
++    C294_BYTE 0x8b
++    C294_BYTE 0x04
++    C294_BYTE 0x81
++    jmp 5f
++4:  mov ecx,8
++    C294_BYTE 0x48
++    C294_BYTE 0x8b
++    C294_BYTE 0x04
++    C294_BYTE 0xc1
++5:  C294_BYTE 0xc3
++    mov rax,r15
++    sub rax,r9
++    sub eax,4
++    mov [r9],eax
++    mov r11d,[rip+c308_mask]
++    inc r11d
++    jnz 7f
++    mov r11d,C308_ENTRIES
++7:  xor edx,edx
++6:  mov rax,[rdi+rdx*8]          /* RDI still points at verified results */
++    mov [r15],rax
++    add r15,rcx
++    inc edx
++    cmp edx,r11d
++    jb 6b
++    mov eax,1
++    cmp dword ptr [rip+c308_mask],-1
++    jne .L308_done
++    mov rax,r15
++    sub rax,r8
++    sub eax,4
++    mov [r8],eax
++    xor eax,eax
++.L308_done:
++    ret
++.L308_decline:
++    mov [rip+c308_remaining],r9d
++.L308_empty:
++    xor eax,eax
++    lea r15,[rip+c294_output]
++    ret
++
++
++/* If the verified raw program reads its sole formal only through one
++ * AND by a proved constant K < 32, every argument n is equivalent to n&K.
++ * Scan verified use/def slots, not liveness: effects and dead uses cannot
++ * disappear from this proof. Require the formal slot to stay immutable.
++ * R14 (type array) survives. Inconclusive proofs retain the range guard. */
++.L308_prove_mask:
++    mov dword ptr [rip+c308_mask],-1
++    mov r11d,-1
++    mov ecx,2                    /* skip private entry and formal bind */
++    lea rsi,[r13+40]
++.L308_mask_record:
++    lea rdi,[rip+c294_dv]
++    cmp dword ptr [rdi+rcx*4],1
++    je .L308_mask_end
++    lea rdi,[rip+c294_ua]
++    lea rbx,[rip+c294_ub]
++    cmp dword ptr [rdi+rcx*4],1
++    je .L308_mask_left
++    cmp dword ptr [rbx+rcx*4],1
++    jne .L308_mask_next
++    mov edi,8                    /* opposite operand in SSA record */
++    jmp .L308_mask_use
++.L308_mask_left:
++    mov edi,12
++.L308_mask_use:
++    cmp r11d,-1
++    jne .L308_mask_end
++    cmp dword ptr [rsi],19
++    je 1f
++    cmp dword ptr [rsi],26
++    jne .L308_mask_end
++1:  imul eax,ecx,20
++    add rax,rdi
++    lea rdx,[rip+c294_ssa]
++    mov eax,[rdx+rax]
++    test eax,eax
++    jz .L308_mask_end
++    call c294_root
++    lea rdx,[rip+c296_const]
++    cmp byte ptr [rdx+rax],0
++    je .L308_mask_end
++    lea rdx,[rip+c296_value]
++    mov rax,[rdx+rax*8]
++    cmp rax,C308_ENTRIES
++    jae .L308_mask_end
++    mov r11d,eax
++.L308_mask_next:
++    add rsi,20
++    inc ecx
++    cmp ecx,[rip+c294_n]
++    jb .L308_mask_record
++    mov [rip+c308_mask],r11d
++.L308_mask_end:
++    ret
+--- a/compiler/native_driver/commands165.S
++++ b/compiler/native_driver/commands165.S
+@@ -714,6 +714,10 @@
+ n222_check_opt: .asciz "--check"
+ n222_check_out: .asciz "/dev/null"
+ n179_suffix: .asciz "/kru-wide180"
++.ifdef KRU_R308_STDLIB
++r308_resolver_suffix: .asciz "/kru-stdlib-resolver"
++r308_resolver_pin: .incbin "compiler/resolver165/r308-resolver.sha256"
++.endif
+ n179_pin: .incbin "compiler/machine/wide180.sha256"
+ n165_help: .asciz "help"
+ n165_h: .asciz "-h"
+@@ -721,7 +725,7 @@
+ n165_doctor: .asciz "doctor"
+ n165_usage: .ascii "Kru: invalid command or arguments (see ./kru help)\n"
+ n165_usage_end:
+-n165_helptext: .ascii "Kru R307 native compiler (verified two-term integer recurrences; mature full-language paths) — first-party native Linux x86-64 toolchain\nUsage: ./kru COMMAND [arguments]\n  build|fast-build SOURCE.kru [OUTPUT] (existing stable path)\n  unified-build SOURCE.kru [OUTPUT] (native build -> verified wide -> verified IR32 source fallback)\n  unified-check SOURCE.kru (check all supported paths without ELF publication)\n  run|fast-run SOURCE.kru [OUTPUT] [-- ARGS...]\n  check SOURCE.kru\n  source-hir|source-ssa|source-machine SOURCE OUT\n  typed-hir|typed-ssa|typed-machine|typed-fnir SOURCE OUT\n  wide-build WIDE.wmach|SCALAR.kru OUTPUT.elf [--debug|--legacy|--scalar-loops] [--baseline|--aggressive-loops|--no-unroll|--no-vector]\n  emit-ir SOURCE.kru OUTPUT.krmach (verified typed native IR)\n  cfg-native SOURCE.kru|INPUT.krir32 OUTPUT.elf (typed integer CFG SSA, direct calls and recursion; optional --stack-only)\n  emit-cfg-loops SOURCE|PACKET OUTPUT.klop (v2 audit, including bit-matrix summaries)\n  emit-cfg-alloc SOURCE|PACKET OUTPUT.kreg [--stack-only] (physical location audit)\n  emit-cfg-ssa SOURCE.kru|INPUT.krir32 OUTPUT.kssa (canonical scalar SSA graph or typed module directory)\n  emit-ir32 SOURCE.kru|INPUT.krmach OUTPUT.krir32 (versioned 32-bit typed transport)\n  inspect-ir32 PACKET.krir32 (native, no-narrowing structural check only)\n  wide-native SOURCE.kru|PACKET.krir32 OUTPUT.elf [--baseline] (verified IR32 fast path)\n  ssa-wide-native SOURCE.kru OUTPUT.elf [--baseline] (verified HIR/SSA/CFG to adaptive IR32 native)\n  ssa-pair-native SOURCE.kru OUTPUT.elf [--baseline] (SSA32 proof for pair calls, CFG joins and loops; unchanged emission)\n  ssa-dce-native SOURCE.kru OUTPUT.elf [--baseline] (experimental SSA-guided dead scalar Machine definitions)\n  ssa-edge-native SOURCE.kru OUTPUT.elf [--baseline] (emit verified SSA predecessor-edge manifest to stdout after ELF publication)\n  emit-ssa SOURCE.kru|INPUT.krmach OUTPUT.krssa (legacy KRSSA223 PHI value graph)\n  emit-ssa-effects SOURCE.kru|INPUT.krmach OUTPUT.krssa (KRSSA225 typed value + effect ordering)\n  ssa-build SOURCE.kru|INPUT.krmach OUTPUT.elf (SSA-verified legacy emitter)\n  ssa-opt-build SOURCE.kru|INPUT.krmach OUTPUT.elf (legacy SSA-guided PHI constant propagation)\n  ssa-effect-opt-build SOURCE.kru|INPUT.krmach OUTPUT.elf (effect-verified SSA codegen)\n  emit-hir SOURCE.kru OUTPUT.krhir\n  emit-hir-ssa SOURCE.kru|INPUT.krhir|INPUT.krmach OUTPUT.krssa\n  ssa-cfg-build SOURCE.kru|INPUT.krhir|INPUT.krmach OUTPUT.elf [--baseline] [--scalar-loops|--aggressive-loops]\n  emit-ssa-machine SOURCE.kru|INPUT.krhir|INPUT.krmach OUTPUT.krmach [--baseline]\n  ssa-lower-build SOURCE.kru|INPUT.krmach OUTPUT.elf (SSA-to-Machine versioned scalar lowering; CFG/effects safely fall back)\n  wide-check SOURCE.kru|INPUT.krmach [--baseline] (no output)\n  ssa-check SOURCE.kru|INPUT.krmach [--baseline] (verify PHI, effects, dominance, no output)\n  Direct wide compiler: --emit-ir32, --emit-hir, --emit-hir-ssa, --ssa-cfg, --ssa-cfg-emit, --legacy, --emit-ir, --emit-ssa, --ssa-effects, --ssa-verify, --ssa-opt, --ssa-effect-opt, --ssa-lower, --ssa-check or --check\n  Source: u8/u16/i8/i16/i32/u32/i64/u64; bool; buffer; f64 (bit conversions)\n  buf(len), get(buffer,index), set(buffer,index,byte), buffer[index]\n  buflen(buffer), readbuf(buffer,count), writebuf(buffer,count)\n  fillbuf(buffer,byte,count), copybuf(dst,src,count), subbuf(buffer,offset,count)\n  buf64(i64), buflen64(buffer), get64(buffer,i64), set64(buffer,i64,i32)\n  subbuf64(buffer,i64,i64), fillbuf64(buffer,i32,i64), copybuf64(dst,src,i64)\n  readbuf64(buffer,i64), writebuf64(buffer,i64)\n  releasebuf(owner)->i32: unmap native data, revoke all aliases and nested views (trap 101)\n  own name:buffer=buf(N)|buf64(N)|owned_call(args)|moveown(local) (scope-bound owner)\n  fn f(...)->own buffer {own x:buffer=buf(N); ret moveown(x);} (typed owner transfer)\n  fn take(own x:buffer)->i32 {ret x[0];} ; take(moveown(local)) (move-only args)\n  defer releasebuf(buffer); defer function(args...); (LIFO on every scope exit)\n  Standalone { statements } scopes; owned returns verified across all CFG paths\n  float64(i32), float64i64(i64), trunci64(f64), float64u64(u64), truncu64(f64), f64bits(u64), bits64(f64), f64 arithmetic and comparisons\n  isnan64/isinf64/isfinite64/signbit64(f64)->bool, abs64(f64)->f64, copysign64(f64,f64)->f64\n  sqrt64(f64)->f64 (native SSE2), nextup64/nextdown64(f64)->f64, totalorder64(f64,f64)->bool\n  isnormal64/issubnormal64/iszero64(f64)->bool, clz32(u32), clz64(u64)\n  fpgetround(), fpsetround(i32), fpflags(), fpclearflags() (MXCSR native fenv)\n  linux_syscall(number:i64, up to 6 i64 args)->i64 (unsafe raw Linux x86-64 ABI; negative -errno; NO libc, no buffer-handle pointers)\n  readfd64(buffer,fd:i64,count:i64), writefd64(buffer,fd:i64,count:i64) -> i64 (checked revocable buffer, errno/partial I/O)\n  popcnt32/64, ctz32/64, clz32/64 (wide-native runtime CPUID dispatch with portable fallback)\n  putc(i32); puts(literal); getc()\n  hir-ssa|ssa-machine|machine-build|fnir-machine|fnir-build IN OUT\n  object SOURCE OUT.o | link OUT.elf IN.o [IN2.o...]\n  seed-build|image-build INPUT OUTPUT\n  bootstrap|native-bootstrap | runtime list | runtime object NAME OUT.o\n  numeric|numeric41 OP IN [IN2] OUT\n  doctor | verify (Working Kit) | version | help\nR235: static small-bound SIMD exclusion and spill-frame pressure-aware loop budget.\nLoop controls (wide-build): --aggressive-loops (R233-style clones), --no-unroll (keep SIMD), --no-vector (keep scalar unrolling).\nWide backend: CFG/CSE, GPR+stack allocation, guarded ABI-safe tail calls, IEEE bitwise constant-folding, DWARF lexical locals/unwind info, process-wide CPU dispatch.\nAll production paths use pinned native images and Linux syscalls.\n"
++n165_helptext: .ascii "Kru R308 native compiler (bounded integer loop evaluation and mature full-language paths) — first-party native Linux x86-64 toolchain\nUsage: ./kru COMMAND [arguments]\n  build|fast-build SOURCE.kru [OUTPUT] (existing stable path)\n  unified-build SOURCE.kru [OUTPUT] (native build -> verified wide -> verified IR32 source fallback)\n  unified-check SOURCE.kru (check all supported paths without ELF publication)\n  run|fast-run SOURCE.kru [OUTPUT] [-- ARGS...]\n  check SOURCE.kru\n  source-hir|source-ssa|source-machine SOURCE OUT\n  typed-hir|typed-ssa|typed-machine|typed-fnir SOURCE OUT\n  wide-build WIDE.wmach|SCALAR.kru OUTPUT.elf [--debug|--legacy|--scalar-loops] [--baseline|--aggressive-loops|--no-unroll|--no-vector]\n  emit-ir SOURCE.kru OUTPUT.krmach (verified typed native IR)\n  cfg-native SOURCE.kru|INPUT.krir32 OUTPUT.elf (typed integer CFG SSA, direct calls and recursion; optional --stack-only)\n  emit-cfg-loops SOURCE|PACKET OUTPUT.klop (v2 audit, including bit-matrix summaries)\n  emit-cfg-alloc SOURCE|PACKET OUTPUT.kreg [--stack-only] (physical location audit)\n  emit-cfg-ssa SOURCE.kru|INPUT.krir32 OUTPUT.kssa (canonical scalar SSA graph or typed module directory)\n  emit-ir32 SOURCE.kru|INPUT.krmach OUTPUT.krir32 (versioned 32-bit typed transport)\n  inspect-ir32 PACKET.krir32 (native, no-narrowing structural check only)\n  wide-native SOURCE.kru|PACKET.krir32 OUTPUT.elf [--baseline] (verified IR32 fast path)\n  ssa-wide-native SOURCE.kru OUTPUT.elf [--baseline] (verified HIR/SSA/CFG to adaptive IR32 native)\n  ssa-pair-native SOURCE.kru OUTPUT.elf [--baseline] (SSA32 proof for pair calls, CFG joins and loops; unchanged emission)\n  ssa-dce-native SOURCE.kru OUTPUT.elf [--baseline] (experimental SSA-guided dead scalar Machine definitions)\n  ssa-edge-native SOURCE.kru OUTPUT.elf [--baseline] (emit verified SSA predecessor-edge manifest to stdout after ELF publication)\n  emit-ssa SOURCE.kru|INPUT.krmach OUTPUT.krssa (legacy KRSSA223 PHI value graph)\n  emit-ssa-effects SOURCE.kru|INPUT.krmach OUTPUT.krssa (KRSSA225 typed value + effect ordering)\n  ssa-build SOURCE.kru|INPUT.krmach OUTPUT.elf (SSA-verified legacy emitter)\n  ssa-opt-build SOURCE.kru|INPUT.krmach OUTPUT.elf (legacy SSA-guided PHI constant propagation)\n  ssa-effect-opt-build SOURCE.kru|INPUT.krmach OUTPUT.elf (effect-verified SSA codegen)\n  emit-hir SOURCE.kru OUTPUT.krhir\n  emit-hir-ssa SOURCE.kru|INPUT.krhir|INPUT.krmach OUTPUT.krssa\n  ssa-cfg-build SOURCE.kru|INPUT.krhir|INPUT.krmach OUTPUT.elf [--baseline] [--scalar-loops|--aggressive-loops]\n  emit-ssa-machine SOURCE.kru|INPUT.krhir|INPUT.krmach OUTPUT.krmach [--baseline]\n  ssa-lower-build SOURCE.kru|INPUT.krmach OUTPUT.elf (SSA-to-Machine versioned scalar lowering; CFG/effects safely fall back)\n  wide-check SOURCE.kru|INPUT.krmach [--baseline] (no output)\n  ssa-check SOURCE.kru|INPUT.krmach [--baseline] (verify PHI, effects, dominance, no output)\n  Direct wide compiler: --emit-ir32, --emit-hir, --emit-hir-ssa, --ssa-cfg, --ssa-cfg-emit, --legacy, --emit-ir, --emit-ssa, --ssa-effects, --ssa-verify, --ssa-opt, --ssa-effect-opt, --ssa-lower, --ssa-check or --check\n  Source: u8/u16/i8/i16/i32/u32/i64/u64; bool; buffer; f64 (bit conversions)\n  buf(len), get(buffer,index), set(buffer,index,byte), buffer[index]\n  buflen(buffer), readbuf(buffer,count), writebuf(buffer,count)\n  fillbuf(buffer,byte,count), copybuf(dst,src,count), subbuf(buffer,offset,count)\n  buf64(i64), buflen64(buffer), get64(buffer,i64), set64(buffer,i64,i32)\n  subbuf64(buffer,i64,i64), fillbuf64(buffer,i32,i64), copybuf64(dst,src,i64)\n  readbuf64(buffer,i64), writebuf64(buffer,i64)\n  releasebuf(owner)->i32: unmap native data, revoke all aliases and nested views (trap 101)\n  own name:buffer=buf(N)|buf64(N)|owned_call(args)|moveown(local) (scope-bound owner)\n  fn f(...)->own buffer {own x:buffer=buf(N); ret moveown(x);} (typed owner transfer)\n  fn take(own x:buffer)->i32 {ret x[0];} ; take(moveown(local)) (move-only args)\n  defer releasebuf(buffer); defer function(args...); (LIFO on every scope exit)\n  Standalone { statements } scopes; owned returns verified across all CFG paths\n  float64(i32), float64i64(i64), trunci64(f64), float64u64(u64), truncu64(f64), f64bits(u64), bits64(f64), f64 arithmetic and comparisons\n  isnan64/isinf64/isfinite64/signbit64(f64)->bool, abs64(f64)->f64, copysign64(f64,f64)->f64\n  sqrt64(f64)->f64 (native SSE2), nextup64/nextdown64(f64)->f64, totalorder64(f64,f64)->bool\n  isnormal64/issubnormal64/iszero64(f64)->bool, clz32(u32), clz64(u64)\n  fpgetround(), fpsetround(i32), fpflags(), fpclearflags() (MXCSR native fenv)\n  linux_syscall(number:i64, up to 6 i64 args)->i64 (unsafe raw Linux x86-64 ABI; negative -errno; NO libc, no buffer-handle pointers)\n  readfd64(buffer,fd:i64,count:i64), writefd64(buffer,fd:i64,count:i64) -> i64 (checked revocable buffer, errno/partial I/O)\n  popcnt32/64, ctz32/64, clz32/64 (wide-native runtime CPUID dispatch with portable fallback)\n  putc(i32); puts(literal); getc()\n  hir-ssa|ssa-machine|machine-build|fnir-machine|fnir-build IN OUT\n  object SOURCE OUT.o | link OUT.elf IN.o [IN2.o...]\n  seed-build|image-build INPUT OUTPUT\n  bootstrap|native-bootstrap | runtime list | runtime object NAME OUT.o\n  numeric|numeric41 OP IN [IN2] OUT\n  doctor | verify (Working Kit) | version | help\nR235: static small-bound SIMD exclusion and spill-frame pressure-aware loop budget.\nLoop controls (wide-build): --aggressive-loops (R233-style clones), --no-unroll (keep SIMD), --no-vector (keep scalar unrolling).\nWide backend: CFG/CSE, GPR+stack allocation, guarded ABI-safe tail calls, IEEE bitwise constant-folding, DWARF lexical locals/unwind info, process-wide CPU dispatch.\nAll production paths use pinned native images and Linux syscalls.\n"
+ n165_helptext_end:
+ n165_doctortext: .ascii "Platform: Linux x86-64; syscall-only native driver and import resolver\nWide source pipeline: typed HIR -> verified value/effect/memory SSA -> Machine IR -> Linux ELF\nNo host shell, C compiler, Python, assembler or linker in production paths\nLimits: narrow 254-value and 511-record caps; native wide fallback including typed scalar source; 16 arguments\n"
+ n165_doctortext_end:
+--- a/compiler/native_driver/pipeline165.S
++++ b/compiler/native_driver/pipeline165.S
+@@ -122,9 +122,18 @@
+ .ifdef KRU_IMAGE_ONLY
+     jmp image_only_unsupported
+ .else
++    .ifdef KRU_R308_STDLIB
++    lea rdi,[rip+n165_resolverpath]
++    lea rsi,[rip+r308_resolver_suffix]
++    call root_join
++    lea rdi,[rip+n165_resolverpath]
++    lea rsi,[rip+r308_resolver_pin]
++    call verify_numeric_pin
++    .else
+     lea rdi,[rip+support_desc_resolver]
+     lea rsi,[rip+n165_resolverpath]
+     call n165_ensure
++    .endif
+     call n165_memfd
+     mov [rip+n165_nextfd],eax
+     lea rax,[rip+n165_resolverpath]
+--- /dev/null
++++ b/compiler/resolver165/stdlib308.sha256
+@@ -0,0 +1,85 @@
++f05604c85f35a6af84a0652fc9bd20e77a3e36d467c26afa8e13008d6b3077d0  math/bits.kru
++ad14ea4833bc22d9a023efb742b44d97f771abe7e15e7d78ed957e353dffa51e  math/cx164.kru
++86c0ddacdf2610b874fc9516d964a223bc327b64d85744c7bcf2f5c733b48521  math/disc160/comb.kru
++b32998050e148f43a3866428f4e1080ffcb45d4cc3264d26fcb5a5a0b2225c51  math/disc160/factor.kru
++941b80f28b076a90b10537a07970c2a163008306015a0c4ac407c8915c253243  math/disc160/int.kru
++ee8263074eb4a5064a941ca008d9eb289edc85647fda8118d7e0defd729630c2  math/disc160/mod.kru
++a31cdfe84e0f0aa55bf95d6d9ef951d8bf920edf5fae454fb3a317db94415734  math/disc160/prime.kru
++ba0a8c2868569f0453db1b2018c648a5f573c61e9213c5af589d686435454339  math/discrete160/combinatorics.kru
++242a07ef1eff420e4835730b23a18ade43cdfc6c960a55cff5d372cf67d1d612  math/discrete160/divisors.kru
++e08b384cd867e2104e6a8d099ee5de2e9e9e4484a1cc6f442e61676341935c3a  math/discrete160/modular.kru
++5ef07cb7a5f8598183c77e6e7dbe53c558d2d72d0ee36ef459094e79da55b26c  math/discrete160/number.kru
++b1b87b8b704117ab4831b86a8a4db8a717556766557e1ab2b3dd5c21dc641b85  math/discrete160/primes.kru
++de1e71b5fcf25e90f3331f5dfe7c15c5bc099f0f90e9689d5e39c217e713a3f7  math/i32/abs_diff.kru
++36e3f9acf65e705c92fdc6da1d0e1f50023aa91c4ea03847eeb1de6f235be1b3  math/i32/division.kru
++c2b1d370f75df1d6c38394e89e6b9b3f83399be670f4fad058a1fda9d1b8f975  math/i32/isqrt.kru
++8efc67c08281eab9c5a01bc13dc1349f4d955e3052e2ea3d18cadb020891a363  math/i32/pow.kru
++b02cafea4b96d7c3abb67dbb32f5846aa6bf486e1b8ce4f36b5f16041fb4f300  math/i32/saturating.kru
++c31ee53b92f4b7def9638e34b55eb10bc5676a71f34813d10cfc60b11d5b6722  math/i32/widening.kru
++808bfa4076c17b891f8338a6db53d858a2565ada37d18d3bcce3f83fada4cca7  math/i32/wrapping.kru
++d9dea1b5b61869e306fcce2840d61f19b7d1b2c4e3e50b790a85f23001c9dd2a  math/i64/abs_diff.kru
++6d2d9464b5aa4af6eda9ed83589b98b998ada2e821b34247ca87d0345f843777  math/i64/division.kru
++ec5d4331cbd77bc699ba294b465d9879425b1555271cda16e8f9ae76f17ddd56  math/i64/isqrt.kru
++5b71880af1e2f22ed8349e6ee709c391409b37517f2ca51b5fcc37de45f59cba  math/i64/pow.kru
++3d227ca60ee69a8f3686aa4f9cde3cd155a42fb96c0e3974d826218e48382bb4  math/i64/saturating.kru
++1d2f6498448e29a15c38b00b9014ac3cca50b26ba805522ce0002720e098a7e7  math/i64/wrapping.kru
++63510937b4f7edce3577de295b274e55b6f2d78ede2a0b0e56b37ec4cefe1b50  math/int.kru
++de04d29d257331681cc0a98c526f21d61107dcc9f2cfea5dd40da1ad0744f457  math/int/abs_wrapping.kru
++0068af6ca98ce91cc9858e12d0ba892bc3c83340a62aba397256479bf1bdc64d  math/int/clamp_ordered.kru
++61609c933de9e0b738d4c8e24e2356381950d96cfabf67e1ff2ef3a13b8c186d  math/int/max.kru
++52078c5f83d25ed577278b5d5b96086e39fa51901dee1068fa21c98029935695  math/int/min.kru
++b89ea8d53c605b1a4ab914dd50eeac8dd3bc5a3c7afc8c702691e3abba94c0b1  math/int/pow_wrapping_nonneg.kru
++f499341b1a741bffa8d10f56bfb30d680d832cd01bf375aa69efc5d30dc7538d  math/int/sign.kru
++302a5cd57416c8c0acaa4cbe52c69a227b0f20469e32a839e3982647ff101339  math/int/square_wrapping.kru
++65a36c4d75798da65d9fd88b350ff9230469097efeef77b059a921cdd48fcf40  math/nt164/mont.kru
++b8fe8b1fad9364e7229ef2ad6715b501955300204dd7496fb97c0cbc3dcd5644  math/nt164/reduce.kru
++8a6eb2c991705d0de0fc3aca78d39f56dea3c415cf6e85ae4e9fcfb82fa277cd  math/nt164/rho.kru
++bd89a656bea9c53b1f22add29546cbb40146c9b30aff2fa673b6f18898aca4e6  math/number_theory.kru
++02d3ef213d83075163c10a54875a0feb0a286fd7e9df75f5f869203d55ad6e0a  math/real160/bits.kru
++ce2f283884ed0e186f71a80b96a5c14ef3214cee649976a53c9771fed8a73c1f  math/real160/compact.kru
++0f6970f5537d2a11f2c01eb9f37072cac1b120429fc3c7dcb2b4dc8618de9405  math/real160/cvt.kru
++a633f0b95ada7d145641c308e37688ee3fb693dd865b40127bdc74a661b2ac50  math/real160/exp.kru
++3abb8611dc1188f71bdf66d7c824b001377d59cf206e4b6cddbfd0e32a54252a  math/real160/hyperbolic.kru
++2c810b550fa9fc6dc58b1473af78dc8d8394a8516edadbc2b996931ae034903f  math/real160/ipow.kru
++bc5cd1dd9036fb61a508edf7a3ab524fd4a391742fef9e1d8a5d86f3fad3fcf6  math/real160/log.kru
++3a7970ada49745e948f1551c897258770576eb154f3d3ae11bd420fcd2de4895  math/real160/mix.kru
++6f745c61fd84ff7e9c6abf7915afd387603f36254775ee84da44457384f77720  math/real160/next.kru
++d14b42c7b584e1628d26d0a2e952143398a26b43d8b1d3d686ad1865e91f5cb8  math/real160/power.kru
++f3b2f6d45e412320244ac7b4e464000e38a44d2dd137bdec297f502f332c0299  math/real160/reduce.kru
++93a2f209549aae2077394bcd7ec16710c23e395438a4b23a58af24443b1a1c7d  math/real160/roots.kru
++3a30d9bde3bee815d1edc201fd0a0b32be9f1a9509c56e67aa54d69e156f6b62  math/real160/round.kru
++645d5ae9aec065b9a5749bfeaaaa9102c4f509736765038da93c7ec390d59f7a  math/real160/scaling.kru
++a230822ad86c280ea9fa06a85bc13e6cd422e396e69d74a192d79d1501404e44  math/real160/spec.kru
++6ad50f64f344c66741185e5fe9b38a3396c9a1e6aaef028a546ff24318d6a9d5  math/real160/trig.kru
++7a875a5287afb200699517ec0ef00e3f3551cc000476a9ab8b0fe9b9a0c9bf8c  math/real160/trigred.kru
++5f0934264442d4f3f4894d5361bf82b00dcda29827a304698f0a1fcd7deda732  math/u32/abs_diff.kru
++d5937519653fa0bf81cf63ddbc62121bb13ce10b8a64d386fcea282a79156352  math/u32/affine_advance.kru
++37e8f6d4bdcc8a35bc766a4e8b57a4b6ad24c4058486499b447f607a4cbfefa1  math/u32/bitops/bitlen.kru
++cf04bff2e3a7cc35f5547cd47497a1fab255a2ed52460ec85a5e7a1800f69413  math/u32/bitops/bswap.kru
++f6b19fd12ea1eb61245ee862fc299f909fa496a15d19997f8a3d8e8f83c4174a  math/u32/bitops/clz.kru
++6c05eb25064898ed1cfa3ca575cb4d84f7db0cb37e482637cec8e6a267475a54  math/u32/bitops/ctz.kru
++44985e7174d3671210cd03a0023f3c8be6e4f52d01b0fbb701af79803f74e430  math/u32/bitops/popcount.kru
++c91dca0ed1839b772c86627a0ae2faaf1bbb03aef3f91e0deb27112184b56a26  math/u32/bitops/revbits.kru
++6104e7571f5f61419f8b73f09d5d7daaf98accdbd37f439f3e785d1d1a9d77d7  math/u32/bitops/rotl.kru
++d8a05090288ee07aaea1455c72ea303f7dd0c7ca952691f196eb1c4823faa03b  math/u32/bitops/rotr.kru
++6479fbec28656af386596039f065d7ffc4433c82f6de0bf8093ed0f6831694b1  math/u32/division.kru
++a9e7be16acb5e7dcb3b90c7cd04712fbbf98c567264ba5a03660655ffdf6d4da  math/u32/isqrt.kru
++3d12950e115ef3b60ae20e0187aff9a59ef4d1f791a2cc9c018a19762ee457c1  math/u32/pow.kru
++a40485a2fe25bb20d884161538a694e73f6ee7b417e2b4088ac5c8ee18884ebc  math/u32/saturating.kru
++4125a21000c0a634c98f4f530a2c793629125e0d3356a6e12af26f14202d6d3f  math/u32/widening.kru
++8a004e50d87caa73b991d6f3089879dc8db25ac75a15d566da8718bae2b1824c  math/u32/wrapping.kru
++49a1e110852451b30c74a5a604b3f5022f370368b681b7bc233d916784bfc064  math/u64/abs_diff.kru
++6444db3fdafc97e47fe4e8fd6bdaf3e34a0f1741bbb2c335d9e4a09f9ba1a326  math/u64/affine_advance.kru
++db2add5862007a90034081a571c84de3d6cdf27dfcfd03d42c8efec52967064e  math/u64/bitops/bitlen.kru
++ce8286714320f723c94d164dee1e6a36e816ee48158043617ac941f3a7c58e51  math/u64/bitops/bswap.kru
++d915f85237db33ad425c0b47eeaefc65c389795e17e25446a178fbccb6ed80b2  math/u64/bitops/clz.kru
++339aedb4d0b71f61ddc84c303bfdee6fb1b81fd90a824dfdc9ace568178bc2f4  math/u64/bitops/ctz.kru
++b8c0e7eafed4f4143cdb3eb877e0d481aca1de427fee4c2f524fc04b0067bc7d  math/u64/bitops/popcount.kru
++009fd40b74086eb57766fcbf168b2d24c29e8386db8df154a5e4aacd31526db0  math/u64/bitops/revbits.kru
++454662a4c5c8f4a073576b7c5f8933947d24135a7a29cfca98ccb45752848d67  math/u64/bitops/rotl.kru
++304b49d3697e9b9c01b3df233f97e63a706bd9bc4a59f2de1ef5ba06f9662fbd  math/u64/bitops/rotr.kru
++728d4e909d607db76ce0734d7e1ed12395989a2b80189ddc9ec6d30d8e3f3d7c  math/u64/division.kru
++05c95aff08a3bf89a7597dad4e09102d0388d494a663ca3d070b4e9d804a4ed0  math/u64/isqrt.kru
++1670ebdec2e788a1651c1e1bd71383d30e319a0412836460fdb6f8fa0f6a7671  math/u64/pow.kru
++eb252a829d0dd92174a7a7a4fd1af4423050ffa9f6b9af6101d0f7641384448c  math/u64/saturating.kru
++3db20df773b622cb23597c35f6439becd51baa4e8903ac47763bbddef57e36d7  math/u64/wrapping.kru
+--- a/stdlib/math/disc160/comb.kru
++++ b/stdlib/math/disc160/comb.kru
+@@ -8,12 +8,42 @@
+     while i <= n { r = r * i; i = i + 1u64 }
+     ret r
+ }
++// Exact bounded Fibonacci. Seed F(q) and F(q+1) from packed byte
++// constants for q=floor(n/8), then consume the three remaining index bits.
+ fn math::disc160::comb::fibonacci(n:u64)->u64 {
+     if n > 93u64 { ret 0u64 }
+-    var a := 0u64
++    // The low sixteen exact values fit in three packed immediates.
++    if n < 8u64 { ret (939006032783409408u64 >> (n << 3u64)) & 255u64 }
++    if n < 12u64 { ret (1496785429u64 >> ((n-8u64) << 3u64)) & 255u64 }
++    if n < 16u64 { ret (171701355011440784u64 >> ((n-12u64) << 4u64)) & 65535u64 }
++    let q := n >> 3u64
++    let shift := (q & 7u64) << 3u64
++    var pa := 939006032783409408u64
++    var pb := 1516877467112046849u64
++    if q >= 8u64 { pa = 1496785429u64; pb = 2421765922u64 }
++    var a := (pa >> shift) & 255u64
++    var b := (pb >> shift) & 255u64
++    var bit := 4u64
++    while bit != 0u64 {
++        let even := a * (b + b - a)
++        let odd := a*a + b*b
++        if (n & bit) == 0u64 { a = even; b = odd } else { a = odd; b = even + odd }
++        bit = bit >> 1u64
++    }
++    ret a
++}
++// Fibonacci modulo 2^64 for any u64 index. Each iteration consumes one bit.
++fn math::disc160::comb::fibonacci_wrapping(n:u64)->u64 {
++    if n == 0u64 { ret 0u64 }
++    var bit := (1u64 << (63u64 - clz64(n))) >> 1u64
++    var a := 1u64
+     var b := 1u64
+-    var i := 0u64
+-    while i < n { let next := a + b; a = b; b = next; i = i + 1u64 }
++    while bit != 0u64 {
++        let even := a * (b + b - a)
++        let odd := a*a + b*b
++        if (n & bit) == 0u64 { a = even; b = odd } else { a = odd; b = even + odd }
++        bit = bit >> 1u64
++    }
+     ret a
+ }
+ fn math::disc160::comb::binomial(n:u64,k:u64)->u64 {
+--- a/stdlib/math/discrete160/combinatorics.kru
++++ b/stdlib/math/discrete160/combinatorics.kru
+@@ -8,12 +8,42 @@
+     while i <= n { r = r * i; i = i + 1u64 }
+     ret r
+ }
++// Exact bounded Fibonacci. Seed F(q) and F(q+1) from packed byte
++// constants for q=floor(n/8), then consume the three remaining index bits.
+ fn math::discrete160::combinatorics::fibonacci(n:u64)->u64 {
+     if n > 93u64 { ret 0u64 }
+-    var a := 0u64
++    // The low sixteen exact values fit in three packed immediates.
++    if n < 8u64 { ret (939006032783409408u64 >> (n << 3u64)) & 255u64 }
++    if n < 12u64 { ret (1496785429u64 >> ((n-8u64) << 3u64)) & 255u64 }
++    if n < 16u64 { ret (171701355011440784u64 >> ((n-12u64) << 4u64)) & 65535u64 }
++    let q := n >> 3u64
++    let shift := (q & 7u64) << 3u64
++    var pa := 939006032783409408u64
++    var pb := 1516877467112046849u64
++    if q >= 8u64 { pa = 1496785429u64; pb = 2421765922u64 }
++    var a := (pa >> shift) & 255u64
++    var b := (pb >> shift) & 255u64
++    var bit := 4u64
++    while bit != 0u64 {
++        let even := a * (b + b - a)
++        let odd := a*a + b*b
++        if (n & bit) == 0u64 { a = even; b = odd } else { a = odd; b = even + odd }
++        bit = bit >> 1u64
++    }
++    ret a
++}
++// Fibonacci modulo 2^64 for any u64 index. Each iteration consumes one bit.
++fn math::discrete160::combinatorics::fibonacci_wrapping(n:u64)->u64 {
++    if n == 0u64 { ret 0u64 }
++    var bit := (1u64 << (63u64 - clz64(n))) >> 1u64
++    var a := 1u64
+     var b := 1u64
+-    var i := 0u64
+-    while i < n { let next := a + b; a = b; b = next; i = i + 1u64 }
++    while bit != 0u64 {
++        let even := a * (b + b - a)
++        let odd := a*a + b*b
++        if (n & bit) == 0u64 { a = even; b = odd } else { a = odd; b = even + odd }
++        bit = bit >> 1u64
++    }
+     ret a
+ }
+ fn math::discrete160::combinatorics::binomial(n:u64,k:u64)->u64 {
+--- a/stdlib/math/discrete160/number.kru
++++ b/stdlib/math/discrete160/number.kru
+@@ -38,6 +38,7 @@
+         if y >= x { ret x }
+         x = y
+     }
++    ret x
+ }
+ fn math::discrete160::number::is_square(n:u64)->u64 {
+     let r := math::discrete160::number::isqrt(n)
+--- a/stdlib/math/discrete160/primes.kru
++++ b/stdlib/math/discrete160/primes.kru
+@@ -16,8 +16,9 @@
+ }
+ fn math::discrete160::primes::is_prime(n:u64)->u64 {
+     if n < 2u64 { ret 0u64 }
+-    if n % 2u64 == 0u64 { if n == 2u64 { ret 1u64 }; ret 0u64 }
+-    if n % 3u64 == 0u64 { if n == 3u64 { ret 1u64 }; ret 0u64 }
++    if n <= 3u64 { ret 1u64 }
++    if n % 2u64 == 0u64 { ret 0u64 }
++    if n % 3u64 == 0u64 { ret 0u64 }
+     let s := ctz64(n - 1u64)
+     let d := (n - 1u64) >> s
+     if math::discrete160::primes::witness(n,d,s,2u64) == 0u64 { ret 0u64 }
+--- a/stdlib/math/u32/bitops/bitlen.kru
++++ b/stdlib/math/u32/bitops/bitlen.kru
+@@ -1,12 +1,4 @@
+-// R83: binary classification, at most 5 decisions.
++// The native count is defined on zero and returns the full word width.
+ fn math::u32::bitops::bitlen(value: u32) -> u32 {
+-    if value == 0u32 { ret 0u32 }
+-    var x := value
+-    var n := 0u32
+-    if x >= 65536u32 { n = n + 16u32; x = x >> 16u32 }
+-    if x >= 256u32 { n = n + 8u32; x = x >> 8u32 }
+-    if x >= 16u32 { n = n + 4u32; x = x >> 4u32 }
+-    if x >= 4u32 { n = n + 2u32; x = x >> 2u32 }
+-    if x >= 2u32 { n = n + 1u32; x = x >> 1u32 }
+-    ret n + 1u32
++    ret 32u32 - clz32(value)
+ }
+--- a/stdlib/math/u64/bitops/bitlen.kru
++++ b/stdlib/math/u64/bitops/bitlen.kru
+@@ -1,13 +1,4 @@
+-// R83: binary classification, at most 6 decisions.
++// The native count is defined on zero and returns the full word width.
+ fn math::u64::bitops::bitlen(value: u64) -> u32 {
+-    if value == 0u64 { ret 0u32 }
+-    var x := value
+-    var n := 0u32
+-    if x >= 4294967296u64 { n = n + 32u32; x = x >> 32u64 }
+-    if x >= 65536u64 { n = n + 16u32; x = x >> 16u64 }
+-    if x >= 256u64 { n = n + 8u32; x = x >> 8u64 }
+-    if x >= 16u64 { n = n + 4u32; x = x >> 4u64 }
+-    if x >= 4u64 { n = n + 2u32; x = x >> 2u64 }
+-    if x >= 2u64 { n = n + 1u32; x = x >> 1u64 }
+-    ret n + 1u32
++    ret cast<u32>(64u64 - clz64(value))
+ }
+--- a/tests/r298/test_contracts_and_proofs.py
++++ b/tests/r298/test_contracts_and_proofs.py
+@@ -36,8 +36,9 @@
+  t=time.perf_counter()
+  with tempfile.TemporaryDirectory(prefix='kru-r298-contracts-') as td:
+   d=Path(td)
++  expected_release=(ROOT/"VERSION").read_bytes().strip()+b" "
+   for flag in ("--version","help"):
+-   p=run([ROOT/"kru",flag]);check(p.returncode==0 and b"R307" in p.stdout,(flag,"stale CLI release label"))
++   p=run([ROOT/"kru",flag]);check(p.returncode==0 and p.stdout.startswith(b"Kru "+expected_release),(flag,"stale CLI release label"))
+   # Every bit of every field in an actual nontrivial exported affine plan.
+   src,blobs=export(d,'proof',small_loop());check(len(v.verify(*blobs))==1,'valid proof rejected')
+   for i in range(len(blobs[2])*8):
+--- a/tests/r298/test_publication_adversarial.py
++++ b/tests/r298/test_publication_adversarial.py
+@@ -28,6 +28,7 @@
+    from test_capacity import shape
+    src.write_bytes(shape(1024,64))
+   if os.environ.get('KRU_TEST_LEAF_PUBLICATION')=='1':src.write_bytes((ROOT/'tests/r306/affine_leaf.kru').read_bytes())
++  if os.environ.get('KRU_TEST_LOOKUP_PUBLICATION')=='1':src.write_bytes((ROOT/'tests/r308/loop.kru').read_bytes())
+   if os.environ.get('KRU_TEST_RECURRENCE_PUBLICATION')=='1':src.write_bytes((ROOT/'tests/r307/recurrence.kru').read_bytes())
+   obj=d/'stop.o';stop=d/'stop'
+   p=run(['as','--64','--defsym','C294_TEST_STOP_BEFORE_COMMIT=1','-I',ROOT,'-o',obj,ROOT/'compiler/machine/wide179.S']);check(p.returncode==0,p.stderr)
+--- a/tests/r307/test_recurrence.py
++++ b/tests/r307/test_recurrence.py
+@@ -133,7 +133,7 @@
+     vals=list(dict.fromkeys(vals))
+     lines=['#include <stdint.h>',f'extern uint{width}_t guarded_call(uint{width}_t);','int main(void){']
+     for i,n in enumerate(vals):
+-        lines.append(f'if(guarded_call(UINT{width}_C(0x{n:x}))!=UINT{width}_C(0x{oracle(n):x}))return {i+1};')
++        lines.append(f'if(guarded_call(UINT{width}_C(0x{n:x}))!=UINT{width}_C(0x{oracle(n):x}))return {i%254+1};')
+     (d/'host.c').write_text('\n'.join(lines+['return 0;}']))
+     for cc in (os.getenv('KRU_BENCH_GCC','gcc'),os.getenv('KRU_BENCH_CLANG','clang')):
+         checked([cc,'-O2',d/'host.c',d/'guard.S','-o',d/'host'])
+--- /dev/null
++++ b/tests/r308/imports.kru
+@@ -0,0 +1,10 @@
++use std::math::disc160::comb as comb;
++use std::math::u64::bitops::bitlen as length;
++pub fn main()->i32 {
++    assert_equal(length(0u64),0u32)
++    assert_equal(length(9223372036854775808u64),64u32)
++    assert_equal(comb::fibonacci(93u64),12200160415121876738u64)
++    assert_equal(comb::fibonacci(94u64),0u64)
++    assert_equal(comb::fibonacci_wrapping(94u64),1293530146158671551u64)
++    ret 0
++}
+--- /dev/null
++++ b/tests/r308/loop.kru
+@@ -0,0 +1,9 @@
++fn evolve(n:i32)->i32{
++    var a:i32=7; var b:i32=20; var i:i32=0;
++    while i<n{let t:i32=5*b+3*a; a=b; b=t; i=i+1;}
++    ret a;
++}
++fn main()->i32{
++    if evolve(16)==-828068168{ret 19;}
++    ret 1;
++}
+--- /dev/null
++++ b/tests/r308/masked.kru
+@@ -0,0 +1,8 @@
++fn evolve(n:u64)->u64{
++    var a:u64=7; var b:u64=20; var i:u64=0;
++    while i<(n&15){let t:u64=5*b+3*a; a=b; b=t; i=i+1;}
++    ret a;
++}
++fn main()->i32{
++    if evolve(18446744073709551615)==557902125305{ret 19;}ret 1;
++}
+--- /dev/null
++++ b/tests/r308/test_coverage_contract.py
+@@ -0,0 +1,18 @@
++#!/usr/bin/env python3
++"""Coverage bookkeeping schema, not a replacement for executing regressions."""
++from pathlib import Path
++import json
++ROOT=Path(__file__).resolve().parents[2]
++r=json.loads((ROOT/'R308-Coverage-Matrix.json').read_text());dims=set(r['required_dimensions']);seen=set()
++for feature in r['features']:
++ assert feature['id'] not in seen;seen.add(feature['id'])
++ assert feature['status'] in ('implemented_bounded','blocked') and feature['scope']
++ covered=feature['dimensions'];na=feature.get('not_applicable',{})
++ assert not set(covered)&set(na) and set(covered)|set(na)==dims
++ assert all(isinstance(s,str) and s.strip() for s in [*covered.values(),*na.values()])
++ assert feature['tests'] and feature['uncovered']
++ for path in feature['tests']:assert (ROOT/path).is_file(),path
++assert r['v1_retirement_gate']==r['all_competitor_gate']=='BLOCKED'
++assert r['schema_check_is_not_semantic_proof'] is True
++for name in ('AGENTS.md','TESTING_REQUIREMENTS.md'):assert (ROOT/name).is_file()
++print(json.dumps({'coverage_contracts':len(seen),'required_dimensions':len(dims),'bookkeeping':'passed; semantic tests run separately','full_v1':'BLOCKED'}))
+--- /dev/null
++++ b/tests/r308/test_generated.py
+@@ -0,0 +1,104 @@
++"""Seeded differential tests for branching integer loops and redefined locals."""
++from pathlib import Path
++import json
++import random
++import shutil
++import tempfile
++from test_tables import CLI, PREVIOUS, Packet, WIDTH, compile_file, driver, module, run
++
++
++def program(rng, tag):
++    f=Packet()
++    arg=f.var(tag)
++    width=WIDTH[tag]
++    wide=width==64
++    mask=(1<<width)-1
++    and_, xor_, or_ = (26,27,28) if wide else (19,20,21)
++    shl, sar, shr = (29,30,34) if wide else (22,23,41)
++    bound_mask=rng.choice([7,15,31,63,127])
++    bound=f.emit(and_,f.var(tag),arg,f.const(bound_mask,tag))
++    i=f.const(0,tag)
++    seed=[rng.randint(-200,200) for _ in range(3)]
++    slots=[f.const(x,tag) for x in seed]
++    one=f.const(1,tag)
++    cond=f.var()
++    shift=rng.choice([0,1,3,7,width-1])
++    shift_slot=f.const(shift,tag)
++    threshold=rng.randrange(2,7)
++    pivot=f.const(threshold,tag)
++    f.label("head")
++    lt={1:12,2:24,3:33,4:37}[tag]
++    f.emit(lt,cond,i,bound)
++    f.jump("end",cond)
++    f.emit(lt,cond,i,pivot)
++    f.jump("late",cond)
++    branches=[]
++    for arm in range(2):
++        if arm:
++            f.label("late")
++        history=[]
++        for _ in range(rng.randint(3,8)):
++            op=rng.choice(["+","-","*","^","&","|","<<",">>","sar","copy"])
++            dst,src,other=(rng.randrange(3) for _ in range(3))
++            codes={"+":2,"-":3,"*":4,"^":xor_,"&":and_,"|":or_,"<<":shl,">>":shr,"sar":sar,"copy":11}
++            right=shift_slot if op in ("<<",">>","sar") else slots[other]
++            f.emit(codes[op],slots[dst],slots[src],0 if op=="copy" else right)
++            history.append((op,dst,src,other))
++        if not arm:
++            f.jump("merge")
++        branches.append(history)
++    f.label("merge")
++    f.emit(2,i,i,one)
++    f.jump("head")
++    f.label("end")
++    f.emit(14 if wide else 9,cond,slots[0],slots[1])
++    f.jump("unequal",cond)
++    f.emit(2,slots[2],slots[2],one)
++    f.label("unequal")
++    f.emit(6,slots[2])
++
++    def oracle(n):
++        values=[x&mask for x in seed]
++        for i in range(n&bound_mask):
++            for op,dst,src,other in branches[int(i>=threshold)]:
++                a,b=values[src],values[other]
++                signed=a if a<(1<<(width-1)) else a-mask-1
++                values[dst]={"+":a+b,"-":a-b,"*":a*b,"^":a^b,"&":a&b,"|":a|b,
++                             "<<":a<<shift,">>":a>>shift,"sar":signed>>shift,"copy":a}[op]&mask
++        return (values[2]+(values[0]==values[1]))&mask
++    return f,oracle
++
++
++def main(folder):
++    rng=random.Random(30899401)
++    cases=executions=0
++    for tag in WIDTH:
++        for j in range(16):
++            f,oracle=program(rng,tag)
++            wd=folder/f"{tag}-{j}"
++            wd.mkdir()
++            src=wd/"case.ir"
++            src.write_bytes(module([(driver(tag),0,1),(f,1,tag)]))
++            release=compile_file(CLI,"cfg-native",src,wd/"new")
++            baseline=compile_file(PREVIOUS,"cfg-native",src,wd/"old")
++            assert release!=baseline,wd
++            compile_file(CLI,"cfg-native",src,wd/"stack",["--stack-only"])
++            for n in (*range(33),33,47,63,64,127,128,255):
++                expected=oracle(n).to_bytes(WIDTH[tag]//8,"little")
++                for exe in ("new","old","stack"):
++                    got=run([wd/exe],bytes([n]))
++                    assert (got.returncode,got.stdout,got.stderr)==(19,expected,b""),(wd,n,exe,got,expected)
++                    executions+=1
++            cases+=1
++    print(json.dumps({"seed":30899401,"generated_programs":cases,"exact_output_executions":executions},indent=2))
++
++
++if __name__=="__main__":
++    wd=Path(tempfile.mkdtemp(prefix="kru308-generated-"))
++    try:
++        main(wd)
++    except BaseException:
++        print("Failing inputs retained at",wd)
++        raise
++    else:
++        shutil.rmtree(wd)
+--- /dev/null
++++ b/tests/r308/test_import_inventory.py
+@@ -0,0 +1,35 @@
++"""Compile and execute a public import for every module in the release inventory."""
++from pathlib import Path
++import json
++import tempfile
++from test_library import CLI, ROOT, invoke
++
++
++def census(wd):
++    records=[]
++    for line in (ROOT/"compiler/resolver165/stdlib308.sha256").read_text().splitlines():
++        _,name=line.split()
++        qualified="std::"+name.removesuffix(".kru").replace("/","::")
++        source=wd/"check.kru"
++        source.write_text("use "+qualified+";\npub fn main()->i32{ret 19;}\n")
++        image=wd/"check"
++        got=invoke([CLI,"build",source,image])
++        row={"module":name,"status":got.returncode}
++        if got.returncode==0:
++            result=invoke([image])
++            assert (result.returncode,result.stdout,result.stderr)==(19,b"",b""),(name,result)
++            image.unlink()
++        else:
++            assert not image.exists() and got.returncode>0
++            row["diagnostic"]=got.stderr.decode().strip()
++        records.append(row)
++    return records
++
++
++if __name__=="__main__":
++    with tempfile.TemporaryDirectory(prefix="kru308-all-imports-") as tmp:
++        records=census(Path(tmp))
++    print(json.dumps({"modules":len(records),"build_and_run_passes":sum(r["status"]==0 for r in records),
++                      "failures":[r for r in records if r["status"]]},indent=2))
++    if any(r["status"] for r in records):
++        raise SystemExit(1)
+--- /dev/null
++++ b/tests/r308/test_library.py
+@@ -0,0 +1,151 @@
++"""Verify first-party imports, both combinatorics APIs and exact observable results."""
++from pathlib import Path
++import hashlib
++import json
++import math
++import os
++import random
++import shutil
++import struct
++import subprocess
++import tempfile
++
++ROOT=Path(__file__).resolve().parents[2]
++CLI=ROOT/"kru"
++MASK=(1<<64)-1
++IMPORTS="""use std::math::disc160::comb as shortcomb;
++use std::math::discrete160::combinatorics as longcomb;
++use std::math::u32::bitops::bitlen as bits32;
++use std::math::u64::bitops::bitlen as bits64;
++"""
++BODY="""
++fn check_word(n:u64, exact:u64, wrapped:u64, narrow:u32, wide:u32, root:u64, square:u64)->i32 {
++    assert_equal(shortcomb::fibonacci(n),exact)
++    assert_equal(longcomb::fibonacci(n),exact)
++    assert_equal(shortcomb::fibonacci_wrapping(n),wrapped)
++    assert_equal(longcomb::fibonacci_wrapping(n),wrapped)
++    assert_equal(bits32(cast<u32>(n & 4294967295u64)),narrow)
++    assert_equal(bits64(n),wide)
++    assert_equal(math::discrete160::number::isqrt(n),root)
++    assert_equal(math::discrete160::number::is_square(n),square)
++    ret 19
++}
++"""
++
++
++def python_fib(n):
++    # Independent full 2x2 matrix powering in the modular ring.
++    a,b,c,d=1,1,1,0
++    x,y=0,1
++    while n:
++        if n&1:
++            x,y=(a*x+b*y)&MASK,(c*x+d*y)&MASK
++        a,b,c,d=(a*a+b*c)&MASK,(a*b+b*d)&MASK,(c*a+d*c)&MASK,(c*b+d*d)&MASK
++        n >>= 1
++    return x
++
++
++def invoke(argv,data=b""):
++    env=dict(os.environ)
++    env.pop("KRU_DEV_STDLIB",None)
++    return subprocess.run(argv,input=data,capture_output=True,env=env,timeout=30)
++
++
++def main(wd):
++    src=wd/"public.kru"
++    number_import="use std::math::discrete160::number;\n"
++    smoke=IMPORTS+number_import+BODY+"pub fn main()->i32{ret check_word(93u64,12200160415121876738u64,12200160415121876738u64,7u32,7u32,9u64,0u64);}"
++    src.write_text(smoke)
++    for mode in ("build","unified-build"):
++        r=invoke([CLI,mode,src,wd/mode])
++        assert (r.returncode,r.stderr,r.stdout)==(0,b"",b""),(mode,r)
++    assert (wd/"build").read_bytes()==(wd/"unified-build").read_bytes()
++    rng=random.Random(308923)
++    nums=sorted(set(range(256))|{v&MASK for i in range(64) for v in ((1<<i)-1,1<<i,(1<<i)+1)}|
++                {MASK,MASK-1}|{rng.getrandbits(64) for _ in range(256)})
++    exact=[0,1]
++    for _ in range(2,94):
++        exact.append(exact[-1]+exact[-2])
++    batches=0
++    for start in range(0,len(nums),4):
++        checks=[]
++        for n in nums[start:start+4]:
++            bounded=exact[n] if n<94 else 0
++            modulo=python_fib(n)
++            r=math.isqrt(n)
++            checks.append(f"status=check_word({n}u64,{bounded}u64,{modulo}u64,{(n&0xffffffff).bit_length()}u32,{n.bit_length()}u32,{r}u64,{int(r*r==n)}u64)")
++        src.write_text(IMPORTS+number_import+BODY+"pub fn main()->i32{var status:=0\n"+"\n".join(checks)+"\nret status\n}\n")
++        exe=wd/("batch"+str(batches))
++        r=invoke([CLI,"build",src,exe])
++        assert (r.returncode,r.stdout,r.stderr)==(0,b"",b""),(start,r)
++        r=invoke([exe])
++        assert (r.returncode,r.stdout,r.stderr)==(19,b"",b""),(start,r)
++        batches+=1
++    src.write_text(smoke)
++    # One wrong upper bit must fail the public full-width assertion.
++    negative=wd/"wrong.kru"
++    negative.write_text(smoke.replace("93u64,12200160415121876738u64","93u64,12200160419416844034u64"))
++    assert invoke([CLI,"build",negative,wd/"negative"]).returncode==0
++    assert invoke([wd/"negative"]).returncode!=19
++    prime_file=wd/"primes.kru"
++    prime_text="use std::math::discrete160::primes as primes;\n"
++    # Trial division over a contiguous interval is independent of the library's
++    # Miller-Rabin path. The 61-bit Mersenne prime is also certified here by
++    # the Lucas-Lehmer recurrence in Python.
++    mersenne=(1<<61)-1
++    ll=4
++    for _ in range(59):
++        ll=(ll*ll-2)%mersenne
++    assert ll==0
++    known=[(1,0),(2,1),(3,1),(4,0),(mersenne,1),(mersenne*7,0),
++           (151*751*28351,0),(149491*747451*34233211,0),(MASK,0)]
++    checks="\n".join(f"assert_equal(primes::is_prime({n}u64),{v}u64)" for n,v in known)
++    prime_file.write_text(prime_text+"pub fn main()->i32{"+checks+"""
++    for i in 0..4096 { let n:=cast<u64>(i);var want:=1u64;var d:=2u64;
++    if n<2u64 {want=0u64}
++    while d*d<=n {if n%d==0u64 {want=0u64}d=d+1u64}
++    assert_equal(primes::is_prime(n),want) } ret 19;}""")
++    r=invoke([CLI,"build",prime_file,wd/"primes"])
++    assert r.returncode==0,r
++    r=invoke([wd/"primes"])
++    assert (r.returncode,r.stdout,r.stderr)==(19,b"",b""),r
++    # Use a private copy of the resolver and library. Change only this fixture.
++    # Check every installed module matches its pinned snapshot before mutation.
++    generation=(ROOT/".kru-current").resolve()
++    inventory=(ROOT/"compiler/resolver165/stdlib308.sha256").read_text().splitlines()
++    assert sorted(p.relative_to(generation/"stdlib").as_posix() for p in (generation/"stdlib").rglob("*.kru"))==[row.split()[1] for row in inventory]
++    for row in inventory:
++        digest,name=row.split()
++        p=generation/"stdlib"/name
++        assert not p.is_symlink() and hashlib.sha256(p.read_bytes()).hexdigest()==digest
++    isolated=wd/"private"
++    isolated.mkdir()
++    for n in ("kru","kru-stdlib-resolver"):
++        shutil.copy2(generation/n,isolated/n)
++    for n in ("compiler","runtime","build"):
++        (isolated/n).symlink_to(ROOT/n,target_is_directory=True)
++    shutil.copytree(generation/"stdlib",isolated/"stdlib")
++    dest=wd/"changed"
++    module=isolated/"stdlib/math/u64/bitops/bitlen.kru"
++    original=module.read_bytes()
++    module.write_bytes(original+b"\n")
++    r=invoke([isolated/"kru","build",src,dest])
++    assert r.returncode>0 and b"pin mismatch" in r.stderr and not dest.exists(),r
++    module.unlink()
++    module.symlink_to(generation/"stdlib/math/u64/bitops/bitlen.kru")
++    r=invoke([isolated/"kru","build",src,dest])
++    assert r.returncode>0 and r.stderr and not dest.exists(),r
++    module.unlink()
++    module.write_bytes(original)
++    resolver=isolated/"kru-stdlib-resolver"
++    resolver.write_bytes(resolver.read_bytes()+b"\0")
++    r=invoke([isolated/"kru","build",src,dest])
++    assert r.returncode>0 and r.stderr and not dest.exists(),r
++    print(json.dumps({"input_words":len(nums),"full_width_results":8*len(nums),"source_batches":batches,"primary_prime_checks":4096+len(known),"public_commands":2,
++                      "byte_identical_public_images":True,"authenticated_modules":len(inventory),
++                      "damaged_or_symlinked_inputs_rejected":3},indent=2))
++
++
++if __name__=="__main__":
++    with tempfile.TemporaryDirectory(prefix="kru308-library-") as tmp:
++        main(Path(tmp))
+--- /dev/null
++++ b/tests/r308/test_limits.py
+@@ -0,0 +1,102 @@
++"""Check exact ELF capacity and deterministic exhaustion of evaluator work."""
++from concurrent.futures import ThreadPoolExecutor
++import json
++from pathlib import Path
++import shutil
++import struct
++import sys
++import tempfile
++from test_tables import CLI, PREVIOUS, Packet, checked, driver, leaf, module, probe_compiler, run
++
++CAP = 8 * 1024 * 1024
++NOTE = b"module output limit reached with loop lookup tables"
++
++
++def near_cap(candidates, fillers):
++    funcs = [(driver(1),0,1)]
++    for i in range(candidates):
++        f,_ = leaf(1,"weighted",7+i)
++        funcs.append((f,1,1))
++    filler = Packet()
++    for i in range(16):
++        filler.const(1000+i)
++    tmp = filler.var()
++    for _ in range(100):
++        filler.emit(5,tmp,1+candidates+fillers,0,16)
++    filler.emit(6,tmp)
++    target = Packet()
++    for _ in range(16):
++        target.var()
++    target.emit(6,15)
++    return module(funcs+[(filler,0,1)]*fillers+[(target,16,1)])
++
++
++def main(wd):
++    def sample(tool,num,fill):
++        src = wd/f"{tool.parent.name}-{num}-{fill}.ir"
++        src.write_bytes(near_cap(num,fill))
++        out = src.with_suffix(".elf")
++        checked([tool,"cfg-native",src,out])
++        return out.stat().st_size
++    base = sample(PREVIOUS,1,0)
++    per_leaf = sample(PREVIOUS,2,0)-base
++    per_filler = sample(PREVIOUS,1,1)-base
++    for n in range(2,300):
++        prior = base+(n-1)*per_leaf
++        fillers = (CAP-prior)//per_filler
++        # Check eligibility and budget on the exact candidate count, before fillers.
++        if CAP-(prior+per_filler*fillers) < min(n,16)*100:
++            prefix = sample(CLI,n,0)
++            if prefix+per_filler*fillers>CAP:
++                break
++    else:
++        raise AssertionError("No boundary fixture found")
++    src=wd/"edge.ir"
++    src.write_bytes(near_cap(n,fillers))
++    old=wd/"r307"
++    checked([PREVIOUS,"cfg-native",src,old])
++    expected=old.read_bytes()
++    assert len(expected)==prior+per_filler*fillers
++    shared=wd/"shared"
++    with ThreadPoolExecutor(max_workers=3) as pool:
++        attempts=list(pool.map(lambda _:run([CLI,"cfg-native",src,shared]),range(3)))
++    successes=[r for r in attempts if r.returncode==0]
++    assert len(successes)==1 and successes[0].stderr.count(NOTE)==1 and not successes[0].stdout
++    assert shared.read_bytes()==expected
++    _, oracle=leaf(1,"weighted")
++    for n_input in (0,17,31,32,255):
++        r=run([shared],bytes([n_input]))
++        assert (r.returncode,r.stdout,r.stderr)==(19,oracle(n_input).to_bytes(4,"little"),b"")
++    src.write_bytes(near_cap(n,fillers+1))
++    for tool in (PREVIOUS,CLI):
++        out=wd/(tool.parent.name+"-excess")
++        r=run([tool,"cfg-native",src,out])
++        assert r.returncode>0 and r.stderr and not out.exists()
++    # More qualifying functions than a single module's evaluation budget.
++    # Late functions must keep their normal loop and metadata. Probe output
++    # is the exact production image; a second independent process must agree.
++    s=wd/"large.ir"
++    s.write_bytes(near_cap(120,0))
++    probe=probe_compiler(wd)
++    out=wd/"large"
++    rows=list(struct.iter_unpack("<II",checked([probe,s,out,"--cfg-native"])))
++    checked([CLI,"cfg-native",s,wd/"large-again"])
++    blob=out.read_bytes()
++    assert blob==(wd/"large-again").read_bytes()
++    decisions=[blob[o:o+5]==bytes.fromhex("83ff1f0f87") for o,length in rows[1:121]]
++    assert 1<sum(decisions)<120 and decisions==sorted(decisions,reverse=True),decisions
++    print(json.dumps({"elf_cap_bytes":CAP,"lookup_candidates":n,"filler_functions":fillers,
++        "bytes_with_lookup":prefix+per_filler*fillers,"bytes_after_retry":len(expected),
++        "r307_byte_identical":True,"publishers":3,"complete_winners":1,"over_cap_rejections":2,
++        "module_budget_candidates":120,"budget_selected":sum(decisions),"budget_generic":120-sum(decisions)},indent=2))
++
++
++if __name__=="__main__":
++    tmp=Path(tempfile.mkdtemp(prefix="kru308-cap-"))
++    try:
++        main(tmp)
++    except BaseException:
++        print("Failure retained at",tmp,file=sys.stderr)
++        raise
++    else:
++        shutil.rmtree(tmp)
+--- /dev/null
++++ b/tests/r308/test_source.py
+@@ -0,0 +1,74 @@
++"""Cross the public text, typed packet and native execution paths."""
++import json
++from pathlib import Path
++import random
++import shutil
++import sys
++import tempfile
++from test_tables import CLI, PREVIOUS, compile_file, run
++
++TYPES = ("i32","u32","i64","u64")
++
++
++def main(folder):
++    rng = random.Random(308479)
++    programs = runs = words = 0
++    for index,arg in enumerate(TYPES):
++        for out in TYPES:
++            for style in ("masked","guarded","branch"):
++                bits = int(out[1:])
++                seed = rng.randrange(1,100)
++                weight = rng.randrange(2,70)
++                salt = rng.randrange(1,31)
++                count = "n" if style=="guarded" else "(n&31)"
++                body = f"let y:{out}=a*{weight}+b;b=a+{salt};a=y;"
++                if style=="branch":
++                    body = f"if (i&1)==0{{a=a+b;}}else{{a=a*b+{salt};}}b=b+1;"
++                upper = 40 if style=="guarded" else (1 << (int(arg[1:])-(1 if arg.startswith("i") else 0)))-1
++                text = f"""
++fn evolve(n:{arg})->{out}{{var a:{out}={seed};var b:{out}=9;var i:{arg}=0;
++while i<{count}{{{body}i=i+1;}}ret a;}}
++fn show(x:{out})->i32{{var bit:{out}=1;for j in 0..{bits}{{
++if (bit&x)==0{{putc(48);}}else{{putc(49);}}bit=bit+bit;}}ret 19;}}
++fn main()->i32{{var n:{arg}=17;let c:i32=getc();if c==1{{n=32;}}if c==2{{n={upper};}}
++putc(80);let result:{out}=evolve(n);putc(81);ret show(result);}}"""
++                wd=folder/f"{arg}-{out}-{style}"
++                wd.mkdir()
++                src=wd/"source.kru"
++                src.write_text(text)
++                ir=wd/"source.ir"
++                compile_file(CLI,"emit-ir32",src,ir)
++                native=compile_file(CLI,"cfg-native",src,wd/"new")
++                assert native==compile_file(CLI,"cfg-native",ir,wd/"transport")
++                old=compile_file(PREVIOUS,"cfg-native",src,wd/"old")
++                assert old!=native,(arg,out,style)
++                compile_file(CLI,"cfg-native",src,wd/"stack",["--stack-only"])
++                for data,n in ((b"",17),(b"\1",32),(b"\2",upper)):
++                    a,b=seed,9
++                    for i in range(n if style=="guarded" else n&31):
++                        if style=="branch":
++                            a,b=(a+b if i%2==0 else a*b+salt),b+1
++                        else:
++                            a,b=a*weight+b,a+salt
++                        a &= (1<<bits)-1
++                        b &= (1<<bits)-1
++                    expected=b"PQ"+bytes(48+((a>>j)&1) for j in range(bits))
++                    for route in ("new","transport","old","stack"):
++                        got=run([wd/route],data)
++                        assert (got.returncode,got.stdout,got.stderr)==(19,expected,b""),(wd,n,route,got)
++                        runs+=1
++                        words+=len(expected)
++                programs+=1
++    print(json.dumps({"source_programs":programs,"source_vs_ir32_identical_images":programs,
++                      "executions":runs,"checked_output_bytes":words},indent=2))
++
++
++if __name__=="__main__":
++    wd=Path(tempfile.mkdtemp(prefix="kru308-source-"))
++    try:
++        main(wd)
++    except BaseException:
++        print("Failed source retained at",wd,file=sys.stderr)
++        raise
++    else:
++        shutil.rmtree(wd)
+--- /dev/null
++++ b/tests/r308/test_tables.py
+@@ -0,0 +1,252 @@
++"""Check guarded lookup tables against exact-word oracles and frozen native code."""
++from collections import Counter
++from pathlib import Path
++import json
++import os
++import random
++import shutil
++import struct
++import sys
++import tempfile
++
++ROOT = Path(__file__).resolve().parents[2]
++sys.path.insert(0, str(ROOT / "tests/r307"))
++from test_recurrence import CLI, MODES, Packet, checked, compile_file, external, module, probe_compiler, run
++
++PREVIOUS = next((ROOT / ".kru-releases").glob("r307-*")) / "kru"
++WIDTH = {1:32, 2:64, 3:64, 4:32}
++COUNT = Counter()
++
++
++def leaf(tag, kind, seed=7, extra=0):
++    """Two state words, a bounded or full loop count, and optional early effects."""
++    width = WIDTH[tag]
++    mask = (1 << width) - 1
++    wide = width == 64
++    less = {1:12, 2:24, 3:33, 4:37}[tag]
++    bitand, bitxor, bitor = (26,27,28) if wide else (19,20,21)
++    left, right, arithmetic = (29,34,30) if wide else (22,41,23)
++    f = Packet()
++    arg = f.var(tag)
++    limit = int(kind[4:]) if kind.startswith("mask") and kind[4:].isdigit() else 31 if kind in ("second_read","redefine","alias","mask_right") else 127
++    gate = f.const(limit,tag)
++    bound = f.emit(bitand, f.var(tag), gate if kind=="mask_right" else arg, arg if kind=="mask_right" else gate)
++    if kind=="redefine":
++        f.emit(11,arg,bound)
++    if kind=="alias":
++        f.emit(11,f.var(tag),arg)
++    i, one = f.const(0,tag), f.const(1,tag)
++    a, b = f.const(seed,tag), f.const(20,tag)
++    if kind=="second_read":
++        f.emit(2,a,a,arg)
++    flags, tmp, temp = f.var(), f.var(tag), f.var(tag)
++    shift, salt = f.const(5,tag), f.const(3,tag)
++    if kind == "high":
++        f.emit(25, a, imm=0x89abcdef)
++    if kind == "slow":
++        bound = f.const(3000,tag)
++    if kind in ("trap_hit","trap_miss","effect"):
++        pivot = f.const(17 if kind=="trap_hit" else 32,tag)
++        f.emit(9,flags,arg,pivot)
++        f.jump("safe",flags)
++        if kind=="effect":
++            f.emit(38,f.var(),f.const(75))
++        else:
++            f.emit(left,f.var(tag),one,f.const(width,tag))
++        f.label("safe")
++    for _ in range(extra):
++        f.emit(11, b, b)
++    f.label("head")
++    f.emit(less,flags,i,bound)
++    f.jump("end",flags)
++    if kind == "nonlinear":
++        f.emit(4,tmp,a,a)
++        f.emit(bitxor,a,tmp,b)
++        f.emit(2,b,b,one)
++    elif kind == "shifts":
++        f.emit(arithmetic,tmp,a,salt)
++        f.emit(left,temp,a,shift)
++        f.emit(bitxor,a,temp,tmp)
++        f.emit(right,tmp,b,one)
++        f.emit(bitor,b,tmp,a)
++    elif kind == "split":
++        f.emit(bitand,tmp,i,one)
++        f.emit(9,flags,tmp,one)
++        f.jump("even",flags)
++        f.emit(2,a,a,b)
++        f.jump("merge")
++        f.label("even")
++        f.emit(3,a,a,b)
++        f.label("merge")
++    else:
++        f.emit(4,tmp,b,shift)
++        f.emit(4,temp,a,salt)
++        f.emit(2,tmp,tmp,temp)
++        f.emit(11,a,b)
++        f.emit(11,b,tmp)
++    f.emit(2,i,i,one)
++    f.jump("head")
++    f.label("end")
++    if kind in ("byte","half"):
++        f.emit(bitand,a,a,f.const(255 if kind=="byte" else 65535,tag))
++    f.emit(6,a)
++
++    def oracle(n):
++        x = (0x89abcdef << 32) if kind == "high" else seed & mask
++        if kind=="second_read":
++            x = (x+n)&mask
++        y = 20
++        for j in range(3000 if kind=="slow" else n & limit):
++            if kind == "nonlinear":
++                x, y = (x*x ^ y) & mask, (y+1) & mask
++            elif kind == "shifts":
++                signed = x if x < (1 << (width-1)) else x - mask - 1
++                x = ((signed >> 3) ^ (x << 5)) & mask
++                y = (y >> 1) | x
++            elif kind == "split":
++                x = (x+y if j&1 else x-y) & mask
++            else:
++                x, y = y, (5*y+3*x) & mask
++        return x & (255 if kind=="byte" else 65535 if kind=="half" else mask)
++    return f, oracle
++
++
++def driver(tag):
++    main = Packet()
++    inp = main.emit(43,main.var())
++    value = main.const(0,tag)
++    # Read a full little-endian word bit by bit from the input byte. A selectable
++    # negative input is exercised independently by the foreign ABI checks.
++    for bit in range(8):
++        on = main.emit(19,main.var(),inp,main.const(1 << bit))
++        label = "skip" + str(bit)
++        main.jump(label,on)
++        main.emit(2,value,value,main.const(1 << bit,tag))
++        main.label(label)
++    out = main.emit(5,main.var(tag),1,value,1)
++    main.bytes(out)
++    main.emit(6,main.const(19))
++    return main
++
++
++def decode(image, width, expected, full_mask=None):
++    if full_mask is not None:
++        assert image[:3] == bytes([0x83,0xe7,full_mask])
++        assert image[3:8] == bytes.fromhex("89f8488d0d")
++        start = 12+struct.unpack_from("<i",image,8)[0]
++        op = image[12:start].hex()
++        size = {"0fb60401c3":1,"0fb70441c3":2,"8b0481c3":4,"488b04c1c3":8}[op]
++        assert len(image)==start+(full_mask+1)*size
++        assert [int.from_bytes(image[start+i*size:start+(i+1)*size],"little") for i in range(full_mask+1)]==expected[:full_mask+1]
++        return size
++    pos = int(width == 64)
++    assert image[:pos] == b"\x48"[:pos]
++    assert image[pos:pos+5] == bytes.fromhex("83ff1f0f87")
++    fallback = pos+9+struct.unpack_from("<i",image,pos+5)[0]
++    assert image[pos+9:pos+14] == bytes.fromhex("89f8488d0d")
++    start = pos+18+struct.unpack_from("<i",image,pos+14)[0]
++    ops = image[pos+18:start]
++    sizes = {"0fb60401c3":1, "0fb70441c3":2, "8b0481c3":4, "488b04c1c3":8}
++    size = sizes[ops.hex()]
++    assert fallback == start+32*size and fallback < len(image)
++    assert [int.from_bytes(image[start+i*size:start+(i+1)*size],"little") for i in range(32)] == expected
++    return size
++
++
++def case(directory, probe, tag, kind, seed, extra=0, slots=None, expected_selection=True, ffi=False, guest=False, full_mask=None):
++    folder = directory / f"{tag}-{kind}-{seed}-{extra}-{slots}"
++    folder.mkdir()
++    f, oracle = leaf(tag,kind,seed,extra)
++    if slots:
++        while len(f.tags) < slots:
++            f.var(tag)
++    src = folder / "in.ir"
++    src.write_bytes(module([(driver(tag),0,1),(f,1,tag)]))
++    images = {}
++    for route, cc, flags in (("new",CLI,[]),("old",PREVIOUS,[]),("stack",CLI,["--stack-only"])):
++        exe = folder/route
++        images[route] = compile_file(cc,"cfg-native",src,exe,flags)
++    assert images["stack"] == compile_file(PREVIOUS,"cfg-native",src,folder/"old-stack",["--stack-only"])
++    assert (images["new"] != images["old"]) == expected_selection, (folder, len(f.records),len(f.tags))
++    for mode in MODES[1:]:
++        assert compile_file(CLI,mode,src,folder/mode) == compile_file(PREVIOUS,mode,src,folder/(mode+"-old"))
++    COUNT["exact_frozen_stack_or_report_matches"] += len(MODES)
++    rows = list(struct.iter_unpack("<II",checked([probe,src,folder/"mapped","--cfg-native"])))
++    assert (folder/"mapped").read_bytes() == images["new"]
++    if expected_selection:
++        offset, length = rows[1]
++        body = images["new"][offset:offset+length]
++        size = decode(body,WIDTH[tag],[oracle(i) for i in range(32)],full_mask)
++        COUNT[f"decoded_{size}_byte_element_tables"] += 1
++        COUNT["table_entries_checked"] += 32 if full_mask is None else full_mask+1
++        if full_mask is not None:
++            COUNT["complete_domain_functions"] += 1
++        if ffi:
++            external(folder,folder/"new",rows,tag,oracle)
++    for n in (0,1,2,15,16,17,30,31,32,33,63,64,93,127,128,255):
++        trap = (kind=="trap_hit" and n==17) or (kind=="trap_miss" and n==32)
++        wanted = (101,b"",b"") if trap else (19,(b"K" if kind=="effect" and n==32 else b"")+oracle(n).to_bytes(WIDTH[tag]//8,"little"),b"")
++        for route in images:
++            got = run([folder/route],bytes([n]))
++            assert (got.returncode,got.stdout,got.stderr) == wanted,(tag,kind,n,route,wanted,got)
++            COUNT["whole_program_runs"] += 1
++    COUNT["valid_modules"] += 1
++    if guest:
++        from test_qemu import MODELS
++        q = os.getenv("KRU_QEMU_X86_64") or shutil.which("qemu-x86_64")
++        if not q:
++            raise RuntimeError("full test requires qemu-x86_64")
++        for model in MODELS:
++            exe = folder/"guest"
++            exe.unlink(missing_ok=True)
++            checked([q,"-cpu",model,ROOT/"kru-wide180",src,exe,"--cfg-native"])
++            assert exe.read_bytes() == images["new"]
++            COUNT["emulated_compiler_byte_matches"] += 1
++            for n in (0,31,32,93):
++                r = run([q,"-cpu",model,exe],bytes([n]))
++                assert (r.returncode,r.stdout,r.stderr)==(19,oracle(n).to_bytes(WIDTH[tag]//8,"little"),b"")
++                COUNT["emulated_program_runs"] += 1
++
++
++def main(directory):
++    probe = probe_compiler(directory)
++    import test_recurrence
++    for tag in WIDTH:
++        for kind in ("weighted","nonlinear","shifts","split","byte","half","effect","trap_hit","trap_miss","slow"):
++            seed = (0xf000000f if tag in (1,4) else -17) if kind=="shifts" else 7
++            case(directory,probe,tag,kind,seed,expected_selection=kind not in ("effect","trap_hit","slow"),
++                 ffi=kind in ("weighted","shifts","nonlinear","split"),guest="--qemu" in sys.argv and kind=="weighted")
++        for k in (5,15,19,30,31,32,63):
++            case(directory,probe,tag,"mask"+str(k),11,ffi=k in (5,31,63),expected_selection=k!=32,full_mask=k if k<32 else None)
++        for k in ("second_read","redefine","alias","mask_right"):
++            case(directory,probe,tag,k,11,ffi=True,full_mask=31 if k=="mask_right" else None)
++        case(directory,probe,tag,"mask0",11,expected_selection=False)
++        if WIDTH[tag]==64:
++            case(directory,probe,tag,"high",7,ffi=True)
++    case(directory,probe,1,"weighted",19,slots=64)
++    case(directory,probe,1,"weighted",19,slots=65,expected_selection=False)
++    length=len(leaf(1,"weighted")[0].records)+2
++    for limit in (64,65):
++        case(directory,probe,1,"weighted",31,extra=limit-length,expected_selection=limit==64)
++    valid = module([(driver(1),0,1),(leaf(1,"weighted")[0],1,1)])
++    for index, raw in enumerate((valid[:-1], valid[:64], valid+b"x", b"X"+valid[1:])):
++        p=directory/f"damaged-{index}.ir"
++        p.write_bytes(raw)
++        for mode in MODES:
++            dest=directory/"bad-out"
++            r=run([CLI,mode,p,dest])
++            assert r.returncode>0 and r.stderr and not r.stdout and not os.path.lexists(dest)
++            COUNT["invalid_input_rejections"]+=1
++    COUNT["foreign_abi_calls"] = test_recurrence.COUNT["foreign_abi_calls"]
++    print(json.dumps(COUNT,indent=2))
++
++
++if __name__=="__main__":
++    tmp=Path(tempfile.mkdtemp(prefix="kru308-correctness-"))
++    try:
++        main(tmp)
++    except BaseException:
++        print("Failed fixture retained at",tmp,file=sys.stderr)
++        raise
++    else:
++        shutil.rmtree(tmp)
+--- /dev/null
++++ b/tools/development/audit_r308.py
+@@ -0,0 +1,52 @@
++#!/usr/bin/env python3
++"""Clean-extract, verify, rebuild eight images and execute the complete gate.
++Usage: audit_r308.py ARCHIVE.zip NEW_EMPTY_PARENT AUDIT.json [--full]
++"""
++from pathlib import Path,PurePosixPath
++import hashlib,json,os,re,stat,subprocess,sys,zipfile
++
++def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
++
++def main():
++ archive=Path(sys.argv[1]).resolve();dest=Path(sys.argv[2]).resolve();report=Path(sys.argv[3]).resolve();full='--full' in sys.argv[4:]
++ if dest.exists():raise SystemExit('clean destination must not exist')
++ dest.mkdir(parents=True)
++ with zipfile.ZipFile(archive) as z:
++  assert z.testzip() is None
++  for i in z.infolist():
++   rel=PurePosixPath(i.filename)
++   if rel.is_absolute() or '..' in rel.parts:raise ValueError('unsafe archive member')
++   p=dest/rel;p.parent.mkdir(parents=True,exist_ok=True);mode=i.external_attr>>16
++   if stat.S_ISLNK(mode):p.symlink_to(os.fsdecode(z.read(i)))
++   elif i.is_dir():p.mkdir(exist_ok=True);p.chmod(mode&0o777)
++   else:p.write_bytes(z.read(i));p.chmod(mode&0o777)
++ roots=list(dest.iterdir());assert len(roots)==1 and roots[0].is_dir();root=roots[0]
++ for d,ds,fs in os.walk(root,followlinks=False):
++  for n in ds+fs:
++   p=Path(d)/n
++   if p.is_symlink():assert p.resolve().is_relative_to(root),'escaping link'
++ env=os.environ.copy();env['PYTHONDONTWRITEBYTECODE']='1'
++ report.with_suffix('.log').write_text('')
++ def run(args,timeout=1200):
++  print('$ '+' '.join(args),flush=True)
++  with report.with_suffix('.log').open('a') as log:
++   log.write('$ '+' '.join(args)+'\n');log.flush()
++   p=subprocess.run(args,cwd=root,env=env,stdout=log,stderr=subprocess.STDOUT,timeout=timeout)
++  if p.returncode:raise RuntimeError((args,p.returncode,str(report.with_suffix('.log'))))
++ run([sys.executable,'tools/development/verify_tree.py'])
++ names=['kru','kru-wide180','kru-phi-copies','kru-phi-edge-lower','kru-phi-machine','kru-phi-cfg-link','kru-ssa-machine','kru-stdlib-resolver']
++ generation=(root/'.kru-current').resolve();before={n:sha(generation/n) for n in names}
++ run(['sh','tools/development/rebuild_r308.sh'])
++ aftergen=(root/'.kru-current').resolve();after={n:sha(aftergen/n) for n in names}
++ assert before==after and generation.name==aftergen.name,'nonreproducible native rebuild'
++ run(['sh','tools/development/run_r308_checks.sh','--full' if full else '--quick'])
++ run([sys.executable,'tools/development/verify_tree.py'])
++ meta=json.loads((root/'KIT.json').read_text())
++ summary=report.with_suffix('.log').read_text()
++ verified=re.findall(r'^Verified (\d+) manifest files and (\d+) native pin/inventory references\.$',summary,re.M)
++ hashes=len((root/'SHA256SUMS').read_text().splitlines())
++ assert len(verified)>=2 and all(int(h)==hashes and int(n)==int(verified[0][1]) for h,n in verified)
++ result={'release':'R308','archive':archive.name,'archive_bytes':archive.stat().st_size,'archive_sha256':sha(archive),'zip_integrity':'passed','clean_extraction':'passed','manifest_hash_records':hashes,'symbolic_links_verified':meta['symlink_count'],'native_pin_inventory_references_verified':int(verified[-1][1]),'native_rebuild':'eight executables byte-identical; same generation selected','generation':generation.name,'executables':{n:{'sha256':before[n],'bytes':(generation/n).stat().st_size} for n in names},'regression_mode':'full' if full else 'quick','regressions':'passed','retirement_gate':'BLOCKED','all_competitor_performance_gate':'BLOCKED'}
++ report.write_text(json.dumps(result,indent=2)+'\n')
++ print(json.dumps(result,indent=2))
++if __name__=='__main__':main()
+--- /dev/null
++++ b/tools/development/check_r308_patch.py
+@@ -0,0 +1,72 @@
++#!/usr/bin/env python3
++"""Apply the source delta to exact R307, then rebuild and compare all images.
++
++Usage: check_r308_patch.py BASE.zip PATCH NEW_PARENT REPORT.json
++Generated release evidence and manifests are deliberately outside patch scope.
++"""
++from pathlib import Path, PurePosixPath
++import hashlib, json, os, stat, subprocess, sys, zipfile
++
++ROOT = Path(__file__).resolve().parents[2]
++BASE_SHA = '3473d695e0b13ccb44c83d670e2e48ac93fb8707975a1b242af64301732edfb7'
++NAMES = ['kru', 'kru-wide180', 'kru-phi-copies', 'kru-phi-edge-lower',
++         'kru-phi-machine', 'kru-phi-cfg-link', 'kru-ssa-machine','kru-stdlib-resolver']
++
++def sha(path):
++    return hashlib.sha256(path.read_bytes()).hexdigest()
++
++def main():
++    archive, patch, dest, report = [Path(s).resolve() for s in sys.argv[1:]]
++    assert sha(archive) == BASE_SHA, 'wrong baseline archive'
++    assert not dest.exists(), 'clean destination must not exist'
++    dest.mkdir(parents=True)
++    with zipfile.ZipFile(archive) as z:
++        assert z.testzip() is None
++        for i in z.infolist():
++            rel = PurePosixPath(i.filename)
++            assert not rel.is_absolute() and '..' not in rel.parts
++            p = dest / rel
++            p.parent.mkdir(parents=True, exist_ok=True)
++            mode = i.external_attr >> 16
++            if stat.S_ISLNK(mode):
++                p.symlink_to(os.fsdecode(z.read(i)))
++            elif i.is_dir():
++                p.mkdir(exist_ok=True)
++                p.chmod(mode & 0o777)
++            else:
++                p.write_bytes(z.read(i))
++                p.chmod(mode & 0o777)
++    roots = list(dest.iterdir())
++    assert len(roots) == 1 and roots[0].is_dir()
++    root = roots[0]
++    for p in root.rglob('*'):
++        if p.is_symlink():
++            assert p.resolve().is_relative_to(root), 'escaping baseline link'
++    logs = []
++    env = dict(os.environ, PYTHONDONTWRITEBYTECODE='1')
++    def run(args):
++        p = subprocess.run(args, cwd=root, env=env, capture_output=True, timeout=180)
++        logs.append('$ ' + ' '.join(map(str, args)) + '\n' +
++                    p.stdout.decode(errors='replace') + p.stderr.decode(errors='replace'))
++        report.with_suffix('.log').write_text('\n\n'.join(logs))
++        assert p.returncode == 0, (args, p.returncode, p.stderr[-1000:])
++    run(['patch', '--dry-run', '-p1', '-i', str(patch)])
++    run(['patch', '-p1', '-i', str(patch)])
++    run(['sh', 'tools/development/rebuild_r308.sh'])
++    expected = (ROOT / '.kru-current').resolve()
++    actual = (root / '.kru-current').resolve()
++    hashes = {n: sha(actual / n) for n in NAMES}
++    assert hashes == {n: sha(expected / n) for n in NAMES}
++    assert actual.name == expected.name
++    result = {
++        'release': 'R308', 'baseline_archive_sha256': BASE_SHA,
++        'patch_sha256': sha(patch), 'dry_run': 'passed', 'apply': 'passed',
++        'native_rebuild': 'all eight executables byte-identical to final R308 generation',
++        'selected_generation': actual.name, 'executables': hashes,
++        'scope': 'text-source patch; generated release evidence/manifests are distributed separately in the kit',
++    }
++    report.write_text(json.dumps(result, indent=2) + '\n')
++    print(json.dumps(result, indent=2))
++
++if __name__ == '__main__':
++    main()
+--- /dev/null
++++ b/tools/development/generate_r308_manifest.py
+@@ -0,0 +1,39 @@
++#!/usr/bin/env python3
++"""Offline R308 manifest and R308-generation link inventory.
++
++This is an unsigned integrity consistency audit, not a signature.
++"""
++import hashlib,json,os,stat
++from pathlib import Path
++root=Path(__file__).resolve().parents[2]
++# verify_tree.py selects this link inventory for the active R308 generation.
++skip={'SHA256SUMS','KIT.json','R308_SYMLINKS.json'}
++
++def hash_file(p):
++ h=hashlib.sha256()
++ with p.open('rb') as f:
++  for b in iter(lambda:f.read(1024*1024),b''):h.update(b)
++ return h.hexdigest()
++
++def main():
++ files=[];links={}
++ for dirname,dirs,names in os.walk(root,followlinks=False):
++  dirs[:]=sorted(x for x in dirs if x!='__pycache__')
++  for name in sorted([*dirs,*names]):
++   p=Path(dirname)/name;rel=p.relative_to(root).as_posix()
++   if p.is_symlink():links[rel]=os.readlink(p)
++   elif p.is_file() and rel not in skip:
++    if name.endswith(('.pyc','.pyo')) or name.startswith('.candidate.'):
++     raise ValueError(f'unclean build artifact found: {rel}')
++    files.append({'path':rel,'bytes':p.stat().st_size,'mode':stat.S_IMODE(p.stat().st_mode),'sha256':hash_file(p)})
++ files.sort(key=lambda x:x['path'])
++ linkfile=root/'R308_SYMLINKS.json'
++ linkfile.write_text(json.dumps(dict(sorted(links.items())),indent=2,sort_keys=True)+'\n')
++ files.append({'path':linkfile.name,'bytes':linkfile.stat().st_size,'mode':stat.S_IMODE(linkfile.stat().st_mode),'sha256':hash_file(linkfile)})
++ files.sort(key=lambda x:x['path'])
++ meta={'version':'R308','release_status':'Bounded scalar loop evaluation, versioned library imports and integer math; competitor target and v1 incomplete','base':'Kru R307 Native Recursion Working Kit','file_count':len(files),'symlink_count':len(links),'content_bytes':sum(f['bytes'] for f in files),'files':files}
++ (root/'KIT.json').write_text(json.dumps(meta,separators=(',',':'))+'\n')
++ records=[(v['path'],v['sha256']) for v in files]+[('KIT.json',hash_file(root/'KIT.json'))]
++ (root/'SHA256SUMS').write_text(''.join(f'{digest}  {path}\n' for path,digest in sorted(records)))
++ print('R308 sealed',len(records),'regular file hashes,',len(links),'links')
++if __name__=='__main__':main()
+--- /dev/null
++++ b/tools/development/make_r308_patch.py
+@@ -0,0 +1,27 @@
++#!/usr/bin/env python3
++"""Text-source delta from the exact published R307 ZIP.
++
++Generated executables, reports and integrity manifests are rebuilt separately.
++"""
++from pathlib import Path
++import difflib, hashlib, sys, zipfile
++ROOT=Path(__file__).resolve().parents[2]
++BASE_SHA='3473d695e0b13ccb44c83d670e2e48ac93fb8707975a1b242af64301732edfb7'
++
++def main():
++ baseline=Path(sys.argv[1]);out=Path(sys.argv[2])
++ assert hashlib.sha256(baseline.read_bytes()).hexdigest()==BASE_SHA,'wrong R307 baseline'
++ paths={'compiler/resolver165/stdlib308.sha256','README.md','AGENTS.md','TESTING_REQUIREMENTS.md','VERSION','R308-README.md','R308-Coverage-Matrix.json'}
++ for folder in ('stdlib','compiler','tests','benchmarks','tools/development','tools/verification'):
++  paths.update(p.relative_to(ROOT).as_posix() for p in (ROOT/folder).rglob('*') if p.is_file() and not p.is_symlink() and p.suffix in ('.S','.py','.sh','.kru','.md','.json','.ld','.pl'))
++ chunks=[];changed=[]
++ with zipfile.ZipFile(baseline) as z:
++  prefix=z.namelist()[0].split('/')[0]+'/';names=set(z.namelist())
++  for rel in sorted(paths):
++   key=prefix+rel;old=z.read(key).decode() if key in names else '';new=(ROOT/rel).read_text()
++   delta=list(difflib.unified_diff(old.splitlines(True),new.splitlines(True),fromfile='a/'+rel if key in names else '/dev/null',tofile='b/'+rel))
++   if delta:changed.append(rel);chunks.extend(delta)
++ out.write_text(''.join(chunks))
++ print(out.name,out.stat().st_size,'bytes;',len(changed),'changed text-source files')
++ for path in changed:print(path)
++if __name__=='__main__':main()
+--- /dev/null
++++ b/tools/development/package_r308.py
+@@ -0,0 +1,29 @@
++#!/usr/bin/env python3
++"""Deterministic ZIP with Unix symlinks and modes; output must be outside kit."""
++from pathlib import Path
++import hashlib,os,stat,sys,zipfile
++ROOT=Path(__file__).resolve().parents[2]
++
++def main():
++ out=Path(sys.argv[1]).resolve()
++ if out.is_relative_to(ROOT):raise SystemExit('archive destination must be outside kit')
++ base='Kru-R308-Loop-Working-Kit';entries=[ROOT]
++ for dirname,dirs,files in os.walk(ROOT,followlinks=False):
++  entries.extend(Path(dirname)/n for n in dirs+files)
++ with zipfile.ZipFile(out,'w',zipfile.ZIP_DEFLATED,compresslevel=9,strict_timestamps=False) as z:
++  for p in sorted(set(entries),key=lambda x:x.relative_to(ROOT).as_posix()):
++   rel=p.relative_to(ROOT).as_posix();name=base+('/'+rel if rel!='.' else '')
++   mode=p.lstat().st_mode
++   if stat.S_ISDIR(mode):name+='/'
++   info=zipfile.ZipInfo(name,(2026,11,21,0,0,0));info.create_system=3
++   info.external_attr=mode<<16
++   if p.is_symlink():data=os.fsencode(os.readlink(p))
++   elif p.is_dir():data=b''
++   else:data=p.read_bytes()
++   info.compress_type=zipfile.ZIP_DEFLATED
++   z.writestr(info,data,compress_type=zipfile.ZIP_DEFLATED,compresslevel=9)
++ with zipfile.ZipFile(out) as z:
++  bad=z.testzip()
++  if bad:raise RuntimeError(bad)
++ print(out.name,out.stat().st_size,hashlib.sha256(out.read_bytes()).hexdigest())
++if __name__=='__main__':main()
+--- /dev/null
++++ b/tools/development/rebuild_r308.sh
+@@ -0,0 +1,531 @@
++#!/bin/sh
++# R308 — build a complete independently verifiable release generation and
++# atomically change ONE pointer. Root migration is explicit and offline-only.
++# No mutation of root installed executable, SHA pin or CLI seed metadata in
++# the default workflow. Old generations remain for already-running readers.
++set -eu
++ROOT=$(CDPATH= cd -- "$(dirname -- "$0")/../.." && pwd)
++cd "$ROOT"
++functions=4096 input=4 output=8 strings=32778 locals=4096
++ssa_kib=16384 ssa_nodes=131072 ssa_edges=524288
++migrate=0
++while [ "$#" -gt 0 ]; do
++  key=$1; shift
++  case "$key" in
++    --migrate-root) migrate=1;;
++    --functions|--input-mib|--output-mib|--string-bytes|--locals|--ssa-kib|--ssa-nodes|--ssa-edges)
++      [ "$#" -gt 0 ] || { echo "Missing value for $key" >&2; exit 2; }
++      value=$1;shift
++      case "$value" in ''|*[!0-9]*) echo "Invalid integer: $value" >&2;exit 2;; esac
++      value=$(printf '%s' "$value" | sed 's/^0*//'); [ -n "$value" ] || value=0
++      [ "${#value}" -le 7 ] || exit 2
++      case "$key" in
++        --functions) functions=$value;; --input-mib) input=$value;;
++        --output-mib) output=$value;; --string-bytes) strings=$value;;
++        --locals) locals=$value;; --ssa-kib) ssa_kib=$value;;
++        --ssa-nodes) ssa_nodes=$value;; --ssa-edges) ssa_edges=$value;;
++      esac;;
++    --help|-h)
++      echo 'R308 generation publisher: [--migrate-root (offline once)] [--functions 256..65535] [--input-mib 4..256] [--output-mib 8..512] [--string-bytes 256..65535] [--locals 4096..8192] [--ssa-kib 2048..65536] [--ssa-nodes 131072|262144|524288] [--ssa-edges 524288|1048576|2097152]'
++      exit 0;;
++    *) echo "Unexpected option: $key" >&2; exit 2;;
++  esac
++done
++if [ "$functions" -lt 256 ] || [ "$functions" -gt 65535 ] ||
++   [ "$input" -lt 4 ] || [ "$input" -gt 256 ] ||
++   [ "$output" -lt 8 ] || [ "$output" -gt 512 ] ||
++   [ "$strings" -lt 256 ] || [ "$strings" -gt 65535 ] ||
++   [ "$locals" -lt 4096 ] || [ "$locals" -gt 8192 ] ||
++   [ "$ssa_kib" -lt 2048 ] || [ "$ssa_kib" -gt 65536 ] ||
++   { [ "$ssa_nodes" -ne 131072 ] && [ "$ssa_nodes" -ne 262144 ] && [ "$ssa_nodes" -ne 524288 ]; } ||
++   { [ "$ssa_edges" -ne 524288 ] && [ "$ssa_edges" -ne 1048576 ] && [ "$ssa_edges" -ne 2097152 ]; }; then
++  echo 'Invalid R284 build resource profile' >&2; exit 2
++fi
++for tool in as ld sha256sum perl grep cmp mktemp mkdir ln mv rm install sed flock cut strip chmod diff; do
++  command -v "$tool" >/dev/null || exit 2
++done
++exec 9>"$ROOT/.kru-build.lock"
++if ! flock -n 9; then echo 'kru: another native rebuild is already active' >&2; exit 75;fi
++# Fail closed on a malformed half-migrated installation.
++if [ -L "$ROOT/kru" ] && [ ! -L "$ROOT/kru-wide180" ]; then exit 75;fi
++if [ ! -L "$ROOT/kru" ] && [ -L "$ROOT/kru-wide180" ]; then exit 75;fi
++work=$(mktemp -d "$ROOT/.r308-rebuild.XXXXXXXX")
++stage=
++cleanup() {
++  code=$?
++  trap - EXIT HUP INT TERM
++  [ -z "$stage" ] || rm -rf -- "$stage"
++  rm -rf -- "$work"
++  exit "$code"
++}
++trap cleanup EXIT HUP INT TERM
++as --64 \
++  --defsym "KRU_MAX_FUNCTIONS=$functions" \
++  --defsym "KRU_MAX_INPUT_MIB=$input" \
++  --defsym "KRU_MAX_OUTPUT_MIB=$output" \
++  --defsym "KRU_MAX_STRING_BYTES=$strings" \
++  --defsym "KRU_MAX_LOCALS=$locals" \
++  --defsym "KRU_SSA_BUDGET_KIB=$ssa_kib" \
++  --defsym "KRU_SSA_NODES=$ssa_nodes" \
++  --defsym "KRU_SSA_EDGES=$ssa_edges" \
++  -I "$ROOT" -o "$work/backend.o" compiler/machine/wide179.S
++ld -s -pie --no-dynamic-linker --build-id=none -z noexecstack \
++  -o "$work/kru-wide180" "$work/backend.o"
++sha256sum "$work/kru-wide180" | perl -ne 'print pack("H*",(split)[0])' > "$work/new-pin"
++# R282 machine PHI copy scheduler: a separate native assembly executable.
++# It is NOT wired into the production emitter until edge-split, ABI and
++# register-allocation contracts are verified. Version alongside the compiler.
++as --64 -o "$work/phi279.o" compiler/machine/tools/phi_copies279.S
++ld -s -pie --no-dynamic-linker --build-id=none -z noexecstack \
++  -o "$work/kru-phi-copies" "$work/phi279.o"
++# R282: native SSA-edge to ordered-machine-location scheduler. This
++# independently validates and converts each selected real predecessor edge.
++as --64 --defsym KRU_R280_EDGE_MODE=1 -o "$work/edge280.o" \
++  compiler/machine/tools/phi_copies279.S
++ld -s -pie --no-dynamic-linker --build-id=none -z noexecstack \
++  -o "$work/kru-phi-edge-lower" "$work/edge280.o"
++# R282: independently versioned spill-backed Machine CFG edge emitter.
++# It converts real verified SSA PHI copy edges into relocatable x86-64 code.
++as --64 --defsym KRU_R280_EDGE_MODE=1 --defsym KRU_R282_MACHINE_MODE=1 \
++  -o "$work/phi_machine282.o" compiler/machine/tools/phi_machine282.S
++ld -s -pie --no-dynamic-linker --build-id=none -z noexecstack \
++  -o "$work/kru-phi-machine" "$work/phi_machine282.o"
++# R284: a separate syscall-only linker for two validated Machine PHI edges.
++# It materializes executable branch targets, critical-edge blocks and the
++# shared successor, without modifying the established full-function emitter.
++as --64 -o "$work/phi_cfg283.o" compiler/machine/tools/phi_cfg_link283.S
++ld -s -pie --no-dynamic-linker --build-id=none -z noexecstack \
++  -o "$work/kru-phi-cfg-link" "$work/phi_cfg283.o"
++# R284: syscall-only, opt-in typed SSA scalar Machine block emitter.
++# It accepts explicit machine-SSA packets and executes typed definitions
++# in their predecessor basic blocks before the verified R282 PHI edges.
++as --64 -o "$work/ssa284.o" compiler/machine/tools/ssa_machine284.S
++ld -s -pie --no-dynamic-linker --build-id=none -z noexecstack \
++  -o "$work/kru-ssa-machine" "$work/ssa284.o"
++"$work/kru-phi-copies" < tests/r279/fixtures/swap.in > "$work/swap.out"
++cmp tests/r279/fixtures/swap.out "$work/swap.out"
++set +e
++"$work/kru-phi-copies" < tests/r279/fixtures/invalid.in > "$work/invalid.out"
++status=$?
++set -e
++[ "$status" -eq 64 ] && [ ! -s "$work/invalid.out" ] || {
++  echo 'R282 native PHI copy invalid-packet gate failed' >&2;exit 1;
++}
++# Build the generation-specific import resolver from the checked module
++# inventory. Each digest is checked against the actual staged source below.
++export R308_STDLIB_TABLE="$work/stdlib308.inc"
++perl tools/development/stdlib308_table.pl compiler/resolver165/stdlib308.sha256 > "$R308_STDLIB_TABLE"
++perl -pe 's@^\.include "compiler/resolver165/stdlib169\.inc"$@.include "$ENV{R308_STDLIB_TABLE}"@' compiler/resolver165/resolve.S > "$work/resolver.S"
++grep -qF ".include \"$work/stdlib308.inc\"" "$work/resolver.S"
++as --64 -I "$ROOT" -o "$work/resolver.o" "$work/resolver.S"
++ld -s --build-id=none -z noexecstack -e _start -o "$work/kru-stdlib-resolver" "$work/resolver.o"
++export R308_RESOLVER_PIN="$work/resolver-pin"
++sha256sum "$work/kru-stdlib-resolver" | perl -ne 'print pack("H*",(split)[0])' > "$R308_RESOLVER_PIN"
++# Candidate CLI is assembled with a PRIVATE pin overlay.
++export R308_PIN_PATH="$work/new-pin"
++export R308_COMMANDS_PATH="$work/commands165.S"
++perl -pe 's@^n179_pin: \.incbin "compiler/machine/wide180\.sha256"$@n179_pin: .incbin "$ENV{R308_PIN_PATH}"@; s@^r308_resolver_pin: \.incbin "compiler/resolver165/r308-resolver\.sha256"$@r308_resolver_pin: .incbin "$ENV{R308_RESOLVER_PIN}"@' \
++    compiler/native_driver/commands165.S > "$work/commands165.S"
++perl -pe 's@^\.include "compiler/native_driver/commands165\.S"$@.include "$ENV{R308_COMMANDS_PATH}"@; s@\QKru R284 native compiler (opt-in typed SSA Machine ALU/PHI blocks)\E@Kru R308 native compiler (bounded scalar loop evaluation)@' \
++    compiler/native_driver/driver75.S > "$work/driver283.S"
++grep -qF "n179_pin: .incbin \"$work/new-pin\"" "$work/commands165.S"
++grep -qF ".include \"$work/commands165.S\"" "$work/driver283.S"
++as --64 --defsym KRU_R308_STDLIB=1 -I "$ROOT" -o "$work/driver.o" "$work/driver283.S"
++ld -z noexecstack -nostdlib -o "$work/kru" "$work/driver.o"
++strip -s "$work/kru"
++cat > "$work/pair.kru" <<'KRU'
++struct P{x:i32,y:i32}
++fn f(n:i32)->P{ret P{x:n+1,y:n+2};}
++fn main()->i32{let p:=f(7);ret p.x+p.y;}
++KRU
++printf 'fn main()->i32{ret 19;}\n' > "$work/scalar.kru"
++"$work/kru-wide180" "$work/scalar.kru" "$work/plain.elf"
++set +e
++"$work/plain.elf" </dev/null >/dev/null 2>&1
++status=$?
++set -e
++[ "$status" -eq 19 ] || { echo 'R282 backend scalar smoke failed' >&2;exit 1; }
++"$work/kru" wide-native "$work/pair.kru" "$work/direct.elf"
++"$work/kru" ssa-pair-native "$work/pair.kru" "$work/ssa.elf"
++cmp -s "$work/direct.elf" "$work/ssa.elf" || exit 1
++set +e
++"$work/ssa.elf" </dev/null >/dev/null 2>&1
++status=$?
++set -e
++[ "$status" -eq 17 ] || { echo 'R282 native SSA pair smoke failed' >&2;exit 1; }
++cat > "$work/branch.kru" <<'KRU'
++struct P{x:i32,y:i32}
++fn f(n:i32)->P{var x:i32=5;if n<0{x=7;}else{x=17;}ret P{x:x,y:x+2};}
++fn main()->i32{let p:=f(-1);ret p.x+p.y;}
++KRU
++"$work/kru" wide-native "$work/branch.kru" "$work/branch.direct.elf"
++"$work/kru" ssa-pair-native "$work/branch.kru" "$work/branch.ssa.elf"
++cmp -s "$work/branch.direct.elf" "$work/branch.ssa.elf" || exit 1
++set +e
++"$work/branch.ssa.elf" </dev/null >/dev/null 2>&1
++status=$?
++set -e
++[ "$status" -eq 16 ] || { echo 'R282 native acyclic CFG/PHI smoke failed' >&2;exit 1; }
++cat > "$work/loop.kru" <<'KRU'
++struct P{x:i32,y:i32}
++fn f(n:i32)->P{var a:i32=0;for i in 0..n{a=a+i;}ret P{x:a,y:3};}
++fn main()->i32{let p:=f(4);ret p.x+p.y;}
++KRU
++"$work/kru" wide-native "$work/loop.kru" "$work/loop.direct.elf"
++"$work/kru" ssa-pair-native "$work/loop.kru" "$work/loop.elf"
++cmp -s "$work/loop.direct.elf" "$work/loop.elf" || { echo 'R282 loop SSA output mismatch' >&2;exit 1; }
++set +e
++"$work/loop.elf" </dev/null >/dev/null 2>&1
++status=$?
++set -e
++[ "$status" -eq 9 ] || { echo 'R282 loop smoke failed' >&2;exit 1; }
++# R282 additional release gate: the opt-in optimizer must preserve output
++# and actually remove at least one dead pure scalar definition.
++cat > "$work/dead.kru" <<'KRU'
++struct P{x:i32,y:i32}
++fn f(n:i32)->P{var x:i32=1;for i in 0..n{var unused:i32=(i+3)*(i+9);x=x+i;}ret P{x:x,y:4};}
++fn main()->i32{let p:=f(4);ret p.x+p.y;}
++KRU
++"$work/kru" ssa-pair-native "$work/dead.kru" "$work/dead.base.elf"
++"$work/kru" ssa-dce-native "$work/dead.kru" "$work/dead.dce.elf"
++[ "$(wc -c < "$work/dead.dce.elf")" -lt "$(wc -c < "$work/dead.base.elf")" ] || { echo 'R282 SSA DCE did not reduce dead-code ELF' >&2; exit 1; }
++set +e
++"$work/dead.dce.elf" </dev/null >/dev/null 2>&1
++status=$?
++set -e
++[ "$status" -eq 11 ] || { echo 'R282 SSA DCE changed program result' >&2; exit 1; }
++# R282-specific gate: reads before a pure overwritten/dead definition may
++# not permanently pin that later definition in a strictly forward CFG.
++# R277 cannot elide the final assignment in this fixture, whereas the new
++# backwards suffix guard can. This is independently checked at run time.
++cat > "$work/forward.kru" <<'KRU'
++struct P{x:i32,y:i32}
++fn f(n:i32)->P{var x:i32=n+1;var y:i32=x+1;x=x+3;ret P{x:y,y:7};}
++fn main()->i32{let p:=f(3);ret p.x+p.y;}
++KRU
++"$work/kru" ssa-pair-native "$work/forward.kru" "$work/forward.base.elf"
++"$work/kru" ssa-dce-native "$work/forward.kru" "$work/forward.dce.elf"
++[ "$(wc -c < "$work/forward.dce.elf")" -lt "$(wc -c < "$work/forward.base.elf")" ] || {
++  echo 'R282 forward-only read-after-def DCE smoke failed' >&2;exit 1;
++}
++set +e
++"$work/forward.dce.elf" </dev/null >/dev/null 2>&1
++status=$?
++set -e
++[ "$status" -eq 12 ] || { echo 'R282 forward-only DCE changed program result' >&2;exit 1; }
++# Native, source-proven SSA predecessor-edge export must be published only
++# after a correct ELF and must feed the native PHI copy scheduler.
++cat > "$work/critical.kru" <<'KRU'
++struct P{x:i32,y:i32}
++fn f(n:i32)->P{var a:i32=2;if(n>0){a=9;}ret P{x:a,y:a+1};}
++fn main()->i32{let p:=f(1);ret p.x+p.y;}
++KRU
++"$work/kru" wide-native "$work/critical.kru" "$work/critical.direct.elf"
++"$work/kru" ssa-edge-native "$work/critical.kru" "$work/critical.edge.elf" > "$work/critical.ksed"
++cmp "$work/critical.direct.elf" "$work/critical.edge.elf"
++[ "$(wc -c < "$work/critical.ksed")" -gt 16 ] || exit 1
++"$work/kru-phi-edge-lower" 0 < "$work/critical.ksed" > "$work/critical.kpmv"
++printf 'KPMV279!' > "$work/expected-magic"
++head -c 8 "$work/critical.kpmv" | cmp - "$work/expected-magic"
++"$work/kru-phi-machine" 0 < "$work/critical.ksed" > "$work/critical.kmcf"
++printf 'KMCF282!' > "$work/expected-machine-magic"
++head -c 8 "$work/critical.kmcf" | cmp - "$work/expected-machine-magic"
++"$work/kru-phi-machine" 1 < "$work/critical.ksed" > "$work/critical.false.kmcf"
++perl tools/development/r283_cfg_fixture.pl "$work/critical.ksed" \
++  "$work/critical.kmcf" "$work/critical.false.kmcf" "$work/cfg-smoke"
++for case in 0 1; do
++  "$work/kru-phi-cfg-link" < "$work/cfg-smoke.$case.kcfg" > "$work/cfg-smoke.$case.elf"
++  chmod +x "$work/cfg-smoke.$case.elf"
++  "$work/cfg-smoke.$case.elf" > "$work/cfg-smoke.$case.actual"
++  cmp "$work/cfg-smoke.$case.expected" "$work/cfg-smoke.$case.actual" || {
++    echo 'R284 CFG branch/PHI machine-link stop-ship failure' >&2;exit 1;
++  }
++done
++# Stop-ship integrated codegen smoke: use actual source-derived PHI edges
++# but define both incoming values through R284 native arithmetic before
++# transferring them. Assert observable full-width outputs on both paths.
++perl tools/development/r284_ssa_fixture.pl \
++  "$work/critical.ksed" "$work/cfg-smoke" "$work/ssa-smoke"
++for case in 0 1; do
++  "$work/kru-ssa-machine" < "$work/ssa-smoke.$case.kcfg" > "$work/ssa-smoke.$case.elf"
++  chmod +x "$work/ssa-smoke.$case.elf"
++  "$work/ssa-smoke.$case.elf" > "$work/ssa-smoke.$case.actual"
++  cmp "$work/cfg-smoke.$case.expected" "$work/ssa-smoke.$case.actual" || {
++    echo 'R284 SSA arithmetic/PHI execution gate failed' >&2;exit 1;
++  }
++done
++[ "$(wc -c < "$work/critical.kmcf")" -gt 80 ] || {
++  echo 'R282 Machine-CFG emitted no code' >&2; exit 1;
++}
++set +e
++"$work/critical.edge.elf" </dev/null >/dev/null 2>&1
++status=$?
++set -e
++[ "$status" -eq 19 ] || exit 1
++# Invalid selected-edge index is rejected with no output.
++set +e
++"$work/kru-phi-edge-lower" 4095 < "$work/critical.ksed" > "$work/bad-edge.out"
++status=$?
++set -e
++[ "$status" -eq 64 ] && [ ! -s "$work/bad-edge.out" ] || exit 1
++# R282 stop-ship gate: primary floating-point value returned in RAX must
++# retain all 64 bits through CALL's destination store (and through a PHI).
++cat > "$work/fp-primary.kru" <<'KRU'
++struct FP{x:f64,y:i32}
++fn make(n:i32)->FP{var x:f64=float64(4);if n>0{x=float64(8);}ret FP{x:x,y:7};}
++fn main()->i32{let p:=make(2);ret p.y+(p.x==float64(8));}
++KRU
++"$work/kru" wide-native "$work/fp-primary.kru" "$work/fp-primary.ref.elf"
++"$work/kru" ssa-edge-native "$work/fp-primary.kru" "$work/fp-primary.ssa.elf" > "$work/fp-primary.ksed"
++cmp "$work/fp-primary.ref.elf" "$work/fp-primary.ssa.elf"
++set +e
++"$work/fp-primary.ssa.elf" </dev/null >/dev/null 2>&1
++status=$?
++set -e
++[ "$status" -eq 8 ] || { echo 'R282 loss of primary f64 call result' >&2; exit 1; }
++cat > "$work/u64-primary.kru" <<'KRU'
++struct Wide{x:u64,y:i32}
++fn make()->Wide{ret Wide{x:18446744073709551615,y:7};}
++fn main()->i32{let p:=make();ret p.y+(p.x>0);}
++KRU
++"$work/kru" wide-native "$work/u64-primary.kru" "$work/u64-primary.elf"
++set +e
++"$work/u64-primary.elf" </dev/null >/dev/null 2>&1
++status=$?
++set -e
++[ "$status" -eq 8 ] || { echo 'R282 loss of primary u64 call result' >&2; exit 1; }
++"$work/kru" --version | grep -q 'R308'  
++
++# A release generation is an immutable executable pair with a shared view of
++# the read-only source/library tree. Use .kru-current/kru to read a complete
++# generation. Never overwrite a generation in-place or delete the predecessor.
++mkdir -p "$ROOT/.kru-releases"
++id="r308-$(sha256sum "$work/kru-wide180" |cut -c1-12)-$(sha256sum "$work/kru" |cut -c1-12)-$(sha256sum "$work/kru-phi-copies" |cut -c1-12)-$(sha256sum "$work/kru-phi-edge-lower" |cut -c1-12)-$(sha256sum "$work/kru-phi-machine" |cut -c1-12)-$(sha256sum "$work/kru-phi-cfg-link" |cut -c1-12)-$(sha256sum "$work/kru-ssa-machine" |cut -c1-12)"
++final="$ROOT/.kru-releases/$id"
++stage=$(mktemp -d "$ROOT/.kru-releases/.r308-stage.XXXXXXXX")
++install -m 755 "$work/kru-stdlib-resolver" "$stage/kru-stdlib-resolver"
++mkdir "$stage/stdlib"
++while read -r digest module;do
++  mkdir -p "$stage/stdlib/${module%/*}"
++  install -m 644 "$ROOT/stdlib/$module" "$stage/stdlib/$module"
++done < compiler/resolver165/stdlib308.sha256
++(cd "$stage/stdlib" && sha256sum -c "$ROOT/compiler/resolver165/stdlib308.sha256") >/dev/null
++install -m 755 "$work/kru" "$stage/kru"
++install -m 755 "$work/kru-wide180" "$stage/kru-wide180"
++install -m 755 "$work/kru-phi-copies" "$stage/kru-phi-copies"
++install -m 755 "$work/kru-phi-edge-lower" "$stage/kru-phi-edge-lower"
++install -m 755 "$work/kru-phi-machine" "$stage/kru-phi-machine"
++install -m 755 "$work/kru-phi-cfg-link" "$stage/kru-phi-cfg-link"
++install -m 755 "$work/kru-ssa-machine" "$stage/kru-ssa-machine"
++cp "$work/new-pin" "$stage/backend.sha256"
++(
++  cd "$stage"
++  sha256sum kru kru-wide180 kru-phi-copies kru-phi-edge-lower kru-phi-machine kru-phi-cfg-link kru-ssa-machine kru-stdlib-resolver > RELEASE.SHA256SUMS
++  printf 'functions=%s\ninput_mib=%s\noutput_mib=%s\nstring_bytes=%s\nlocals=%s\nssa_budget_kib=%s\nssa_nodes=%s\nssa_edges=%s\n' \
++    "$functions" "$input" "$output" "$strings" "$locals" "$ssa_kib" "$ssa_nodes" "$ssa_edges" > resource-budget.txt
++)
++for source in "$ROOT"/*;do
++  base=${source##*/}
++  case "$base" in kru|kru-wide180|stdlib) continue;; esac
++  ln -s "../../$base" "$stage/$base"
++done
++# Recheck in the final directory shape: /proc/self/exe resolves to this
++# immutable generation so the CLI selects ITS OWN pinned backend, not root.
++"$stage/kru-phi-copies" < tests/r279/fixtures/swap.in > "$work/stage-swap.out"
++cmp tests/r279/fixtures/swap.out "$work/stage-swap.out"
++"$stage/kru" ssa-edge-native "$work/critical.kru" "$work/critical.stage.elf" > "$work/critical.stage.ksed"
++cmp "$work/critical.ksed" "$work/critical.stage.ksed"
++"$stage/kru-phi-edge-lower" 0 < "$work/critical.stage.ksed" > "$work/critical.stage.kpmv"
++cmp "$work/critical.kpmv" "$work/critical.stage.kpmv"
++"$stage/kru-phi-machine" 0 < "$work/critical.stage.ksed" > "$work/critical.stage.kmcf"
++cmp "$work/critical.kmcf" "$work/critical.stage.kmcf"
++"$stage/kru-phi-cfg-link" < "$work/cfg-smoke.1.kcfg" > "$work/cfg-smoke.stage.elf"
++cmp "$work/cfg-smoke.1.elf" "$work/cfg-smoke.stage.elf"
++"$stage/kru-ssa-machine" < "$work/ssa-smoke.1.kcfg" > "$work/ssa-smoke.stage.elf"
++cmp "$work/ssa-smoke.1.elf" "$work/ssa-smoke.stage.elf"
++# Test public imports through the actual pinned stage and generation layout.
++"$stage/kru" build tests/r308/imports.kru "$work/imports.elf"
++"$work/imports.elf"
++# R308 stop-ship: the first-party unified CLI must select the pinned IR32
++# compiler for source pair-return loops, without changing standard `build`.
++"$stage/kru" unified-build "$work/pair.kru" "$work/r308.unified.elf" 2>"$work/r308.route.log"
++"$stage/kru" wide-native "$work/pair.kru" "$work/r308.direct.elf"
++cmp "$work/r308.unified.elf" "$work/r308.direct.elf"
++grep -q 'verified wide-native IR32 source route selected' "$work/r308.route.log"
++# Invalid source must not publish, and output cannot be overwritten.
++if "$stage/kru" unified-build "$work/pair.kru" "$work/r308.unified.elf" >/dev/null 2>&1; then
++  echo 'R308 no-overwrite output gate failed' >&2;exit 1
++fi
++# R308 stop-ship: this generation must accept and execute a new loop summary.
++"$stage/kru" emit-cfg-loops tests/r298/stride_smoke.kru "$work/r308-loops.klop"
++printf 'KLOP297!' > "$work/r308-loop-magic"
++head -c 8 "$work/r308-loops.klop" | cmp - "$work/r308-loop-magic"
++[ "$(wc -c < "$work/r308-loops.klop")" -eq 96 ] || exit 1
++[ ! -x "$work/r308-loops.klop" ] || exit 1
++"$stage/kru" cfg-native tests/r298/stride_smoke.kru "$work/r308-summary.elf"
++set +e
++"$work/r308-summary.elf" </dev/null > "$work/r308-summary.out"
++status=$?
++set -e
++[ "$status" -eq 19 ] && [ ! -s "$work/r308-summary.out" ] || exit 1
++# R308: an old backend must not pass the new bit-matrix stop-ship gate.
++"$stage/kru" emit-cfg-loops tests/r299/gf_smoke.kru "$work/r308-matrix.klop"
++[ "$(wc -c < "$work/r308-matrix.klop")" -eq 608 ] || exit 1
++"$stage/kru" cfg-native tests/r299/gf_smoke.kru "$work/r308-matrix.elf"
++set +e
++"$work/r308-matrix.elf" </dev/null > "$work/r308-matrix.out"
++status=$?
++set -e
++[ "$status" -eq 19 ] && [ ! -s "$work/r308-matrix.out" ] || exit 1
++# R308 stop-ship: a nonlinear loop must have a conditional backedge.
++"$stage/kru" cfg-native tests/r301/layout_smoke.kru "$work/r308-layout.elf"
++perl -0777 -e '$b=<>; exit(($b =~ /\x0f\x8c(.{4})/s && unpack("l<",$1)<0) ? 0 : 1);' "$work/r308-layout.elf"
++set +e
++"$work/r308-layout.elf" </dev/null > "$work/r308-layout.out"
++status=$?
++set -e
++[ "$status" -eq 19 ] && [ ! -s "$work/r308-layout.out" ] || exit 1
++# R308 stop-ship: a runtime-selected wide multiply must use SHL/ADD.
++"$stage/kru" cfg-native tests/r302/multiply_smoke.kru "$work/r308-multiply.elf"
++perl -0777 -e '$b=<>; exit(($b =~ /[\x48\x49]\xc1[\xe0-\xe7]\x3f[\x48\x49]\x01[\xc8-\xcf]/s) ? 0 : 1);' "$work/r308-multiply.elf"
++set +e
++"$work/r308-multiply.elf" </dev/null > "$work/r308-multiply.out"
++status=$?
++set -e
++[ "$status" -eq 19 ] && [ ! -s "$work/r308-multiply.out" ] || exit 1
++# R308 stop-ship: direct SSA CFG codegen must execute a nested source loop.
++"$stage/kru" cfg-native tests/r294/cfg_loop.kru "$work/r308-cfg.elf"
++"$stage/kru" emit-cfg-ssa tests/r294/cfg_loop.kru "$work/r308-cfg.kssa"
++"$stage/kru" emit-cfg-alloc tests/r294/cfg_loop.kru "$work/r308-cfg.kreg"
++printf 'KREG295!' > "$work/r308-reg-magic"
++head -c 8 "$work/r308-cfg.kreg" | cmp - "$work/r308-reg-magic"
++[ ! -x "$work/r308-cfg.kreg" ] || exit 1
++# R308 allocation packets must advertise phased read/write lifetimes.
++[ "$(od -An -tu4 -j8 -N4 "$work/r308-cfg.kreg" | tr -d ' ')" = 3 ] || exit 1
++"$stage/kru" cfg-native tests/r294/cfg_loop.kru "$work/r308-cfg-stack.elf" --stack-only
++set +e
++"$work/r308-cfg-stack.elf" </dev/null > "$work/r308-cfg-stack.out"
++status=$?
++set -e
++[ "$status" -eq 10 ] && [ ! -s "$work/r308-cfg-stack.out" ] || exit 1
++
++printf 'KSSA294!' > "$work/r308-ssa-magic"
++head -c 8 "$work/r308-cfg.kssa" | cmp - "$work/r308-ssa-magic"
++[ ! -x "$work/r308-cfg.kssa" ] || exit 1
++set +e
++"$work/r308-cfg.elf" </dev/null > "$work/r308-cfg.out"
++status=$?
++set -e
++[ "$status" -eq 10 ] && [ ! -s "$work/r308-cfg.out" ] || {
++  echo 'R308 direct CFG/SSA native execution gate failed' >&2;exit 1;
++}
++# Verify the staged compiler emitted the expected register-to-return leaf.
++"$stage/kru" cfg-native tests/r306/affine_leaf.kru "$work/leaf.elf"
++perl -0777 -ne 'die "unexpected affine return" unless substr($_,-12) eq pack("H*","69c703dc921505114e6037c3")' "$work/leaf.elf"
++status=0
++printf A | "$work/leaf.elf" || status=$?
++[ "$status" -eq 212 ]
++# Check that the staged compiler handles a full-width recursive input.
++"$stage/kru" cfg-native tests/r307/recurrence.kru "$work/recurrence.elf"
++status=0
++timeout 3 "$work/recurrence.elf" || status=$?
++[ "$status" -eq 19 ] || { echo 'R308 wide recurrence smoke failed' >&2; exit 1; }
++# Confirm the installed backend emitted a word table and executed it correctly.
++"$stage/kru" cfg-native tests/r308/loop.kru "$work/lookup.elf"
++perl -0777 -ne 'die "missing guarded table" unless /\x83\xff\x1f\x0f\x87.{4}\x89\xf8\x48\x8d\x0d.{4}\x8b\x04\x81\xc3/s' "$work/lookup.elf"
++status=0
++"$work/lookup.elf" || status=$?
++[ "$status" -eq 19 ] || exit 1
++"$stage/kru" cfg-native tests/r308/masked.kru "$work/masked.elf"
++perl -0777 -ne 'die "missing complete-domain table" unless /\x83\xe7\x0f\x89\xf8\x48\x8d\x0d/s' "$work/masked.elf"
++status=0
++"$work/masked.elf" || status=$?
++[ "$status" -eq 19 ] || exit 1
++# A 258-register graph must survive a real edge and return the high slot.
++perl -e 'print "KRMIR242",pack("V6",1,3,0,3,0,0),
++    pack("V5",1,257,0,0,19),pack("V5",7,0,0,0,2),pack("V5",6,257,0,0,0),
++    "KRMTYP42",pack("V2",1,3),chr(1),chr(0)x16,pack("V",258),chr(1)x258,chr(0)' > "$work/packed.ir"
++"$stage/kru" cfg-native "$work/packed.ir" "$work/packed.elf"
++status=0
++"$work/packed.elf" || status=$?
++[ "$status" -eq 19 ]
++# Require a verified cyclic call to disappear in the first function.
++"$stage/kru" emit-cfg-ssa tests/r304/inline_smoke.kru "$work/inline.ssa"
++perl -0777 -ne '
++  die "bad module" unless substr($_,0,8) eq "KSMD303!";
++  $p=unpack("V",substr($_,28,4));
++  die "bad graph" unless substr($_,$p,8) eq "KSSA294!";
++  ($n,$v,$b)=unpack("V3",substr($_,$p+12,12));
++  die "bad graph sizes" unless $n>0 && $b>1;
++  for ($i=0;$i<$n;$i++) {
++    die "cyclic call still present" if unpack("V",substr($_,$p+40+20*($b+$i),4))==242;
++  }' "$work/inline.ssa"
++"$stage/kru" cfg-native tests/r304/inline_smoke.kru "$work/inline.elf"
++status=0
++"$work/inline.elf" || status=$?
++[ "$status" -eq 19 ]
++# Require recursive execution through the direct SSA emitter before activation.
++"$stage/kru" cfg-native tests/r303/recursive.kru "$work/r308-recursive.elf"
++set +e
++"$work/r308-recursive.elf"
++status=$?
++set -e
++[ "$status" -eq 55 ] || exit 1
++"$stage/kru" ssa-pair-native "$work/pair.kru" "$work/release.elf"
++"$stage/kru" ssa-pair-native "$work/loop.kru" "$work/loop.release.elf"
++"$stage/kru" ssa-dce-native "$work/dead.kru" "$work/dead.stage.elf"
++cmp -s "$work/dead.dce.elf" "$work/dead.stage.elf" || { echo "R282 staged optimizer differed" >&2; exit 1; }
++cmp -s "$work/loop.direct.elf" "$work/loop.release.elf" || { echo 'R282 staged loop SSA mismatch' >&2;exit 1; }
++set +e
++"$work/release.elf" </dev/null >/dev/null 2>&1
++status=$?
++set -e
++[ "$status" -eq 17 ] || { echo 'R282 generation relative-path smoke failed' >&2; exit 1; }
++if [ ! -e "$final" ]; then
++  chmod 755 "$stage"
++  mv -T -- "$stage" "$final"
++  stage=
++else
++  cmp "$final/kru-stdlib-resolver" "$work/kru-stdlib-resolver" || exit 1
++  [ ! -L "$final/stdlib" ] || exit 1
++  diff -qr --no-dereference "$stage/stdlib" "$final/stdlib" >/dev/null || exit 1
++  cmp "$final/kru" "$work/kru" || exit 1
++  cmp "$final/kru-wide180" "$work/kru-wide180" || exit 1
++  cmp "$final/kru-phi-copies" "$work/kru-phi-copies" || exit 1
++  cmp "$final/kru-phi-edge-lower" "$work/kru-phi-edge-lower" || exit 1
++  cmp "$final/kru-phi-machine" "$work/kru-phi-machine" || exit 1
++  cmp "$final/kru-phi-cfg-link" "$work/kru-phi-cfg-link" || exit 1
++  cmp "$final/kru-ssa-machine" "$work/kru-ssa-machine" || exit 1
++fi
++if [ "${KRU_R284_FAIL_BEFORE_POINTER:-0}" = 1 ];then
++  echo 'R282 injected pre-pointer failure (installed generation unchanged)' >&2
++  exit 77
++fi
++next="$ROOT/.kru-next.$$"
++rm -f "$next"
++ln -s ".kru-releases/$id" "$next"
++# Same-filesystem rename atomically selects BOTH executables for new readers.
++mv -Tf -- "$next" "$ROOT/.kru-current"
++if [ "${KRU_R284_FAIL_AFTER_POINTER:-0}" = 1 ];then
++  echo 'R282 injected post-pointer exit (new generation is complete)' >&2
++  exit 78
++fi
++if [ "$migrate" -eq 1 ];then
++  # One-time migration requires no external concurrent readers. The first
++  # conversion of two historical root filenames is NOT atomic. Subsequent
++  # rebuilds need only the single pointer rename above.
++  if [ ! -L "$ROOT/kru" ];then
++    [ -f "$ROOT/kru" ] && [ -f "$ROOT/kru-wide180" ] || exit 75
++    [ ! -e "$ROOT/.kru-before-r283" ] || exit 75
++    mkdir "$ROOT/.kru-before-r283"
++    mv "$ROOT/kru" "$ROOT/.kru-before-r283/kru"
++    ln -s '.kru-current/kru' "$ROOT/kru"
++    mv "$ROOT/kru-wide180" "$ROOT/.kru-before-r283/kru-wide180"
++    ln -s '.kru-current/kru-wide180' "$ROOT/kru-wide180"
++  fi
++fi
++(cd "$final" && sha256sum -c RELEASE.SHA256SUMS) >/dev/null
++printf 'R308 versioned generation: %s; eight native images verified; pointer switched atomically.\n' "$id"
++if [ ! -L "$ROOT/kru" ]; then
++  echo 'Root launchers remain unchanged; use ./.kru-current/kru or explicitly migrate offline with --migrate-root.'
++fi
+--- /dev/null
++++ b/tools/development/run_r308_checks.sh
+@@ -0,0 +1,19 @@
++#!/bin/sh
++set -eu
++ROOT=$(CDPATH= cd -- "$(dirname -- "$0")/../.." && pwd)
++export PYTHONDONTWRITEBYTECODE=1
++mode=${1:---quick}
++case "$mode" in --quick|--full) ;; *) exit 2;; esac
++python3 "$ROOT/tests/r308/test_coverage_contract.py"
++if [ "$mode" = --full ]; then
++    python3 "$ROOT/tests/r308/test_tables.py" --qemu
++    python3 "$ROOT/tests/r308/test_limits.py"
++else
++    python3 "$ROOT/tests/r308/test_tables.py"
++fi
++python3 "$ROOT/tests/r308/test_library.py"
++python3 "$ROOT/tests/r308/test_import_inventory.py"
++python3 "$ROOT/tests/r308/test_source.py"
++python3 "$ROOT/tests/r308/test_generated.py"
++KRU_TEST_LOOKUP_PUBLICATION=1 python3 "$ROOT/tests/r298/test_publication_adversarial.py"
++sh "$ROOT/tools/development/run_r307_checks.sh" "$mode"
+--- /dev/null
++++ b/tools/development/stdlib308_table.pl
+@@ -0,0 +1,18 @@
++use strict;
++use warnings;
++my @names;
++my @digests;
++while (<>) {
++    chomp;
++    /\A([0-9a-f]{64})  ([A-Za-z0-9_]+(?:\/[A-Za-z0-9_]+)*\.kru)\z/ or die "Invalid library inventory line $.\n";
++    die "Unsorted or duplicate module $2\n" if @names && $names[-1] ge $2;
++    push @digests, $1;
++    push @names, $2;
++}
++die "Empty module inventory\n" unless @names;
++print ".set stdlib_count,",scalar @names,"\n.section .rodata\n.balign 8\nstdlib_table:\n";
++for my $i (0..$#names) { print ".quad stdlib_name_$i,stdlib_digest_$i\n"; }
++for my $i (0..$#names) {
++    print "stdlib_name_$i: .asciz \"$names[$i]\"\n";
++    print "stdlib_digest_$i: .byte ",join(',',unpack('C*',pack('H*',$digests[$i]))),"\n";
++}
+--- a/tools/development/verify_tree.py
++++ b/tools/development/verify_tree.py
+@@ -58,16 +58,40 @@
+                 failures.append(f'launcher selects wrong generation: {name}')
+         checks = (selected / 'RELEASE.SHA256SUMS').read_text().splitlines()
+         required = {'kru', 'kru-wide180'}
+-        if selected.name.startswith(('r279-', 'r280-', 'r281-', 'r282-', 'r283-', 'r284-', 'r293-', 'r294-', 'r295-', 'r296-', 'r297-', 'r298-', 'r299-', 'r300-', 'r301-', 'r302-', 'r303-', 'r304-', 'r305-', 'r306-', 'r307-')):
++        if selected.name.startswith(('r279-', 'r280-', 'r281-', 'r282-', 'r283-', 'r284-', 'r293-', 'r294-', 'r295-', 'r296-', 'r297-', 'r298-', 'r299-', 'r300-', 'r301-', 'r302-', 'r303-', 'r304-', 'r305-', 'r306-', 'r307-', 'r308-')):
+             required.add('kru-phi-copies')
+-        if selected.name.startswith(('r280-', 'r281-', 'r282-', 'r283-', 'r284-', 'r293-', 'r294-', 'r295-', 'r296-', 'r297-', 'r298-', 'r299-', 'r300-', 'r301-', 'r302-', 'r303-', 'r304-', 'r305-', 'r306-', 'r307-')):
++        if selected.name.startswith(('r280-', 'r281-', 'r282-', 'r283-', 'r284-', 'r293-', 'r294-', 'r295-', 'r296-', 'r297-', 'r298-', 'r299-', 'r300-', 'r301-', 'r302-', 'r303-', 'r304-', 'r305-', 'r306-', 'r307-', 'r308-')):
+             required.add('kru-phi-edge-lower')
+-        if selected.name.startswith(('r282-', 'r283-', 'r284-', 'r293-', 'r294-', 'r295-', 'r296-', 'r297-', 'r298-', 'r299-', 'r300-', 'r301-', 'r302-', 'r303-', 'r304-', 'r305-', 'r306-', 'r307-')):
++        if selected.name.startswith(('r282-', 'r283-', 'r284-', 'r293-', 'r294-', 'r295-', 'r296-', 'r297-', 'r298-', 'r299-', 'r300-', 'r301-', 'r302-', 'r303-', 'r304-', 'r305-', 'r306-', 'r307-', 'r308-')):
+             required.add('kru-phi-machine')
+-        if selected.name.startswith(('r283-', 'r284-', 'r293-', 'r294-', 'r295-', 'r296-', 'r297-', 'r298-', 'r299-', 'r300-', 'r301-', 'r302-', 'r303-', 'r304-', 'r305-', 'r306-', 'r307-')):
++        if selected.name.startswith(('r283-', 'r284-', 'r293-', 'r294-', 'r295-', 'r296-', 'r297-', 'r298-', 'r299-', 'r300-', 'r301-', 'r302-', 'r303-', 'r304-', 'r305-', 'r306-', 'r307-', 'r308-')):
+             required.add('kru-phi-cfg-link')
+-        if selected.name.startswith(('r284-', 'r293-', 'r294-', 'r295-', 'r296-', 'r297-', 'r298-', 'r299-', 'r300-', 'r301-', 'r302-', 'r303-', 'r304-', 'r305-', 'r306-', 'r307-')):
++        if selected.name.startswith(('r284-', 'r293-', 'r294-', 'r295-', 'r296-', 'r297-', 'r298-', 'r299-', 'r300-', 'r301-', 'r302-', 'r303-', 'r304-', 'r305-', 'r306-', 'r307-', 'r308-')):
+             required.add('kru-ssa-machine')
++        if selected.name.startswith("r308-"):
++            required.add("kru-stdlib-resolver")
++            inventory = (ROOT / "compiler/resolver165/stdlib308.sha256").read_text().splitlines()
++            library = selected / "stdlib"
++            if library.is_symlink() or not library.is_dir():
++                failures.append("selected generation lacks a physical standard library")
++            else:
++                entries = list(library.rglob("*"))
++                if any(p.is_symlink() for p in entries):
++                    failures.append("unexpected symbolic link in selected standard library")
++                actual = sorted(p.relative_to(library).as_posix() for p in entries if p.is_file())
++                expected = []
++                for row in inventory:
++                    match = LINE_PATTERN.fullmatch(row)
++                    if not match:
++                        failures.append("malformed standard library inventory")
++                        return
++                    expected.append(match[2])
++                if actual != expected:
++                    failures.append("selected standard library inventory differs")
++                else:
++                    for name, row in zip(actual, inventory):
++                        if sha(library / name) != row[:64]:
++                            failures.append(f"selected standard library digest mismatch: {name}")
+         hashes = {}
+         for line in checks:
+             m = LINE_PATTERN.fullmatch(line)
+@@ -87,7 +111,7 @@
+             failures.append('selected generation backend pin mismatch')
+         # Link integrity is independently inventoried (including retained
+         # generations); links may not escape this extracted working kit.
+-        expected_links = json.loads((ROOT / ('R307_SYMLINKS.json' if selected.name.startswith('r307-') else 'R306_SYMLINKS.json' if selected.name.startswith('r306-') else 'R305_SYMLINKS.json' if selected.name.startswith('r305-') else 'R304_SYMLINKS.json' if selected.name.startswith('r304-') else 'R303_SYMLINKS.json' if selected.name.startswith('r303-') else 'R302_SYMLINKS.json' if selected.name.startswith('r302-') else 'R301_SYMLINKS.json' if selected.name.startswith('r301-') else 'R300_SYMLINKS.json' if selected.name.startswith('r300-') else 'R299_SYMLINKS.json' if selected.name.startswith('r299-') else 'R298_SYMLINKS.json' if selected.name.startswith('r298-') else 'R297_SYMLINKS.json' if selected.name.startswith('r297-') else 'R296_SYMLINKS.json' if selected.name.startswith('r296-') else 'R295_SYMLINKS.json' if selected.name.startswith('r295-') else 'R294_SYMLINKS.json' if selected.name.startswith('r294-') else 'R293_SYMLINKS.json' if selected.name.startswith('r293-') else 'R284_SYMLINKS.json' if selected.name.startswith('r284-') else 'R283_SYMLINKS.json' if selected.name.startswith('r283-') else 'R282_SYMLINKS.json' if selected.name.startswith('r282-') else 'R281_SYMLINKS.json' if selected.name.startswith('r281-') else 'R280_SYMLINKS.json' if selected.name.startswith('r280-') else 'R279_SYMLINKS.json')).read_text())
++        expected_links = json.loads((ROOT / ('R308_SYMLINKS.json' if selected.name.startswith('r308-') else 'R307_SYMLINKS.json' if selected.name.startswith('r307-') else 'R306_SYMLINKS.json' if selected.name.startswith('r306-') else 'R305_SYMLINKS.json' if selected.name.startswith('r305-') else 'R304_SYMLINKS.json' if selected.name.startswith('r304-') else 'R303_SYMLINKS.json' if selected.name.startswith('r303-') else 'R302_SYMLINKS.json' if selected.name.startswith('r302-') else 'R301_SYMLINKS.json' if selected.name.startswith('r301-') else 'R300_SYMLINKS.json' if selected.name.startswith('r300-') else 'R299_SYMLINKS.json' if selected.name.startswith('r299-') else 'R298_SYMLINKS.json' if selected.name.startswith('r298-') else 'R297_SYMLINKS.json' if selected.name.startswith('r297-') else 'R296_SYMLINKS.json' if selected.name.startswith('r296-') else 'R295_SYMLINKS.json' if selected.name.startswith('r295-') else 'R294_SYMLINKS.json' if selected.name.startswith('r294-') else 'R293_SYMLINKS.json' if selected.name.startswith('r293-') else 'R284_SYMLINKS.json' if selected.name.startswith('r284-') else 'R283_SYMLINKS.json' if selected.name.startswith('r283-') else 'R282_SYMLINKS.json' if selected.name.startswith('r282-') else 'R281_SYMLINKS.json' if selected.name.startswith('r281-') else 'R280_SYMLINKS.json' if selected.name.startswith('r280-') else 'R279_SYMLINKS.json')).read_text())
+         actual_links = {}
+         for here, dirs, files in os.walk(ROOT, followlinks=False):
+             dirs[:] = [name for name in dirs if name != '__pycache__']

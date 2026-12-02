@@ -1,0 +1,17 @@
+// R138: defined zero counts, width-preserving primitives and stable library API.
+use std::math::u64::bitops::popcount as library_popcount;
+
+pub fn main()->i32 {
+    assert_equal(popcount32(4294967295u32),32u32)
+    assert_equal(popcount64(18446744073709551615u64),64u64)
+    assert_equal(clz32(0u32),32u32)
+    assert_equal(clz64(1u64),63u64)
+    assert_equal(ctz32(0u32),32u32)
+    assert_equal(ctz64(0u64),64u64)
+    assert_equal(ctz64(9223372036854775808u64),63u64)
+    assert_equal(bswap32(16909060u32),67305985u32)
+    assert_equal(bswap64(72623859790382856u64),578437695752307201u64)
+    let count:u32 := library_popcount(61680u64)
+    assert_equal(count,8u32)
+    ret 0
+}

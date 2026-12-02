@@ -1,0 +1,10 @@
+pub fn main() -> i32 {
+    let base := 42
+    {
+        let alias := ref base
+        assert_equal(alias@, 42)
+        let observed := alias@ + 0
+        assert_equal(observed,42)
+    }
+    ret 0
+}

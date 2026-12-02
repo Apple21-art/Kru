@@ -1,0 +1,31 @@
+{
+  "release": "R313",
+  "scope": [
+    "Linux x86-64",
+    "strict typed u64 quotient",
+    "compact scalar Machine frames",
+    "portable ASCII and reflected IEEE and Castagnoli CRCs"
+  ],
+  "checks": {
+    "division": "1,734 distinct full-word input pairs, register and stack modes, five guest CPU models, an additional 217 pressure cases with 16 arguments, calls on both sides, invalid IR, ordered traps and PHIs",
+    "frames": "0 through 16 arguments, spills around byte displacement boundaries, dense and sparse entries, binary64 spills, dead and live inputs, call alignment, separate/fused builds and transfer races",
+    "crc": "all possible low bytes, random seeds and high bits, streaming checkpoints, matrix-power composition across 64 length bits, actual split strings, reusable factors and zlib differential",
+    "stage4_stage5": "rebuild archived v4 host compiler, rerun native versus C references, capture statuses/diagnostics on current strict and unified entry points"
+  },
+  "tests": [
+    "tests/r313/test_division.py",
+    "tests/r313/test_frames.py",
+    "tests/r313/test_speed.py",
+    "tests/r312/test_library.py",
+    "R313-Stage4-Stage5.json"
+  ],
+  "open": [
+    "source-language coverage on stage4/stage5",
+    "complete source-to-Machine backend parity",
+    "self-hosting",
+    "general signed quotient and remainder on the strict path",
+    "multi-host and broad application performance"
+  ],
+  "legacy_retirement": "BLOCKED",
+  "all_competitor_gate": "BLOCKED"
+}

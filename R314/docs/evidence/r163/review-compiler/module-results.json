@@ -1,0 +1,299 @@
+{
+  "helper_sha256": "f4c134b57ebcaf1df55a74c11512e1de6f5692abf8038297863395d0ba67443e",
+  "helper_bytes": 1115,
+  "fixture_results": [
+    {
+      "name": "qualified",
+      "size": "small",
+      "resolver_status": 0,
+      "helper_status": 0
+    },
+    {
+      "name": "qualified",
+      "size": "large",
+      "resolver_status": 0,
+      "helper_status": 0
+    },
+    {
+      "name": "unqualified",
+      "size": "small",
+      "resolver_status": 0,
+      "helper_status": 2
+    },
+    {
+      "name": "unqualified",
+      "size": "large",
+      "resolver_status": 0,
+      "helper_status": 2
+    },
+    {
+      "name": "exact-unqualified",
+      "size": "small",
+      "resolver_status": 0,
+      "helper_status": 2
+    },
+    {
+      "name": "exact-unqualified",
+      "size": "large",
+      "resolver_status": 0,
+      "helper_status": 2
+    },
+    {
+      "name": "exact-qualified-leaf",
+      "size": "small",
+      "resolver_status": 0,
+      "helper_status": 0
+    },
+    {
+      "name": "exact-qualified-leaf",
+      "size": "large",
+      "resolver_status": 0,
+      "helper_status": 0
+    },
+    {
+      "name": "nested-namespace",
+      "size": "small",
+      "resolver_status": 0,
+      "helper_status": 0
+    },
+    {
+      "name": "nested-namespace",
+      "size": "large",
+      "resolver_status": 0,
+      "helper_status": 0
+    },
+    {
+      "name": "forbidden",
+      "size": "small",
+      "resolver_status": 2,
+      "helper_status": 2
+    },
+    {
+      "name": "forbidden",
+      "size": "large",
+      "resolver_status": 2,
+      "helper_status": 2
+    },
+    {
+      "name": "prefix-spoof",
+      "size": "small",
+      "resolver_status": 2,
+      "helper_status": 2
+    },
+    {
+      "name": "prefix-spoof",
+      "size": "large",
+      "resolver_status": 2,
+      "helper_status": 2
+    },
+    {
+      "name": "incomplete-colons",
+      "size": "small",
+      "resolver_status": 0,
+      "helper_status": 0
+    },
+    {
+      "name": "incomplete-colons",
+      "size": "large",
+      "resolver_status": 0,
+      "helper_status": 0
+    },
+    {
+      "name": "self-code",
+      "size": "small",
+      "resolver_status": 0,
+      "helper_status": 2
+    },
+    {
+      "name": "self-code",
+      "size": "large",
+      "resolver_status": 0,
+      "helper_status": 2
+    },
+    {
+      "name": "self-comment",
+      "size": "small",
+      "resolver_status": 0,
+      "helper_status": 2
+    },
+    {
+      "name": "self-comment",
+      "size": "large",
+      "resolver_status": 0,
+      "helper_status": 2
+    },
+    {
+      "name": "dot-code",
+      "size": "small",
+      "resolver_status": 0,
+      "helper_status": 2
+    },
+    {
+      "name": "dot-code",
+      "size": "large",
+      "resolver_status": 0,
+      "helper_status": 2
+    },
+    {
+      "name": "dot-comment",
+      "size": "small",
+      "resolver_status": 0,
+      "helper_status": 0
+    },
+    {
+      "name": "dot-comment",
+      "size": "large",
+      "resolver_status": 0,
+      "helper_status": 0
+    },
+    {
+      "name": "use-import",
+      "size": "small",
+      "resolver_status": 0,
+      "helper_status": 2
+    },
+    {
+      "name": "use-import",
+      "size": "large",
+      "resolver_status": 0,
+      "helper_status": 2
+    },
+    {
+      "name": "use-malformed",
+      "size": "small",
+      "resolver_status": 2,
+      "helper_status": 2
+    },
+    {
+      "name": "use-malformed",
+      "size": "large",
+      "resolver_status": 2,
+      "helper_status": 2
+    },
+    {
+      "name": "use-at-EOF",
+      "size": "small",
+      "resolver_status": 2,
+      "helper_status": 2
+    },
+    {
+      "name": "use-at-EOF",
+      "size": "large",
+      "resolver_status": 2,
+      "helper_status": 2
+    },
+    {
+      "name": "CRLF",
+      "size": "small",
+      "resolver_status": 0,
+      "helper_status": 0
+    },
+    {
+      "name": "CRLF",
+      "size": "large",
+      "resolver_status": 0,
+      "helper_status": 0
+    },
+    {
+      "name": "final-no-LF",
+      "size": "small",
+      "resolver_status": 0,
+      "helper_status": 0
+    },
+    {
+      "name": "final-no-LF",
+      "size": "large",
+      "resolver_status": 0,
+      "helper_status": 0
+    },
+    {
+      "name": "blank-final-no-LF",
+      "size": "small",
+      "resolver_status": 0,
+      "helper_status": 0
+    },
+    {
+      "name": "blank-final-no-LF",
+      "size": "large",
+      "resolver_status": 0,
+      "helper_status": 0
+    },
+    {
+      "name": "NUL-late",
+      "size": "small",
+      "resolver_status": 0,
+      "helper_status": 2
+    },
+    {
+      "name": "NUL-late",
+      "size": "large",
+      "resolver_status": 0,
+      "helper_status": 2
+    },
+    {
+      "name": "NUL-early",
+      "size": "small",
+      "resolver_status": 0,
+      "helper_status": 2
+    },
+    {
+      "name": "NUL-early",
+      "size": "large",
+      "resolver_status": 0,
+      "helper_status": 2
+    },
+    {
+      "name": "empty",
+      "size": "small",
+      "resolver_status": 0,
+      "helper_status": 0
+    },
+    {
+      "name": "empty",
+      "size": "large",
+      "resolver_status": 0,
+      "helper_status": 0
+    },
+    {
+      "name": "line-leading-comments",
+      "size": "small",
+      "resolver_status": 0,
+      "helper_status": 0
+    },
+    {
+      "name": "line-leading-comments",
+      "size": "large",
+      "resolver_status": 0,
+      "helper_status": 0
+    },
+    {
+      "name": "unicode",
+      "size": "small",
+      "resolver_status": 0,
+      "helper_status": 0
+    },
+    {
+      "name": "unicode",
+      "size": "large",
+      "resolver_status": 0,
+      "helper_status": 0
+    }
+  ],
+  "helper_copied_fixture_count": 22,
+  "C_whitespace_namespace_randomized_resolver_parity": 128,
+  "prefix_gate_input_bytes_and_sha256sum_calls": [
+    [
+      1535,
+      0
+    ],
+    [
+      1536,
+      1
+    ],
+    [
+      1537,
+      1
+    ]
+  ],
+  "two_eligible_imports_sha256sum_calls": 1
+}

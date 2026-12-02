@@ -1,0 +1,12 @@
+// Exact unsigned rotates. Counts wrap modulo the operand width.
+fn mix(x:u64)->u64 {
+    ret rotl64(x,13u64) ^ rotr64(x,7u64)
+}
+pub fn main()->i32 {
+    assert_equal(rotl32(1u32,32u32),1u32)
+    assert_equal(rotr32(1u32,33u32),2147483648u32)
+    assert_equal(rotl64(1u64,65u64),2u64)
+    assert_equal(rotr64(1u64,18446744073709551615u64),2u64)
+    assert_equal(mix(1u64),144115188075864064u64)
+    ret 0
+}

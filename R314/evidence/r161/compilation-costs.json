@@ -1,0 +1,347 @@
+{
+  "status": "PASS",
+  "cpu": "AMD EPYC 9V74 80-Core Processor",
+  "architecture": "x86_64",
+  "pinned_logical_cpu": 0,
+  "samples": 5,
+  "method": "Rotated warm-filesystem subprocess wall timings including GNU time and compiler startup; GNU time owns the native child before exec, excluding Python fixture RSS. All images execute successfully.",
+  "caveats": "Single-host descriptive costs, not confidence-qualified speedups. A/A samples expose startup noise. RSS is the process maximum reported by GNU time, not the sum of simultaneously resident pipeline stages. Very short static children can have zero reported RSS at kernel sampling granularity; zero does not mean zero memory.",
+  "legacy_showcases_byte_identical": [
+    {
+      "source": "examples/showcase/01_mixed_integers.kru",
+      "bytes": 1120,
+      "sha256": "456e375532c23c3d6bc06655c05b4918f35f8d647d850563fe74da6e87195cc1"
+    },
+    {
+      "source": "examples/showcase/02_recursion.kru",
+      "bytes": 930,
+      "sha256": "4581e794bc23abef1fb6281049d5516aa2f797b3d1a4875326d4472c2787224c"
+    },
+    {
+      "source": "examples/showcase/03_compile_time_layout.kru",
+      "bytes": 995,
+      "sha256": "3b5f33eef77003a2790aa2b74bf9d7dabf3180239785334b0b9d9fd58123d636"
+    },
+    {
+      "source": "examples/showcase/04_control_flow.kru",
+      "bytes": 1298,
+      "sha256": "eeff5af3072a33cf79dec6bd46f2fa340095a05202c52838c492cd146a65f7b5"
+    },
+    {
+      "source": "examples/showcase/05_standard_library.kru",
+      "bytes": 1618,
+      "sha256": "4b465c4ea75ff47a0878d3310edfa7eff51ea635c34e95f99c7abbef20d32c89"
+    },
+    {
+      "source": "examples/showcase/07_signed_constants.kru",
+      "bytes": 1060,
+      "sha256": "7c7c46acd7f37f7110c85027ed31803ea9917c9991cacd5844aa2f9590047f02"
+    },
+    {
+      "source": "examples/showcase/08_function_composition.kru",
+      "bytes": 842,
+      "sha256": "b8d2401229f2e7c9a12035449aacf0e86a32cf550ae622523e9e106131302176"
+    },
+    {
+      "source": "examples/showcase/09_power_of_two_math.kru",
+      "bytes": 1444,
+      "sha256": "f2bfbf9dec30d1833d95bfa09828cac5a9b253f6f806835eff3ac62e98305e89"
+    },
+    {
+      "source": "examples/showcase/10_constant_division.kru",
+      "bytes": 1138,
+      "sha256": "7679dbf39ec8b24831880af8b6a2e7cd32138fc4e300d0ae2d0d281267896325"
+    },
+    {
+      "source": "examples/showcase/11_integer_library.kru",
+      "bytes": 3497,
+      "sha256": "b7065cf30b4212962f0e77db5804a529af2bd6523598e90e09be977818d4f86e"
+    },
+    {
+      "source": "examples/showcase/12_cfg_integer_facts.kru",
+      "bytes": 1744,
+      "sha256": "f303f2a5d21f654422da27f8280756238109c14b627273bdfdee212b565797f4"
+    },
+    {
+      "source": "examples/showcase/13_bit_operations.kru",
+      "bytes": 1044,
+      "sha256": "19a3b80006ee02272a15ed79a497b8d9c019733c7f670fe6120cf649f4a88143"
+    },
+    {
+      "source": "examples/showcase/14_affine_recurrence.kru",
+      "bytes": 1794,
+      "sha256": "9cebd40b01023cf74180648f3fa87c22b9ddcf1a33263c06ccb6465919cf13be"
+    },
+    {
+      "source": "examples/showcase/15_native_rotates.kru",
+      "bytes": 1046,
+      "sha256": "a288904d86ef1957c4eae4b84c2754ae61cb50b16a1d07c51c25ef22dbeb5ebd"
+    },
+    {
+      "source": "examples/showcase/16_native_bit_operations.kru",
+      "bytes": 1733,
+      "sha256": "f86df87a20eb721e06239994f170fbacbc4d963836ddc3385738bf6fdf45b59d"
+    },
+    {
+      "source": "examples/showcase/17_bounded_count_casts.kru",
+      "bytes": 1208,
+      "sha256": "77bace019e2cb8cc25b2389ab9d79d7315d482c0d8683dc0bf92c1dd0cee46b3"
+    },
+    {
+      "source": "examples/showcase/18_real_math.kru",
+      "bytes": 1974,
+      "sha256": "edca5ff5076e84f9d0239ddfaf4e05e0e53200310fcf012420864e705bebb631"
+    },
+    {
+      "source": "examples/showcase/19_discrete_math.kru",
+      "bytes": 3379,
+      "sha256": "e5895d86f2c25c487677d74b0a4fcfd9aa5eba430739c8b083959c4d1d7ab2af"
+    },
+    {
+      "source": "examples/showcase/06_local_library/main.kru",
+      "bytes": 1075,
+      "sha256": "acded75954c3b45f7883cfbff8d4d4377789707a58e44fcbcb2355208d3c7b4b"
+    }
+  ],
+  "unchanged_math_files": {
+    "stdlib": 80,
+    "runtime": 109,
+    "include": 12
+  },
+  "compiler_images": [
+    {
+      "path": "kru",
+      "before_bytes": 14712,
+      "after_bytes": 14720,
+      "delta_bytes": 8,
+      "before_sha256": "6961d46f5be860b66336596538cb5d4eb25eebdbbc017c1b74a914d8a42b446f",
+      "after_sha256": "9b850009ddbfb4dec363bd9f1e49d22eade77378a87c2212ab9999479d0a2bcb"
+    },
+    {
+      "path": "compiler/prebuilt/kru-source37.elf",
+      "before_bytes": 26336,
+      "after_bytes": 30528,
+      "delta_bytes": 4192,
+      "before_sha256": "5d46edb07b6fa1c4932741448cc52d4240926ebd34b2b0731deb0f7ea0366032",
+      "after_sha256": "06c5e724299e909180ab2e88c41101fd8121f620231930f8f5c7f97cb60bfdae"
+    },
+    {
+      "path": "compiler/prebuilt/kru-ssa37.elf",
+      "before_bytes": 45776,
+      "after_bytes": 45776,
+      "delta_bytes": 0,
+      "before_sha256": "7ada8401bd398cf890901a08c373b2ceee77f54bb8a0392a1d12131b2fe1e3f8",
+      "after_sha256": "5039353ae3efdbc7d3455eb753eedef300147f436c341296995c25e581c8c02e"
+    },
+    {
+      "path": "compiler/prebuilt/kru-machine37.elf",
+      "before_bytes": 37584,
+      "after_bytes": 37584,
+      "delta_bytes": 0,
+      "before_sha256": "b8ca276e0d1d5bfc8d258419fe2f2919ca3765f0fdf98a658a9cefbdad226c7c",
+      "after_sha256": "3b1436fddd25b53858c531f2dbd665a6d8369e165ba2e8e018db60c07876dfd2"
+    },
+    {
+      "path": "compiler/prebuilt/kru-elf-object34.elf",
+      "before_bytes": 13784,
+      "after_bytes": 13864,
+      "delta_bytes": 80,
+      "before_sha256": "784eb1ce60723bb7736072f0975b5633da0093cf1a189cf1105063283a31848a",
+      "after_sha256": "9386147d56e015a8bbbdd2d04df3e4e811e3b488064ebbd58615001c091e921a"
+    },
+    {
+      "path": "compiler/prebuilt/kru-elf-link37.elf",
+      "before_bytes": 13584,
+      "after_bytes": 13752,
+      "delta_bytes": 168,
+      "before_sha256": "c2018bcfbd819e56acc1191561397fa7546ed263b59e85cad28eed09712b8878",
+      "after_sha256": "a89f069ba504e7c1fb7dde0927c284be5970b8cb0e1a1f38da2353bf5cac4add"
+    },
+    {
+      "path": "compiler/prebuilt/kru-fused74.elf",
+      "before_bytes": 84608,
+      "after_bytes": 88800,
+      "delta_bytes": 4192,
+      "before_sha256": "83847e7e5eedd95b49fb3f04ab774a5fb7c6f1130aea7bef7cac2db9f48c482d",
+      "after_sha256": "1878a8f3a81a1c128da82d9d39a72001c8b805bdf213c40cf5e9d6d455017881"
+    },
+    {
+      "path": "compiler/prebuilt/kru-image-only141.elf",
+      "before_bytes": 13816,
+      "after_bytes": 13816,
+      "delta_bytes": 0,
+      "before_sha256": "50ec35cdd720e633215a953449323caf0402c2f1b2414fdc42110bfac64cc727",
+      "after_sha256": "769832c49f8c02862c2f15a976c8bb914b2cb41ecf07e7b53068094448021d82"
+    }
+  ],
+  "timings": [
+    {
+      "case": "small",
+      "profile": "baseline",
+      "elapsed_ms": [
+        3.524982,
+        3.995366,
+        3.18357,
+        2.916036,
+        4.61647
+      ],
+      "median_ms": 3.524982,
+      "maxrss_kib": [
+        512,
+        512,
+        512,
+        512,
+        512
+      ],
+      "maxrss_kib_max": 512,
+      "ELF_bytes": 1120
+    },
+    {
+      "case": "small",
+      "profile": "baseline-AA",
+      "elapsed_ms": [
+        2.976725,
+        3.039317,
+        4.203322,
+        3.059947,
+        4.275428
+      ],
+      "median_ms": 3.059947,
+      "maxrss_kib": [
+        512,
+        512,
+        512,
+        512,
+        512
+      ],
+      "maxrss_kib_max": 512,
+      "ELF_bytes": 1120
+    },
+    {
+      "case": "small",
+      "profile": "R161",
+      "elapsed_ms": [
+        3.226593,
+        3.110472,
+        3.058926,
+        3.111934,
+        3.592682
+      ],
+      "median_ms": 3.111934,
+      "maxrss_kib": [
+        512,
+        512,
+        512,
+        512,
+        512
+      ],
+      "maxrss_kib_max": 512,
+      "ELF_bytes": 1120
+    },
+    {
+      "case": "real",
+      "profile": "baseline",
+      "elapsed_ms": [
+        25.090442,
+        21.705915,
+        21.682601,
+        21.827634,
+        22.355574
+      ],
+      "median_ms": 21.827634,
+      "maxrss_kib": [
+        2432,
+        2432,
+        2432,
+        2432,
+        2432
+      ],
+      "maxrss_kib_max": 2432,
+      "ELF_bytes": 1974
+    },
+    {
+      "case": "real",
+      "profile": "baseline-AA",
+      "elapsed_ms": [
+        22.278269,
+        21.696942,
+        21.930527,
+        22.430514,
+        21.010802
+      ],
+      "median_ms": 21.930527,
+      "maxrss_kib": [
+        2432,
+        2432,
+        2432,
+        2432,
+        2432
+      ],
+      "maxrss_kib_max": 2432,
+      "ELF_bytes": 1974
+    },
+    {
+      "case": "real",
+      "profile": "R161",
+      "elapsed_ms": [
+        21.955804,
+        21.780827,
+        21.861415,
+        22.103451,
+        22.033828
+      ],
+      "median_ms": 21.955804,
+      "maxrss_kib": [
+        2432,
+        2432,
+        2432,
+        2432,
+        2432
+      ],
+      "maxrss_kib_max": 2432,
+      "ELF_bytes": 1974
+    },
+    {
+      "case": "records2820",
+      "profile": "R161",
+      "elapsed_ms": [
+        13.472046,
+        8.127112,
+        7.639945,
+        7.102393,
+        7.021984
+      ],
+      "median_ms": 7.639945,
+      "maxrss_kib": [
+        3712,
+        3712,
+        3712,
+        3712,
+        3712
+      ],
+      "maxrss_kib_max": 3712,
+      "ELF_bytes": 4600
+    },
+    {
+      "case": "math67",
+      "profile": "R161",
+      "elapsed_ms": [
+        128.308655,
+        122.283519,
+        121.715934,
+        128.620375,
+        119.340695
+      ],
+      "median_ms": 122.283519,
+      "maxrss_kib": [
+        4480,
+        4480,
+        4480,
+        4480,
+        4480
+      ],
+      "maxrss_kib_max": 4480,
+      "ELF_bytes": 46775
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+use std::math::real160::scaling as lib;
+fn checked_key(x:u64)->u64{if (x & 9223372036854775808u64) != 0u64{ret x ^ 18446744073709551615u64}ret x | 9223372036854775808u64}
+pub fn main()->i32{if math::real160::scaling::scalbn(13603122674472583168u64,-1023i64) != 9223372036854775810u64 {ret 1i32}
+if math::real160::scaling::scalbn(4379750637617807359u64,-1023i64) != 1u64 {ret 2i32}
+if math::real160::scaling::scalbn(13603122674472583167u64,-1023i64) != 9223372036854775809u64 {ret 3i32}ret 0}

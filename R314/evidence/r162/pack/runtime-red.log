@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/workspace/scratch/b6c22ab17477/work/Kru-R162/tests/pack162/test_pack.py", line 7, in <module>
+    assert a.loader.is_file(),'Demand-pack runtime has not been built/published'
+           ^^^^^^^^^^^^^^^^^^
+AssertionError: Demand-pack runtime has not been built/published

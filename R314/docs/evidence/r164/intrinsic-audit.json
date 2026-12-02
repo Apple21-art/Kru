@@ -1,0 +1,12 @@
+{
+  "new_opcode_SSA_nodes_with_both_reverse_uses": 6,
+  "demand_with_default_CSE_products": 4,
+  "CSE_products": 4,
+  "executions": 36,
+  "mutable_machine_destinations": [
+    "dst == a",
+    "dst == b"
+  ],
+  "large_carrier_pressure_cases": 16,
+  "compiler_sha256": "c161bfef8436714e9c6dcad116a26ca513c99f8a5eabde1dcd678ef8636fc0f9"
+}

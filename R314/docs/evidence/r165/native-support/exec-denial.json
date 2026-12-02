@@ -1,0 +1,167 @@
+{
+  "passed": true,
+  "checks": [
+    {
+      "name": "registry-list",
+      "passed": true
+    },
+    {
+      "name": "runtime-numeric41",
+      "passed": true,
+      "sha256": "5111e3dee1a8ed67b2428f12bad3018a6fdf7190ac71d50789d10c740ccfd3e1"
+    },
+    {
+      "name": "runtime-numeric42",
+      "passed": true,
+      "sha256": "23f79c087cdcff43afc259138274eb093f83ce9dc8d900334183e6558ed7285a"
+    },
+    {
+      "name": "runtime-numeric43",
+      "passed": true,
+      "sha256": "747159570838775e1ea0cfd615a0ec26d4a33009580a7b10a0184c7bfd66c5b0"
+    },
+    {
+      "name": "runtime-numeric44",
+      "passed": true,
+      "sha256": "6e2518fa2c56df69db430d5b426eacba287e69a30c6ca989b264fd21ec9c0168"
+    },
+    {
+      "name": "runtime-numeric45",
+      "passed": true,
+      "sha256": "e626eb725a6db3306bbcd38d997ba82ecf4bd8d8d72c7cee64db776f1e695c82"
+    },
+    {
+      "name": "runtime-numeric48",
+      "passed": true,
+      "sha256": "4cd4b0466470b6c2774c6eafd79e6bd61b1e822c92049f74f46feec7bc536482"
+    },
+    {
+      "name": "runtime-numeric49",
+      "passed": true,
+      "sha256": "5027b5306ad4dfda749e97e4c58caff4c154cdcb20bed51341d28559fa60f0e6"
+    },
+    {
+      "name": "runtime-math50",
+      "passed": true,
+      "sha256": "cebb6357e40d5289e21daf682435e18ab42525ae71791b8bbf55790e50070aa5"
+    },
+    {
+      "name": "runtime-math51",
+      "passed": true,
+      "sha256": "852dbfd92cd3cded7f537c9bd2e1ff69329519b4304c519cf805eff3761faba8"
+    },
+    {
+      "name": "runtime-math52",
+      "passed": true,
+      "sha256": "adf3c6267b5a8ebb488c355e9384fd28256bd9e397b35b023a2f3f9b7e8fe047"
+    },
+    {
+      "name": "runtime-bigint53",
+      "passed": true,
+      "sha256": "1c4fc676daef636393b7ef8060c19dbfc981784190117a8082ae03263eddfb4e"
+    },
+    {
+      "name": "runtime-lowmul109",
+      "passed": true,
+      "sha256": "316f06e1f4f3a39235955348b07e8fdd1ef6de177980b856b225ae5ea2d71241"
+    },
+    {
+      "name": "runtime-linalg152",
+      "passed": true,
+      "sha256": "c42438c06a36b62bbf5e87f2cfec3655f7f3ac6fe7f536774e77bc4b58411ea9"
+    },
+    {
+      "name": "runtime-science160",
+      "passed": true,
+      "sha256": "887522badd92954b02c49280b8365574b25fdb587122512ea6d191d7c8d0a649"
+    },
+    {
+      "name": "runtime-science164",
+      "passed": true,
+      "sha256": "9a17b737ec3a0fe8de4037b2142fccd253aa18316449dd66a6888bab844da08f"
+    },
+    {
+      "name": "numeric-object-alias",
+      "passed": true
+    },
+    {
+      "name": "argument-and-name-errors",
+      "passed": true
+    },
+    {
+      "name": "image-and-bundle-pin-fail-atomic",
+      "passed": true
+    },
+    {
+      "name": "registry-pin",
+      "passed": true
+    },
+    {
+      "name": "directory-symlink-hardlink-output-rejection",
+      "passed": true
+    },
+    {
+      "name": "runtime-source-output-alias-rejection",
+      "passed": true
+    },
+    {
+      "name": "symlink-input-rejection",
+      "passed": true
+    },
+    {
+      "name": "seed-build",
+      "passed": true
+    },
+    {
+      "name": "image-build",
+      "passed": true
+    },
+    {
+      "name": "bad-native-input-fail-atomic",
+      "passed": true
+    },
+    {
+      "name": "R0-R1-R2-R3-fixedpoint-and-self-CLI-proof",
+      "passed": true
+    },
+    {
+      "name": "native-CLI-metadata-and-part-integrity",
+      "passed": true
+    },
+    {
+      "name": "corrupt-cache-repair",
+      "passed": true
+    },
+    {
+      "name": "all-missing-release-images-and-seed-native-recovery",
+      "passed": true
+    },
+    {
+      "name": "present-release-mismatch-fail-closed",
+      "passed": true
+    },
+    {
+      "name": "pinned-image-symlink-fail-closed",
+      "passed": true
+    },
+    {
+      "name": "concurrent-atomic-object-publication",
+      "passed": true
+    },
+    {
+      "name": "temporary-directories-cleaned",
+      "passed": true
+    }
+  ],
+  "groups": 34,
+  "seconds": 1.927,
+  "path": "/nonexistent",
+  "observer": "build/exec-watch165/exec_watch",
+  "fixture": "/tmp/kru-native-support165-n08pl9pg/kit with spaces",
+  "observer_summary": {
+    "commands": 66,
+    "execs": 205,
+    "denied": 0,
+    "all_elf": true
+  }
+}

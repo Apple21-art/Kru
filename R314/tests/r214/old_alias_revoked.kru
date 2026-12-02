@@ -1,0 +1,12 @@
+fn main()->i32 {
+ var x:buffer=buf(8);
+ let first:buffer=x;
+ if 1==1 {
+  defer releasebuf(x);
+  x=buf(8);
+  x[0]=31;
+ }
+ if x[0]!=31 {ret 4;}
+ let z:i32=releasebuf(x);
+ ret buflen(first);
+}

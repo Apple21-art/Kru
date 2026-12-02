@@ -1,0 +1,14 @@
+fn drop(a:buffer)->i32 {ret releasebuf(a);}
+fn work(n:i32)->i32 {
+ let a:buffer=buf64(8388608);
+ defer drop(a);
+ a[0]=n&255;
+ if (n&1)==0 {ret a[0];}
+ ret 1;
+}
+fn main()->i32 {
+ var i:i32=0;
+ var s:i32=0;
+ while i<320 {s+=work(i);i+=1;}
+ ret s&255;
+}

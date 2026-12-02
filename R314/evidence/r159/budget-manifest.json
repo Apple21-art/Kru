@@ -1,0 +1,72 @@
+{
+  "cpu": "Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz",
+  "core_sha256": "1c4fc676daef636393b7ef8060c19dbfc981784190117a8082ae03263eddfb4e",
+  "baseline_sha256": "430d3b16d2ded5eab582e0b447371828e2a940e0900695e6ff18eb04a2c77b66",
+  "cases": [
+    [
+      1029,
+      513,
+      73728
+    ],
+    [
+      2053,
+      1025,
+      147456
+    ],
+    [
+      4101,
+      2049,
+      294912
+    ],
+    [
+      8197,
+      4097,
+      589824
+    ],
+    [
+      16389,
+      8193,
+      1179648
+    ],
+    [
+      32773,
+      16385,
+      2359296
+    ],
+    [
+      5121,
+      4097,
+      557056
+    ],
+    [
+      11999,
+      7777,
+      1572864
+    ],
+    [
+      1029,
+      513,
+      65536
+    ],
+    [
+      1029,
+      513,
+      131072
+    ],
+    [
+      32773,
+      16385,
+      2097152
+    ],
+    [
+      32773,
+      16385,
+      4194304
+    ]
+  ],
+  "seeds": 5,
+  "trials": 3,
+  "clock": "perf_counter_ns;ctypes overhead included",
+  "scope": "Same common a/b/q/r/work addresses within each seed, one call per observation, fixed caller-provided scratch only. Python exact divmod outside timing. No GMP resource/peak-RSS/process-startup claim.",
+  "complete": true
+}

@@ -1,0 +1,24 @@
+Kru current native source/SSA/Machine/object/link and R75 CLI stages verified
+PASS numeric41
+PASS numeric42
+PASS numeric43
+PASS numeric44
+PASS numeric45
+PASS numeric48
+PASS numeric49
+PASS math50
+PASS math51
+PASS math52
+PASS bigint53
+PASS r107
+PASS r109
+PASS r152
+PASS r153
+PASS r154
+PASS r155
+PASS r156
+PASS r157
+PASS r158
+PASS r159
+PASS r160
+22 suite groups passed (--runtime); detailed evidence in build/test-logs/

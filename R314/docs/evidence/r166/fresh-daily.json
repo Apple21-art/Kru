@@ -1,0 +1,1557 @@
+{
+  "status": "PASS",
+  "profile": "daily",
+  "archive": "Kru-R166-Daily-Use.zip",
+  "sha256": "3b214e41717a490ba3e51077ad62641ff680643d959335902f1634eade0284a0",
+  "manifest_files": 174,
+  "commands": [
+    {
+      "command": [
+        "/workspace/scratch/b6c22ab17477/work/Kru-R166/build/fresh-R166/daily/Kru-R166/kru",
+        "bootstrap"
+      ],
+      "exit": 0,
+      "expected_success": true,
+      "seconds": 0.03532276900000397,
+      "log": "daily-000.log",
+      "log_sha256": "6e8f361d71d8dd9170bc1175b38e17b77ffc02444e10721953ce69d98bc0c339",
+      "exec_report": "daily-000.exec.json",
+      "exec_report_sha256": "f041a0e044d79f626d099cbcb68011479d34fbd2953ffea9ecd83e5af9b2b557",
+      "exec_events": 7,
+      "denied": 0
+    },
+    {
+      "command": [
+        "/workspace/scratch/b6c22ab17477/work/Kru-R166/build/fresh-R166/daily/Kru-R166/kru",
+        "native-bootstrap"
+      ],
+      "exit": 0,
+      "expected_success": true,
+      "seconds": 0.023671210999964387,
+      "log": "daily-001.log",
+      "log_sha256": "6e8f361d71d8dd9170bc1175b38e17b77ffc02444e10721953ce69d98bc0c339",
+      "exec_report": "daily-001.exec.json",
+      "exec_report_sha256": "146f2bf8c4482496c41a25ac9723acfeb8de1ddbc76f332aadff1ca406218699",
+      "exec_events": 7,
+      "denied": 0
+    },
+    {
+      "command": [
+        "/workspace/scratch/b6c22ab17477/work/Kru-R166/build/fresh-R166/daily/Kru-R166/kru",
+        "runtime",
+        "list"
+      ],
+      "exit": 0,
+      "expected_success": true,
+      "seconds": 0.002312884000048143,
+      "log": "daily-002.log",
+      "log_sha256": "82ec8f944bfa16579e47e43ae236e86d4ab697f7ecfdda83e21c9dfa357c7e10",
+      "exec_report": "daily-002.exec.json",
+      "exec_report_sha256": "7a4d4c2cee1468dc68963c2c535633564505eec8d65ba6ec43ba838b8cb575ff",
+      "exec_events": 1,
+      "denied": 0
+    },
+    {
+      "command": [
+        "/workspace/scratch/b6c22ab17477/work/Kru-R166/build/fresh-R166/daily/Kru-R166/kru",
+        "runtime",
+        "object",
+        "numeric41",
+        "/workspace/scratch/b6c22ab17477/work/Kru-R166/build/fresh-R166/daily/Kru-R166/build/fresh-qualification/numeric41.o"
+      ],
+      "exit": 0,
+      "expected_success": true,
+      "seconds": 0.0065130489999774,
+      "log": "daily-003.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exec_report": "daily-003.exec.json",
+      "exec_report_sha256": "290dd09db58bd5accb4335d3e1eca447ddc493e280b956f479da2ab523ea2e12",
+      "exec_events": 3,
+      "denied": 0
+    },
+    {
+      "command": [
+        "/workspace/scratch/b6c22ab17477/work/Kru-R166/build/fresh-R166/daily/Kru-R166/kru",
+        "numeric41-object",
+        "/workspace/scratch/b6c22ab17477/work/Kru-R166/build/fresh-R166/daily/Kru-R166/build/fresh-qualification/numeric41.alias.o"
+      ],
+      "exit": 0,
+      "expected_success": true,
+      "seconds": 0.00656730899993363,
+      "log": "daily-004.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exec_report": "daily-004.exec.json",
+      "exec_report_sha256": "a8a442016c4b1c1897e8c9b3b856f3c30e676aa27a561f3c7daa0596228973ce",
+      "exec_events": 3,
+      "denied": 0
+    },
+    {
+      "command": [
+        "/workspace/scratch/b6c22ab17477/work/Kru-R166/build/fresh-R166/daily/Kru-R166/kru",
+        "runtime",
+        "object",
+        "numeric42",
+        "/workspace/scratch/b6c22ab17477/work/Kru-R166/build/fresh-R166/daily/Kru-R166/build/fresh-qualification/numeric42.o"
+      ],
+      "exit": 0,
+      "expected_success": true,
+      "seconds": 0.006683901999963382,
+      "log": "daily-005.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exec_report": "daily-005.exec.json",
+      "exec_report_sha256": "70f08688a5c76964355e269d2f514015f5018849fcc7953efccf7ce64bac7462",
+      "exec_events": 3,
+      "denied": 0
+    },
+    {
+      "command": [
+        "/workspace/scratch/b6c22ab17477/work/Kru-R166/build/fresh-R166/daily/Kru-R166/kru",
+        "numeric42-object",
+        "/workspace/scratch/b6c22ab17477/work/Kru-R166/build/fresh-R166/daily/Kru-R166/build/fresh-qualification/numeric42.alias.o"
+      ],
+      "exit": 0,
+      "expected_success": true,
+      "seconds": 0.006914855999980318,
+      "log": "daily-006.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exec_report": "daily-006.exec.json",
+      "exec_report_sha256": "421a299cb7afe35fbb39e3174903582d5bdf760281f77b4d93a6b9e5fe2735a2",
+      "exec_events": 3,
+      "denied": 0
+    },
+    {
+      "command": [
+        "/workspace/scratch/b6c22ab17477/work/Kru-R166/build/fresh-R166/daily/Kru-R166/kru",
+        "runtime",
+        "object",
+        "numeric43",
+        "/workspace/scratch/b6c22ab17477/work/Kru-R166/build/fresh-R166/daily/Kru-R166/build/fresh-qualification/numeric43.o"
+      ],
+      "exit": 0,
+      "expected_success": true,
+      "seconds": 0.007193649999976515,
+      "log": "daily-007.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exec_report": "daily-007.exec.json",
+      "exec_report_sha256": "3b1fe18210f699c9f22751aff3c73fd526b236087c2f933e8965ef59c95cd199",
+      "exec_events": 3,
+      "denied": 0
+    },
+    {
+      "command": [
+        "/workspace/scratch/b6c22ab17477/work/Kru-R166/build/fresh-R166/daily/Kru-R166/kru",
+        "numeric43-object",
+        "/workspace/scratch/b6c22ab17477/work/Kru-R166/build/fresh-R166/daily/Kru-R166/build/fresh-qualification/numeric43.alias.o"
+      ],
+      "exit": 0,
+      "expected_success": true,
+      "seconds": 0.007316631999970014,
+      "log": "daily-008.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exec_report": "daily-008.exec.json",
+      "exec_report_sha256": "cfe38a79e772ec194116ccafe747f44093c885247e023103ebe1aa12faa07c5d",
+      "exec_events": 3,
+      "denied": 0
+    },
+    {
+      "command": [
+        "/workspace/scratch/b6c22ab17477/work/Kru-R166/build/fresh-R166/daily/Kru-R166/kru",
+        "runtime",
+        "object",
+        "numeric44",
+        "/workspace/scratch/b6c22ab17477/work/Kru-R166/build/fresh-R166/daily/Kru-R166/build/fresh-qualification/numeric44.o"
+      ],
+      "exit": 0,
+      "expected_success": true,
+      "seconds": 0.0077569259999563656,
+      "log": "daily-009.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exec_report": "daily-009.exec.json",
+      "exec_report_sha256": "81b9113ddbb623089f44488b97115e960f23a8356cb4820ef29ba9c105b21102",
+      "exec_events": 3,
+      "denied": 0
+    },
+    {
+      "command": [
+        "/workspace/scratch/b6c22ab17477/work/Kru-R166/build/fresh-R166/daily/Kru-R166/kru",
+        "numeric44-object",
+        "/workspace/scratch/b6c22ab17477/work/Kru-R166/build/fresh-R166/daily/Kru-R166/build/fresh-qualification/numeric44.alias.o"
+      ],
+      "exit": 0,
+      "expected_success": true,
+      "seconds": 0.007352265999998053,
+      "log": "daily-010.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exec_report": "daily-010.exec.json",
+      "exec_report_sha256": "42137f7e4c31e1b19354785a2c0a3b5ccf0e4d993204ca447ea139277a650fd1",
+      "exec_events": 3,
+      "denied": 0
+    },
+    {
+      "command": [
+        "/workspace/scratch/b6c22ab17477/work/Kru-R166/build/fresh-R166/daily/Kru-R166/kru",
+        "runtime",
+        "object",
+        "numeric45",
+        "/workspace/scratch/b6c22ab17477/work/Kru-R166/build/fresh-R166/daily/Kru-R166/build/fresh-qualification/numeric45.o"
+      ],
+      "exit": 0,
+      "expected_success": true,
+      "seconds": 0.008151260999966325,
+      "log": "daily-011.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exec_report": "daily-011.exec.json",
+      "exec_report_sha256": "73b9d7e6af060a945527529876d558dcca2f9943fc074ee98bafc8207d94710a",
+      "exec_events": 3,
+      "denied": 0
+    },
+    {
+      "command": [
+        "/workspace/scratch/b6c22ab17477/work/Kru-R166/build/fresh-R166/daily/Kru-R166/kru",
+        "numeric45-object",
+        "/workspace/scratch/b6c22ab17477/work/Kru-R166/build/fresh-R166/daily/Kru-R166/build/fresh-qualification/numeric45.alias.o"
+      ],
+      "exit": 0,
+      "expected_success": true,
+      "seconds": 0.008413049999944633,
+      "log": "daily-012.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exec_report": "daily-012.exec.json",
+      "exec_report_sha256": "68eb3eab6b3b2483d7c90a759370aaf9cd99773faf769d8290a9a4e8439a3385",
+      "exec_events": 3,
+      "denied": 0
+    },
+    {
+      "command": [
+        "/workspace/scratch/b6c22ab17477/work/Kru-R166/build/fresh-R166/daily/Kru-R166/kru",
+        "runtime",
+        "object",
+        "numeric48",
+        "/workspace/scratch/b6c22ab17477/work/Kru-R166/build/fresh-R166/daily/Kru-R166/build/fresh-qualification/numeric48.o"
+      ],
+      "exit": 0,
+      "expected_success": true,
+      "seconds": 0.008401011999922048,
+      "log": "daily-013.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exec_report": "daily-013.exec.json",
+      "exec_report_sha256": "0039a26c3313ca365b664e43b07076fe60dae5bb757c0194fdf1b26eb911b2f6",
+      "exec_events": 3,
+      "denied": 0
+    },
+    {
+      "command": [
+        "/workspace/scratch/b6c22ab17477/work/Kru-R166/build/fresh-R166/daily/Kru-R166/kru",
+        "numeric48-object",
+        "/workspace/scratch/b6c22ab17477/work/Kru-R166/build/fresh-R166/daily/Kru-R166/build/fresh-qualification/numeric48.alias.o"
+      ],
+      "exit": 0,
+      "expected_success": true,
+      "seconds": 0.0067668760000287875,
+      "log": "daily-014.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exec_report": "daily-014.exec.json",
+      "exec_report_sha256": "404dd40078193aec0bcd3571d04bbe320d02bde31f9b7480c04c97c5e32b920a",
+      "exec_events": 3,
+      "denied": 0
+    },
+    {
+      "command": [
+        "/workspace/scratch/b6c22ab17477/work/Kru-R166/build/fresh-R166/daily/Kru-R166/kru",
+        "runtime",
+        "object",
+        "numeric49",
+        "/workspace/scratch/b6c22ab17477/work/Kru-R166/build/fresh-R166/daily/Kru-R166/build/fresh-qualification/numeric49.o"
+      ],
+      "exit": 0,
+      "expected_success": true,
+      "seconds": 0.006766716000015549,
+      "log": "daily-015.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exec_report": "daily-015.exec.json",
+      "exec_report_sha256": "8c7fd436fda9f788e96615598e4428096078914d30d07fb3d47b3f4424579b9e",
+      "exec_events": 3,
+      "denied": 0
+    },
+    {
+      "command": [
+        "/workspace/scratch/b6c22ab17477/work/Kru-R166/build/fresh-R166/daily/Kru-R166/kru",
+        "numeric49-object",
+        "/workspace/scratch/b6c22ab17477/work/Kru-R166/build/fresh-R166/daily/Kru-R166/build/fresh-qualification/numeric49.alias.o"
+      ],
+      "exit": 0,
+      "expected_success": true,
+      "seconds": 0.00685839200002647,
+      "log": "daily-016.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exec_report": "daily-016.exec.json",
+      "exec_report_sha256": "6649d49d980669b9d0468a247e05614e9ec57ff0ca5bf26413fb1f766e1c30ca",
+      "exec_events": 3,
+      "denied": 0
+    },
+    {
+      "command": [
+        "/workspace/scratch/b6c22ab17477/work/Kru-R166/build/fresh-R166/daily/Kru-R166/kru",
+        "runtime",
+        "object",
+        "math50",
+        "/workspace/scratch/b6c22ab17477/work/Kru-R166/build/fresh-R166/daily/Kru-R166/build/fresh-qualification/math50.o"
+      ],
+      "exit": 0,
+      "expected_success": true,
+      "seconds": 0.006193224999947233,
+      "log": "daily-017.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exec_report": "daily-017.exec.json",
+      "exec_report_sha256": "4eb518bbf1d7bc1559609b5330bd3b5790963b532c32329bb1dadf261cba9f4e",
+      "exec_events": 3,
+      "denied": 0
+    },
+    {
+      "command": [
+        "/workspace/scratch/b6c22ab17477/work/Kru-R166/build/fresh-R166/daily/Kru-R166/kru",
+        "math50-object",
+        "/workspace/scratch/b6c22ab17477/work/Kru-R166/build/fresh-R166/daily/Kru-R166/build/fresh-qualification/math50.alias.o"
+      ],
+      "exit": 0,
+      "expected_success": true,
+      "seconds": 0.006582551999940733,
+      "log": "daily-018.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exec_report": "daily-018.exec.json",
+      "exec_report_sha256": "f3aec1ab273796451ca79373c9c20046d88e4853f2421a868bb59782915e9ab7",
+      "exec_events": 3,
+      "denied": 0
+    },
+    {
+      "command": [
+        "/workspace/scratch/b6c22ab17477/work/Kru-R166/build/fresh-R166/daily/Kru-R166/kru",
+        "runtime",
+        "object",
+        "math51",
+        "/workspace/scratch/b6c22ab17477/work/Kru-R166/build/fresh-R166/daily/Kru-R166/build/fresh-qualification/math51.o"
+      ],
+      "exit": 0,
+      "expected_success": true,
+      "seconds": 0.00624160600000323,
+      "log": "daily-019.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exec_report": "daily-019.exec.json",
+      "exec_report_sha256": "5e7be5e912fb8478764b16bb654ff768a192d5dea7678ba513b31136bb97023a",
+      "exec_events": 3,
+      "denied": 0
+    },
+    {
+      "command": [
+        "/workspace/scratch/b6c22ab17477/work/Kru-R166/build/fresh-R166/daily/Kru-R166/kru",
+        "math51-object",
+        "/workspace/scratch/b6c22ab17477/work/Kru-R166/build/fresh-R166/daily/Kru-R166/build/fresh-qualification/math51.alias.o"
+      ],
+      "exit": 0,
+      "expected_success": true,
+      "seconds": 0.006137080000030437,
+      "log": "daily-020.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exec_report": "daily-020.exec.json",
+      "exec_report_sha256": "f837db6bf207c246be0a923640e15b92451d4f6bf27b9d9ffc3cc2edd88389da",
+      "exec_events": 3,
+      "denied": 0
+    },
+    {
+      "command": [
+        "/workspace/scratch/b6c22ab17477/work/Kru-R166/build/fresh-R166/daily/Kru-R166/kru",
+        "runtime",
+        "object",
+        "math52",
+        "/workspace/scratch/b6c22ab17477/work/Kru-R166/build/fresh-R166/daily/Kru-R166/build/fresh-qualification/math52.o"
+      ],
+      "exit": 0,
+      "expected_success": true,
+      "seconds": 0.007557669999982863,
+      "log": "daily-021.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exec_report": "daily-021.exec.json",
+      "exec_report_sha256": "5a198a170219f2ed5443bc94da0c134aea12af68f8783250d373b92268608e16",
+      "exec_events": 3,
+      "denied": 0
+    },
+    {
+      "command": [
+        "/workspace/scratch/b6c22ab17477/work/Kru-R166/build/fresh-R166/daily/Kru-R166/kru",
+        "math52-object",
+        "/workspace/scratch/b6c22ab17477/work/Kru-R166/build/fresh-R166/daily/Kru-R166/build/fresh-qualification/math52.alias.o"
+      ],
+      "exit": 0,
+      "expected_success": true,
+      "seconds": 0.008452892999912365,
+      "log": "daily-022.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exec_report": "daily-022.exec.json",
+      "exec_report_sha256": "3d1854594905a166aed5ff18ad607c7c68ef7d7c18f60c6d75bc75eac0b76b83",
+      "exec_events": 3,
+      "denied": 0
+    },
+    {
+      "command": [
+        "/workspace/scratch/b6c22ab17477/work/Kru-R166/build/fresh-R166/daily/Kru-R166/kru",
+        "runtime",
+        "object",
+        "bigint53",
+        "/workspace/scratch/b6c22ab17477/work/Kru-R166/build/fresh-R166/daily/Kru-R166/build/fresh-qualification/bigint53.o"
+      ],
+      "exit": 0,
+      "expected_success": true,
+      "seconds": 0.010035808999987239,
+      "log": "daily-023.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exec_report": "daily-023.exec.json",
+      "exec_report_sha256": "08bdf3c6ea798276983134592a643f0606db15baa1c385c7eb671b176003eb1a",
+      "exec_events": 3,
+      "denied": 0
+    },
+    {
+      "command": [
+        "/workspace/scratch/b6c22ab17477/work/Kru-R166/build/fresh-R166/daily/Kru-R166/kru",
+        "bigint53-object",
+        "/workspace/scratch/b6c22ab17477/work/Kru-R166/build/fresh-R166/daily/Kru-R166/build/fresh-qualification/bigint53.alias.o"
+      ],
+      "exit": 0,
+      "expected_success": true,
+      "seconds": 0.008815227000013692,
+      "log": "daily-024.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exec_report": "daily-024.exec.json",
+      "exec_report_sha256": "3010664baed9568622960729ae5b6b91ef0e76be73f7074eecb0c27c9926ef03",
+      "exec_events": 3,
+      "denied": 0
+    },
+    {
+      "command": [
+        "/workspace/scratch/b6c22ab17477/work/Kru-R166/build/fresh-R166/daily/Kru-R166/kru",
+        "runtime",
+        "object",
+        "lowmul109",
+        "/workspace/scratch/b6c22ab17477/work/Kru-R166/build/fresh-R166/daily/Kru-R166/build/fresh-qualification/lowmul109.o"
+      ],
+      "exit": 0,
+      "expected_success": true,
+      "seconds": 0.008649181000009776,
+      "log": "daily-025.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exec_report": "daily-025.exec.json",
+      "exec_report_sha256": "f3188c8c207cc41789c9d52275fb4ccae82ce32ee610f84b3ab33700cc2ae666",
+      "exec_events": 3,
+      "denied": 0
+    },
+    {
+      "command": [
+        "/workspace/scratch/b6c22ab17477/work/Kru-R166/build/fresh-R166/daily/Kru-R166/kru",
+        "lowmul109-object",
+        "/workspace/scratch/b6c22ab17477/work/Kru-R166/build/fresh-R166/daily/Kru-R166/build/fresh-qualification/lowmul109.alias.o"
+      ],
+      "exit": 0,
+      "expected_success": true,
+      "seconds": 0.007927805000008448,
+      "log": "daily-026.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exec_report": "daily-026.exec.json",
+      "exec_report_sha256": "01acd9345c5c7538cba6ce6f4cd7fd59e29d36b89cd2e68cff93cff007b03af2",
+      "exec_events": 3,
+      "denied": 0
+    },
+    {
+      "command": [
+        "/workspace/scratch/b6c22ab17477/work/Kru-R166/build/fresh-R166/daily/Kru-R166/kru",
+        "runtime",
+        "object",
+        "linalg152",
+        "/workspace/scratch/b6c22ab17477/work/Kru-R166/build/fresh-R166/daily/Kru-R166/build/fresh-qualification/linalg152.o"
+      ],
+      "exit": 0,
+      "expected_success": true,
+      "seconds": 0.006286343000056149,
+      "log": "daily-027.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exec_report": "daily-027.exec.json",
+      "exec_report_sha256": "dc24bd0cf18b5905427e6d4c913ab658e27e31c346eef713e88e05bcbd6c847d",
+      "exec_events": 3,
+      "denied": 0
+    },
+    {
+      "command": [
+        "/workspace/scratch/b6c22ab17477/work/Kru-R166/build/fresh-R166/daily/Kru-R166/kru",
+        "linalg152-object",
+        "/workspace/scratch/b6c22ab17477/work/Kru-R166/build/fresh-R166/daily/Kru-R166/build/fresh-qualification/linalg152.alias.o"
+      ],
+      "exit": 0,
+      "expected_success": true,
+      "seconds": 0.006420361999971647,
+      "log": "daily-028.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exec_report": "daily-028.exec.json",
+      "exec_report_sha256": "e3cdca60086a0ddea131b6985a3052a688fe75cedcf200fddb437ca58e0da93c",
+      "exec_events": 3,
+      "denied": 0
+    },
+    {
+      "command": [
+        "/workspace/scratch/b6c22ab17477/work/Kru-R166/build/fresh-R166/daily/Kru-R166/kru",
+        "runtime",
+        "object",
+        "science160",
+        "/workspace/scratch/b6c22ab17477/work/Kru-R166/build/fresh-R166/daily/Kru-R166/build/fresh-qualification/science160.o"
+      ],
+      "exit": 0,
+      "expected_success": true,
+      "seconds": 0.007352410000066811,
+      "log": "daily-029.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exec_report": "daily-029.exec.json",
+      "exec_report_sha256": "e333a8e17aff1b0e60d05ac4d342e210170f3c625c7bc005e2b86d677dd10e17",
+      "exec_events": 3,
+      "denied": 0
+    },
+    {
+      "command": [
+        "/workspace/scratch/b6c22ab17477/work/Kru-R166/build/fresh-R166/daily/Kru-R166/kru",
+        "science160-object",
+        "/workspace/scratch/b6c22ab17477/work/Kru-R166/build/fresh-R166/daily/Kru-R166/build/fresh-qualification/science160.alias.o"
+      ],
+      "exit": 0,
+      "expected_success": true,
+      "seconds": 0.008179176999988158,
+      "log": "daily-030.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exec_report": "daily-030.exec.json",
+      "exec_report_sha256": "bf4083d6caca6d02fb807afb5d5999a8e1561f05fa8084aa90d1681aa9f0466a",
+      "exec_events": 3,
+      "denied": 0
+    },
+    {
+      "command": [
+        "/workspace/scratch/b6c22ab17477/work/Kru-R166/build/fresh-R166/daily/Kru-R166/kru",
+        "runtime",
+        "object",
+        "science164",
+        "/workspace/scratch/b6c22ab17477/work/Kru-R166/build/fresh-R166/daily/Kru-R166/build/fresh-qualification/science164.o"
+      ],
+      "exit": 0,
+      "expected_success": true,
+      "seconds": 0.005945126000028722,
+      "log": "daily-031.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exec_report": "daily-031.exec.json",
+      "exec_report_sha256": "72cda21b22b88455cce8cd5072f3311d84abd0e9b6c6bf586211bbf971f3f6df",
+      "exec_events": 3,
+      "denied": 0
+    },
+    {
+      "command": [
+        "/workspace/scratch/b6c22ab17477/work/Kru-R166/build/fresh-R166/daily/Kru-R166/kru",
+        "science164-object",
+        "/workspace/scratch/b6c22ab17477/work/Kru-R166/build/fresh-R166/daily/Kru-R166/build/fresh-qualification/science164.alias.o"
+      ],
+      "exit": 0,
+      "expected_success": true,
+      "seconds": 0.006385389000001851,
+      "log": "daily-032.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exec_report": "daily-032.exec.json",
+      "exec_report_sha256": "c6b07a380b32b78a2c58030c2a2e335fb6689bcb36c5b879ac63b47befbeefcf",
+      "exec_events": 3,
+      "denied": 0
+    },
+    {
+      "command": [
+        "/workspace/scratch/b6c22ab17477/work/Kru-R166/build/fresh-R166/daily/Kru-R166/kru",
+        "numeric-object",
+        "/workspace/scratch/b6c22ab17477/work/Kru-R166/build/fresh-R166/daily/Kru-R166/build/fresh-qualification/numeric.alias.o"
+      ],
+      "exit": 0,
+      "expected_success": true,
+      "seconds": 0.006343237999999474,
+      "log": "daily-033.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exec_report": "daily-033.exec.json",
+      "exec_report_sha256": "57b8a11b851165964dbf0f99b06961f4576ef089febf7ce6e389df4378f0756b",
+      "exec_events": 3,
+      "denied": 0
+    },
+    {
+      "command": [
+        "/workspace/scratch/b6c22ab17477/work/Kru-R166/build/fresh-R166/daily/Kru-R166/kru",
+        "fast-build",
+        "/workspace/scratch/b6c22ab17477/work/Kru-R166/build/fresh-R166/daily/Kru-R166/build/fresh-qualification/complex164.kru",
+        "/workspace/scratch/b6c22ab17477/work/Kru-R166/build/fresh-R166/daily/Kru-R166/build/fresh-qualification/complex164-fast-build"
+      ],
+      "exit": 0,
+      "expected_success": true,
+      "seconds": 0.009398774000032972,
+      "log": "daily-034.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exec_report": "daily-034.exec.json",
+      "exec_report_sha256": "9e5cb614faba25fe843ddb7ac3dfeaecad6f162c6d121e137b74a27e7f58210e",
+      "exec_events": 3,
+      "denied": 0
+    },
+    {
+      "command": [
+        "/workspace/scratch/b6c22ab17477/work/Kru-R166/build/fresh-R166/daily/Kru-R166/build/fresh-qualification/complex164-fast-build"
+      ],
+      "exit": 0,
+      "expected_success": true,
+      "seconds": 0.0016744260000223221,
+      "log": "daily-035.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exec_report": "daily-035.exec.json",
+      "exec_report_sha256": "e627f371b4a7bb02d13d9bbcb977151de8b1a4b86067ee77af2d214df7fcbd2f",
+      "exec_events": 1,
+      "denied": 0
+    },
+    {
+      "command": [
+        "/workspace/scratch/b6c22ab17477/work/Kru-R166/build/fresh-R166/daily/Kru-R166/kru",
+        "build",
+        "/workspace/scratch/b6c22ab17477/work/Kru-R166/build/fresh-R166/daily/Kru-R166/build/fresh-qualification/complex164.kru",
+        "/workspace/scratch/b6c22ab17477/work/Kru-R166/build/fresh-R166/daily/Kru-R166/build/fresh-qualification/complex164-build"
+      ],
+      "exit": 0,
+      "expected_success": true,
+      "seconds": 0.010918519000028937,
+      "log": "daily-036.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exec_report": "daily-036.exec.json",
+      "exec_report_sha256": "90d4d8c6362b02a2e664edc52801ecf13ea0a16c94ac311f13319a1137851557",
+      "exec_events": 5,
+      "denied": 0
+    },
+    {
+      "command": [
+        "/workspace/scratch/b6c22ab17477/work/Kru-R166/build/fresh-R166/daily/Kru-R166/build/fresh-qualification/complex164-build"
+      ],
+      "exit": 0,
+      "expected_success": true,
+      "seconds": 0.0018462909999925614,
+      "log": "daily-037.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exec_report": "daily-037.exec.json",
+      "exec_report_sha256": "44bdf23e69c6d2448d748d15667f33aa913e197892f265e342cfd6d259d7a33d",
+      "exec_events": 1,
+      "denied": 0
+    },
+    {
+      "command": [
+        "/workspace/scratch/b6c22ab17477/work/Kru-R166/build/fresh-R166/daily/Kru-R166/kru",
+        "object",
+        "/workspace/scratch/b6c22ab17477/work/Kru-R166/build/fresh-R166/daily/Kru-R166/build/fresh-qualification/complex164.kru",
+        "/workspace/scratch/b6c22ab17477/work/Kru-R166/build/fresh-R166/daily/Kru-R166/build/fresh-qualification/complex164-object"
+      ],
+      "exit": 0,
+      "expected_success": true,
+      "seconds": 0.010304017000066779,
+      "log": "daily-038.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exec_report": "daily-038.exec.json",
+      "exec_report_sha256": "11f7bcfcdd391afe2ef950ecf584e71968fe691cc70bd2fbb62afe625405f3ac",
+      "exec_events": 4,
+      "denied": 0
+    },
+    {
+      "command": [
+        "/workspace/scratch/b6c22ab17477/work/Kru-R166/build/fresh-R166/daily/Kru-R166/kru",
+        "typed-hir",
+        "/workspace/scratch/b6c22ab17477/work/Kru-R166/build/fresh-R166/daily/Kru-R166/build/fresh-qualification/complex164.kru",
+        "/workspace/scratch/b6c22ab17477/work/Kru-R166/build/fresh-R166/daily/Kru-R166/build/fresh-qualification/complex164-typed-hir"
+      ],
+      "exit": 0,
+      "expected_success": true,
+      "seconds": 0.004437157999973351,
+      "log": "daily-039.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exec_report": "daily-039.exec.json",
+      "exec_report_sha256": "084a9cfbef0b6cd347e81f3d47890ea423e83fc81b0b946f4ed1cdb36c69fd46",
+      "exec_events": 3,
+      "denied": 0
+    },
+    {
+      "command": [
+        "/workspace/scratch/b6c22ab17477/work/Kru-R166/build/fresh-R166/daily/Kru-R166/kru",
+        "typed-ssa",
+        "/workspace/scratch/b6c22ab17477/work/Kru-R166/build/fresh-R166/daily/Kru-R166/build/fresh-qualification/complex164.kru",
+        "/workspace/scratch/b6c22ab17477/work/Kru-R166/build/fresh-R166/daily/Kru-R166/build/fresh-qualification/complex164-typed-ssa"
+      ],
+      "exit": 0,
+      "expected_success": true,
+      "seconds": 0.00721817499993449,
+      "log": "daily-040.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exec_report": "daily-040.exec.json",
+      "exec_report_sha256": "18504da3989de1193e355c795868263977b4e7d73fc7b8a05209fc95dc4ffb26",
+      "exec_events": 4,
+      "denied": 0
+    },
+    {
+      "command": [
+        "/workspace/scratch/b6c22ab17477/work/Kru-R166/build/fresh-R166/daily/Kru-R166/kru",
+        "typed-fnir",
+        "/workspace/scratch/b6c22ab17477/work/Kru-R166/build/fresh-R166/daily/Kru-R166/build/fresh-qualification/complex164.kru",
+        "/workspace/scratch/b6c22ab17477/work/Kru-R166/build/fresh-R166/daily/Kru-R166/build/fresh-qualification/complex164-typed-fnir"
+      ],
+      "exit": 0,
+      "expected_success": true,
+      "seconds": 0.0064619029999448685,
+      "log": "daily-041.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exec_report": "daily-041.exec.json",
+      "exec_report_sha256": "508e1edc1bfa94792c9c5726eb9da5cc0031df6150ddde2a50249c2cd1157c88",
+      "exec_events": 4,
+      "denied": 0
+    },
+    {
+      "command": [
+        "/workspace/scratch/b6c22ab17477/work/Kru-R166/build/fresh-R166/daily/Kru-R166/kru",
+        "typed-machine",
+        "/workspace/scratch/b6c22ab17477/work/Kru-R166/build/fresh-R166/daily/Kru-R166/build/fresh-qualification/complex164.kru",
+        "/workspace/scratch/b6c22ab17477/work/Kru-R166/build/fresh-R166/daily/Kru-R166/build/fresh-qualification/complex164-typed-machine"
+      ],
+      "exit": 0,
+      "expected_success": true,
+      "seconds": 0.020840588999931242,
+      "log": "daily-042.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exec_report": "daily-042.exec.json",
+      "exec_report_sha256": "5fd7a5fd421a664fc63b49d0d933056fd1cf1c83dcc74abcdd12ef518deac57b",
+      "exec_events": 6,
+      "denied": 0
+    },
+    {
+      "command": [
+        "/workspace/scratch/b6c22ab17477/work/Kru-R166/build/fresh-R166/daily/Kru-R166/kru",
+        "fast-build",
+        "/workspace/scratch/b6c22ab17477/work/Kru-R166/build/fresh-R166/daily/Kru-R166/build/fresh-qualification/number164.kru",
+        "/workspace/scratch/b6c22ab17477/work/Kru-R166/build/fresh-R166/daily/Kru-R166/build/fresh-qualification/number164-fast-build"
+      ],
+      "exit": 0,
+      "expected_success": true,
+      "seconds": 0.01126939499999935,
+      "log": "daily-043.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exec_report": "daily-043.exec.json",
+      "exec_report_sha256": "68197068112c810161d8ad9fe09bc100afc7fb37b27e3f3d0f94d1947935d323",
+      "exec_events": 3,
+      "denied": 0
+    },
+    {
+      "command": [
+        "/workspace/scratch/b6c22ab17477/work/Kru-R166/build/fresh-R166/daily/Kru-R166/build/fresh-qualification/number164-fast-build"
+      ],
+      "exit": 0,
+      "expected_success": true,
+      "seconds": 0.001976715999944645,
+      "log": "daily-044.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exec_report": "daily-044.exec.json",
+      "exec_report_sha256": "3d5c3c25950dbf540d6037083ca7e5788ef1401b4e39799f8d3ef3c9236a09b4",
+      "exec_events": 1,
+      "denied": 0
+    },
+    {
+      "command": [
+        "/workspace/scratch/b6c22ab17477/work/Kru-R166/build/fresh-R166/daily/Kru-R166/kru",
+        "build",
+        "/workspace/scratch/b6c22ab17477/work/Kru-R166/build/fresh-R166/daily/Kru-R166/build/fresh-qualification/number164.kru",
+        "/workspace/scratch/b6c22ab17477/work/Kru-R166/build/fresh-R166/daily/Kru-R166/build/fresh-qualification/number164-build"
+      ],
+      "exit": 0,
+      "expected_success": true,
+      "seconds": 0.01143470299996352,
+      "log": "daily-045.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exec_report": "daily-045.exec.json",
+      "exec_report_sha256": "32e2367e7a17f60a6d3251ea1ee54246bfec17e4c7e3c41c2c6efdb33e410301",
+      "exec_events": 5,
+      "denied": 0
+    },
+    {
+      "command": [
+        "/workspace/scratch/b6c22ab17477/work/Kru-R166/build/fresh-R166/daily/Kru-R166/build/fresh-qualification/number164-build"
+      ],
+      "exit": 0,
+      "expected_success": true,
+      "seconds": 0.0016247919999159421,
+      "log": "daily-046.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exec_report": "daily-046.exec.json",
+      "exec_report_sha256": "f294a5a8541e91fba8a16f9a382411fc5f30010f7ca688043a5c8a198fb8f07a",
+      "exec_events": 1,
+      "denied": 0
+    },
+    {
+      "command": [
+        "/workspace/scratch/b6c22ab17477/work/Kru-R166/build/fresh-R166/daily/Kru-R166/kru",
+        "object",
+        "/workspace/scratch/b6c22ab17477/work/Kru-R166/build/fresh-R166/daily/Kru-R166/build/fresh-qualification/number164.kru",
+        "/workspace/scratch/b6c22ab17477/work/Kru-R166/build/fresh-R166/daily/Kru-R166/build/fresh-qualification/number164-object"
+      ],
+      "exit": 0,
+      "expected_success": true,
+      "seconds": 0.010346140000024207,
+      "log": "daily-047.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exec_report": "daily-047.exec.json",
+      "exec_report_sha256": "d7320c719f16ad20cdcffe306e6127914ec218714b3fe2e6daf063913d209601",
+      "exec_events": 4,
+      "denied": 0
+    },
+    {
+      "command": [
+        "/workspace/scratch/b6c22ab17477/work/Kru-R166/build/fresh-R166/daily/Kru-R166/kru",
+        "typed-hir",
+        "/workspace/scratch/b6c22ab17477/work/Kru-R166/build/fresh-R166/daily/Kru-R166/build/fresh-qualification/number164.kru",
+        "/workspace/scratch/b6c22ab17477/work/Kru-R166/build/fresh-R166/daily/Kru-R166/build/fresh-qualification/number164-typed-hir"
+      ],
+      "exit": 0,
+      "expected_success": true,
+      "seconds": 0.004206959999919491,
+      "log": "daily-048.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exec_report": "daily-048.exec.json",
+      "exec_report_sha256": "cde9896d7371599a6fe2e781154ecfed5a3f35166695a8571de177a395741577",
+      "exec_events": 3,
+      "denied": 0
+    },
+    {
+      "command": [
+        "/workspace/scratch/b6c22ab17477/work/Kru-R166/build/fresh-R166/daily/Kru-R166/kru",
+        "typed-ssa",
+        "/workspace/scratch/b6c22ab17477/work/Kru-R166/build/fresh-R166/daily/Kru-R166/build/fresh-qualification/number164.kru",
+        "/workspace/scratch/b6c22ab17477/work/Kru-R166/build/fresh-R166/daily/Kru-R166/build/fresh-qualification/number164-typed-ssa"
+      ],
+      "exit": 0,
+      "expected_success": true,
+      "seconds": 0.006423223000069811,
+      "log": "daily-049.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exec_report": "daily-049.exec.json",
+      "exec_report_sha256": "7424e52d20076354ef939cb49581569c1a7bb7af70f35e1e1fc94d87fae492d0",
+      "exec_events": 4,
+      "denied": 0
+    },
+    {
+      "command": [
+        "/workspace/scratch/b6c22ab17477/work/Kru-R166/build/fresh-R166/daily/Kru-R166/kru",
+        "typed-fnir",
+        "/workspace/scratch/b6c22ab17477/work/Kru-R166/build/fresh-R166/daily/Kru-R166/build/fresh-qualification/number164.kru",
+        "/workspace/scratch/b6c22ab17477/work/Kru-R166/build/fresh-R166/daily/Kru-R166/build/fresh-qualification/number164-typed-fnir"
+      ],
+      "exit": 0,
+      "expected_success": true,
+      "seconds": 0.007558013999982904,
+      "log": "daily-050.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exec_report": "daily-050.exec.json",
+      "exec_report_sha256": "9526ab2e4f93065ace036d9e3da535d811b864593a4fe98f24e6162805b780e9",
+      "exec_events": 4,
+      "denied": 0
+    },
+    {
+      "command": [
+        "/workspace/scratch/b6c22ab17477/work/Kru-R166/build/fresh-R166/daily/Kru-R166/kru",
+        "typed-machine",
+        "/workspace/scratch/b6c22ab17477/work/Kru-R166/build/fresh-R166/daily/Kru-R166/build/fresh-qualification/number164.kru",
+        "/workspace/scratch/b6c22ab17477/work/Kru-R166/build/fresh-R166/daily/Kru-R166/build/fresh-qualification/number164-typed-machine"
+      ],
+      "exit": 0,
+      "expected_success": true,
+      "seconds": 0.015083761000028062,
+      "log": "daily-051.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exec_report": "daily-051.exec.json",
+      "exec_report_sha256": "6b2aca5a5e35ca66c154ab57b4f08599a4711cc597a04a5c7a9adcc9bd8b9040",
+      "exec_events": 6,
+      "denied": 0
+    },
+    {
+      "command": [
+        "/workspace/scratch/b6c22ab17477/work/Kru-R166/build/fresh-R166/daily/Kru-R166/kru",
+        "fast-build",
+        "/workspace/scratch/b6c22ab17477/work/Kru-R166/build/fresh-R166/daily/Kru-R166/runtime/pack164/provider.kru",
+        "/workspace/scratch/b6c22ab17477/work/Kru-R166/build/fresh-R166/daily/Kru-R166/build/fresh-qualification/all67"
+      ],
+      "exit": 0,
+      "expected_success": true,
+      "seconds": 0.03051122400006534,
+      "log": "daily-052.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exec_report": "daily-052.exec.json",
+      "exec_report_sha256": "68d035a01a451678137436ba827cbafb93ed4ef877a4d0ccc4d1c342944427d1",
+      "exec_events": 3,
+      "denied": 0
+    },
+    {
+      "command": [
+        "/workspace/scratch/b6c22ab17477/work/Kru-R166/build/fresh-R166/daily/Kru-R166/build/fresh-qualification/all67"
+      ],
+      "exit": 0,
+      "expected_success": true,
+      "seconds": 0.002046469999982037,
+      "log": "daily-053.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exec_report": "daily-053.exec.json",
+      "exec_report_sha256": "9b6787920d47718f0f160cdafc98c916783707d2d9004ae035d6dcdf9ffe2ef0",
+      "exec_events": 1,
+      "denied": 0
+    },
+    {
+      "command": [
+        "/workspace/scratch/b6c22ab17477/work/Kru-R166/build/fresh-R166/daily/Kru-R166/runtime/pack164/loader.elf",
+        "/workspace/scratch/b6c22ab17477/work/Kru-R166/build/fresh-R166/daily/Kru-R166/runtime/pack164/math164.kpack",
+        "1"
+      ],
+      "exit": 0,
+      "expected_success": true,
+      "seconds": 0.0022726679999323096,
+      "log": "daily-054.log",
+      "log_sha256": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
+      "exec_report": "daily-054.exec.json",
+      "exec_report_sha256": "c8669aef7c2bdc4a2879f5905da7c7217aa14c5b3847a0b9b2730be73fa17299",
+      "exec_events": 1,
+      "denied": 0
+    },
+    {
+      "command": [
+        "/workspace/scratch/b6c22ab17477/work/Kru-R166/build/fresh-R166/daily/Kru-R166/runtime/pack164/loader.elf",
+        "--emit",
+        "/workspace/scratch/b6c22ab17477/work/Kru-R166/build/fresh-R166/daily/Kru-R166/runtime/pack164/math164.kpack",
+        "1"
+      ],
+      "exit": 0,
+      "expected_success": true,
+      "seconds": 0.00236062800001946,
+      "log": "daily-055.log",
+      "log_sha256": "8314a72be81b1d5a8c9c46b791f6d531ef1030cf80fa62693a2a16de48cb3783",
+      "exec_report": "daily-055.exec.json",
+      "exec_report_sha256": "7c8970d6e7ffdbd9734e71e1db3d12aae342bb948ee708788e555b7cd2293785",
+      "exec_events": 1,
+      "denied": 0
+    },
+    {
+      "command": [
+        "/workspace/scratch/b6c22ab17477/work/Kru-R166/build/fresh-R166/daily/Kru-R166/build/fresh-qualification/all67-emitted"
+      ],
+      "exit": 0,
+      "expected_success": true,
+      "seconds": 0.0015687179999304135,
+      "log": "daily-056.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exec_report": "daily-056.exec.json",
+      "exec_report_sha256": "8562134e0d89260a1ed98719359a7f9aa173d2f7d71f60b4808f4148ac7227dd",
+      "exec_events": 1,
+      "denied": 0
+    },
+    {
+      "command": [
+        "/workspace/scratch/b6c22ab17477/work/Kru-R166/build/fresh-R166/daily/Kru-R166/kru",
+        "numeric41",
+        "f64-add",
+        "/workspace/scratch/b6c22ab17477/work/Kru-R166/build/fresh-R166/daily/Kru-R166/build/fresh-qualification/a.bin",
+        "/workspace/scratch/b6c22ab17477/work/Kru-R166/build/fresh-R166/daily/Kru-R166/build/fresh-qualification/b.bin",
+        "/workspace/scratch/b6c22ab17477/work/Kru-R166/build/fresh-R166/daily/Kru-R166/build/fresh-qualification/numeric41.bin"
+      ],
+      "exit": 0,
+      "expected_success": true,
+      "seconds": 0.002651382000067315,
+      "log": "daily-057.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exec_report": "daily-057.exec.json",
+      "exec_report_sha256": "a236e770ee4cbf7d345237b57a4e7c3c1281437a64ed3fd8568cf8a662a33c84",
+      "exec_events": 2,
+      "denied": 0
+    },
+    {
+      "command": [
+        "/workspace/scratch/b6c22ab17477/work/Kru-R166/build/fresh-R166/daily/Kru-R166/kru",
+        "numeric",
+        "f64-add",
+        "/workspace/scratch/b6c22ab17477/work/Kru-R166/build/fresh-R166/daily/Kru-R166/build/fresh-qualification/a.bin",
+        "/workspace/scratch/b6c22ab17477/work/Kru-R166/build/fresh-R166/daily/Kru-R166/build/fresh-qualification/b.bin",
+        "/workspace/scratch/b6c22ab17477/work/Kru-R166/build/fresh-R166/daily/Kru-R166/build/fresh-qualification/numeric.bin"
+      ],
+      "exit": 0,
+      "expected_success": true,
+      "seconds": 0.003071749000014279,
+      "log": "daily-058.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exec_report": "daily-058.exec.json",
+      "exec_report_sha256": "4c6fa7d3123bd73e2ec3bdcfaba4bed94eb1bd798c470cb4cbb8ea9e45dfca6f",
+      "exec_events": 2,
+      "denied": 0
+    },
+    {
+      "command": [
+        "/workspace/scratch/b6c22ab17477/work/Kru-R166/build/fresh-R166/daily/Kru-R166/kru",
+        "fast-build",
+        "/workspace/scratch/b6c22ab17477/work/Kru-R166/build/fresh-R166/daily/Kru-R166/build/fresh-qualification/direct.kru",
+        "/workspace/scratch/b6c22ab17477/work/Kru-R166/build/fresh-R166/daily/Kru-R166/build/fresh-qualification/direct-native-0"
+      ],
+      "exit": 0,
+      "expected_success": true,
+      "seconds": 0.003809266999951433,
+      "log": "daily-059.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exec_report": "daily-059.exec.json",
+      "exec_report_sha256": "e7ef87887e70ceee7583a0a989a0f9d2a1e43f1bd9bb1b139bc5f68a7fd5e6fa",
+      "exec_events": 2,
+      "denied": 0
+    },
+    {
+      "command": [
+        "/workspace/scratch/b6c22ab17477/work/Kru-R166/build/fresh-R166/daily/Kru-R166/build/fresh-qualification/direct-native-0"
+      ],
+      "exit": 0,
+      "expected_success": true,
+      "seconds": 0.0014830210000127408,
+      "log": "daily-060.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exec_report": "daily-060.exec.json",
+      "exec_report_sha256": "da2585c9767848a983ae78cbafd24cea51160b7417b83b5331389375618a3c8c",
+      "exec_events": 1,
+      "denied": 0
+    },
+    {
+      "command": [
+        "/workspace/scratch/b6c22ab17477/work/Kru-R166/build/fresh-R166/daily/Kru-R166/kru",
+        "fast-build",
+        "/workspace/scratch/b6c22ab17477/work/Kru-R166/build/fresh-R166/daily/Kru-R166/build/fresh-qualification/direct.kru",
+        "/workspace/scratch/b6c22ab17477/work/Kru-R166/build/fresh-R166/daily/Kru-R166/build/fresh-qualification/direct-native-1"
+      ],
+      "exit": 0,
+      "expected_success": true,
+      "seconds": 0.007094273000006979,
+      "log": "daily-061.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exec_report": "daily-061.exec.json",
+      "exec_report_sha256": "9e757605a1e04d205328d88f842f177f0c6f3ffa388ece7c94e00c4798b1c52e",
+      "exec_events": 5,
+      "denied": 0
+    },
+    {
+      "command": [
+        "/workspace/scratch/b6c22ab17477/work/Kru-R166/build/fresh-R166/daily/Kru-R166/build/fresh-qualification/direct-native-1"
+      ],
+      "exit": 0,
+      "expected_success": true,
+      "seconds": 0.0014791139999488223,
+      "log": "daily-062.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exec_report": "daily-062.exec.json",
+      "exec_report_sha256": "07909b37a5c3d31ff7cb7c6d64ccc9650ba38bd9b92dc3eca0b14cbdf220e1a6",
+      "exec_events": 1,
+      "denied": 0
+    },
+    {
+      "command": [
+        "/workspace/scratch/b6c22ab17477/work/Kru-R166/build/fresh-R166/daily/Kru-R166/kru",
+        "fast-build",
+        "/workspace/scratch/b6c22ab17477/work/Kru-R166/build/fresh-R166/daily/Kru-R166/build/fresh-qualification/direct.kru",
+        "/workspace/scratch/b6c22ab17477/work/Kru-R166/build/fresh-R166/daily/Kru-R166/build/fresh-qualification/direct-native-2"
+      ],
+      "exit": 0,
+      "expected_success": true,
+      "seconds": 0.007305032999965988,
+      "log": "daily-063.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exec_report": "daily-063.exec.json",
+      "exec_report_sha256": "5a6190ecebd1e053e79aa83685d8ea5a774b50e47007a023057ea98ead455cb8",
+      "exec_events": 5,
+      "denied": 0
+    },
+    {
+      "command": [
+        "/workspace/scratch/b6c22ab17477/work/Kru-R166/build/fresh-R166/daily/Kru-R166/build/fresh-qualification/direct-native-2"
+      ],
+      "exit": 0,
+      "expected_success": true,
+      "seconds": 0.0015872349999881408,
+      "log": "daily-064.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exec_report": "daily-064.exec.json",
+      "exec_report_sha256": "9b38dc12edcbc19148beb034585521d45895b534dc45c02789c5444e2da50436",
+      "exec_events": 1,
+      "denied": 0
+    },
+    {
+      "command": [
+        "/workspace/scratch/b6c22ab17477/work/Kru-R166/build/fresh-R166/daily/Kru-R166/kru",
+        "fast-build",
+        "/workspace/scratch/b6c22ab17477/work/Kru-R166/build/fresh-R166/daily/Kru-R166/build/fresh-qualification/direct.kru",
+        "/workspace/scratch/b6c22ab17477/work/Kru-R166/build/fresh-R166/daily/Kru-R166/build/fresh-qualification/direct-native-3"
+      ],
+      "exit": 0,
+      "expected_success": true,
+      "seconds": 0.007138154000017494,
+      "log": "daily-065.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exec_report": "daily-065.exec.json",
+      "exec_report_sha256": "90de6fa22d5b83e4b2f0bb541e3910fd5e317033367b65176f2b546a39b20dc3",
+      "exec_events": 5,
+      "denied": 0
+    },
+    {
+      "command": [
+        "/workspace/scratch/b6c22ab17477/work/Kru-R166/build/fresh-R166/daily/Kru-R166/build/fresh-qualification/direct-native-3"
+      ],
+      "exit": 0,
+      "expected_success": true,
+      "seconds": 0.001861714000028769,
+      "log": "daily-066.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exec_report": "daily-066.exec.json",
+      "exec_report_sha256": "67f73c4b5bce3d6eb3782cae78f7d58ec3e107c0d5538db4f8cdfe99e74de37e",
+      "exec_events": 1,
+      "denied": 0
+    },
+    {
+      "command": [
+        "/workspace/scratch/b6c22ab17477/work/Kru-R166/build/fresh-R166/daily/Kru-R166/kru",
+        "check",
+        "/workspace/scratch/b6c22ab17477/work/Kru-R166/build/fresh-R166/daily/Kru-R166/build/fresh-qualification/direct.kru"
+      ],
+      "exit": 0,
+      "expected_success": true,
+      "seconds": 0.007109906999971827,
+      "log": "daily-067.log",
+      "log_sha256": "8daf6f22c49584d0a63e72086273ef19ec548fb7a2f3321aea275406a49765f2",
+      "exec_report": "daily-067.exec.json",
+      "exec_report_sha256": "5f3865386d4e4fab3f04777d449fe3945e44470de635f0d0da2cbfe0b71d2c9d",
+      "exec_events": 5,
+      "denied": 0
+    },
+    {
+      "command": [
+        "/workspace/scratch/b6c22ab17477/work/Kru-R166/build/fresh-R166/daily/Kru-R166/kru",
+        "fast-run",
+        "/workspace/scratch/b6c22ab17477/work/Kru-R166/build/fresh-R166/daily/Kru-R166/build/fresh-qualification/direct.kru"
+      ],
+      "exit": 0,
+      "expected_success": true,
+      "seconds": 0.004352927000013551,
+      "log": "daily-068.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exec_report": "daily-068.exec.json",
+      "exec_report_sha256": "ac0fb0933d20c9e0f469fb316a048a5a15fc564b239361ca452768474ad15936",
+      "exec_events": 3,
+      "denied": 0
+    },
+    {
+      "command": [
+        "/workspace/scratch/b6c22ab17477/work/Kru-R166/build/fresh-R166/daily/Kru-R166/kru",
+        "run",
+        "/workspace/scratch/b6c22ab17477/work/Kru-R166/build/fresh-R166/daily/Kru-R166/build/fresh-qualification/direct.kru"
+      ],
+      "exit": 0,
+      "expected_success": true,
+      "seconds": 0.006405486999938148,
+      "log": "daily-069.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exec_report": "daily-069.exec.json",
+      "exec_report_sha256": "9234b7f030f8ae8976cb7aa6bea02ef261df23a8e306a35fdf0e5fb8742fd25a",
+      "exec_events": 5,
+      "denied": 0
+    },
+    {
+      "command": [
+        "/workspace/scratch/b6c22ab17477/work/Kru-R166/build/fresh-R166/daily/Kru-R166/build/fresh-qualification/repair-root/kru",
+        "bootstrap"
+      ],
+      "exit": 0,
+      "expected_success": true,
+      "seconds": 0.08703762100003587,
+      "log": "daily-070.log",
+      "log_sha256": "6e8f361d71d8dd9170bc1175b38e17b77ffc02444e10721953ce69d98bc0c339",
+      "exec_report": "daily-070.exec.json",
+      "exec_report_sha256": "6f40fb11ed578f38c419d0ba3765a06be46911315d98e2b1d5411cc59aabc6d3",
+      "exec_events": 27,
+      "denied": 0
+    },
+    {
+      "command": [
+        "/workspace/scratch/b6c22ab17477/work/Kru-R166/build/fresh-R166/daily/Kru-R166/build/fresh-qualification/repair-root/kru",
+        "fast-build",
+        "/workspace/scratch/b6c22ab17477/work/Kru-R166/build/fresh-R166/daily/Kru-R166/build/fresh-qualification/complex164.kru",
+        "/workspace/scratch/b6c22ab17477/work/Kru-R166/build/fresh-R166/daily/Kru-R166/build/fresh-qualification/repaired-imports"
+      ],
+      "exit": 0,
+      "expected_success": true,
+      "seconds": 0.009359590000030948,
+      "log": "daily-071.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exec_report": "daily-071.exec.json",
+      "exec_report_sha256": "dc8821ff312838eb8690e13a679646025dec911d4f01210d1da8d679fb2953ca",
+      "exec_events": 3,
+      "denied": 0
+    },
+    {
+      "command": [
+        "/workspace/scratch/b6c22ab17477/work/Kru-R166/build/fresh-R166/daily/Kru-R166/build/fresh-qualification/repaired-imports"
+      ],
+      "exit": 0,
+      "expected_success": true,
+      "seconds": 0.0018132619999278177,
+      "log": "daily-072.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exec_report": "daily-072.exec.json",
+      "exec_report_sha256": "075f630ad43ab231586d7571926ef7d5f0e08fe5f83f97c6ed7ef460897310c1",
+      "exec_events": 1,
+      "denied": 0
+    },
+    {
+      "command": [
+        "/workspace/scratch/b6c22ab17477/work/Kru-R166/build/fresh-R166/daily/Kru-R166/build/fresh-qualification/repair-root/kru",
+        "bootstrap"
+      ],
+      "exit": 0,
+      "expected_success": true,
+      "seconds": 0.031929558000001634,
+      "log": "daily-073.log",
+      "log_sha256": "6e8f361d71d8dd9170bc1175b38e17b77ffc02444e10721953ce69d98bc0c339",
+      "exec_report": "daily-073.exec.json",
+      "exec_report_sha256": "1cdf6822a6d3f407049d4afd68abb6276f4781000626464c560bddecfaf92e92",
+      "exec_events": 7,
+      "denied": 0
+    },
+    {
+      "command": [
+        "/workspace/scratch/b6c22ab17477/work/Kru-R166/build/fresh-R166/daily/Kru-R166/build/fresh-qualification/repair-root/kru",
+        "fast-build",
+        "/workspace/scratch/b6c22ab17477/work/Kru-R166/build/fresh-R166/daily/Kru-R166/build/fresh-qualification/complex164.kru",
+        "/workspace/scratch/b6c22ab17477/work/Kru-R166/build/fresh-R166/daily/Kru-R166/build/fresh-qualification/preserved-fast-build"
+      ],
+      "exit": 78,
+      "expected_success": false,
+      "seconds": 0.0020843070000182706,
+      "log": "daily-074.log",
+      "log_sha256": "4f8c4667adc2b4fa451dd6fcc2f329f2b9bed7f9429a33944d025522128dc8a0",
+      "exec_report": "daily-074.exec.json",
+      "exec_report_sha256": "d551a2b35e3267333f7d1177fbbb491f7a5fef539a3f79051fce8daccbb6d96e",
+      "exec_events": 1,
+      "denied": 0
+    },
+    {
+      "command": [
+        "/workspace/scratch/b6c22ab17477/work/Kru-R166/build/fresh-R166/daily/Kru-R166/build/fresh-qualification/repair-root/kru",
+        "object",
+        "/workspace/scratch/b6c22ab17477/work/Kru-R166/build/fresh-R166/daily/Kru-R166/build/fresh-qualification/complex164.kru",
+        "/workspace/scratch/b6c22ab17477/work/Kru-R166/build/fresh-R166/daily/Kru-R166/build/fresh-qualification/preserved-object"
+      ],
+      "exit": 78,
+      "expected_success": false,
+      "seconds": 0.0018430170000556245,
+      "log": "daily-075.log",
+      "log_sha256": "4f8c4667adc2b4fa451dd6fcc2f329f2b9bed7f9429a33944d025522128dc8a0",
+      "exec_report": "daily-075.exec.json",
+      "exec_report_sha256": "37818aa1f2d8a547dd28062f72835e53e5595f5e325631ae3352c35f0c2e079d",
+      "exec_events": 1,
+      "denied": 0
+    },
+    {
+      "command": [
+        "/workspace/scratch/b6c22ab17477/work/Kru-R166/build/fresh-R166/daily/Kru-R166/build/fresh-qualification/repair-root/kru",
+        "typed-machine",
+        "/workspace/scratch/b6c22ab17477/work/Kru-R166/build/fresh-R166/daily/Kru-R166/build/fresh-qualification/complex164.kru",
+        "/workspace/scratch/b6c22ab17477/work/Kru-R166/build/fresh-R166/daily/Kru-R166/build/fresh-qualification/preserved-typed-machine"
+      ],
+      "exit": 78,
+      "expected_success": false,
+      "seconds": 0.0020655680000345455,
+      "log": "daily-076.log",
+      "log_sha256": "4f8c4667adc2b4fa451dd6fcc2f329f2b9bed7f9429a33944d025522128dc8a0",
+      "exec_report": "daily-076.exec.json",
+      "exec_report_sha256": "18dbc628dfa5c499dc8c1b569de50d8bc2c02d447512621130ae4dc308425b81",
+      "exec_events": 1,
+      "denied": 0
+    },
+    {
+      "command": [
+        "/workspace/scratch/b6c22ab17477/work/Kru-R166/build/fresh-R166/daily/Kru-R166/build/fresh-qualification/repair-root/kru",
+        "fast-build",
+        "/workspace/scratch/b6c22ab17477/work/Kru-R166/build/fresh-R166/daily/Kru-R166/build/fresh-qualification/complex164.kru",
+        "/workspace/scratch/b6c22ab17477/work/Kru-R166/build/fresh-R166/daily/Kru-R166/build/fresh-qualification/preserved-fast-build"
+      ],
+      "exit": 78,
+      "expected_success": false,
+      "seconds": 0.0016680559999713296,
+      "log": "daily-077.log",
+      "log_sha256": "19e5b3bc43fe13932dada3a99e9b24d217b295f4691a9e93709b07c4cedd26cb",
+      "exec_report": "daily-077.exec.json",
+      "exec_report_sha256": "e1a8009676d3f1865bc544492a14c97d9e83793f326a784a2151b3279356e7c1",
+      "exec_events": 1,
+      "denied": 0
+    },
+    {
+      "command": [
+        "/workspace/scratch/b6c22ab17477/work/Kru-R166/build/fresh-R166/daily/Kru-R166/build/fresh-qualification/repair-root/kru",
+        "object",
+        "/workspace/scratch/b6c22ab17477/work/Kru-R166/build/fresh-R166/daily/Kru-R166/build/fresh-qualification/complex164.kru",
+        "/workspace/scratch/b6c22ab17477/work/Kru-R166/build/fresh-R166/daily/Kru-R166/build/fresh-qualification/preserved-object"
+      ],
+      "exit": 78,
+      "expected_success": false,
+      "seconds": 0.0018955660000301577,
+      "log": "daily-078.log",
+      "log_sha256": "19e5b3bc43fe13932dada3a99e9b24d217b295f4691a9e93709b07c4cedd26cb",
+      "exec_report": "daily-078.exec.json",
+      "exec_report_sha256": "c8a0b8691d74a1ad8863be6c794d767fc51d4294ca26124d9f5d77ef7600ccc8",
+      "exec_events": 1,
+      "denied": 0
+    },
+    {
+      "command": [
+        "/workspace/scratch/b6c22ab17477/work/Kru-R166/build/fresh-R166/daily/Kru-R166/build/fresh-qualification/repair-root/kru",
+        "typed-machine",
+        "/workspace/scratch/b6c22ab17477/work/Kru-R166/build/fresh-R166/daily/Kru-R166/build/fresh-qualification/complex164.kru",
+        "/workspace/scratch/b6c22ab17477/work/Kru-R166/build/fresh-R166/daily/Kru-R166/build/fresh-qualification/preserved-typed-machine"
+      ],
+      "exit": 78,
+      "expected_success": false,
+      "seconds": 0.002082708999978422,
+      "log": "daily-079.log",
+      "log_sha256": "19e5b3bc43fe13932dada3a99e9b24d217b295f4691a9e93709b07c4cedd26cb",
+      "exec_report": "daily-079.exec.json",
+      "exec_report_sha256": "ca64653756f5482c99858d2c0bca7d404933fb3903a781c4237c70eea374605a",
+      "exec_events": 1,
+      "denied": 0
+    },
+    {
+      "command": [
+        "/workspace/scratch/b6c22ab17477/work/Kru-R166/build/fresh-R166/daily/Kru-R166/build/fresh-qualification/repair-root/kru",
+        "fast-build",
+        "/workspace/scratch/b6c22ab17477/work/Kru-R166/build/fresh-R166/daily/Kru-R166/build/fresh-qualification/complex164.kru",
+        "/workspace/scratch/b6c22ab17477/work/Kru-R166/build/fresh-R166/daily/Kru-R166/build/fresh-qualification/preserved-fast-build"
+      ],
+      "exit": 78,
+      "expected_success": false,
+      "seconds": 0.003094691999990573,
+      "log": "daily-080.log",
+      "log_sha256": "4f8c4667adc2b4fa451dd6fcc2f329f2b9bed7f9429a33944d025522128dc8a0",
+      "exec_report": "daily-080.exec.json",
+      "exec_report_sha256": "39a7bf5df02cdbda666da184bc216227a7d1b908d11dd17f6ff049d846c144cb",
+      "exec_events": 2,
+      "denied": 0
+    },
+    {
+      "command": [
+        "/workspace/scratch/b6c22ab17477/work/Kru-R166/build/fresh-R166/daily/Kru-R166/build/fresh-qualification/repair-root/kru",
+        "object",
+        "/workspace/scratch/b6c22ab17477/work/Kru-R166/build/fresh-R166/daily/Kru-R166/build/fresh-qualification/complex164.kru",
+        "/workspace/scratch/b6c22ab17477/work/Kru-R166/build/fresh-R166/daily/Kru-R166/build/fresh-qualification/preserved-object"
+      ],
+      "exit": 78,
+      "expected_success": false,
+      "seconds": 0.0031646859999909793,
+      "log": "daily-081.log",
+      "log_sha256": "4f8c4667adc2b4fa451dd6fcc2f329f2b9bed7f9429a33944d025522128dc8a0",
+      "exec_report": "daily-081.exec.json",
+      "exec_report_sha256": "40a106b665accdfa728cb49d0310a12c7e2bd3a1e2e456038ce9f7c9c426f3f7",
+      "exec_events": 2,
+      "denied": 0
+    },
+    {
+      "command": [
+        "/workspace/scratch/b6c22ab17477/work/Kru-R166/build/fresh-R166/daily/Kru-R166/build/fresh-qualification/repair-root/kru",
+        "typed-machine",
+        "/workspace/scratch/b6c22ab17477/work/Kru-R166/build/fresh-R166/daily/Kru-R166/build/fresh-qualification/complex164.kru",
+        "/workspace/scratch/b6c22ab17477/work/Kru-R166/build/fresh-R166/daily/Kru-R166/build/fresh-qualification/preserved-typed-machine"
+      ],
+      "exit": 78,
+      "expected_success": false,
+      "seconds": 0.003176174000032006,
+      "log": "daily-082.log",
+      "log_sha256": "4f8c4667adc2b4fa451dd6fcc2f329f2b9bed7f9429a33944d025522128dc8a0",
+      "exec_report": "daily-082.exec.json",
+      "exec_report_sha256": "2a61e10ad66b0c339f525a632fed742cb80b4d784b15cfebc0f248a64a62d5a1",
+      "exec_events": 2,
+      "denied": 0
+    },
+    {
+      "command": [
+        "/workspace/scratch/b6c22ab17477/work/Kru-R166/build/fresh-R166/daily/Kru-R166/build/fresh-qualification/repair-root/kru",
+        "fast-build",
+        "/workspace/scratch/b6c22ab17477/work/Kru-R166/build/fresh-R166/daily/Kru-R166/build/fresh-qualification/complex164.kru",
+        "/workspace/scratch/b6c22ab17477/work/Kru-R166/build/fresh-R166/daily/Kru-R166/build/fresh-qualification/preserved-fast-build"
+      ],
+      "exit": 78,
+      "expected_success": false,
+      "seconds": 0.0023469080000495524,
+      "log": "daily-083.log",
+      "log_sha256": "4f8c4667adc2b4fa451dd6fcc2f329f2b9bed7f9429a33944d025522128dc8a0",
+      "exec_report": "daily-083.exec.json",
+      "exec_report_sha256": "5cc72890179312e61e2d37963f0d177ad32f861181c49435e62cd8a1a398a475",
+      "exec_events": 1,
+      "denied": 0
+    },
+    {
+      "command": [
+        "/workspace/scratch/b6c22ab17477/work/Kru-R166/build/fresh-R166/daily/Kru-R166/build/fresh-qualification/repair-root/kru",
+        "object",
+        "/workspace/scratch/b6c22ab17477/work/Kru-R166/build/fresh-R166/daily/Kru-R166/build/fresh-qualification/complex164.kru",
+        "/workspace/scratch/b6c22ab17477/work/Kru-R166/build/fresh-R166/daily/Kru-R166/build/fresh-qualification/preserved-object"
+      ],
+      "exit": 78,
+      "expected_success": false,
+      "seconds": 0.0017930719999412759,
+      "log": "daily-084.log",
+      "log_sha256": "4f8c4667adc2b4fa451dd6fcc2f329f2b9bed7f9429a33944d025522128dc8a0",
+      "exec_report": "daily-084.exec.json",
+      "exec_report_sha256": "f4b57b8f6ea13e3133305f4067fbf503dc9542428d5fdc124da891db367f85ce",
+      "exec_events": 1,
+      "denied": 0
+    },
+    {
+      "command": [
+        "/workspace/scratch/b6c22ab17477/work/Kru-R166/build/fresh-R166/daily/Kru-R166/build/fresh-qualification/repair-root/kru",
+        "typed-machine",
+        "/workspace/scratch/b6c22ab17477/work/Kru-R166/build/fresh-R166/daily/Kru-R166/build/fresh-qualification/complex164.kru",
+        "/workspace/scratch/b6c22ab17477/work/Kru-R166/build/fresh-R166/daily/Kru-R166/build/fresh-qualification/preserved-typed-machine"
+      ],
+      "exit": 78,
+      "expected_success": false,
+      "seconds": 0.0018343489999779194,
+      "log": "daily-085.log",
+      "log_sha256": "4f8c4667adc2b4fa451dd6fcc2f329f2b9bed7f9429a33944d025522128dc8a0",
+      "exec_report": "daily-085.exec.json",
+      "exec_report_sha256": "31f7cd42dc79965887ce0513ef287e202f2fe7b305435688cfea1cf71ed81dcc",
+      "exec_events": 1,
+      "denied": 0
+    }
+  ],
+  "production": {
+    "production_execution": "native-only",
+    "shell_scripts": 0,
+    "production_files": 172,
+    "runtime_objects": 15,
+    "runtime_object_names": [
+      "numeric41",
+      "numeric42",
+      "numeric43",
+      "numeric44",
+      "numeric45",
+      "numeric48",
+      "numeric49",
+      "math50",
+      "math51",
+      "math52",
+      "bigint53",
+      "lowmul109",
+      "linalg152",
+      "science160",
+      "science164"
+    ],
+    "loader_bytes": 13704,
+    "pack_bytes": 87456,
+    "pack_stencils": 162,
+    "loader_sha256": "5fd4204ad9491bce23bb42de5dd83aae0f1d3da9eb2092b6b445ad39db268b3a",
+    "pack_sha256": "b9ac620a5650af89554e3e9c9b85b03ecb27f3a38fee4a9faf23289c93022536",
+    "image_repairs": {
+      "release_images": 11,
+      "corrupt_cache_images": 11,
+      "repaired_paths": [
+        "compiler/bootstrap/image/kru-image.elf",
+        "compiler/bootstrap/seed/kru-seed.elf",
+        "compiler/prebuilt/kru-elf-link37.elf",
+        "compiler/prebuilt/kru-elf-object34.elf",
+        "compiler/prebuilt/kru-fused74.elf",
+        "compiler/prebuilt/kru-machine37.elf",
+        "compiler/prebuilt/kru-resolver165.elf",
+        "compiler/prebuilt/kru-source37.elf",
+        "compiler/prebuilt/kru-ssa37.elf",
+        "runtime/prebuilt/kru-numeric41.elf",
+        "runtime/prebuilt/kru-numeric42.elf"
+      ]
+    },
+    "tamper_controls": [
+      {
+        "control": "corrupt-resolver",
+        "mode": "fast-build",
+        "output_preserved": true
+      },
+      {
+        "control": "corrupt-resolver",
+        "mode": "object",
+        "output_preserved": true
+      },
+      {
+        "control": "corrupt-resolver",
+        "mode": "typed-machine",
+        "output_preserved": true
+      },
+      {
+        "control": "symlink-resolver",
+        "mode": "fast-build",
+        "output_preserved": true
+      },
+      {
+        "control": "symlink-resolver",
+        "mode": "object",
+        "output_preserved": true
+      },
+      {
+        "control": "symlink-resolver",
+        "mode": "typed-machine",
+        "output_preserved": true
+      },
+      {
+        "control": "corrupt-source-bundle",
+        "mode": "fast-build",
+        "output_preserved": true
+      },
+      {
+        "control": "corrupt-source-bundle",
+        "mode": "object",
+        "output_preserved": true
+      },
+      {
+        "control": "corrupt-source-bundle",
+        "mode": "typed-machine",
+        "output_preserved": true
+      },
+      {
+        "control": "corrupt-resolver-witness",
+        "mode": "fast-build",
+        "output_preserved": true
+      },
+      {
+        "control": "corrupt-resolver-witness",
+        "mode": "object",
+        "output_preserved": true
+      },
+      {
+        "control": "corrupt-resolver-witness",
+        "mode": "typed-machine",
+        "output_preserved": true
+      }
+    ],
+    "source_execution_modes": [
+      {},
+      {
+        "KRU_FUSED": "0"
+      },
+      {
+        "KRU_STAGE_FLOW": "files"
+      },
+      {
+        "KRU_NATIVE_FILES": "1"
+      }
+    ],
+    "smoke_sources": {
+      "complex164": "1f449120ab92b84df7b409525f420d5e9f3589e29bc6189d8043c36ad6878bf9",
+      "number164": "9ed880cfc9f23438e53e20fd285409c14a166ff8ce8ba88f9716f865be5fb509"
+    }
+  },
+  "release": "R166",
+  "ledgers_reproduced": false,
+  "showcase_sources": [],
+  "production_exec_events": 268,
+  "production_exec_denials": 0,
+  "scope": "Fresh CRC/SHA256/full byte/mode manifests; zero shell files in Daily, native source imports/build/object/IR modes, R0/R2 fixed-point bootstrap, repair of every shipped image and corrupt cache, all 15 runtime objects and aliases, numeric paths, current all67 source/pack execute/emit, fail-atomic resolver/source witness controls. Every production command runs with PATH=/nonexistent under an independent ELF-only exec observer; no host executable or shell is permitted. Working compiles showcase sources through the same native contract. Optional five-stage ledger reproduction is a separate developer-only action. Numerical/ABI regressions and benchmarks are separate."
+}

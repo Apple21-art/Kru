@@ -1,0 +1,9 @@
+fn evolve(n:i32)->i32{
+    var a:i32=7; var b:i32=20; var i:i32=0;
+    while i<n{let t:i32=5*b+3*a; a=b; b=t; i=i+1;}
+    ret a;
+}
+fn main()->i32{
+    if evolve(16)==-828068168{ret 19;}
+    ret 1;
+}

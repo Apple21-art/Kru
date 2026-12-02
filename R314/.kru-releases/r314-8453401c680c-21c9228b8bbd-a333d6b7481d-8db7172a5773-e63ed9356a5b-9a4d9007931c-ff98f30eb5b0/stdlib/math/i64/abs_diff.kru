@@ -1,0 +1,19 @@
+// First-party i64 integer helpers, written in Kru; no allocation.
+// Unsigned output represents even the distance from signed MIN to MAX.
+fn math::i64::abs_diff(a: i64, b: i64) -> u64 {
+    // Equal-sign subtraction cannot overflow its signed result here.
+    if a < 0i64 {
+        if b < 0i64 {
+            if a >= b { ret cast<u64>(a - b) }
+            ret cast<u64>(b - a)
+        }
+        let magnitude := 0i64 - (a + 1i64)
+        ret cast<u64>(magnitude) + 1u64 + cast<u64>(b)
+    }
+    if b < 0i64 {
+        let magnitude := 0i64 - (b + 1i64)
+        ret cast<u64>(a) + cast<u64>(magnitude) + 1u64
+    }
+    if a >= b { ret cast<u64>(a - b) }
+    ret cast<u64>(b - a)
+}

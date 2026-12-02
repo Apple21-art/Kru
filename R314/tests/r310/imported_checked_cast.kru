@@ -1,0 +1,30 @@
+use std::math::disc160::comb as comb;
+use std::math::disc160::int as ints;
+fn mix(x:u32)->u32{var y:=x;
+y=(y^190u32)+x;
+y=(y|154u32)+x;
+y=(y&105u32)+x;
+y=(y^226u32)+x;
+y=(y|103u32)+x;
+y=(y&106u32)+x;
+y=(y^202u32)+x;
+y=(y|117u32)+x;
+y=(y&131u32)+x;
+y=(y^26u32)+x;
+y=(y|4u32)+x;
+y=(y&60u32)+x;
+ret y;}
+pub fn main()->i32{
+assert_equal(mix(cast<u32>(comb::binomial(26u64,16u64))),5311755u32);
+assert_equal(mix(cast<u32>(comb::permute(29u64,1u64))),29u32);
+assert_equal(mix(cast<u32>(ints::gcd(13784444461066458612u64,0u64))),1207408140u32);
+assert_equal(mix(cast<u32>(comb::binomial(20u64,2u64))),226u32);
+assert_equal(mix(cast<u32>(comb::permute(1u64,1u64))),29u32);
+assert_equal(mix(cast<u32>(ints::gcd(77639473469230321u64,0u64))),2494467325u32);
+assert_equal(mix(cast<u32>(comb::binomial(44u64,5u64))),1086028u32);
+assert_equal(mix(cast<u32>(comb::permute(6u64,1u64))),50u32);
+assert_equal(mix(cast<u32>(ints::gcd(5850768564170801480u64,0u64))),2859221356u32);
+assert_equal(mix(cast<u32>(comb::binomial(26u64,12u64))),9657708u32);
+assert_equal(mix(cast<u32>(comb::permute(14u64,4u64))),24076u32);
+assert_equal(mix(cast<u32>(ints::gcd(16501512322421064407u64,0u64))),1252229899u32);
+ret 19;}

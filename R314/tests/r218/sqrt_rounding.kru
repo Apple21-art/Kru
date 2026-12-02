@@ -1,0 +1,12 @@
+fn main()->i32 {
+  let saved:i32=fpgetround();
+  let a:f64=float64(2);
+  let ignore:i32=fpsetround(1);
+  let lo:u64=bits64(sqrt64(a));
+  let set:i32=fpsetround(2);
+  let hi:u64=bits64(sqrt64(a));
+  let restored:i32=fpsetround(saved);
+  if hi<=lo {ret 1;}
+  if hi-lo!=1 {ret 2;}
+  ret 88;
+}

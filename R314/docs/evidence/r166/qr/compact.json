@@ -1,0 +1,7 @@
+{
+  "status": "PASS",
+  "baseline_object_sha256": "9a17b737ec3a0fe8de4037b2142fccd253aa18316449dd66a6888bab844da08f",
+  "candidate_object_sha256": "ccc38cb61ab5f5c53a7c912beb252f42859467b29c8dd5341c3d27db1e273545",
+  "supplied_compact_factor_exact_cases": 36,
+  "signaling_nan_scan_and_atomicity_cases": 50
+}

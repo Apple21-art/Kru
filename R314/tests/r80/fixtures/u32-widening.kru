@@ -1,0 +1,6 @@
+use std::math::u32::widening as lib;
+pub fn main()->i32 {
+    assert_equal(lib.mul(0u32,4294967295u32),0u64)
+    assert_equal(lib.mul(4294967295u32,4294967295u32),18446744065119617025u64)
+    ret 0
+}

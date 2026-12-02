@@ -1,0 +1,6 @@
+use std::bytes::adler32 as adler;
+pub fn main()->i32 {
+    assert_equal(adler::update_byte(1u32,65u32),4325442u32);
+    assert_equal(adler::combine(4325442u32,4390979u32,1u64),12976260u32);
+    ret 19;
+}

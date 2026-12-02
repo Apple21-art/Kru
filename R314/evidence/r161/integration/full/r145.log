@@ -1,0 +1,5 @@
+{'exact_polynomial_checks': 3360, 'signs': {0: 3032, 1: 328}, 'seed': 145, 'failures': []}
+{'native_query_checks': 40010, 'seed': 145145, 'failures': []}
+{'huge_count_fail_closed_checks': 12, 'failures': []}
+{'guarded_product_abi_calls': 108, 'prior_error_checks': 108, 'zero_abi_calls': 2, 'failures': []}
+{'mutants': 10, 'killed': 10, 'scope': 'selected evaluator defects, not the 200-mutant Atlas gate', 'results': [{'name': 'control', 'status': 'PASS', 'returncode': 0}, {'name': 'point2-high-shift', 'status': 'DETECTED', 'returncode': 1}, {'name': 'point2-low-shift', 'status': 'DETECTED', 'returncode': 1}, {'name': 'positive-carry', 'status': 'DETECTED', 'returncode': 1}, {'name': 'negative-borrow', 'status': 'DETECTED', 'returncode': 1}, {'name': 'signed-carry', 'status': 'DETECTED', 'returncode': 1}, {'name': 'negative-complement', 'status': 'DETECTED', 'returncode': 1}, {'name': 'negate-initial-carry', 'status': 'DETECTED', 'returncode': 1}, {'name': 'second-chunk', 'status': 'DETECTED', 'returncode': 1}, {'name': 'padding-overrun', 'status': 'DETECTED', 'returncode': 1}, {'name': 'negative-return', 'status': 'DETECTED', 'returncode': 1}]}

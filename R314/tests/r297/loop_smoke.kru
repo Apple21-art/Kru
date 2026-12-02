@@ -1,0 +1,1 @@
+fn main()->i32{var x:u64=7;for i in 0..17{x=x*3+7;}if x==1355971708{ret 19;}ret 7;}

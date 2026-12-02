@@ -1,0 +1,46 @@
+{
+  "format": "KRMACH60",
+  "function_count": 2,
+  "record_count": 112,
+  "functions": [
+    {
+      "index": 1,
+      "first_record": 91,
+      "record_count": 21,
+      "argument_count": 2,
+      "reachable_records": 21,
+      "peak_live_in": 4,
+      "peak_live_out": 4,
+      "opcode_counts": {
+        "BRZ": 1,
+        "CONST": 2,
+        "EQ32": 1,
+        "JMP": 1,
+        "MOV": 13,
+        "REM32": 1,
+        "RET": 1,
+        "SUB32": 1
+      },
+      "calls": [],
+      "branches": [
+        {
+          "record": 10,
+          "target": 20,
+          "opcode": "BRZ"
+        },
+        {
+          "record": 19,
+          "target": 6,
+          "opcode": "JMP"
+        }
+      ],
+      "parameter_types": [
+        "i32",
+        "i32"
+      ],
+      "return_types": [
+        "i32"
+      ]
+    }
+  ]
+}

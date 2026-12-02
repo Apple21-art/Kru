@@ -1,0 +1,321 @@
+{
+  "oracle": {
+    "arithmetic": "exact fractions of input binary64 values, correctly rounded by Python Fraction conversion",
+    "norm": "mpmath 180 decimal digits",
+    "execution": "release CLI fast-build, native generated Kru, assembly pair-register ABI observer",
+    "seed": 164164
+  },
+  "corpus_pairs": 4758,
+  "operations": {
+    "add": {
+      "cases": 4758,
+      "finite_components": 9423,
+      "overflow_components": 93,
+      "underflow_components": 278,
+      "max_component_ulp": 0.0,
+      "max_norm_error_units": 0.7071067811865475,
+      "worst_component": null,
+      "worst_norm": {
+        "input": [
+          "0x1.0000000000000p+0",
+          "0x1.0000000000001p+0",
+          "0x1.0000000000001p+0",
+          "0x1.0000000000000p+0"
+        ],
+        "got": [
+          "0x1.0000000000000p+1",
+          "0x1.0000000000000p+1"
+        ],
+        "reference": [
+          "0x1.0000000000000p+1",
+          "0x1.0000000000000p+1"
+        ],
+        "group": "grid"
+      }
+    },
+    "sub": {
+      "cases": 4758,
+      "finite_components": 9501,
+      "overflow_components": 15,
+      "underflow_components": 112,
+      "max_component_ulp": 0.0,
+      "max_norm_error_units": 0.7071067811865475,
+      "worst_component": null,
+      "worst_norm": {
+        "input": [
+          "0x1.0000000000000p+0",
+          "-0x1.0000000000001p+0",
+          "-0x1.0000000000001p+0",
+          "0x1.0000000000000p+0"
+        ],
+        "got": [
+          "0x1.0000000000000p+1",
+          "-0x1.0000000000000p+1"
+        ],
+        "reference": [
+          "0x1.0000000000000p+1",
+          "-0x1.0000000000000p+1"
+        ],
+        "group": "grid"
+      }
+    },
+    "scale": {
+      "cases": 4758,
+      "finite_components": 8278,
+      "overflow_components": 1238,
+      "underflow_components": 2256,
+      "max_component_ulp": 0.0,
+      "max_norm_error_units": 0.4897552719115226,
+      "worst_component": null,
+      "worst_norm": {
+        "input": [
+          "0x1.a1ea51bdba75ap+188",
+          "-0x0.00174d623afe2p-1022",
+          "0x1.3cc29b17cadadp-470",
+          "0x1.a8a1c982c6842p+499"
+        ],
+        "got": [
+          "0x1.028d76d3ed51fp-281",
+          "-0x0.0p+0"
+        ],
+        "reference": [
+          "0x1.028d76d3ed51fp-281",
+          "-0x0.0p+0"
+        ],
+        "group": "random"
+      }
+    },
+    "mul": {
+      "cases": 4758,
+      "finite_components": 7618,
+      "overflow_components": 1898,
+      "underflow_components": 989,
+      "max_component_ulp": 1.0,
+      "max_norm_error_units": 0.49999999999999994,
+      "worst_component": {
+        "input": [
+          "-0x0.000000000001ap-1022",
+          "0x1.2f78d53845cccp-872",
+          "0x1.15d63352a0844p+430",
+          "0x1.658131316c6c5p-993"
+        ],
+        "component": 0,
+        "got": "-0x1.c37c136644d6ep-640",
+        "reference": "-0x1.c37c136644d6fp-640",
+        "group": "random"
+      },
+      "worst_norm": {
+        "input": [
+          "0x1.0000000000000p+0",
+          "0x1.0000000000001p+0",
+          "0x1.0000000000000p+0",
+          "-0x1.0000000000000p+0"
+        ],
+        "got": [
+          "0x1.0000000000000p+1",
+          "0x1.0000000000000p-52"
+        ],
+        "reference": [
+          "0x1.0000000000000p+1",
+          "0x1.0000000000000p-52"
+        ],
+        "group": "grid"
+      }
+    },
+    "div": {
+      "cases": 4752,
+      "finite_components": 9359,
+      "overflow_components": 145,
+      "underflow_components": 937,
+      "max_component_ulp": 2.0,
+      "max_norm_error_units": 1.0729454661669091,
+      "worst_component": {
+        "input": [
+          "-0x1.50f79419be432p-877",
+          "-0x1.ec8e7e9a1a97dp-566",
+          "0x1.7df8dbe0c25d2p-924",
+          "0x1.1a24eead7a0f6p+50"
+        ],
+        "component": 0,
+        "got": "-0x1.beea3aff456b6p-616",
+        "reference": "-0x1.beea3aff456b8p-616",
+        "group": "random"
+      },
+      "worst_norm": {
+        "input": [
+          "0x1.e254b15bf23eap+878",
+          "0x1.3d641fa51a1a0p+472",
+          "-0x1.739e0c74ac2c3p-270",
+          "-0x1.82bc0eea259ecp+274"
+        ],
+        "got": [
+          "-0x1.a4321e827978cp+197",
+          "0x1.3f47b9c161e24p+604"
+        ],
+        "reference": [
+          "-0x1.a4321e827978bp+197",
+          "0x1.3f47b9c161e23p+604"
+        ],
+        "group": "random"
+      }
+    },
+    "square": {
+      "cases": 4758,
+      "finite_components": 7132,
+      "overflow_components": 2384,
+      "underflow_components": 1677,
+      "max_component_ulp": 0.0,
+      "max_norm_error_units": 0.47500839914588167,
+      "worst_component": null,
+      "worst_norm": {
+        "input": [
+          "-0x1.6ccb8bc1c5acep+344",
+          "-0x1.9e4ee4d75a642p+325",
+          "-0x1.11aa5affdc310p+556",
+          "0x1.0f37007afcde7p-341"
+        ],
+        "got": [
+          "0x1.03e9bba2f8a28p+689",
+          "0x1.2730cc100d788p+671"
+        ],
+        "reference": [
+          "0x1.03e9bba2f8a28p+689",
+          "0x1.2730cc100d788p+671"
+        ],
+        "group": "random"
+      }
+    },
+    "reciprocal": {
+      "cases": 4750,
+      "finite_components": 9204,
+      "overflow_components": 296,
+      "underflow_components": 2555,
+      "max_component_ulp": 1.0,
+      "max_norm_error_units": 0.9751117696150404,
+      "worst_component": {
+        "input": [
+          "0x0.0p+0",
+          "0x1.56e1fc2f8f359p-997",
+          "0x1.56e1fc2f8f359p-997",
+          "0x0.0p+0"
+        ],
+        "component": 1,
+        "got": "-0x1.7e43c8800759cp+996",
+        "reference": "-0x1.7e43c8800759bp+996",
+        "group": "grid"
+      },
+      "worst_norm": {
+        "input": [
+          "0x1.6c2d4256ffcc3p+531",
+          "0x1.6c2d4256ffcc3p+531",
+          "0x1.6c2d4256ffcc3p+531",
+          "0x1.6c2d4256ffcc3p+531"
+        ],
+        "got": [
+          "0x1.67e9c127b6e75p-533",
+          "-0x1.67e9c127b6e75p-533"
+        ],
+        "reference": [
+          "0x1.67e9c127b6e74p-533",
+          "-0x1.67e9c127b6e74p-533"
+        ],
+        "group": "grid"
+      }
+    },
+    "norm": {
+      "cases": 4758,
+      "finite_components": 4748,
+      "overflow_components": 10,
+      "underflow_components": 217,
+      "max_component_ulp": 2.0,
+      "max_norm_error_units": 0.9339936645954178,
+      "worst_component": {
+        "input": [
+          "0x1.d3610953d0d1cp-268",
+          "-0x1.47d51bbc22a84p-288",
+          "-0x1.e89b334e64022p+19",
+          "0x1.5f6cf385cf0cep+1021"
+        ],
+        "component": 0,
+        "got": "0x1.d3610953d144ap-268",
+        "reference": "0x1.d3610953d144cp-268",
+        "group": "random"
+      },
+      "worst_norm": {
+        "input": [
+          "-0x1.6ccb8bc1c5acep+344",
+          "-0x1.9e4ee4d75a642p+325",
+          "-0x1.11aa5affdc310p+556",
+          "0x1.0f37007afcde7p-341"
+        ],
+        "got": [
+          "0x1.6ccb8bc1c959ep+344"
+        ],
+        "reference": [
+          "0x1.6ccb8bc1c959fp+344"
+        ],
+        "group": "random"
+      }
+    },
+    "abs": {
+      "cases": 4758,
+      "finite_components": 4748,
+      "overflow_components": 10,
+      "underflow_components": 217,
+      "max_component_ulp": 2.0,
+      "max_norm_error_units": 0.9339936645954178,
+      "worst_component": {
+        "input": [
+          "0x1.d3610953d0d1cp-268",
+          "-0x1.47d51bbc22a84p-288",
+          "-0x1.e89b334e64022p+19",
+          "0x1.5f6cf385cf0cep+1021"
+        ],
+        "component": 0,
+        "got": "0x1.d3610953d144ap-268",
+        "reference": "0x1.d3610953d144cp-268",
+        "group": "random"
+      },
+      "worst_norm": {
+        "input": [
+          "-0x1.6ccb8bc1c5acep+344",
+          "-0x1.9e4ee4d75a642p+325",
+          "-0x1.11aa5affdc310p+556",
+          "0x1.0f37007afcde7p-341"
+        ],
+        "got": [
+          "0x1.6ccb8bc1c959ep+344"
+        ],
+        "reference": [
+          "0x1.6ccb8bc1c959fp+344"
+        ],
+        "group": "random"
+      }
+    },
+    "abs2": {
+      "cases": 4758,
+      "finite_components": 2812,
+      "overflow_components": 1946,
+      "underflow_components": 755,
+      "max_component_ulp": 0.0,
+      "max_norm_error_units": 0.47262284350692535,
+      "worst_component": null,
+      "worst_norm": {
+        "input": [
+          "-0x1.040a14b2b3657p+263",
+          "0x1.ced569660c184p+174",
+          "-0x1.040a14b2b3657p+263",
+          "0x1.ced569660c184p+174"
+        ],
+        "got": [
+          "0x1.08247a709c088p+526"
+        ],
+        "reference": [
+          "0x1.08247a709c088p+526"
+        ],
+        "group": "self"
+      }
+    }
+  },
+  "failures": []
+}

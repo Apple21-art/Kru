@@ -1,0 +1,11 @@
+struct Pair { x: i32, y: u32 }
+fn make() -> Pair {
+    let p := Pair { x: -20, y: 62u32 }
+    ret p
+}
+pub fn main() -> i32 {
+    let q := make()
+    assert_equal(q.x, -20)
+    assert_equal(q.y, 62u32)
+    ret 0
+}

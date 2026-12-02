@@ -1,0 +1,4 @@
+// Standalone first-party math operation. Same implementation as math/int.kru.
+fn math::abs_wrapping(x: i32) -> i32 {
+    if x < 0 { ret -x; } else { ret x; }
+}

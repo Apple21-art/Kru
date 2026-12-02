@@ -1,0 +1,31 @@
+{
+  "release": "R287-experimental-four-register-pure-ssa-dce",
+  "production_generation": "R284 inherited without binary changes",
+  "native_runtime_dependencies": [
+    "Linux x86-64",
+    "baseline SSE2"
+  ],
+  "compiler_implementation": "GNU assembler source; static PIE native executable",
+  "test_counts": {
+    "r284_machine_ssa": 2256,
+    "r285_liveness": 1232,
+    "r285_rhs_cache": 2116,
+    "r286_next_use": 1396,
+    "r287_four_way": 1094,
+    "r287_dead_defs": 506,
+    "total": 8600
+  },
+  "historical_full_compiler_regression": "not rerun; production executables byte-identical to R286 kit",
+  "source_to_full_machine_lowering": false,
+  "general_call_aware_physical_regalloc": false,
+  "legacy_retirement_allowed": false,
+  "native_rebuild": "passed",
+  "clean_extraction": "passed",
+  "clean_extraction_rebuild": "passed",
+  "clean_extraction_regressions": "passed",
+  "manifest_integrity": "passed",
+  "zip_integrity": "passed",
+  "selected_native_bins_unchanged": 7,
+  "file_manifest_count": 5378,
+  "symlink_count": 852
+}

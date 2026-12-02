@@ -1,0 +1,21 @@
+{
+  "scope": "Emulated compatibility, not physical CPU speed",
+  "rows": [
+    {
+      "cpu": "qemu64",
+      "status": "PASS"
+    },
+    {
+      "cpu": "core2duo",
+      "status": "PASS"
+    },
+    {
+      "cpu": "Haswell",
+      "status": "PASS"
+    },
+    {
+      "cpu": "EPYC",
+      "status": "PASS"
+    }
+  ]
+}

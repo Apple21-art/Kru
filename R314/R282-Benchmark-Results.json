@@ -1,0 +1,29 @@
+{
+  "method": "35 local process invocations per fixture; median includes fork+exec, stdin/stdout serialization and codegen; not whole compiler or generated-program performance",
+  "results": {
+    "real-branch-join": {
+      "selected_record": 0,
+      "source_records": 10,
+      "sequential_moves": 5,
+      "spill_frame_bytes": 112,
+      "emitted_block_code_bytes": 50,
+      "naive_disp32_bytes": 80,
+      "code_bytes_saved_vs_naive": 30,
+      "output_packet_bytes": 262,
+      "median_end_to_end_ms": 0.2799,
+      "p90_end_to_end_ms": 0.3483
+    },
+    "4096-cycle": {
+      "selected_record": 777,
+      "source_records": 4096,
+      "sequential_moves": 4097,
+      "spill_frame_bytes": 32784,
+      "emitted_block_code_bytes": 57272,
+      "naive_disp32_bytes": 57368,
+      "code_bytes_saved_vs_naive": 96,
+      "output_packet_bytes": 139268,
+      "median_end_to_end_ms": 0.7676,
+      "p90_end_to_end_ms": 0.9738
+    }
+  }
+}

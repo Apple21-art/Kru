@@ -1,0 +1,16 @@
+{
+  "validated_object_sha256": "95a6877b7d9671312d0de4eb442cb27c25a087cbb9b69f19e0c7be863736389f",
+  "validated_object_bytes": 6312,
+  "sources": {
+    "runtime/science164/kru_science164.S": "a11ec771d453dfa059c2aa115ef94c5fa40748550995d005a5dfa044242bc692",
+    "include/kru_science164.h": "d10db73e89955c0874d5f7fa5ef95b847728fcd90ad6fe3eff572e0d81055009",
+    "tests/r164/qr_abi.S": "32cd59b41bd98a0b5fd2673f34930b2a0dfaf057b80f51e389b462826dfde77e",
+    "tests/r164/qr_contract.py": "571e2ea316b494d4f471d70e7aa3ce7a0501a0456aae407a4cfcb368039e412f",
+    "tests/r164/qr_reference.py": "888e859aa278520e016d8b23cd33f002858a3ca4a1f000871b58e347f2393906",
+    "tests/r164/qr_audit.py": "0822bad8635a515503e70128d084cea2c66a2dcc5a6c58c218a4935a7d3b2914",
+    "tests/r164/qr_benchmark.py": "fd7fa9490c68fb0530868f0bcee55a1c226f13745a4008327fbe48127aa5d262",
+    "tests/r164/qr_benchmark.c": "f3097ceda91622e4bd313350aba394e5e50b40cc5bcf31e5373eee9c8aa65141",
+    "tests/r164/qr_validate.py": "e5c27cc1cc0713a7bbfac9279f1982a7efe66f4b77ddb01552aef597d2d67996",
+    "tools/development/build_science164.py": "c569c17d1916bc88a76635b97eac0beee8c0d275aa094de20dbab394149d9ffe"
+  }
+}

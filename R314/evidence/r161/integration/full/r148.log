@@ -1,0 +1,4 @@
+{"speed": {"products": 864, "atomic_errors": 414, "aliased_inputs": 4, "zero_short_operand": 2}, "lowmem": {"products": 864, "atomic_errors": 414, "aliased_inputs": 4, "zero_short_operand": 2}}
+{"speed": {"products": 864, "atomic_errors": 414, "aliased_inputs": 4, "zero_short_operand": 2}, "lowmem": {"products": 864, "atomic_errors": 414, "aliased_inputs": 4, "zero_short_operand": 2}, "division": {"exact_divmod": 3768, "expanded_scratch": 264, "atomic_errors": 24, "dispatch_queries": 78, "trimmed": 80}}
+{"cases": 10400, "outgoing_borrows": 3329, "object_sha256": "1c4fc676daef636393b7ef8060c19dbfc981784190117a8082ae03263eddfb4e", "scope": "independent Python exact integers; pinned helper, canaries and divisor preserved"}
+{"guarded_products": 56, "guarded_divisions": 12, "atomic_errors": 280, "abi": "callee saves, stack arguments and DF checked"}

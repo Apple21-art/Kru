@@ -1,0 +1,15 @@
+fn set(a:buffer,b:f64,c:i32,d:f64,e:i32,f:f64,g:i32,h:f64,i:i32,j:f64,k:i32,l:f64,m:i32,n:f64,o:f64,p:f64)->i32 {
+ if bits64(p)==4611686018427387904 {a[0]=m;} else {a[0]=4;}
+ ret 0;
+}
+fn main()->i32 {
+ let a:buffer=buf(8);
+ let one:f64=f64bits(4607182418800017408);
+ let two:f64=f64bits(4611686018427387904);
+ if 1==1 {
+  defer set(a,one,1,one,2,one,3,one,4,one,5,one,77,one,one,two);
+ }
+ let r:i32=a[0];
+ let z:i32=releasebuf(a);
+ ret r;
+}

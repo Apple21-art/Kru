@@ -1,0 +1,13 @@
+{
+  "oracle_compilers": [
+    "gcc",
+    "clang"
+  ],
+  "oracle_configurations_per_op": 6,
+  "pair_inputs": 30,
+  "operations": 4,
+  "passed": 120,
+  "cross_compiler_oracle_disagreements": 0,
+  "failures": [],
+  "note": "SSE2 arithmetic on opaque u64 Machine-IR carriers; source f32/f64 syntax not available"
+}

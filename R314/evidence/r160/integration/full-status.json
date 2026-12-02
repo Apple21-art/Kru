@@ -1,0 +1,8 @@
+{
+  "command": "./kru test --full",
+  "exit": 0,
+  "suite_groups": 119,
+  "showcases": 19,
+  "no_host_tools": "PASS",
+  "log": "evidence/r160/integration/full-suite-final5.log"
+}

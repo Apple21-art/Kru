@@ -1,0 +1,5 @@
+fn main()->i32 {
+    var z:i32=1;
+    if z == 2 {}
+    ret z;
+}

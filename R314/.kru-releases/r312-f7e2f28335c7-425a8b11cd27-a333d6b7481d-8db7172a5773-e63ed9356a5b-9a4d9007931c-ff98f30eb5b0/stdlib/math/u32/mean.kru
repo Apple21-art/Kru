@@ -1,0 +1,12 @@
+// Exact unsigned means even when the mathematical sum exceeds the type.
+fn math::u32::mean::floor(a:u32, b:u32)->u32 {
+    ret (a & b) + ((a ^ b) >> 1u32)
+}
+fn math::u32::mean::ceil(a:u32, b:u32)->u32 {
+    ret (a | b) - ((a ^ b) >> 1u32)
+}
+// On a half-integer, round toward the first argument.
+fn math::u32::mean::midpoint(a:u32, b:u32)->u32 {
+    if a <= b { ret a + ((b - a) >> 1u32) }
+    ret a - ((a - b) >> 1u32)
+}

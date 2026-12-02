@@ -1,0 +1,70 @@
+/* R207: integer bit-oracle references for exact IEEE 754 classification.
+ * The classify body takes a dynamic floating parameter; its result cannot
+ * be bypassed by constant folding the caller-side literal. */
+fn classify(x:f64)->i32 {
+ let nan:i32=isnan64(x);
+ let inf:i32=isinf64(x);
+ let finite:i32=isfinite64(x);
+ let negative:i32=signbit64(x);
+ ret nan+2*inf+4*finite+8*negative;
+}
+fn redirect_sign(x:f64,sign:f64)->f64 {ret copysign64(abs64(x),sign);}
+fn main()->i32 {
+ let negative_zero:f64=f64bits(9223372036854775808);
+ let one:f64=f64bits(4607182418800017408);
+ if bits64(abs64(negative_zero))!=0 {ret 1;}
+ if bits64(copysign64(one,negative_zero))!=13830554455654793216 {ret 2;}
+ if bits64(copysign64(negative_zero,one))!=0 {ret 3;}
+ if bits64(redirect_sign(f64bits(1),negative_zero))!=9223372036854775809 {ret 4;}
+ if bits64(abs64(f64bits(18444492273895866369)))!=9221120237041090561 {ret 5;}
+ if bits64(copysign64(f64bits(9218868437227405313),negative_zero))!=18442240474082181121 {ret 6;}
+ if classify(f64bits(0))!=4 {ret 10;}
+ if classify(f64bits(1))!=4 {ret 11;}
+ if classify(f64bits(2))!=4 {ret 12;}
+ if classify(f64bits(9223372036854775808))!=12 {ret 13;}
+ if classify(f64bits(9223372036854775809))!=12 {ret 14;}
+ if classify(f64bits(9218868437227405312))!=2 {ret 15;}
+ if classify(f64bits(18442240474082181120))!=10 {ret 16;}
+ if classify(f64bits(9218868437227405313))!=1 {ret 17;}
+ if classify(f64bits(18442240474082181121))!=9 {ret 18;}
+ if classify(f64bits(9221120237041090561))!=1 {ret 19;}
+ if classify(f64bits(18444492273895866369))!=9 {ret 20;}
+ if classify(f64bits(9218868437227405311))!=4 {ret 21;}
+ if classify(f64bits(18442240474082181119))!=12 {ret 22;}
+ if classify(f64bits(4503599627370496))!=4 {ret 23;}
+ if classify(f64bits(9227875636482146303))!=12 {ret 24;}
+ if classify(f64bits(4607182418800017408))!=4 {ret 25;}
+ if classify(f64bits(13830554455654793216))!=12 {ret 26;}
+ if classify(f64bits(5897277711378737249))!=4 {ret 27;}
+ if classify(f64bits(8504484038343118321))!=4 {ret 28;}
+ if classify(f64bits(10540524341498234410))!=12 {ret 29;}
+ if classify(f64bits(12876127661780775974))!=12 {ret 30;}
+ if classify(f64bits(1424621974899257806))!=4 {ret 31;}
+ if classify(f64bits(16923561414533605805))!=12 {ret 32;}
+ if classify(f64bits(15263103866800190014))!=12 {ret 33;}
+ if classify(f64bits(630851601956238810))!=4 {ret 34;}
+ if classify(f64bits(7631813815314902961))!=4 {ret 35;}
+ if classify(f64bits(2118885161566807342))!=4 {ret 36;}
+ if classify(f64bits(8738305370169261284))!=4 {ret 37;}
+ if classify(f64bits(6833770842608214685))!=4 {ret 38;}
+ if classify(f64bits(14940427414162017944))!=12 {ret 39;}
+ if classify(f64bits(8587951595017432453))!=4 {ret 40;}
+ if classify(f64bits(5993011646476724766))!=4 {ret 41;}
+ if classify(f64bits(10947589653481218506))!=12 {ret 42;}
+ if classify(f64bits(16310163477366483337))!=12 {ret 43;}
+ if classify(f64bits(9407581154124766874))!=12 {ret 44;}
+ if classify(f64bits(15699861200310399015))!=12 {ret 45;}
+ if classify(f64bits(3334222958484814087))!=4 {ret 46;}
+ if classify(f64bits(17471260326881146933))!=12 {ret 47;}
+ if classify(f64bits(12507955067243386117))!=12 {ret 48;}
+ if classify(f64bits(3005635517744028143))!=4 {ret 49;}
+ if classify(f64bits(12042513492372315676))!=12 {ret 50;}
+ if classify(f64bits(17134872070948143008))!=12 {ret 51;}
+ if classify(f64bits(15964396976381663199))!=12 {ret 52;}
+ if classify(f64bits(8642472583527110960))!=4 {ret 53;}
+ if classify(f64bits(15937107658066070018))!=12 {ret 54;}
+ if classify(f64bits(334756041694975382))!=4 {ret 55;}
+ if classify(f64bits(16826882708300364349))!=12 {ret 56;}
+ if classify(f64bits(15041455701314378377))!=12 {ret 57;}
+ ret 207;
+}

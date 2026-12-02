@@ -1,0 +1,5 @@
+// L1: mandated Kru panic (not SIGFPE) for runtime zero division.
+pub fn main() -> i32 {
+    let z := argc() - argc()
+    ret 7 / z
+}

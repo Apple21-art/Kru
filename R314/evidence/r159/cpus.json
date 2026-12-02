@@ -1,0 +1,73 @@
+{
+  "scope": "Native plus QEMU x86-64 ISA compatibility, exact Python-generated quotient/remainder. No timing, i586, ARM or hardware performance claims.",
+  "object_sha256": "1c4fc676daef636393b7ef8060c19dbfc981784190117a8082ae03263eddfb4e",
+  "caller_sha256": "bf3760f5a72df21aa1b07265e2a40e0a61cd9405d0e47fc3b6495c65abf4bb96",
+  "rows": [
+    {
+      "cpu": "native",
+      "exit": 0,
+      "exact_divisions": 104,
+      "diagnostic": ""
+    },
+    {
+      "cpu": "qemu64",
+      "exit": 0,
+      "exact_divisions": 104,
+      "diagnostic": ""
+    },
+    {
+      "cpu": "core2duo",
+      "exit": 0,
+      "exact_divisions": 104,
+      "diagnostic": ""
+    },
+    {
+      "cpu": "Nehalem",
+      "exit": 0,
+      "exact_divisions": 104,
+      "diagnostic": ""
+    },
+    {
+      "cpu": "SandyBridge",
+      "exit": 0,
+      "exact_divisions": 104,
+      "diagnostic": ""
+    },
+    {
+      "cpu": "Haswell",
+      "exit": 0,
+      "exact_divisions": 104,
+      "diagnostic": "qemu-x86_64-static: warning: TCG doesn't support requested feature: CPUID.07H:EBX.hle [bit 4]\nqemu-x86_64-static: warning: TCG doesn't support requested feature: CPUID.07H:EBX.rtm [bit 11]\n"
+    },
+    {
+      "cpu": "Broadwell",
+      "exit": 0,
+      "exact_divisions": 104,
+      "diagnostic": "qemu-x86_64-static: warning: TCG doesn't support requested feature: CPUID.07H:EBX.hle [bit 4]\nqemu-x86_64-static: warning: TCG doesn't support requested feature: CPUID.07H:EBX.rtm [bit 11]\n"
+    },
+    {
+      "cpu": "Skylake-Client",
+      "exit": 0,
+      "exact_divisions": 104,
+      "diagnostic": "qemu-x86_64-static: warning: TCG doesn't support requested feature: CPUID.07H:EBX.hle [bit 4]\nqemu-x86_64-static: warning: TCG doesn't support requested feature: CPUID.07H:EBX.rtm [bit 11]\nqemu-x86_64-static: warning: TCG doesn't support requested feature: CPUID.0DH:EAX.xsavec [bit 1]\n"
+    },
+    {
+      "cpu": "EPYC",
+      "exit": 0,
+      "exact_divisions": 104,
+      "diagnostic": "qemu-x86_64-static: warning: TCG doesn't support requested feature: CPUID.80000001H:ECX.misalignsse [bit 7]\nqemu-x86_64-static: warning: TCG doesn't support requested feature: CPUID.80000001H:ECX.topoext [bit 22]\nqemu-x86_64-static: warning: TCG doesn't support requested feature: CPUID.0DH:EAX.xsavec [bit 1]\n"
+    },
+    {
+      "cpu": "EPYC-v3",
+      "exit": 0,
+      "exact_divisions": 104,
+      "diagnostic": "qemu-x86_64-static: warning: TCG doesn't support requested feature: CPUID.80000001H:ECX.misalignsse [bit 7]\nqemu-x86_64-static: warning: TCG doesn't support requested feature: CPUID.80000001H:ECX.topoext [bit 22]\nqemu-x86_64-static: warning: TCG doesn't support requested feature: CPUID.80000001H:ECX.perfctr-core [bit 23]\nqemu-x86_64-static: warning: TCG doesn't support requested feature: CPUID.80000008H:EBX.clzero [bit 0]\nqemu-x86_64-static: warning: TCG doesn't support requested feature: CPUID.0DH:EAX.xsavec [bit 1]\nqemu-x86_64-static: warning: TCG doesn't support requested feature: CPUID.0DH:EAX.xsaves [bit 3]\n"
+    },
+    {
+      "cpu": "Skylake-Server",
+      "exit": 0,
+      "exact_divisions": 104,
+      "diagnostic": "qemu-x86_64-static: warning: TCG doesn't support requested feature: CPUID.07H:EBX.hle [bit 4]\nqemu-x86_64-static: warning: TCG doesn't support requested feature: CPUID.07H:EBX.rtm [bit 11]\nqemu-x86_64-static: warning: TCG doesn't support requested feature: CPUID.07H:EBX.avx512f [bit 16]\nqemu-x86_64-static: warning: TCG doesn't support requested feature: CPUID.07H:EBX.avx512dq [bit 17]\nqemu-x86_64-static: warning: TCG doesn't support requested feature: CPUID.07H:EBX.avx512cd [bit 28]\nqemu-x86_64-static: warning: TCG doesn't support requested feature: CPUID.07H:EBX.avx512bw [bit 30]\nqemu-x86_64-static: warning: TCG doesn't support requested feature: CPUID.07H:EBX.avx512vl [bit 31]\nqemu-x86_64-static: warning: TCG doesn't support requested feature: CPUID.0DH:EAX.xsavec [bit 1]\n"
+    }
+  ]
+}

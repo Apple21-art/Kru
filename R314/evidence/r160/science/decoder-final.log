@@ -1,0 +1,1 @@
+FAIL build/r160-native/science160.so: unexpected Kru _start entry; cannot safely locate generated functions

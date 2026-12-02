@@ -1,0 +1,15 @@
+PASS 16-function native HIR and ABI
+PASS R57 i32 unchanged
+PASS i64 full domain and wrap
+PASS i64 signed comparison
+PASS i64 division and remainder
+PASS i64 function ABI
+PASS u64 full unsigned comparison
+PASS u64 division and remainder
+PASS u64 logical shift
+PASS u64 wrap multiplication
+PASS native 64-bit checked shift
+PASS native 64-bit overflow panic
+PASS native division zero panic
+PASS fail-atomic cross-width call rejection
+R58 SMOKE PASS: normal native CLI with host compiler/toolchain/python blocked

@@ -1,0 +1,10 @@
+// A local libs/ folder is enough: no manifest or binary library required.
+use physics as p;
+use p::motion as motion;
+
+pub fn main() -> i32 {
+    assert_equal(p.kinetic_energy(2, 8), 64)
+    assert_equal(p.amplified_energy(2, 8), 256)
+    assert_equal(motion.triple_speed(7), 21)
+    ret 0
+}

@@ -1,0 +1,17 @@
+fn make(n:i32)->own buffer {
+ own a:buffer=buf64(8388608);
+ if n==0 {a[0]=13;ret moveown(a);}
+ else {a[0]=17;ret moveown(a);}
+}
+fn main()->i32 {
+ var k:i32=0;
+ var acc:i32=0;
+ while k<32 {
+   {
+     own a:buffer=make(k%2);
+     acc+=a[0];
+   }
+   k+=1;
+ }
+ ret acc%256;
+}

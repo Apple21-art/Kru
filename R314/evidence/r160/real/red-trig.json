@@ -1,0 +1,65 @@
+{
+  "seed": 1600160,
+  "cases": 40,
+  "passed": 0,
+  "builds": 1,
+  "api_count": 3,
+  "modes": [
+    "fast-build"
+  ],
+  "failures": [
+    {
+      "phase": "compile",
+      "mode": "fast-build",
+      "batch": 0,
+      "stderr": "Kru: library not found: std::math::real160::trig (expected .kru or folder/mod.kru)\n",
+      "cases": [
+        {
+          "module": "trig",
+          "name": "sin",
+          "args": [
+            13920209183539462144
+          ],
+          "types": [
+            "u64"
+          ],
+          "expected": 4599976542341748839,
+          "rtol": 0.0,
+          "atol": 3e-14,
+          "integer": false
+        },
+        {
+          "module": "trig",
+          "name": "sin",
+          "args": [
+            13837628693406821656
+          ],
+          "types": [
+            "u64"
+          ],
+          "expected": 13592327833376807943,
+          "rtol": 0.0,
+          "atol": 3e-14,
+          "integer": false
+        },
+        {
+          "module": "trig",
+          "name": "sin",
+          "args": [
+            13833125093779451160
+          ],
+          "types": [
+            "u64"
+          ],
+          "expected": 13830554455654793216,
+          "rtol": 0.0,
+          "atol": 3e-14,
+          "integer": false
+        }
+      ]
+    }
+  ],
+  "elf_bytes": {},
+  "oracle": "Python standard-library math / exact bit and integer expectations",
+  "note": "Actual compiled Kru executables; finite comparisons use independently computed intervals."
+}

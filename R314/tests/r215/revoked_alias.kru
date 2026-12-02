@@ -1,0 +1,11 @@
+fn make()->own buffer {
+ own b:buffer=buf(8);
+ b[0]=5;
+ ret moveown(b);
+}
+fn main()->i32 {
+ let b:buffer=make();
+ let v:buffer=subbuf(b,0,4);
+ let z:i32=releasebuf(b);
+ ret v[0];
+}

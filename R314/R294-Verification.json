@@ -1,0 +1,45 @@
+{
+  "release": "R294",
+  "classification": "Native single-function scalar CFG SSA to x86-64; not v1",
+  "new_suite": {
+    "source_cases": 191,
+    "raw_cases": 2,
+    "executions": 400,
+    "graphs": 207,
+    "assertions": 48277,
+    "mutation_rejects": 1386,
+    "mutation_accepts": 14
+  },
+  "publication": {
+    "writers": 24,
+    "exactly_one_winner": true,
+    "precommit_abort_no_target": true,
+    "procfd_link_route": true,
+    "umask_preserved": true
+  },
+  "inherited": {
+    "r293_integration_assertions": 545,
+    "stable_byte_parity_assertions": 610,
+    "historical_suites_passed": 35,
+    "historical_suites_total": 35,
+    "r292_and_earlier_specialized_gates": "passed"
+  },
+  "retirement_gate": "BLOCKED",
+  "supported_limits": {
+    "functions": 1,
+    "parameters": 0,
+    "records": 1024,
+    "virtual_registers": 256,
+    "blocks": 256
+  },
+  "unmet": [
+    "full-language HIR/SSA",
+    "multi-function calls/recursion",
+    "general physical GPR/XMM allocation and spills",
+    "ownership/aggregate/FFI parity",
+    "float/fenv/debug parity",
+    "CPU-adaptive optimization",
+    "QEMU cross-generation execution",
+    "native self-hosting"
+  ]
+}

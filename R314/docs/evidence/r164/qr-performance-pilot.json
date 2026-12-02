@@ -1,0 +1,471 @@
+{
+  "observer": "developer C direct native calls; C is not a production originator",
+  "utc": "2026-11-10T15:38:40.931562+00:00",
+  "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+  "cpu_affinity": [
+    0
+  ],
+  "object_sha256": "79eaafaaaec2ad4813b3be4b89b08b6d87eed6498de6acb9e0ba1f62b457f4f6",
+  "observer_sha256": "f3097ceda91622e4bd313350aba394e5e50b40cc5bcf31e5373eee9c8aa65141",
+  "compiler": "cc (Debian 14.2.0-19) 14.2.0",
+  "platform": "x86_64",
+  "threads": {
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "BLIS_NUM_THREADS": "1"
+  },
+  "libraries": {
+    "liblapack.so.3": {
+      "path": "/usr/lib/x86_64-linux-gnu/lapack/liblapack.so.3.12.1",
+      "sha256": "7efae004d2cafae3d37c7690bbf3c1ad9e4cd01db01c125755d2db74f7a565b1"
+    },
+    "libblas.so.3": {
+      "path": "/usr/lib/x86_64-linux-gnu/blas/libblas.so.3.12.1",
+      "sha256": "2b3fdbf8e9daa85ce62e449b9738cad4c8b50ba220342f51501c9ade19670895"
+    }
+  },
+  "contract": "same input shape and dtype; preallocated workspace; input copy included for LAPACK destructive factor/thin-Q and b copy for apply/solve; native includes validation, full span checks, finite scans, workspace copy and atomic output commit; LAPACK uses column-major prepacked input/factors; layout packing excluded on both sides; apply/solve/thin-Q use identical compact factors; median alternating-order batches; no Python wrapper timed",
+  "results": [
+    {
+      "m": 8,
+      "n": 4,
+      "dtype": "binary64",
+      "iterations": 100,
+      "samples": 5,
+      "max_lapack_difference": 2.220446049250313e-16,
+      "results": [
+        {
+          "operation": "factor",
+          "native_ns_median": 326.38,
+          "lapack_ns_median": 327.48,
+          "native_over_lapack": 0.996641017,
+          "native_ns_samples_sorted": [
+            326.18,
+            326.18,
+            326.38,
+            326.890001,
+            327.590001
+          ],
+          "lapack_ns_samples_sorted": [
+            326.58,
+            326.58,
+            327.48,
+            330.490002,
+            490.23
+          ]
+        },
+        {
+          "operation": "solve",
+          "native_ns_median": 181.769999,
+          "lapack_ns_median": 237.259999,
+          "native_over_lapack": 0.766121554,
+          "native_ns_samples_sorted": [
+            181.67,
+            181.67,
+            181.769999,
+            181.87,
+            183.270001
+          ],
+          "lapack_ns_samples_sorted": [
+            237.15,
+            237.249999,
+            237.259999,
+            237.35,
+            237.849999
+          ]
+        },
+        {
+          "operation": "apply_qt",
+          "native_ns_median": 135.099999,
+          "lapack_ns_median": 179.96,
+          "native_over_lapack": 0.750722378,
+          "native_ns_samples_sorted": [
+            135,
+            135.099999,
+            135.099999,
+            135.100001,
+            135.399998
+          ],
+          "lapack_ns_samples_sorted": [
+            179.660001,
+            179.77,
+            179.96,
+            180.569998,
+            180.670002
+          ]
+        },
+        {
+          "operation": "apply_q",
+          "native_ns_median": 133.999999,
+          "lapack_ns_median": 178.46,
+          "native_over_lapack": 0.750868539,
+          "native_ns_samples_sorted": [
+            133.9,
+            133.99,
+            133.999999,
+            134.099998,
+            134.100001
+          ],
+          "lapack_ns_samples_sorted": [
+            178.06,
+            178.06,
+            178.46,
+            178.46,
+            178.759999
+          ]
+        },
+        {
+          "operation": "thin_q",
+          "native_ns_median": 265.390001,
+          "lapack_ns_median": 179.77,
+          "native_over_lapack": 1.47627525,
+          "native_ns_samples_sorted": [
+            264,
+            265.389999,
+            265.390001,
+            265.49,
+            426.930001
+          ],
+          "lapack_ns_samples_sorted": [
+            178.960001,
+            179.660001,
+            179.77,
+            179.77,
+            180.070001
+          ]
+        }
+      ]
+    },
+    {
+      "m": 32,
+      "n": 16,
+      "dtype": "binary64",
+      "iterations": 100,
+      "samples": 5,
+      "max_lapack_difference": 4.440892098500626e-16,
+      "results": [
+        {
+          "operation": "factor",
+          "native_ns_median": 13686.9,
+          "lapack_ns_median": 3880.86,
+          "native_over_lapack": 3.52676984,
+          "native_ns_samples_sorted": [
+            13565.22,
+            13641.03,
+            13686.9,
+            13901.22,
+            14221.3
+          ],
+          "lapack_ns_samples_sorted": [
+            3857.42,
+            3861.63,
+            3880.86,
+            3972.39,
+            3997.03
+          ]
+        },
+        {
+          "operation": "solve",
+          "native_ns_median": 2167.41,
+          "lapack_ns_median": 1074.9,
+          "native_over_lapack": 2.01638292,
+          "native_ns_samples_sorted": [
+            2153.29,
+            2153.39,
+            2167.41,
+            2288.9,
+            2296.91
+          ],
+          "lapack_ns_samples_sorted": [
+            1073.49,
+            1074,
+            1074.9,
+            1079.9,
+            1088.52
+          ]
+        },
+        {
+          "operation": "apply_qt",
+          "native_ns_median": 1665.97,
+          "lapack_ns_median": 867.889999,
+          "native_over_lapack": 1.91956354,
+          "native_ns_samples_sorted": [
+            1664.67,
+            1665.37,
+            1665.97,
+            1668.47,
+            1789.05
+          ],
+          "lapack_ns_samples_sorted": [
+            864.98,
+            866.190001,
+            867.889999,
+            867.890001,
+            867.980002
+          ]
+        },
+        {
+          "operation": "apply_q",
+          "native_ns_median": 1661.86,
+          "lapack_ns_median": 862.58,
+          "native_over_lapack": 1.9266155,
+          "native_ns_samples_sorted": [
+            1661.37,
+            1661.66,
+            1661.86,
+            1663.97,
+            1665.17
+          ],
+          "lapack_ns_samples_sorted": [
+            861.379999,
+            861.98,
+            862.58,
+            863.28,
+            1408.79
+          ]
+        },
+        {
+          "operation": "thin_q",
+          "native_ns_median": 22253.8,
+          "lapack_ns_median": 3071.35,
+          "native_over_lapack": 7.24560861,
+          "native_ns_samples_sorted": [
+            22073.34,
+            22206.93,
+            22253.8,
+            22309.49,
+            29568.91
+          ],
+          "lapack_ns_samples_sorted": [
+            2962.69,
+            2970.6,
+            3071.35,
+            3091.58,
+            3125.23
+          ]
+        }
+      ]
+    },
+    {
+      "m": 64,
+      "n": 32,
+      "dtype": "binary64",
+      "iterations": 100,
+      "samples": 5,
+      "max_lapack_difference": 8.881784197001252e-16,
+      "results": [
+        {
+          "operation": "factor",
+          "native_ns_median": 122905.69,
+          "lapack_ns_median": 30156.73,
+          "native_over_lapack": 4.07556423,
+          "native_ns_samples_sorted": [
+            118991.48,
+            121886.07,
+            122905.69,
+            126289.51,
+            129449.19
+          ],
+          "lapack_ns_samples_sorted": [
+            27065.84,
+            27084.17,
+            30156.73,
+            31470.67,
+            31631.21
+          ]
+        },
+        {
+          "operation": "solve",
+          "native_ns_median": 9549.06,
+          "lapack_ns_median": 3300.2,
+          "native_over_lapack": 2.89347918,
+          "native_ns_samples_sorted": [
+            8696,
+            8799.05,
+            9549.06,
+            10689.86,
+            11598.5
+          ],
+          "lapack_ns_samples_sorted": [
+            3054.43,
+            3177.91,
+            3300.2,
+            3553.97,
+            4431.27
+          ]
+        },
+        {
+          "operation": "apply_qt",
+          "native_ns_median": 7685.8,
+          "lapack_ns_median": 2797.75,
+          "native_over_lapack": 2.74713609,
+          "native_ns_samples_sorted": [
+            7216.21,
+            7656.56,
+            7685.8,
+            7939.07,
+            7945.79
+          ],
+          "lapack_ns_samples_sorted": [
+            2563.91,
+            2787.03,
+            2797.75,
+            3043.62,
+            3165.29
+          ]
+        },
+        {
+          "operation": "apply_q",
+          "native_ns_median": 7726.46,
+          "lapack_ns_median": 2579.32,
+          "native_over_lapack": 2.99554146,
+          "native_ns_samples_sorted": [
+            6775.45,
+            7562.61,
+            7726.46,
+            7814.39,
+            10068.24
+          ],
+          "lapack_ns_samples_sorted": [
+            2569.31,
+            2572.81,
+            2579.32,
+            2943.67,
+            4486.15
+          ]
+        },
+        {
+          "operation": "thin_q",
+          "native_ns_median": 223258.02,
+          "lapack_ns_median": 26801.15,
+          "native_over_lapack": 8.33016568,
+          "native_ns_samples_sorted": [
+            213142.02,
+            214106.25,
+            223258.02,
+            232560.52,
+            280944.28
+          ],
+          "lapack_ns_samples_sorted": [
+            24715.05,
+            25175.94,
+            26801.15,
+            32269.66,
+            41757.34
+          ]
+        }
+      ]
+    },
+    {
+      "m": 128,
+      "n": 32,
+      "dtype": "binary64",
+      "iterations": 100,
+      "samples": 5,
+      "max_lapack_difference": 1.141448047192739e-15,
+      "results": [
+        {
+          "operation": "factor",
+          "native_ns_median": 276938.04,
+          "lapack_ns_median": 59825.93,
+          "native_over_lapack": 4.62906369,
+          "native_ns_samples_sorted": [
+            266602.01,
+            268935.57,
+            276938.04,
+            280109.44,
+            288573.3
+          ],
+          "lapack_ns_samples_sorted": [
+            58002.83,
+            59802.19,
+            59825.93,
+            63954.56,
+            66172.94
+          ]
+        },
+        {
+          "operation": "solve",
+          "native_ns_median": 20746.27,
+          "lapack_ns_median": 5684.83,
+          "native_over_lapack": 3.64940904,
+          "native_ns_samples_sorted": [
+            18987.77,
+            20003.07,
+            20746.27,
+            20817.58,
+            24671.99
+          ],
+          "lapack_ns_samples_sorted": [
+            5419.24,
+            5535.71,
+            5684.83,
+            5958.54,
+            10092.47
+          ]
+        },
+        {
+          "operation": "apply_qt",
+          "native_ns_median": 18063.19,
+          "lapack_ns_median": 5739.11,
+          "native_over_lapack": 3.14738522,
+          "native_ns_samples_sorted": [
+            15936.53,
+            16297.47,
+            18063.19,
+            18498.54,
+            21299.29
+          ],
+          "lapack_ns_samples_sorted": [
+            4953.94,
+            5424.34,
+            5739.11,
+            5881.12,
+            6339.51
+          ]
+        },
+        {
+          "operation": "apply_q",
+          "native_ns_median": 17153.54,
+          "lapack_ns_median": 5116.79,
+          "native_over_lapack": 3.35240258,
+          "native_ns_samples_sorted": [
+            16919.99,
+            17056.7,
+            17153.54,
+            22081.75,
+            37916.14
+          ],
+          "lapack_ns_samples_sorted": [
+            4957.85,
+            5106.27,
+            5116.79,
+            5245.98,
+            5647.07
+          ]
+        },
+        {
+          "operation": "thin_q",
+          "native_ns_median": 522918.36,
+          "lapack_ns_median": 58908.07,
+          "native_over_lapack": 8.87685439,
+          "native_ns_samples_sorted": [
+            509820.54,
+            516032.55,
+            522918.36,
+            552081.72,
+            562571.87
+          ],
+          "lapack_ns_samples_sorted": [
+            54807.09,
+            56591.63,
+            58908.07,
+            59391.79,
+            62917.52
+          ]
+        }
+      ]
+    }
+  ]
+}

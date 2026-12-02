@@ -1,0 +1,16 @@
+{
+  "result": "PASS",
+  "counts": {
+    "root_at_16MiB": 1,
+    "resolved_at_16MiB": 1,
+    "resolved_above_16MiB": 1,
+    "newline_expansion_above_16MiB": 1,
+    "path_length": 2,
+    "root_final_symlink": 1,
+    "noimport_unrelated_layout": 1,
+    "atomic_replace_interleavings": 40,
+    "inplace_mutation_interleavings": 40,
+    "actual_exec_observer": 1,
+    "broken_pipe": 1
+  }
+}

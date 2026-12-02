@@ -1,0 +1,14 @@
+{
+  "five_stage_pins": [
+    "kru-source37.elf",
+    "kru-ssa37.elf",
+    "kru-machine37.elf",
+    "kru-elf-object34.elf",
+    "kru-elf-link37.elf"
+  ],
+  "unchanged_runtime_rows": 13,
+  "changed_runtime_rows": [
+    "bigint53"
+  ],
+  "public_ABI_identical": true
+}

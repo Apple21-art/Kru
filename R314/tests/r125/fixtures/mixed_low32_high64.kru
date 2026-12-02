@@ -1,0 +1,9 @@
+struct Pair { small: i32, large: u64 }
+fn small(p: Pair) -> i32 { ret p.small }
+fn large(p: Pair) -> u64 { ret p.large }
+pub fn main() -> i32 {
+  let p := Pair { small: -2147483647, large: 18446744073709551615u64 }
+  assert_equal(small(p), -2147483647)
+  assert_equal(large(p), 18446744073709551615u64)
+  ret 0
+}

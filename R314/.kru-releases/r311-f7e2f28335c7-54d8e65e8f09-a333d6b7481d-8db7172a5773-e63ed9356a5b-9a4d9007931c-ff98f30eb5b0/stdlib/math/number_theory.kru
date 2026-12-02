@@ -1,0 +1,23 @@
+// First-party, plain-Kru algorithms. The bounded compiler currently supports
+// i32 only; these functions make their required nonnegative domain explicit.
+fn math::gcd_nonnegative(a: i32, b: i32) -> i32 {
+    var x := a;
+    var y := b;
+    while y != 0 {
+        let r := x % y;
+        x = y;
+        y = r;
+    }
+    ret x;
+}
+fn math::isqrt_nonnegative(n: i32) -> i32 {
+    // Binary search avoids intermediate square overflow and division by zero.
+    var lo := 0;
+    var hi := 46340;
+    while lo < hi {
+        let mid := lo + (hi - lo + 1) / 2;
+        if mid <= n / mid { lo = mid; }
+        else { hi = mid - 1; }
+    }
+    ret lo;
+}

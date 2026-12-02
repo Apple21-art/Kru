@@ -1,0 +1,19 @@
+// First-party i32 integer helpers, written in Kru; no allocation.
+// Unsigned output represents even the distance from signed MIN to MAX.
+fn math::i32::abs_diff(a: i32, b: i32) -> u32 {
+    // Equal-sign subtraction cannot overflow its signed result here.
+    if a < 0i32 {
+        if b < 0i32 {
+            if a >= b { ret cast<u32>(a - b) }
+            ret cast<u32>(b - a)
+        }
+        let magnitude := 0i32 - (a + 1i32)
+        ret cast<u32>(magnitude) + 1u32 + cast<u32>(b)
+    }
+    if b < 0i32 {
+        let magnitude := 0i32 - (b + 1i32)
+        ret cast<u32>(a) + cast<u32>(magnitude) + 1u32
+    }
+    if a >= b { ret cast<u32>(a - b) }
+    ret cast<u32>(b - a)
+}

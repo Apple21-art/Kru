@@ -1,0 +1,102 @@
+{
+  "method": "serial paired rotations, identical assembly loop/function-pointer call and pair-register ABI; compilation excluded; no process startups inside timed region",
+  "iterations": 1000000,
+  "repeats": 7,
+  "reference": "C11 complex / libm hypot, cc -O3 -march=native -fno-fast-math -ffp-contract=off",
+  "operations": {
+    "mul": {
+      "ns_per_call_samples": {
+        "kru": [
+          163.373235,
+          165.074542,
+          163.941453,
+          167.069353,
+          169.528959,
+          171.806872,
+          170.711569
+        ],
+        "c11": [
+          2.646243,
+          1.708368,
+          2.572853,
+          2.011265,
+          2.163916,
+          2.006368,
+          2.514584
+        ]
+      },
+      "median_ns_per_call": {
+        "kru": 167.069353,
+        "c11": 2.163916
+      },
+      "kru_over_c11": 77.20694934553838,
+      "checksums": {
+        "kru": "0x5e5868192bfe3e40",
+        "c11": "0x5e5868192bfe3e40"
+      }
+    },
+    "div": {
+      "ns_per_call_samples": {
+        "kru": [
+          263.765349,
+          261.598225,
+          264.374324,
+          248.887658,
+          260.651672,
+          262.399359,
+          253.521724
+        ],
+        "c11": [
+          5.382181,
+          4.689497,
+          5.392086,
+          5.348721,
+          5.440079,
+          4.742146,
+          4.535152
+        ]
+      },
+      "median_ns_per_call": {
+        "kru": 261.598225,
+        "c11": 5.348721
+      },
+      "kru_over_c11": 48.90855683068906,
+      "checksums": {
+        "kru": "0x6f6e34369618880",
+        "c11": "0x6f6e34369618880"
+      }
+    },
+    "norm": {
+      "ns_per_call_samples": {
+        "kru": [
+          74.308413,
+          75.38048,
+          75.170163,
+          75.816888,
+          86.11731,
+          76.272517,
+          73.694345
+        ],
+        "c11": [
+          5.739871,
+          5.877799,
+          5.934935,
+          5.464916,
+          5.638948,
+          5.578847,
+          5.52066
+        ]
+      },
+      "median_ns_per_call": {
+        "kru": 75.38048,
+        "c11": 5.638948
+      },
+      "kru_over_c11": 13.367826764850467,
+      "checksums": {
+        "kru": "0x6f4cc17b44bd8e40",
+        "c11": "0x6f4cc17b44bd8e40"
+      }
+    }
+  },
+  "compiler": "cc (Debian 14.2.0-19) 14.2.0"
+}

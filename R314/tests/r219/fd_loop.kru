@@ -1,0 +1,11 @@
+fn main()->i32 {
+  own b:buffer=buf64(64);
+  b[0]=90;
+  var i:i32=0;
+  while i<3 {
+    let n:i64=writefd64(b,2,1);
+    if n!=1 {ret 1;}
+    i+=1;
+  }
+  ret 84;
+}

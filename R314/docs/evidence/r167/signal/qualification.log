@@ -1,0 +1,21 @@
+{"status": "PASS", "object_sha256": "68700ecfa22663a46d200b8f487bbb6a1a6f06d998d9d24fb39d864129d89149", "object_bytes": 21392, "executable_bytes": 20720, "symbols_tested": 3, "link": "native kru", "dynamic_loader": false}
+{"status": "PASS", "object_bytes": 21392, "text_bytes": 17879, "exports": 24, "sha256": "68700ecfa22663a46d200b8f487bbb6a1a6f06d998d9d24fb39d864129d89149", "ledger_byte_identical": true, "originator_byte_identical": true, "no_imports": true}
+test_capacities_aliases_and_address_overflow (__main__.Convolution.test_capacities_aliases_and_address_overflow) ... ok
+test_exact_spans_against_guard_pages_and_readonly_plan (__main__.Convolution.test_exact_spans_against_guard_pages_and_readonly_plan) ... ok
+test_impulses_and_subnormals (__main__.Convolution.test_impulses_and_subnormals) ... ok
+test_nonfinite_and_arithmetic_fail_without_commit (__main__.Convolution.test_nonfinite_and_arithmetic_fail_without_commit) ... ok
+test_plan_detects_corruption_and_wrong_input_length (__main__.Convolution.test_plan_detects_corruption_and_wrong_input_length) ... ok
+test_reused_plan_and_full_output (__main__.Convolution.test_reused_plan_and_full_output) ... ok
+test_scaling_and_read_only_overlap (__main__.Convolution.test_scaling_and_read_only_overlap) ... ok
+test_sizing_errors_leave_counts_unchanged (__main__.Convolution.test_sizing_errors_leave_counts_unchanged) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.063s
+
+OK
+.............
+----------------------------------------------------------------------
+Ran 13 tests in 0.046s
+
+OK
+science160 protected-page exact-capacity checks PASS: 21 exports x 2 edges

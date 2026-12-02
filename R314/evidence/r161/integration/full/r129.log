@@ -1,0 +1,6 @@
+R129 PASS: 384/384 source cases fast+linked, 96/96 byte-identical SSA replays, 5/5 fail-closed negatives
+R128 PASS: 96/96 executable fast+linked cases, 24/24 independent typed SSA byte-identical replays, 5 fail-closed negative cases
+R127 ABI randomized matrix PASS: 48/48 complete byte-width, nominal and stack-placement cases
+R124 typed two-GPR ABI PASS: 60 typed scalar-width cases, 60 spill/full-64-bit cases, 16 rejection cases, 60 distinct ELF images
+R123 tail forwarding PASS: 6 executable branch/stack/swap/adjacency cases and 64 two-register forwarding layers
+R129 PASS: mixed-width source returns and historical ABI regressions

@@ -1,0 +1,1 @@
+fn main()->i32{var x:u32=7;for i in 0..257{x=(x^(x>>7))*33;}if x==2534358415{ret 19;}ret 7;}

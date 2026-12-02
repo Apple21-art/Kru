@@ -1,0 +1,122 @@
+[
+  {
+    "name": "tests/r242/test_ir32_arenas.py",
+    "status": 0,
+    "sec": 1.06,
+    "tail": "y and canonical roundtrip\nPASS string IR32 export/import/executable byte parity and canonical roundtrip\nPASS heavy IR32 export/import/executable byte parity and canonical roundtrip\nPASS helpers-501 IR32 export/import/executable byte parity and canonical roundtrip\nPASS public CLI pinned roundtrip and named, nonpublishing record-capacity failure\nPASS malformed packets: 221 cleanly rejected; 8 valid mutations accepted\nPASS source record arenas: 64 KiB / 192 KiB committed staging, R241 byte parity\n\n"
+  },
+  {
+    "name": "tests/r243/test_wide_native.py",
+    "status": 0,
+    "sec": 1.06,
+    "tail": "s\nPASS branch 6000 records 18013 ELF 78396 bytes\nPASS loop 5600 records 16816 ELF 73264 bytes\nPASS loop 6000 records 18016 ELF 78464 bytes\nPASS 65,528 total records, two live helper functions, >500 KiB ELF\nPASS strict record budget, diagnostic and no incomplete publication\nPASS large native DWARF/debug builds\nPASS pinned public CLI with >16K records\nPASS byte-identical baseline codegen on small/legacy input\nALL PASS: 19 matrix groups, with IR32 replay, execution, debug, capacity, compatibility\n\n"
+  },
+  {
+    "name": "tests/r244/test_allocator_parity.py",
+    "status": 0,
+    "sec": 0.92,
+    "tail": "PASS 16 byte-exact R243 allocator pairs and 16 R219 runtime parity pairs\n\n"
+  },
+  {
+    "name": "tests/r244/test_wide_cfg.py",
+    "status": 0,
+    "sec": 2.43,
+    "tail": "PASS R243-specific >16K SSA predecessor collision fixed\nPASS 21 multi-mode large-CFG boundary comparisons\nPASS 18 deterministic randomized large-CFG comparisons\nPASS two live CFG helpers >60,000 total records, SSA and IR32\nALL PASS 43 regression groups, including fail-closed record limit\n\n"
+  },
+  {
+    "name": "tests/r245/test_native_ir32_inspect.py",
+    "status": 0,
+    "sec": 0.87,
+    "tail": "PASS native wide transport above legacy limits: 70K/100K/150K records, 220K register tags, and a 90K operand field\nPASS 23 targeted malformed-packet rejection cases\nPASS 128 deterministic bit-flip cases; no crashes/hangs or output publication\nPASS R246 wide straight-line executable lowering above 100K records\nPASS unsupported wide opcode still rejects without output\nPASS inherited native source -> ELF -> execution smoke\n\n"
+  },
+  {
+    "name": "tests/r246/test_wide_native.py",
+    "status": 0,
+    "sec": 1.54,
+    "tail": "50,005 IDs, ELF=1,800,291 bytes\nPASS native computation through 100,000 dependent records\nPASS 70K-record backward loop, forward conditional branch, high u32 jump targets\nPASS 4 conditional-branch values (zero and nonzero high-bit cases)\nPASS 96 deterministic i32/i64 loop executions with randomized trip counts\nPASS 18 fail-closed malformed/unsupported packet tests (no partial output)\nPASS original native source build, direct backend, and wide inspector\nR246 WIDE NATIVE: ALL SELECTED TESTS PASS\n\n"
+  },
+  {
+    "name": "tests/r247/test_wide_calls.py",
+    "status": 0,
+    "sec": 1.1,
+    "tail": " DAG 500 functions native ELF 24323\nPASS >70K-record wide CALL and >65K virtual argument; ELF 840364\nPASS 7 fail-closed malformed call/control-flow tests\nPASS in-process ordinary source compilation equals typed packet replay\nPASS mixed i32/i64 formal tags and 64-bit return\nPASS unsupported source instruction fails without executable\nPASS 501-function ordinary Kru source chain / executable\nPASS 128 deterministic IR32 mutation noncrash/nonpublication checks\nR247 WIDE CALL TESTS PASS; groups: 348\n\n"
+  },
+  {
+    "name": "tests/r248/test_recursive_float.py",
+    "status": 0,
+    "sec": 1.02,
+    "tail": "PASS 120 self/mutual recursion runs\nPASS 8 source-level recursion/float, including stack-to-mmap and 100K tail calls\nPASS 13 float arithmetic/call/ordered comparison edge cases\nPASS 3 type/CFG safety rejections\nR248 SUITE PASS 144 groups\n\n"
+  },
+  {
+    "name": "tests/r249/test_ssa_wide_native.py",
+    "status": 0,
+    "sec": 0.85,
+    "tail": "R249 SSA/WIDE SOURCE PARITY PASS: 67 groups\n\n"
+  },
+  {
+    "name": "tests/r250/test_cfg_wide_parity.py",
+    "status": 0,
+    "sec": 1.31,
+    "tail": "R250 CFG/WIDE PARITY PASS: 155 groups (150 randomized source programs, 3 CFG stress programs, 2 fail-closed packets)\nGenerated ELF sizes sample: [(685, 457), (685, 457), (685, 455), (685, 457)]\n\n"
+  },
+  {
+    "name": "tests/r251/test_feature_migration.py",
+    "status": 0,
+    "sec": 2.34,
+    "tail": "R251 MIGRATION TESTS PASS {'source differential': 285, 'runtime traps': 18, 'malicious IR32 rejected': 78} total deliberate checks 381\n\n"
+  },
+  {
+    "name": "tests/r252/test_shared_codegen.py",
+    "status": 0,
+    "sec": 0.83,
+    "tail": "R252 SELECTIVE OUTLINING PASS {'semantic regression': 151, 'helper outline thresholds': 144, 'CFG branch join checked': 12, 'fail-closed CFG samples': 6} checks 313 ten-popcount generated ELF: 791 bytes\n\n"
+  },
+  {
+    "name": "tests/r252/test_wide_hardening.py",
+    "status": 0,
+    "sec": 3.25,
+    "tail": "R252 HARDENING PASS: {'bit count malformed IR rejected': 24, 'bit count raw IR': 24, 'bit count source edge and random': 246, 'div/remainder edge cases': 80, 'malformed IR rejected': 34, 'mutated IR handled without compiler crash': 400, 'raw IR semantic checks': 269, 'shift edge cases': 84, 'source exit/stdout equivalence': 614, 'staged IR exact output': 40} TOTAL 1815\n\n"
+  },
+  {
+    "name": "tests/r253/test_ir32_mutation_fuzz.py",
+    "status": 0,
+    "sec": 2.59,
+    "tail": "R253 IR32 PACKET MUTATION PASS {'accepted': 118, 'rejected': 3082, 'crash': 0, 'timeout': 0} total 3200\n\n"
+  },
+  {
+    "name": "tests/r253/test_ssa_identity_cache.py",
+    "status": 0,
+    "sec": 2.11,
+    "tail": "R253 300-join median compile: 3.101 ms (n=7); output 45839 B\nR253 SSA CACHE PASS {'mature/wide observable parity': 268, 'capacity-independent arithmetic oracle': 1, 'exact staged replay': 20, 'safe failures': 1, 'large joined CFGs': 14} total 304\n\n"
+  },
+  {
+    "name": "tests/r254/test_ieee_migration.py",
+    "status": 0,
+    "sec": 1.06,
+    "tail": "R254 IEEE MIGRATION PASS: 86 source differentials, 45 malformed packet rejects\n\n"
+  },
+  {
+    "name": "tests/r255/test_adaptive_cpu.py",
+    "status": 0,
+    "sec": 2.21,
+    "tail": "R255 ADAPTIVE CPU PASS {'no-feature byte-equivalence': 1, 'source differential adaptive/baseline/mature': 252, 'simulated minimum-CPU runtime': 252, 'individual CPUID feature missing': 252, 'baseline no-CPUID': 252, 'mixed CPU-feature families': 7, 'multi-function and zero corner': 1, 'recursive activation CPU cache': 1, 'buffer descriptor and CPUID coexistence': 1, 'unknown option fails closed': 1} total 1020\n\n"
+  },
+  {
+    "name": "tests/r256/test_avx_bulk.py",
+    "status": 0,
+    "sec": 1.88,
+    "tail": "R256 BULK CPU/SAFETY PASS {'source-baseline-mature-staged differential': 154, 'independent AVX feature mask': 336, 'XCR0 OS-state off': 48, 'runtime trap parity': 10, 'malformed-IR rejection': 7, 'deterministic packet mutation without crash/partial ELF': 256} total 811\n\n"
+  },
+  {
+    "name": "tests/r257/test_cpu_probe_and_byte_outlining.py",
+    "status": 0,
+    "sec": 0.79,
+    "tail": "R257 CPU PROBE/OUTLINING PASS {'mocked CPUID/OS profiles': 13, 'source/IR32 and 3-way execution': 6, 'repeated access traps': 8, 'repeated hot/call source parity': 6, 'malformed get/set IR rejection': 6} total 39\n\n"
+  },
+  {
+    "name": "tests/r258/test_arithmetic_oracles.py",
+    "status": 0,
+    "sec": 1.73,
+    "tail": "R258 ARITHMETIC ORACLE PASS: 640 native runs, 320 independently computed cases\n\n"
+  }
+]

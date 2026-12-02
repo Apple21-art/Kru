@@ -1,0 +1,52 @@
+{
+  "benchmark": "R286 bounded SSA Machine emitter, process startup and ELF output",
+  "units": "milliseconds or bytes, lower is better",
+  "method": "48 end-to-end executions after 6 warmups; local host; no generated-program runtime benchmark",
+  "results": [
+    {
+      "name": "gpr_alternating",
+      "ops_per_branch": 256,
+      "source_packet_bytes": 20868,
+      "r285_median_ms": 1.3002,
+      "r285_elf_bytes": 13519,
+      "r286_median_ms": 1.2992,
+      "r286_elf_bytes": 9977
+    },
+    {
+      "name": "xmm_alternating",
+      "ops_per_branch": 256,
+      "source_packet_bytes": 20868,
+      "r285_median_ms": 1.2899,
+      "r285_elf_bytes": 14543,
+      "r286_median_ms": 1.3019,
+      "r286_elf_bytes": 10495
+    },
+    {
+      "name": "gpr_three_way",
+      "ops_per_branch": 256,
+      "source_packet_bytes": 20868,
+      "r285_median_ms": 1.2953,
+      "r285_elf_bytes": 13519,
+      "r286_median_ms": 1.2883,
+      "r286_elf_bytes": 11755
+    },
+    {
+      "name": "gpr_hot_cold",
+      "ops_per_branch": 256,
+      "source_packet_bytes": 20868,
+      "r285_median_ms": 1.2936,
+      "r285_elf_bytes": 11377,
+      "r286_median_ms": 1.2951,
+      "r286_elf_bytes": 9977
+    },
+    {
+      "name": "xmm_three_way",
+      "ops_per_branch": 256,
+      "source_packet_bytes": 20868,
+      "r285_median_ms": 1.3786,
+      "r285_elf_bytes": 14543,
+      "r286_median_ms": 1.3786,
+      "r286_elf_bytes": 12527
+    }
+  ]
+}

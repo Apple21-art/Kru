@@ -1,0 +1,438 @@
+{
+  "cases": [
+    {
+      "args": [],
+      "binary_digest": "d468efdf776a0eb07b02eabf3ba7b7ef62835422c26adf7be1f7a76098cfe1e2",
+      "build_exit": 0,
+      "build_stderr": "",
+      "expected_exit": 0,
+      "id": "l0_modular",
+      "level": "L0",
+      "observed_exit": 0,
+      "requirements": [
+        "A13"
+      ],
+      "result": "PASS_WITNESS",
+      "scope": "implemented",
+      "source": "tests/conformance/fixtures/l0_modular.kru",
+      "source_digest": "8d29dd2037a6d200559f61dee4eb9c853e9715ed5a12ca85dbae2ded0586aee2",
+      "stderr": "",
+      "stdout": ""
+    },
+    {
+      "args": [],
+      "binary_digest": "1e80e50b793b004929f7ea58118811242d406b745bbdd5686cf3b6b932baf226",
+      "build_exit": 0,
+      "build_stderr": "",
+      "expected_exit": 0,
+      "id": "l0_signed",
+      "level": "L0",
+      "observed_exit": 0,
+      "requirements": [
+        "A13"
+      ],
+      "result": "PASS_WITNESS",
+      "scope": "implemented",
+      "source": "tests/conformance/fixtures/l0_signed.kru",
+      "source_digest": "55ce5dfc2d4c493dd91f5ee307a46950c22322da23da486f862642ab71e5e0b8",
+      "stderr": "",
+      "stdout": ""
+    },
+    {
+      "args": [],
+      "binary_digest": "72cc74b134381ef54201fde85d9728b2ee10973835bf8d64081370e8fa64c363",
+      "build_exit": 0,
+      "build_stderr": "",
+      "expected_exit": 0,
+      "id": "mixed_integers",
+      "level": "L0",
+      "observed_exit": 0,
+      "requirements": [
+        "A13"
+      ],
+      "result": "PASS_WITNESS",
+      "scope": "implemented",
+      "source": "examples/showcase/01_mixed_integers.kru",
+      "source_digest": "af6387cf5fdf6c0c2086247a8bf31788315896b57cfb5d65cead0d8c20e63380",
+      "stderr": "",
+      "stdout": ""
+    },
+    {
+      "args": [],
+      "binary_digest": "9d09694bcda24e86b63a9cac56be0116a6a6235751c34dc99a7a5fd39c004cc4",
+      "build_exit": 0,
+      "build_stderr": "",
+      "expected_exit": 0,
+      "id": "signed_constants",
+      "level": "L0",
+      "observed_exit": 0,
+      "requirements": [
+        "A13"
+      ],
+      "result": "PASS_WITNESS",
+      "scope": "implemented",
+      "source": "examples/showcase/07_signed_constants.kru",
+      "source_digest": "566c72850ce7555d7f9012a36e32e287e8c332db2d719f2c834276e7bd79a131",
+      "stderr": "",
+      "stdout": ""
+    },
+    {
+      "args": [],
+      "binary_digest": "e92096d934009e7e11d8455a6139a8c2628980b1f032f7314929825ba5f8f4bc",
+      "build_exit": 0,
+      "build_stderr": "",
+      "expected_exit": 0,
+      "id": "l1_control",
+      "level": "L1",
+      "observed_exit": 0,
+      "requirements": [
+        "C2"
+      ],
+      "result": "PASS_WITNESS",
+      "scope": "implemented",
+      "source": "tests/conformance/fixtures/l1_control.kru",
+      "source_digest": "19bb9827339a68de6a25eafdc20ab5bba27c18920ea41da8f455a37c7a9aa610",
+      "stderr": "",
+      "stdout": ""
+    },
+    {
+      "args": [],
+      "binary_digest": "71a0270fbc0a71d451029e7c27e36edfa1a250ca7dd28fa7406b1dc446f08e1f",
+      "build_exit": 0,
+      "build_stderr": "",
+      "expected_exit": 101,
+      "id": "l1_trap",
+      "level": "L1",
+      "observed_exit": 101,
+      "requirements": [
+        "A11"
+      ],
+      "result": "PASS_WITNESS",
+      "scope": "implemented",
+      "source": "tests/conformance/fixtures/l1_trap.kru",
+      "source_digest": "66c57d09aefd29ca6b1bac3c0066546e3cda85811e2d39bc234f7c85add97f30",
+      "stderr": "kru: invalid integer operation\n",
+      "stdout": ""
+    },
+    {
+      "args": [],
+      "binary_digest": "a1b36e042a9b62352c356b6b1c12dd206d3e9690f5c2c3c17736a146d538890e",
+      "build_exit": 0,
+      "build_stderr": "",
+      "expected_exit": 0,
+      "id": "control_flow",
+      "level": "L1",
+      "observed_exit": 0,
+      "requirements": [
+        "C2"
+      ],
+      "result": "PASS_WITNESS",
+      "scope": "implemented",
+      "source": "examples/showcase/04_control_flow.kru",
+      "source_digest": "2e69545115087c12e3445067c430f5a009c63facd4490f443be8ac32e6d09b17",
+      "stderr": "",
+      "stdout": ""
+    },
+    {
+      "args": [],
+      "binary_digest": "532bfbd9ee263556f0c0bf87116bb67b2e806fa5c53ba353ba59c14b06fad4e7",
+      "build_exit": 0,
+      "build_stderr": "",
+      "expected_exit": 42,
+      "id": "l2_sysv_argc1",
+      "level": "L2",
+      "observed_exit": 42,
+      "requirements": [
+        "D5"
+      ],
+      "result": "PASS_WITNESS",
+      "scope": "implemented",
+      "source": "tests/conformance/fixtures/l2_sysv.kru",
+      "source_digest": "c16e7c75c575eb562cf59efd96c296c96b1fd070c088cbc19fd05d19fbb35d05",
+      "stderr": "",
+      "stdout": ""
+    },
+    {
+      "args": [
+        "alpha",
+        "beta"
+      ],
+      "binary_digest": "532bfbd9ee263556f0c0bf87116bb67b2e806fa5c53ba353ba59c14b06fad4e7",
+      "build_exit": 0,
+      "build_stderr": "",
+      "expected_exit": 44,
+      "id": "l2_sysv_argc3",
+      "level": "L2",
+      "observed_exit": 44,
+      "requirements": [
+        "D5"
+      ],
+      "result": "PASS_WITNESS",
+      "scope": "implemented",
+      "source": "tests/conformance/fixtures/l2_sysv.kru",
+      "source_digest": "c16e7c75c575eb562cf59efd96c296c96b1fd070c088cbc19fd05d19fbb35d05",
+      "stderr": "",
+      "stdout": ""
+    },
+    {
+      "args": [],
+      "binary_digest": "713bd9c9cddc02a344c13ad74a4ce36ca1f404b55986c43bc86952837ac6500c",
+      "build_exit": 0,
+      "build_stderr": "",
+      "expected_exit": 0,
+      "id": "l2_recursion",
+      "level": "L2",
+      "observed_exit": 0,
+      "requirements": [
+        "D5"
+      ],
+      "result": "PASS_WITNESS",
+      "scope": "implemented",
+      "source": "tests/conformance/fixtures/l2_recursion.kru",
+      "source_digest": "e320697a0adb7076377cbc355b636adea557ed2acbf949758036d707a62c6464",
+      "stderr": "",
+      "stdout": ""
+    },
+    {
+      "args": [],
+      "binary_digest": "aa8edc8ee384f0010e2430bb85b619e914b70435e79f41938fd5d7f7469f3f2b",
+      "build_exit": 0,
+      "build_stderr": "",
+      "expected_exit": 0,
+      "id": "recursion",
+      "level": "L2",
+      "observed_exit": 0,
+      "requirements": [
+        "D5"
+      ],
+      "result": "PASS_WITNESS",
+      "scope": "implemented",
+      "source": "examples/showcase/02_recursion.kru",
+      "source_digest": "dd30bd24a9aa038d9bca2a815c7f3be05bed8549437b8624b18609dc91377778",
+      "stderr": "",
+      "stdout": ""
+    },
+    {
+      "args": [],
+      "binary_digest": "e075b9d6ab165f67d6e2088d4d83af494690865aafe759a3d5682d91ca281190",
+      "build_exit": 0,
+      "build_stderr": "",
+      "expected_exit": 0,
+      "id": "composition",
+      "level": "L2",
+      "observed_exit": 0,
+      "requirements": [
+        "D5"
+      ],
+      "result": "PASS_WITNESS",
+      "scope": "implemented",
+      "source": "examples/showcase/08_function_composition.kru",
+      "source_digest": "060006ea2567afb7c44a9e106cf68843d4c5e020bdd7946f76106cbef3711ef1",
+      "stderr": "",
+      "stdout": ""
+    },
+    {
+      "args": [],
+      "binary_digest": "0c87d0ee553e2633f3294bccd209f06659636b452f7fa66bf7549489f963c42a",
+      "build_exit": 0,
+      "build_stderr": "",
+      "expected_exit": 0,
+      "id": "stdlib_scalar",
+      "level": "L2",
+      "observed_exit": 0,
+      "requirements": [
+        "E1"
+      ],
+      "result": "PASS_WITNESS",
+      "scope": "implemented",
+      "source": "examples/showcase/05_standard_library.kru",
+      "source_digest": "a0bb3ca3ea222fa3f0c681ad8879d3c29c73fdf11479d8fddcb2560234e63102",
+      "stderr": "",
+      "stdout": ""
+    },
+    {
+      "args": [],
+      "binary_digest": "7fc5736e10476e756d9e6faf3b572ef7cd25096eba039c7e250527ecaa051d1e",
+      "build_exit": 0,
+      "build_stderr": "",
+      "expected_exit": 0,
+      "id": "static_layout",
+      "level": "L3",
+      "observed_exit": 0,
+      "requirements": [
+        "B13"
+      ],
+      "result": "PASS_WITNESS",
+      "scope": "implemented",
+      "source": "examples/showcase/03_compile_time_layout.kru",
+      "source_digest": "3131c537aea30f2308d29352e578fdc4043b01764142fd99384c911baffed977",
+      "stderr": "",
+      "stdout": ""
+    },
+    {
+      "args": [],
+      "build_exit": 3,
+      "build_stderr": "kru: source error at 3:20 (invalid or unsupported syntax)\nKru R76: native build rejected input\n",
+      "expected_exit": null,
+      "id": "runtime_aggregate",
+      "level": "L3",
+      "requirements": [
+        "A3"
+      ],
+      "result": "GAP_CONFIRMED_NOT_CONFORMANT",
+      "scope": "gap",
+      "source": "tests/conformance/gaps/l3_runtime_aggregate.kru",
+      "source_digest": "b9683bb7c4a68b154899873c198147ea0eea09beb36a8db3bbdd616e6920d87b"
+    },
+    {
+      "args": [],
+      "build_exit": 3,
+      "build_stderr": "kru: source error at 3:18 (invalid or unsupported syntax)\nKru R76: native build rejected input\n",
+      "expected_exit": null,
+      "id": "region_reference",
+      "level": "L4",
+      "requirements": [
+        "A14"
+      ],
+      "result": "GAP_CONFIRMED_NOT_CONFORMANT",
+      "scope": "gap",
+      "source": "tests/conformance/gaps/l4_reference.kru",
+      "source_digest": "ba5a652bea3a56d02a487b2dc5cda814212d46c48b172662e867c37b97266e0e"
+    },
+    {
+      "args": [],
+      "build_exit": 3,
+      "build_stderr": "kru: source error at 1:6 (invalid or unsupported syntax)\nKru R76: native build rejected input\n",
+      "expected_exit": null,
+      "id": "trait_dispatch",
+      "level": "L5",
+      "requirements": [
+        "B6"
+      ],
+      "result": "GAP_CONFIRMED_NOT_CONFORMANT",
+      "scope": "gap",
+      "source": "tests/conformance/gaps/l5_trait.kru",
+      "source_digest": "9c84e12a486ce0da8438b58f0a3bc5f2b3a478229baed77c65fad56a36a31698"
+    },
+    {
+      "args": [],
+      "build_exit": 3,
+      "build_stderr": "kru: source error at 2:17 (invalid or unsupported syntax)\nKru R76: native build rejected input\n",
+      "expected_exit": null,
+      "id": "runtime_string",
+      "level": "L6",
+      "requirements": [
+        "E1"
+      ],
+      "result": "GAP_CONFIRMED_NOT_CONFORMANT",
+      "scope": "gap",
+      "source": "tests/conformance/gaps/l6_runtime_string.kru",
+      "source_digest": "5fc1b7a67556ab7c242c576c98f94d99e69e35649ffdaae5ff198078df06e25f"
+    },
+    {
+      "args": [],
+      "binary_digest": "5fde0d0bbebb062840555a1e6e182333471ca08a1293733d23be5dd4cfdd3576",
+      "build_exit": 0,
+      "build_stderr": "",
+      "expected_exit": 0,
+      "id": "integer_library",
+      "level": "L2",
+      "observed_exit": 0,
+      "requirements": [
+        "A13",
+        "E9",
+        "E10"
+      ],
+      "result": "PASS_WITNESS",
+      "scope": "implemented",
+      "source": "examples/showcase/11_integer_library.kru",
+      "source_digest": "9f2867a28957fc0f241f237832e5de2ba390965ba09d0570e4bc1f405e5505b4",
+      "stderr": "",
+      "stdout": ""
+    },
+    {
+      "args": [],
+      "binary_digest": "ce03b423847cdde645a503be383e66b53d62ab080e2e7cbfc05faef17a485e47",
+      "build_exit": 0,
+      "build_stderr": "",
+      "expected_exit": 0,
+      "id": "cfg_integer_facts",
+      "level": "L2",
+      "observed_exit": 0,
+      "requirements": [
+        "A13",
+        "C2"
+      ],
+      "result": "PASS_WITNESS",
+      "scope": "implemented",
+      "source": "examples/showcase/12_cfg_integer_facts.kru",
+      "source_digest": "5dc01c157cacc4f0c12457317d326e3965aa2aba52d7ee1e146dd95429eac9ef",
+      "stderr": "",
+      "stdout": ""
+    },
+    {
+      "args": [],
+      "binary_digest": "22da3710f7352badfa41232e18e78333edf6af743cee59d1b91cca868bb0a6c0",
+      "build_exit": 0,
+      "build_stderr": "",
+      "expected_exit": 0,
+      "id": "unsigned_bitops",
+      "level": "L2",
+      "observed_exit": 0,
+      "requirements": [
+        "E10",
+        "A13"
+      ],
+      "result": "PASS_WITNESS",
+      "scope": "implemented",
+      "source": "examples/showcase/13_bit_operations.kru",
+      "source_digest": "496cc0c485c27026086ea10dac4b607191da921c2dd717f63c31a1a732d640cc",
+      "stderr": "",
+      "stdout": ""
+    }
+  ],
+  "codex_sha256": "c072c8d7c83f4dae1e50600196ef406ad8697c4021a897a60b34f663b2c0be99",
+  "compiler_sha256": {
+    "elf-link37": "c2018bcfbd819e56acc1191561397fa7546ed263b59e85cad28eed09712b8878",
+    "elf-object34": "784eb1ce60723bb7736072f0975b5633da0093cf1a189cf1105063283a31848a",
+    "machine37": "580542d9587105fa1f774b17ae3bfc6d3cb912a9cea2f8cfcd0e4c850d419085",
+    "source37": "a2d3e4cf031e5e00a9373eb33c1280d00bac1b36ad1b545267391d0f3ec85922",
+    "ssa37": "e9af36972bab7cacb65d7897d84c895405749bd71d61856d3ffc4e0d4dba488d"
+  },
+  "counts": {
+    "BLOCKER": 131,
+    "DEFER": 31,
+    "NICE": 25,
+    "SHOULD": 116
+  },
+  "inventory_sha256": "5064b15797c7a3358432c92e9369a732b59d7fcfba77848b0b78a53d96c6d0bf",
+  "level_summary": {
+    "L0": {
+      "PASS_WITNESS": 4
+    },
+    "L1": {
+      "PASS_WITNESS": 3
+    },
+    "L2": {
+      "PASS_WITNESS": 9
+    },
+    "L3": {
+      "GAP_CONFIRMED_NOT_CONFORMANT": 1,
+      "PASS_WITNESS": 1
+    },
+    "L4": {
+      "GAP_CONFIRMED_NOT_CONFORMANT": 1
+    },
+    "L5": {
+      "GAP_CONFIRMED_NOT_CONFORMANT": 1
+    },
+    "L6": {
+      "GAP_CONFIRMED_NOT_CONFORMANT": 1
+    }
+  },
+  "python": "3.13.5",
+  "schema": 1,
+  "scope": "Representative implementation witnesses and missing features; none of the 303 requirements auto-VERIFIED",
+  "target": "linux-x86_64",
+  "timestamp_utc": "2026-10-28T20:57:33.352942+00:00"
+}

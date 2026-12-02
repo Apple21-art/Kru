@@ -1,0 +1,10 @@
+{
+  "independent_reconstruction_equal": [
+    "seed",
+    "image"
+  ],
+  "global_symbol_names_and_types_equal": true,
+  "baseline_bytes": 48032,
+  "candidate_bytes": 48064,
+  "unresolved_symbols": ""
+}

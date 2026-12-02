@@ -1,0 +1,6 @@
+fn increment(x:i32)->i32{ret x+3;}
+fn main()->i32{
+    var x:i32=4;
+    for i in 0..5{x=increment(x);}
+    ret x;
+}

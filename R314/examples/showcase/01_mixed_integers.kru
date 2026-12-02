@@ -1,0 +1,19 @@
+// Explicit checked casts connect distinct native scalar types.
+fn advance(state: u32) -> u32 {
+    ret state * 1_664_525u32 + 1_013_904_223u32
+}
+
+pub fn main() -> i32 {
+    var wrapped := 0xffff_ffffu32
+    wrapped += 1u32
+    assert_equal(wrapped, 0u32)
+
+    let next := advance(41u32)
+    assert_equal(next, 1_082_149_748u32)
+    let wide := cast<u64>(next) + 5_000_000_000u64
+    assert_equal(wide, 6_082_149_748u64)
+    let restored := cast<u32>(wide - 5_000_000_000u64)
+    assert_equal(restored, next)
+    assert_equal(0xffff_ffffu32 >> 31u32, 1u32)
+    ret 0
+}

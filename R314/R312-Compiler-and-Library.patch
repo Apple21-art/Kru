@@ -1,0 +1,2501 @@
+--- /dev/null
++++ b/R312-Coverage-Matrix.json
+@@ -0,0 +1,12 @@
++{
++  "release": "R312",
++  "compiler": {
++    "machine": ["sparse and dense whole-function interference", "64-bit bitset word boundaries and virtual register 254", "1 to 240 simultaneous data values", "calls, copies, loops, branch joins, multiple integer widths", "previous stable and compact ELF identity", "independent complete 64-bit results", "invalid input diagnostics and emulated compiler reproduction"],
++    "ssa": ["scalar typed capacity fallback", "diamond, nested and swapping CFGs", "mixed-width loop-carried values, 64-bit expected returns and checked narrowing traps", "simultaneous edge transfers, cycles, fanout and multiple disjoint cycles", "retained small-program code and historical rejection references", "residual slot and record limits"],
++    "limits": ["paired result adjacency in the new capacity fallback", "permanent slots for cross-block values can exceed available namespace", "full SSA and self-hosting parity remain open"]
++  },
++  "library": ["all 256 single byte values and non-byte inputs", "both packed byte orders", "unsigned means near extrema and both operand orders", "carry and borrow inputs with high bits set", "64x64 product high compared with arbitrary precision", "composed two-limb arithmetic", "CRC streaming across 0, 1, 7, 8, 9, 255, 256, 257, 4095, 4096 and 4097 bytes", "zlib and independent polynomial oracle", "mutated full-width answers must trap", "installed import census and resolver digest checks"],
++  "guest_models": ["qemu64","Conroe","Nehalem","Haswell-noTSX","Opteron_G3,-misalignsse"],
++  "performance": ["matched GCC and Clang -O3 on four independent workloads", "R311 and R312 identical flat source and public R312 imports", "peak child compile RSS, ELF bytes, build and run times", "isolated Machine input timings at four graph shapes"],
++  "release": ["thirteen binaries rebuilt", "source delta against published R311", "file and symlink integrity", "full historical gate"]
++}
+--- /dev/null
++++ b/R312-README.md
+@@ -0,0 +1,42 @@
++# Kru R312 compiler and standard library
++
++R312 adds six pinned modules written in Kru and two changes to native compilation. The Machine allocator walks set bits in live and interference sets. The scalar SSA lowerer can reuse typed virtual registers for block-local values when unique numbering would exhaust the Machine wire format. Its PHI edge scheduler handles fan-out and cycles with a private scratch register. These changes operate in the production fused and standalone paths.
++
++```sh
++./kru build tests/r312/library_smoke.kru example
++./example
++echo $?  # 19 on success
++./kru unified-check tests/r312/library_smoke.kru
++sh tools/development/rebuild_r312.sh
++sh tools/development/run_r312_checks.sh --full
++python3 benchmarks/r312/suite.py benchmark.json --rounds 31
++```
++
++The kit targets Linux x86-64. Preserve Unix symlinks and executable modes when extracting. Choose fresh executable names. Development and full verification require Python 3, Perl, GNU binutils, GCC, Clang, and QEMU x86-64 user-mode emulation. Set KRU_BENCH_GCC, KRU_BENCH_CLANG or KRU_QEMU_X86_64 for nondefault installations. The benchmark's GNU ld control uses -z nosectionheader.
++
++## Public library API
++
++| Import after `use std::` | Functions | Contract |
++|---|---|---|
++| `bytes::ascii` | `lower`, `upper`, `hex_value` | Case conversion takes and returns u32 and preserves values outside the corresponding ASCII letter range. Hex decoding returns 0–15 for an ASCII hex digit and 16 for any other input. |
++| `bytes::packing` | `le32`, `be32` | Four u32 arguments in input order. Assemble the low byte of each into a little- or big-endian u32. |
++| `bytes::crc32` | `ieee_byte`, `castagnoli_byte` | Fold the low byte of the second u32 into a finalized running checksum. Start with zero and pass the prior return value to continue across chunks. |
++| `math::u32::mean`, `math::u64::mean` | `floor`, `ceil`, `midpoint` | Exact two-input unsigned mean, with rounding down, up, or toward the first argument. The full domain is valid. |
++| `math::u64::limb` | `mul_hi`, `add_carry`, `sub_borrow` | High half of the exact 64 × 64 product. The carry and borrow operations take two limbs and bit zero of the third argument. Each returns a 0 or 1 outgoing bit. |
++
++```kru
++use std::bytes::ascii as ascii;
++use std::math::u64::limb as limb;
++
++pub fn main()->i32 {
++    assert_equal(ascii::hex_value(70u32), 15u32);
++    assert_equal(limb::mul_hi(18446744073709551615u64, 2u64), 1u64);
++    ret 19;
++}
++```
++
++## Compiler scope
++
++The existing forward-interval allocator remains available. When a typed scalar function exceeds unique numbering and has live PHIs or a backedge, the new fallback gives permanent slots to parameters, PHIs, values read by PHIs, and values that escape a basic block. Within a block it reuses a same-type slot only after its previous last use. Separate temporary registers serve calls and parallel PHI transfers. The 254-slot limit and 511 lowered records per function still apply. Paired-call lane adjacency and arbitrary whole-function live-range splitting are outside this new fallback. Wide ownership, floating-point, debug and bootstrap paths have their existing capabilities. The legacy retirement gate remains blocked.
++
++R312-Benchmarks.json contains the sources, flags, independent expected values and all timed samples. R312-Regression-Results.json and the coverage matrix describe the tests. The separate clean-extraction audit records the archive checksum and final release gate.
+--- a/README.md
++++ b/README.md
+@@ -1,6 +1,6 @@
+-# Kru R311 native compiler working kit
+-
+-See [R311-README.md](R311-README.md) for compact builds, object compatibility and verification commands.
++# Kru R312 native compiler and standard library
++
++See [R312-README.md](R312-README.md) for supported modules, compiler changes and verification.
+ 
+ # Kru R292 — Integrated compiler development (NOT v1-complete)
+ 
+--- a/VERSION
++++ b/VERSION
+@@ -1 +1 @@
+-R311
++R312
+--- /dev/null
++++ b/benchmarks/r312/suite.py
+@@ -0,0 +1,149 @@
++"""Benchmark four independent public-library workloads and sparse/dense Machine inputs."""
++import argparse
++import hashlib
++import json
++import os
++from pathlib import Path
++import random
++import statistics
++import subprocess
++import sys
++import tempfile
++import zlib
++
++ROOT=Path(__file__).resolve().parents[2]
++sys.path.insert(0,str(ROOT/'tests/r312'))
++import test_allocator as alloc
++
++N=131072
++M32=(1<<32)-1
++M64=(1<<64)-1
++
++
++def sources(name):
++    if name=='ascii_hex':
++        mods=[('bytes/ascii','m')];bits=32
++        kru='x=x*1664525u32+1013904223u32;let code:=x>>25u32;y=(y*33u32)^m::hex_value(code);'
++        c="x=x*1664525u+1013904223u; U32 c=x>>25; U32 f=c|32u; U32 d=(c>=48 && c<=57)?c-48:(f>=97 && f<=102)?f-87:16; y=y*33u^d;"
++    elif name=='crc32_ieee':
++        mods=[('bytes/crc32','m')];bits=32
++        kru='x=x*1664525u32+1013904223u32;y=m::ieee_byte(y,x>>24u32);'
++        c='x=x*1664525u+1013904223u; U32 r=~y^(x>>24); for(int b=0;b<8;++b)r=(r>>1)^(0xedb88320u&-(r&1u)); y=~r;'
++    elif name=='unsigned_midpoint':
++        mods=[('math/u64/mean','m')];bits=64
++        kru='x=x*6364136223846793005u64+1u64;y=m::midpoint(x,y);'
++        c='x=x*6364136223846793005ull+1; y=x<=y ? x+((y-x)>>1) : x-((x-y)>>1);'
++    else:
++        mods=[('math/u64/limb','m')];bits=64
++        kru='x=x*6364136223846793005u64+1u64;y=m::mul_hi(x,y)^x;'
++        c='x=x*6364136223846793005ull+1; y=(U64)(((unsigned __int128)x*y)>>64)^x;'
++    expected=[]
++    for argc in (1,2):
++        x=argc;y=argc
++        for _ in range(N):
++            if bits==32:
++                x=(x*1664525+1013904223)&M32
++                if name=='ascii_hex':
++                    b=x>>25
++                    d=int(chr(b),16) if chr(b) in '0123456789abcdefABCDEF' else 16
++                    y=((y*33)^d)&M32
++                else:y=zlib.crc32(bytes([x>>24]),y)
++            else:
++                x=(x*6364136223846793005+1)&M64
++                y=(x+y+int(x>y))//2 if name=='unsigned_midpoint' else ((x*y)>>64)^x
++        expected.append(y)
++    imports=''.join('use std::'+m.replace('/','::')+' as '+a+';\n' for m,a in mods)
++    main=f'pub fn main(n:i32)->i32{{var x:=cast<u{bits}>(n);var y:=x;var i:=0u32;while i<{N}u32{{'+kru+'i+=1u32;}'+f'if n==1{{assert_equal(y,{expected[0]}u{bits});ret 19;}}assert_equal(y,{expected[1]}u{bits});ret 19;}}'
++    flat=main
++    for m,a in mods:flat=flat.replace(a+'::',m.replace('/','::')+'::')
++    flat='\n'.join((ROOT/'stdlib'/(m+'.kru')).read_text() for m,a in mods)+'\n'+flat
++    native=f'typedef unsigned int U32; typedef unsigned long long U64;\nint entry(int n){{U{bits} x=n,y=x;for(U32 i=0;i<{N};++i){{'+c+f'}}return y==(n==1?{expected[0]}ull:{expected[1]}ull)?19:101;}}'
++    return imports+main,flat,native,expected
++
++
++def run(args, status=0, **kw):
++    r=subprocess.run(args,capture_output=True,timeout=45,**kw)
++    assert r.returncode==status and not r.stderr,(args,r.stderr)
++    return r.stdout
++
++
++def benchmark(w, rounds):
++    cpu=max(os.sched_getaffinity(0));os.sched_setaffinity(0,{cpu})
++    gcc=os.getenv('KRU_BENCH_GCC','gcc');clang=os.getenv('KRU_BENCH_CLANG','clang')
++    crt=w/'start.S';crt.write_text(json.loads((ROOT/'R309-Benchmarks.json').read_text())['startup_assembly'])
++    obj=w/'start.o';run(['as','--64',crt,'-o',obj])
++    timer=w/'clock';run([gcc,'-O2',ROOT/'benchmarks/r310/time_child.c','-o',timer])
++    meter=w/'rss';run([gcc,'-O2',ROOT/'benchmarks/r296/measure_child.c','-o',meter])
++    flags=['-O3','-march=x86-64','-mtune=generic','-ffreestanding','-fno-stack-protector',
++           '-fno-asynchronous-unwind-tables','-ffunction-sections','-fdata-sections','-nostdlib','-fno-pie',
++           '-static','-s','-Wl,--build-id=none,--gc-sections,-z,nosectionheader,-z,noexecstack',
++           '-Wl,-T,'+str(ROOT/'benchmarks/r303/compact.ld')]
++    old,=(ROOT/'.kru-releases').glob('r311-*/kru')
++    new=ROOT/'kru';rng=random.Random(312)
++    result={'cpu':next(l.split(':',1)[1].strip() for l in Path('/proc/cpuinfo').read_text().splitlines() if l.startswith('model name')),
++            'logical_cpu':cpu,'rounds':rounds,'iterations':N,'c_flags':flags,'startup':crt.read_text(),
++            'versions':{k:run([v,'--version']).decode().splitlines()[0] for k,v in [('gcc',gcc),('clang',clang),('old',old),('new',new)]},'library':{},'machine':{}}
++    for name in ['ascii_hex','crc32_ieee','unsigned_midpoint','multiply_high']:
++        public,flat,c,expected=sources(name)
++        for suffix,source in [('kru',public),('flat.kru',flat),('c',c)]:(w/('test.'+suffix)).write_text(source)
++        cmds={'r311-flat':[old,'build','--compact',w/'test.flat.kru'],'r312-flat':[new,'build','--compact',w/'test.flat.kru'],
++              'r312-import':[new,'build','--compact',w/'test.kru'],'gcc':[gcc,*flags,w/'test.c',obj,'-o'],'clang':[clang,*flags,w/'test.c',obj,'-o']}
++        rows={}
++        for k,cmd in cmds.items():
++            dest=w/k;run([*cmd,dest])
++            for args in ([],['x']):assert run([dest,*args],19)==b''
++            rows[k]={'bytes':dest.stat().st_size,'sha256':hashlib.sha256(dest.read_bytes()).hexdigest(),'build_ms':[],'run_ms':[],'compile_peak_kib':[]}
++            dest.unlink()
++            for _ in range(3):
++                rows[k]['compile_peak_kib'].append(int(run([meter,*cmd,dest])))
++                dest.unlink()
++        assert len({rows[k]['sha256'] for k in rows if k.startswith('r3')})==1
++        order=list(cmds)
++        for _ in range(rounds):
++            rng.shuffle(order)
++            for k in order:
++                dest=w/k;rows[k]['build_ms'].append(int(run([timer,*cmds[k],dest]))/1e6)
++                assert hashlib.sha256(dest.read_bytes()).hexdigest()==rows[k]['sha256']
++                rows[k]['run_ms'].append(int(run([timer,dest],19))/1e6);dest.unlink()
++        for row in rows.values():
++            for f in ('run_ms','build_ms','compile_peak_kib'):row['median_'+f]=statistics.median(row[f])
++        result['library'][name]={'routes':rows,'expected':expected,'kru':public,'c':c}
++    # Time the exact same verified Machine packets. A separate child writes
++    # each image to /dev/null so the timing channel never carries ELF bytes.
++    runner=w/'stage'
++    ccsrc=w/'stage.c';ccsrc.write_text('''#include <fcntl.h>
++#include <unistd.h>
++int main(int n,char**v){
++ if(n!=3)return 1;
++ int in=open(v[2],O_RDONLY),out=open("/dev/null",O_WRONLY);
++ if(in<0||out<0||dup2(in,0)<0||dup2(out,1)<0)return 1;
++ execl(v[1],v[1],(char*)0);
++ return 1;
++}
++''')
++    run([gcc,'-O2',ccsrc,'-o',runner])
++    for name,n in [('low_pressure',5),('cross_word',65),('high_pressure',240),('branch_loop',0)]:
++        body=alloc.pressure(n) if n else None
++        if n:packet=alloc.fullword_packet(body,0x123456789abcdef0,alloc.model.reference(body,0x123456789abcdef0))
++        else:
++            records,sz=alloc.model.make(17);packet=alloc.model.encode(alloc.remap(records,sz,17),255)
++        inp=w/'body';inp.write_bytes(packet)
++        oldstage=old.parent/'kru-machine';newstage=ROOT/'.kru-current/kru-machine'
++        image=run([newstage],input=packet);assert image==run([oldstage],input=packet)
++        routes={'r311':oldstage,'r312':newstage};order=list(routes);samples={k:[] for k in routes}
++        for _ in range(rounds):
++            rng.shuffle(order)
++            for k in order:samples[k].append(int(run([timer,runner,routes[k],inp]))/1e6)
++        result['machine'][name]={'elf_bytes':len(image),'sha256':hashlib.sha256(image).hexdigest(),
++                               'samples_ms':samples,'median_ms':{k:statistics.median(v) for k,v in samples.items()}}
++    return result
++
++
++if __name__=='__main__':
++    p=argparse.ArgumentParser(description=__doc__)
++    p.add_argument('output',type=Path)
++    p.add_argument('--rounds',type=int,default=31)
++    a=p.parse_args()
++    if a.rounds<1:p.error('rounds must be positive')
++    with tempfile.TemporaryDirectory(prefix='kru312-bench-') as d:
++        a.output.write_text(json.dumps(benchmark(Path(d),a.rounds),indent=2)+'\n')
+--- a/compiler/machine/machine37.S
++++ b/compiler/machine/machine37.S
+@@ -5694,6 +5694,19 @@
+  lea r8,[rip+interference]
+  add r8,rax
+  xor r11d,r11d /* mask of unavailable physical colors */
++.ifdef KRU_R312_SPARSE
++ /* Color numbers and partner priority stay in ascending vreg order. */
++ xor eax,eax
++ call r312_scan_colored
++ lea r8,[rip+copy_affinity]
++ mov eax,r10d
++ shl eax,5
++ add r8,rax
++ mov eax,1
++ call r312_scan_colored
++ cmp ecx,5
++ jb color_selected
++.else
+  xor r14d,r14d
+ color_neighbor:
+  cmp r14d,r10d
+@@ -5730,6 +5743,7 @@
+ color_prefer_next:
+  inc edi
+  jmp color_prefer_partner
++.endif
+ color_default_choice:
+  xor ecx,ecx
+ color_candidate:
+@@ -5760,6 +5774,47 @@
+  pop r10
+  pop r9
+  ret
++.ifdef KRU_R312_SPARSE
++/* R8 is one interference or affinity row. R10 is the vertex being colored.
++   Earlier vertices have their final assignments. Later vertices still have
++   color 255. Never select an unassigned partner or an unavailable color. */
++r312_scan_colored:
++ xor r14d,r14d
++ lea rbx,[rip+colors]
++.L312_word:
++ cmp r14d,r10d
++ jae .L312_no_partner
++ mov rdx,[r8]
++ add r8,8
++.L312_bit:
++ test rdx,rdx
++ jz .L312_next_word
++ bsf rdi,rdx
++ btr rdx,rdi
++ add edi,r14d
++ cmp edi,r10d
++ jae .L312_no_partner
++ movzx ecx,byte ptr [rbx+rdi]
++ cmp ecx,5
++ jae .L312_bit
++ test eax,eax
++ jnz .L312_partner
++ bts r11d,ecx
++ cmp r11d,31
++ jne .L312_bit
++ jmp .L312_no_partner
++.L312_partner:
++ bt r11d,ecx
++ jc .L312_bit
++ ret
++.L312_next_word:
++ add r14d,64
++ jmp .L312_word
++.L312_no_partner:
++ mov ecx,5
++ ret
++.endif
++
+ /* Symmetric preference between two nonconstant virtual locations.
+    No vertices or interference edges are merged or removed. */
+ add_color_affinity:
+@@ -5977,6 +6032,51 @@
+ 
+ /* r8=live set. OR that set into every member's graph row. */
+ color_add_clique:
++.ifdef KRU_R312_SPARSE
++ /* Materialize live minus rematerializable constants once per set. Each
++    live vertex receives exactly that row, with its own bit cleared. */
++ movdqu xmm0,[rip+const_mask]
++ movdqu xmm1,[rip+const_mask+16]
++ movdqu xmm2,[r8]
++ movdqu xmm3,[r8+16]
++ pandn xmm0,xmm2
++ pandn xmm1,xmm3
++ movdqu [rip+r312_members],xmm0
++ movdqu [rip+r312_members+16],xmm1
++ movdqu xmm2,[rip+used_vregs]
++ movdqu xmm3,[rip+used_vregs+16]
++ por xmm2,xmm0
++ por xmm3,xmm1
++ movdqu [rip+used_vregs],xmm2
++ movdqu [rip+used_vregs+16],xmm3
++ lea rsi,[rip+r312_members]
++ lea r8,[rip+interference]
++ xor edi,edi
++.L312_clique_word:
++ mov rdx,[rsi]
++ add rsi,8
++.L312_clique_vertex:
++ test rdx,rdx
++ jz .L312_clique_next
++ bsf rcx,rdx
++ btr rdx,rcx
++ add ecx,edi
++ mov eax,ecx
++ shl eax,5
++ lea rbx,[r8+rax]
++ movdqu xmm2,[rbx]
++ movdqu xmm3,[rbx+16]
++ por xmm2,xmm0
++ por xmm3,xmm1
++ movdqu [rbx],xmm2
++ movdqu [rbx+16],xmm3
++ btr qword ptr [rbx],rcx
++ jmp .L312_clique_vertex
++.L312_clique_next:
++ add edi,64
++ cmp edi,256
++ jb .L312_clique_word
++.else
+  xor edi,edi
+ color_clique_vertex:
+  cmp edi,255
+@@ -6007,6 +6107,7 @@
+ color_clique_next:
+  inc edi
+  jmp color_clique_vertex
++.endif
+ color_clique_done:
+  ret
+ 
+@@ -6903,3 +7004,9 @@
+ .section .bss
+ r311_machine_compact: .skip 1
+ .endif
++
++.ifdef KRU_R312_SPARSE
++.section .bss
++.balign 16
++r312_members: .skip 32
++.endif
+--- /dev/null
++++ b/compiler/resolver165/stdlib312.sha256
+@@ -0,0 +1,91 @@
++2291aec3bfeb4ddd18989e9e312bd710e9331fd6394052f1ec576fc09fa3ca5f  bytes/ascii.kru
++41215e703e8a4dcaf13a9c28ff9089462ffb6d32b95d50311ac1420f0c0a330e  bytes/crc32.kru
++ad6f7cb086bcb6d0cc4c16700abf9ac07755b502a8a76e8694210467c52b37f4  bytes/packing.kru
++f05604c85f35a6af84a0652fc9bd20e77a3e36d467c26afa8e13008d6b3077d0  math/bits.kru
++ad14ea4833bc22d9a023efb742b44d97f771abe7e15e7d78ed957e353dffa51e  math/cx164.kru
++86c0ddacdf2610b874fc9516d964a223bc327b64d85744c7bcf2f5c733b48521  math/disc160/comb.kru
++b32998050e148f43a3866428f4e1080ffcb45d4cc3264d26fcb5a5a0b2225c51  math/disc160/factor.kru
++941b80f28b076a90b10537a07970c2a163008306015a0c4ac407c8915c253243  math/disc160/int.kru
++ee8263074eb4a5064a941ca008d9eb289edc85647fda8118d7e0defd729630c2  math/disc160/mod.kru
++a31cdfe84e0f0aa55bf95d6d9ef951d8bf920edf5fae454fb3a317db94415734  math/disc160/prime.kru
++ba0a8c2868569f0453db1b2018c648a5f573c61e9213c5af589d686435454339  math/discrete160/combinatorics.kru
++242a07ef1eff420e4835730b23a18ade43cdfc6c960a55cff5d372cf67d1d612  math/discrete160/divisors.kru
++e08b384cd867e2104e6a8d099ee5de2e9e9e4484a1cc6f442e61676341935c3a  math/discrete160/modular.kru
++5ef07cb7a5f8598183c77e6e7dbe53c558d2d72d0ee36ef459094e79da55b26c  math/discrete160/number.kru
++b1b87b8b704117ab4831b86a8a4db8a717556766557e1ab2b3dd5c21dc641b85  math/discrete160/primes.kru
++de1e71b5fcf25e90f3331f5dfe7c15c5bc099f0f90e9689d5e39c217e713a3f7  math/i32/abs_diff.kru
++36e3f9acf65e705c92fdc6da1d0e1f50023aa91c4ea03847eeb1de6f235be1b3  math/i32/division.kru
++c2b1d370f75df1d6c38394e89e6b9b3f83399be670f4fad058a1fda9d1b8f975  math/i32/isqrt.kru
++8efc67c08281eab9c5a01bc13dc1349f4d955e3052e2ea3d18cadb020891a363  math/i32/pow.kru
++b02cafea4b96d7c3abb67dbb32f5846aa6bf486e1b8ce4f36b5f16041fb4f300  math/i32/saturating.kru
++c31ee53b92f4b7def9638e34b55eb10bc5676a71f34813d10cfc60b11d5b6722  math/i32/widening.kru
++808bfa4076c17b891f8338a6db53d858a2565ada37d18d3bcce3f83fada4cca7  math/i32/wrapping.kru
++d9dea1b5b61869e306fcce2840d61f19b7d1b2c4e3e50b790a85f23001c9dd2a  math/i64/abs_diff.kru
++6d2d9464b5aa4af6eda9ed83589b98b998ada2e821b34247ca87d0345f843777  math/i64/division.kru
++ec5d4331cbd77bc699ba294b465d9879425b1555271cda16e8f9ae76f17ddd56  math/i64/isqrt.kru
++5b71880af1e2f22ed8349e6ee709c391409b37517f2ca51b5fcc37de45f59cba  math/i64/pow.kru
++3d227ca60ee69a8f3686aa4f9cde3cd155a42fb96c0e3974d826218e48382bb4  math/i64/saturating.kru
++1d2f6498448e29a15c38b00b9014ac3cca50b26ba805522ce0002720e098a7e7  math/i64/wrapping.kru
++63510937b4f7edce3577de295b274e55b6f2d78ede2a0b0e56b37ec4cefe1b50  math/int.kru
++de04d29d257331681cc0a98c526f21d61107dcc9f2cfea5dd40da1ad0744f457  math/int/abs_wrapping.kru
++0068af6ca98ce91cc9858e12d0ba892bc3c83340a62aba397256479bf1bdc64d  math/int/clamp_ordered.kru
++61609c933de9e0b738d4c8e24e2356381950d96cfabf67e1ff2ef3a13b8c186d  math/int/max.kru
++52078c5f83d25ed577278b5d5b96086e39fa51901dee1068fa21c98029935695  math/int/min.kru
++b89ea8d53c605b1a4ab914dd50eeac8dd3bc5a3c7afc8c702691e3abba94c0b1  math/int/pow_wrapping_nonneg.kru
++f499341b1a741bffa8d10f56bfb30d680d832cd01bf375aa69efc5d30dc7538d  math/int/sign.kru
++302a5cd57416c8c0acaa4cbe52c69a227b0f20469e32a839e3982647ff101339  math/int/square_wrapping.kru
++65a36c4d75798da65d9fd88b350ff9230469097efeef77b059a921cdd48fcf40  math/nt164/mont.kru
++b8fe8b1fad9364e7229ef2ad6715b501955300204dd7496fb97c0cbc3dcd5644  math/nt164/reduce.kru
++8a6eb2c991705d0de0fc3aca78d39f56dea3c415cf6e85ae4e9fcfb82fa277cd  math/nt164/rho.kru
++bd89a656bea9c53b1f22add29546cbb40146c9b30aff2fa673b6f18898aca4e6  math/number_theory.kru
++02d3ef213d83075163c10a54875a0feb0a286fd7e9df75f5f869203d55ad6e0a  math/real160/bits.kru
++ce2f283884ed0e186f71a80b96a5c14ef3214cee649976a53c9771fed8a73c1f  math/real160/compact.kru
++0f6970f5537d2a11f2c01eb9f37072cac1b120429fc3c7dcb2b4dc8618de9405  math/real160/cvt.kru
++a633f0b95ada7d145641c308e37688ee3fb693dd865b40127bdc74a661b2ac50  math/real160/exp.kru
++3abb8611dc1188f71bdf66d7c824b001377d59cf206e4b6cddbfd0e32a54252a  math/real160/hyperbolic.kru
++2c810b550fa9fc6dc58b1473af78dc8d8394a8516edadbc2b996931ae034903f  math/real160/ipow.kru
++bc5cd1dd9036fb61a508edf7a3ab524fd4a391742fef9e1d8a5d86f3fad3fcf6  math/real160/log.kru
++3a7970ada49745e948f1551c897258770576eb154f3d3ae11bd420fcd2de4895  math/real160/mix.kru
++6f745c61fd84ff7e9c6abf7915afd387603f36254775ee84da44457384f77720  math/real160/next.kru
++d14b42c7b584e1628d26d0a2e952143398a26b43d8b1d3d686ad1865e91f5cb8  math/real160/power.kru
++f3b2f6d45e412320244ac7b4e464000e38a44d2dd137bdec297f502f332c0299  math/real160/reduce.kru
++93a2f209549aae2077394bcd7ec16710c23e395438a4b23a58af24443b1a1c7d  math/real160/roots.kru
++3a30d9bde3bee815d1edc201fd0a0b32be9f1a9509c56e67aa54d69e156f6b62  math/real160/round.kru
++645d5ae9aec065b9a5749bfeaaaa9102c4f509736765038da93c7ec390d59f7a  math/real160/scaling.kru
++a230822ad86c280ea9fa06a85bc13e6cd422e396e69d74a192d79d1501404e44  math/real160/spec.kru
++6ad50f64f344c66741185e5fe9b38a3396c9a1e6aaef028a546ff24318d6a9d5  math/real160/trig.kru
++7a875a5287afb200699517ec0ef00e3f3551cc000476a9ab8b0fe9b9a0c9bf8c  math/real160/trigred.kru
++5f0934264442d4f3f4894d5361bf82b00dcda29827a304698f0a1fcd7deda732  math/u32/abs_diff.kru
++d5937519653fa0bf81cf63ddbc62121bb13ce10b8a64d386fcea282a79156352  math/u32/affine_advance.kru
++37e8f6d4bdcc8a35bc766a4e8b57a4b6ad24c4058486499b447f607a4cbfefa1  math/u32/bitops/bitlen.kru
++cf04bff2e3a7cc35f5547cd47497a1fab255a2ed52460ec85a5e7a1800f69413  math/u32/bitops/bswap.kru
++f6b19fd12ea1eb61245ee862fc299f909fa496a15d19997f8a3d8e8f83c4174a  math/u32/bitops/clz.kru
++6c05eb25064898ed1cfa3ca575cb4d84f7db0cb37e482637cec8e6a267475a54  math/u32/bitops/ctz.kru
++44985e7174d3671210cd03a0023f3c8be6e4f52d01b0fbb701af79803f74e430  math/u32/bitops/popcount.kru
++c91dca0ed1839b772c86627a0ae2faaf1bbb03aef3f91e0deb27112184b56a26  math/u32/bitops/revbits.kru
++6104e7571f5f61419f8b73f09d5d7daaf98accdbd37f439f3e785d1d1a9d77d7  math/u32/bitops/rotl.kru
++d8a05090288ee07aaea1455c72ea303f7dd0c7ca952691f196eb1c4823faa03b  math/u32/bitops/rotr.kru
++6479fbec28656af386596039f065d7ffc4433c82f6de0bf8093ed0f6831694b1  math/u32/division.kru
++a9e7be16acb5e7dcb3b90c7cd04712fbbf98c567264ba5a03660655ffdf6d4da  math/u32/isqrt.kru
++9c6889cc38ec8a366413d5246da5f1c6fae681db08d1d9e6a264771fac25b4d1  math/u32/mean.kru
++3d12950e115ef3b60ae20e0187aff9a59ef4d1f791a2cc9c018a19762ee457c1  math/u32/pow.kru
++a40485a2fe25bb20d884161538a694e73f6ee7b417e2b4088ac5c8ee18884ebc  math/u32/saturating.kru
++4125a21000c0a634c98f4f530a2c793629125e0d3356a6e12af26f14202d6d3f  math/u32/widening.kru
++8a004e50d87caa73b991d6f3089879dc8db25ac75a15d566da8718bae2b1824c  math/u32/wrapping.kru
++49a1e110852451b30c74a5a604b3f5022f370368b681b7bc233d916784bfc064  math/u64/abs_diff.kru
++6444db3fdafc97e47fe4e8fd6bdaf3e34a0f1741bbb2c335d9e4a09f9ba1a326  math/u64/affine_advance.kru
++db2add5862007a90034081a571c84de3d6cdf27dfcfd03d42c8efec52967064e  math/u64/bitops/bitlen.kru
++ce8286714320f723c94d164dee1e6a36e816ee48158043617ac941f3a7c58e51  math/u64/bitops/bswap.kru
++d915f85237db33ad425c0b47eeaefc65c389795e17e25446a178fbccb6ed80b2  math/u64/bitops/clz.kru
++339aedb4d0b71f61ddc84c303bfdee6fb1b81fd90a824dfdc9ace568178bc2f4  math/u64/bitops/ctz.kru
++b8c0e7eafed4f4143cdb3eb877e0d481aca1de427fee4c2f524fc04b0067bc7d  math/u64/bitops/popcount.kru
++009fd40b74086eb57766fcbf168b2d24c29e8386db8df154a5e4aacd31526db0  math/u64/bitops/revbits.kru
++454662a4c5c8f4a073576b7c5f8933947d24135a7a29cfca98ccb45752848d67  math/u64/bitops/rotl.kru
++304b49d3697e9b9c01b3df233f97e63a706bd9bc4a59f2de1ef5ba06f9662fbd  math/u64/bitops/rotr.kru
++728d4e909d607db76ce0734d7e1ed12395989a2b80189ddc9ec6d30d8e3f3d7c  math/u64/division.kru
++05c95aff08a3bf89a7597dad4e09102d0388d494a663ca3d070b4e9d804a4ed0  math/u64/isqrt.kru
++bd8dc07de4b2ff6da6ffaf12f54077d4630a12a65f682848dab02289354f14ee  math/u64/limb.kru
++fefbcc644d815904f688609a81e084a2d46d4b042b93bb771a15d3aad22b2ca4  math/u64/mean.kru
++1670ebdec2e788a1651c1e1bd71383d30e319a0412836460fdb6f8fa0f6a7671  math/u64/pow.kru
++eb252a829d0dd92174a7a7a4fd1af4423050ffa9f6b9af6101d0f7641384448c  math/u64/saturating.kru
++3db20df773b622cb23597c35f6439becd51baa4e8903ac47763bbddef57e36d7  math/u64/wrapping.kru
+--- /dev/null
++++ b/compiler/ssa/block_slots312.S
+@@ -0,0 +1,331 @@
++/* Capacity-only typed SSA lowering. An ordinary value may share a home
++ * only if every use follows its definition in the same basic block, and
++ * no PHI takes it as an incoming value. Parameters, PHIs and other live
++ * ranges occupy permanently distinct slots. Edge and call staging stay
++ * above the entire assignment. No input validation is bypassed. */
++.section .text
++r312_block_slots:
++ mov byte ptr [rip+r312_block_mode],1
++ cmp dword ptr [rip+typed_mode],0
++ je fail_machine_register_capacity
++ lea rdi,[rip+r312_leader]
++ mov ecx,128
++ xor eax,eax
++ rep stosd
++ lea rdi,[rip+r312_pinned]
++ mov ecx,128
++ rep stosd
++ lea rdi,[rip+r309_last]
++ mov ecx,512
++ rep stosd
++ mov ebx,[rip+lo]
++.L312_leaders:
++ cmp ebx,[rip+hi]
++ jae .L312_phi_init
++ lea rdx,[rip+reachable]
++ cmp byte ptr [rdx+rbx],0
++ je .L312_next_leader
++ imul eax,ebx,96
++ lea rdx,[rip+records]
++ add rdx,rax
++ mov eax,[rdx+4]
++ cmp eax,40
++ jb .L312_scalar
++ cmp eax,42
++ jbe fail_machine_register_capacity
++.L312_scalar:
++ cmp eax,7
++ je .L312_split
++ cmp eax,8
++ jne .L312_next_leader
++.L312_split:
++ mov ecx,[rdx+20]
++ lea rdx,[rip+r312_leader]
++ mov byte ptr [rdx+rcx],1
++ mov byte ptr [rdx+rbx+1],1
++.L312_next_leader:
++ inc ebx
++ jmp .L312_leaders
++.L312_phi_init:
++ /* Rebuild types and vmap for this function alone. Parameter homes were
++    already installed in low_params. Calls and edge copies see original tags. */
++ mov r13d,[rip+lf]
++ mov eax,r13d
++ shl eax,8
++ lea r9,[rip+machtypes]
++ add r9,rax
++ lea rdx,[rip+argc]
++ mov r12d,[rdx+r13*4]
++ mov [rip+nv],r12d
++ lea rdi,[r9+r12]
++ mov ecx,256
++ sub ecx,r12d
++ xor eax,eax
++ rep stosb
++ xor ebx,ebx
++.L312_phi:
++ cmp ebx,[rip+np]
++ jae .L312_blocks_init
++ lea rdx,[rip+pnode]
++ mov r14d,[rdx+rbx*4]
++ cmp r14d,[rip+lo]
++ jb .L312_phi_next
++ cmp r14d,[rip+hi]
++ jae .L312_phi_next
++ lea eax,[rbx+2048]
++ call resolve
++ lea ecx,[rbx+2048]
++ cmp eax,ecx
++ jne .L312_phi_next
++ cmp dword ptr [rip+sd_enabled],1
++ jne .L312_phi_keep
++ lea rdx,[rip+sd_live]
++ cmp byte ptr [rdx+rax],0
++ je .L312_phi_next
++.L312_phi_keep:
++ lea rdx,[rip+r312_leader]
++ mov byte ptr [rdx+r14],1
++ lea rdx,[rip+pvar]
++ mov ecx,[rdx+rbx*4]
++ call .L312_type
++ call .L312_new_slot
++ lea rdx,[rip+vmap]
++ mov [rdx+rbx*4+8192],eax
++ mov eax,ebx
++ shl eax,11
++ lea r15,[rip+pval]
++ add r15,rax
++ xor esi,esi
++.L312_phi_input:
++ mov eax,[r15+rsi*4]
++ test eax,eax
++ jz .L312_phi_input_next
++ call resolve
++ cmp eax,1024
++ jae .L312_phi_input_next
++ dec eax
++ cmp eax,[rip+lo]
++ jb fail_machine_register_capacity
++ cmp eax,[rip+hi]
++ jae fail_machine_register_capacity
++ lea rdx,[rip+r312_pinned]
++ mov byte ptr [rdx+rax],1
++.L312_phi_input_next:
++ inc esi
++ cmp esi,512
++ jb .L312_phi_input
++.L312_phi_next:
++ inc ebx
++ jmp .L312_phi
++.L312_blocks_init:
++ mov ebx,[rip+lo]
++ mov ecx,ebx
++ lea rdx,[rip+r312_leader]
++ lea rdi,[rip+r312_block]
++.L312_blocks:
++ cmp ebx,[rip+hi]
++ jae .L312_use_init
++ cmp byte ptr [rdx+rbx],0
++ cmovne ecx,ebx
++ mov [rdi+rbx*4],ecx
++ inc ebx
++ jmp .L312_blocks
++.L312_use_init:
++ mov ebx,[rip+lo]
++.L312_uses:
++ cmp ebx,[rip+hi]
++ jae .L312_assign_init
++ lea rdx,[rip+reachable]
++ cmp byte ptr [rdx+rbx],0
++ je .L312_use_next
++ imul eax,ebx,96
++ lea r14,[rip+records]
++ add r14,rax
++ mov r15d,[r14+4]
++ cmp r15d,1
++ je .L312_use_next
++ cmp r15d,24
++ je .L312_use_next
++ cmp r15d,7
++ je .L312_use_next
++ cmp r15d,5
++ je .L312_call
++ mov eax,[r14+12]
++ call .L312_use
++ cmp r15d,6
++ je .L312_use_next
++ cmp r15d,8
++ je .L312_use_next
++ cmp r15d,11
++ je .L312_use_next
++ mov eax,[r14+16]
++ call .L312_use
++ jmp .L312_use_next
++.L312_call:
++ xor esi,esi
++.L312_call_arg:
++ cmp esi,[r14+24]
++ jae .L312_use_next
++ mov eax,[r14+rsi*4+32]
++ call .L312_use
++ inc esi
++ jmp .L312_call_arg
++.L312_use_next:
++ inc ebx
++ jmp .L312_uses
++.L312_use:
++ call resolve
++ cmp eax,1024
++ jae .L312_use_done
++ dec eax
++ cmp eax,[rip+lo]
++ jb fail_machine_register_capacity
++ cmp eax,[rip+hi]
++ jae fail_machine_register_capacity
++ cmp eax,ebx
++ jae .L312_escapes
++ lea rdx,[rip+r312_block]
++ mov ecx,[rdx+rax*4]
++ cmp ecx,[rdx+rbx*4]
++ jne .L312_escapes
++ lea rdx,[rip+r309_last]
++ mov [rdx+rax*4],ebx
++ ret
++.L312_escapes:
++ lea rdx,[rip+r312_pinned]
++ mov byte ptr [rdx+rax],1
++.L312_use_done:
++ ret
++.L312_assign_init:
++ mov r15d,1                       /* reserve escaping definitions first */
++.L312_pass:
++ mov ebx,[rip+lo]
++.L312_def:
++ cmp ebx,[rip+hi]
++ jae .L312_pass_done
++ lea rdx,[rip+reachable]
++ cmp byte ptr [rdx+rbx],0
++ je .L312_def_next
++ lea rdx,[rip+node_dst]
++ movzx ecx,byte ptr [rdx+rbx]
++ cmp ecx,255
++ je .L312_def_next
++ lea rdx,[rip+r312_pinned]
++ cmp byte ptr [rdx+rbx],r15b
++ jne .L312_def_next
++ call .L312_type
++ test r15d,r15d
++ jnz .L312_def_new
++ mov eax,r12d
++ lea rdi,[rip+r309_busy]
++.L312_available:
++ cmp eax,[rip+nv]
++ jae .L312_def_new
++ cmp [r9+rax],r8b
++ jne .L312_another
++ cmp [rdi+rax*4],ebx
++ jb .L312_def_store
++.L312_another:
++ inc eax
++ jmp .L312_available
++.L312_def_new:
++ call .L312_new_slot
++.L312_def_store:
++ lea rdx,[rip+vmap]
++ mov [rdx+rbx*4+4],eax
++ lea rdx,[rip+r309_last]
++ mov ecx,[rdx+rbx*4]
++ cmp ecx,ebx
++ cmovb ecx,ebx
++ lea rdx,[rip+r309_busy]
++ mov [rdx+rax*4],ecx
++.L312_def_next:
++ inc ebx
++ jmp .L312_def
++.L312_pass_done:
++ test r15d,r15d
++ jz .L309_assigned
++ mov r12d,[rip+nv]                 /* local reuse starts above permanent homes */
++ xor r15d,r15d
++ jmp .L312_pass
++.L312_type:
++ mov eax,r13d
++ shl eax,8
++ add eax,ecx
++ mov rdx,[rip+typed_maps]
++ movzx r8d,byte ptr [rdx+rax]
++ test r8d,r8d
++ jz fail_machine_register_capacity
++ ret
++.L312_new_slot:
++ mov eax,[rip+nv]
++ cmp eax,254
++ jae fail_machine_register_capacity
++ inc dword ptr [rip+nv]
++ mov [r9+rax],r8b
++ ret
++
++/* Schedule the simultaneous PHI edge transfers. A destination can be
++ * overwritten when no outstanding move reads it. On a cycle save one old
++ * destination to a disjoint, untyped staging register. Replacing every read
++ * of it breaks the cycle, including any fan-out. Emit all newly available
++ * moves before reusing the staging register for another cycle. */
++r312_commit_edge:
++ lea r12,[rip+copydest]
++ lea r13,[rip+r312_copysrc]
++ mov ebx,r15d
++.L312_edge_scan:
++ test ebx,ebx
++ jz ce_done
++ xor r8d,r8d
++ mov r14d,-1
++.L312_edge_candidate:
++ cmp r8d,r15d
++ jae .L312_edge_cycle
++ mov edi,[r12+r8*4]
++ cmp edi,-1
++ je .L312_edge_next
++ mov r14d,edi
++ xor r10d,r10d
++.L312_edge_readers:
++ cmp r10d,r15d
++ jae .L312_edge_move
++ cmp edi,[r13+r10*4]
++ je .L312_edge_next
++ inc r10d
++ jmp .L312_edge_readers
++.L312_edge_move:
++ mov esi,[r13+r8*4]
++ call emit_move
++ mov dword ptr [r12+r8*4],-1
++ mov dword ptr [r13+r8*4],-1
++ dec ebx
++ jmp .L312_edge_scan
++.L312_edge_next:
++ inc r8d
++ jmp .L312_edge_candidate
++.L312_edge_cycle:
++ mov edi,[rip+tempbase]
++ mov esi,r14d
++ call emit_move
++ mov ecx,[rip+tempbase]
++ xor r8d,r8d
++.L312_redirect:
++ cmp r8d,r15d
++ jae .L312_edge_scan
++ cmp r14d,[r13+r8*4]
++ jne .L312_redirect_next
++ mov [r13+r8*4],ecx
++.L312_redirect_next:
++ inc r8d
++ jmp .L312_redirect
++
++.section .bss
++r312_block_mode: .skip 1
++.balign 4
++r312_copysrc: .skip 1024
++.balign 4
++r312_block: .skip 2048
++r312_leader: .skip 512
++r312_pinned: .skip 512
++.section .text
+--- a/compiler/ssa/forward_slots309.S
++++ b/compiler/ssa/forward_slots309.S
+@@ -21,11 +21,19 @@
+  lea ecx,[rbx+2048]
+  cmp eax,ecx
+  jne .L309_next_phi
++.ifdef KRU_R312_SPARSE
++ cmp dword ptr [rip+sd_enabled],1
++ jne r312_block_slots
++ lea rdx,[rip+sd_live]
++ cmp byte ptr [rdx+rax],0
++ jne r312_block_slots
++.else
+  cmp dword ptr [rip+sd_enabled],1
+  jne fail_machine_register_capacity
+  lea rdx,[rip+sd_live]
+  cmp byte ptr [rdx+rax],0
+  jne fail_machine_register_capacity
++.endif
+ .L309_next_phi:
+  inc ebx
+  jmp .L309_phi
+@@ -63,7 +71,11 @@
+  jne .L309_operands
+ .L309_forward_edge:
+  cmp [r14+20],ebx
++.ifdef KRU_R312_SPARSE
++ jbe r312_block_slots
++.else
+  jbe fail_machine_register_capacity
++.endif
+  cmp r15d,7
+  je .L309_scan_next
+ .L309_operands:
+@@ -185,3 +197,7 @@
+ r309_last: .skip 2048
+ r309_busy: .skip 1016
+ .section .text
++
++.ifdef KRU_R312_SPARSE
++.include "compiler/ssa/block_slots312.S"
++.endif
+--- a/compiler/ssa/ssa37.S
++++ b/compiler/ssa/ssa37.S
+@@ -5781,6 +5781,17 @@
+  call mapval
+  lea rdx,[rip+copydest]
+  mov dword ptr [rdx+r15*4],eax
++.ifdef KRU_R312_SPARSE
++ cmp byte ptr [rip+r312_block_mode],0
++ je .L312_old_stage
++ cmp eax,r14d
++ je ce_next
++ lea rdx,[rip+r312_copysrc]
++ mov [rdx+r15*4],r14d
++ inc r15d
++ jmp ce_next
++.L312_old_stage:
++.endif
+  mov edi,dword ptr [rip+tempbase]
+  add edi,r15d
+  mov esi,r14d
+@@ -5790,6 +5801,10 @@
+  inc ebx
+  jmp ce_phi
+ ce_commit:
++.ifdef KRU_R312_SPARSE
++ cmp byte ptr [rip+r312_block_mode],0
++ jne r312_commit_edge
++.endif
+  xor ebx,ebx
+ ce_commit_loop:
+  cmp ebx,r15d
+@@ -5841,6 +5856,9 @@
+  mov ecx,16384
+  rep stosb
+ low_fun:
++.ifdef KRU_R312_SPARSE
++ mov byte ptr [rip+r312_block_mode],0
++.endif
+  mov r13d,dword ptr [rip+lf]
+  cmp r13d,dword ptr [rip+nf]
+  jae low_finish
+--- /dev/null
++++ b/stdlib/bytes/ascii.kru
+@@ -0,0 +1,17 @@
++// Arguments are unsigned code values. Classification is ASCII-only.
++// Case conversion leaves every value outside the selected ASCII range intact.
++fn bytes::ascii::lower(c:u32)->u32 {
++    if c >= 65u32 { if c <= 90u32 { ret c + 32u32 } }
++    ret c
++}
++fn bytes::ascii::upper(c:u32)->u32 {
++    if c >= 97u32 { if c <= 122u32 { ret c - 32u32 } }
++    ret c
++}
++// Return 16 for a non-hexadecimal code.
++fn bytes::ascii::hex_value(c:u32)->u32 {
++    if c >= 48u32 { if c <= 57u32 { ret c - 48u32 } }
++    let folded := c | 32u32
++    if folded >= 97u32 { if folded <= 102u32 { ret folded - 87u32 } }
++    ret 16u32
++}
+--- /dev/null
++++ b/stdlib/bytes/crc32.kru
+@@ -0,0 +1,22 @@
++// Incremental reflected CRCs. Start with zero. Each call accepts and returns
++// the finalized checksum, so callers may split a stream at any byte.
++fn bytes::crc32::ieee_byte(previous:u32, octet:u32)->u32 {
++    var x := (previous ^ 4294967295u32) ^ (octet & 255u32)
++    var n := 0u32
++    while n < 8u32 {
++        let mask := 0u32 - (x & 1u32)
++        x = (x >> 1u32) ^ (3988292384u32 & mask)
++        n += 1u32
++    }
++    ret x ^ 4294967295u32
++}
++fn bytes::crc32::castagnoli_byte(previous:u32, octet:u32)->u32 {
++    var x := (previous ^ 4294967295u32) ^ (octet & 255u32)
++    var n := 0u32
++    while n < 8u32 {
++        let mask := 0u32 - (x & 1u32)
++        x = (x >> 1u32) ^ (2197175160u32 & mask)
++        n += 1u32
++    }
++    ret x ^ 4294967295u32
++}
+--- /dev/null
++++ b/stdlib/bytes/packing.kru
+@@ -0,0 +1,7 @@
++// Compose a word from the low eight bits of each argument, in wire order.
++fn bytes::packing::le32(a:u32,b:u32,c:u32,d:u32)->u32 {
++    ret (a & 255u32) | ((b & 255u32) << 8u32) | ((c & 255u32) << 16u32) | ((d & 255u32) << 24u32)
++}
++fn bytes::packing::be32(a:u32,b:u32,c:u32,d:u32)->u32 {
++    ret ((a & 255u32) << 24u32) | ((b & 255u32) << 16u32) | ((c & 255u32) << 8u32) | (d & 255u32)
++}
+--- /dev/null
++++ b/stdlib/math/u32/mean.kru
+@@ -0,0 +1,12 @@
++// Exact unsigned means even when the mathematical sum exceeds the type.
++fn math::u32::mean::floor(a:u32, b:u32)->u32 {
++    ret (a & b) + ((a ^ b) >> 1u32)
++}
++fn math::u32::mean::ceil(a:u32, b:u32)->u32 {
++    ret (a | b) - ((a ^ b) >> 1u32)
++}
++// On a half-integer, round toward the first argument.
++fn math::u32::mean::midpoint(a:u32, b:u32)->u32 {
++    if a <= b { ret a + ((b - a) >> 1u32) }
++    ret a - ((a - b) >> 1u32)
++}
+--- /dev/null
++++ b/stdlib/math/u64/limb.kru
+@@ -0,0 +1,23 @@
++// Carry and borrow inputs use bit zero. Results are always zero or one.
++fn math::u64::limb::add_carry(a:u64,b:u64,carry_in:u64)->u64 {
++    let sum := a + b
++    if sum < a { ret 1u64 }
++    if sum == 18446744073709551615u64 { ret carry_in & 1u64 }
++    ret 0u64
++}
++fn math::u64::limb::sub_borrow(a:u64,b:u64,borrow_in:u64)->u64 {
++    if a < b { ret 1u64 }
++    if a == b { ret borrow_in & 1u64 }
++    ret 0u64
++}
++// Upper half of the exact unsigned 128-bit product, using 32-bit limbs.
++fn math::u64::limb::mul_hi(a:u64,b:u64)->u64 {
++    let mask := 4294967295u64
++    let al := a & mask
++    let ah := a >> 32u64
++    let bl := b & mask
++    let bh := b >> 32u64
++    let t := ah * bl + ((al * bl) >> 32u64)
++    let u := al * bh + (t & mask)
++    ret ah * bh + (t >> 32u64) + (u >> 32u64)
++}
+--- /dev/null
++++ b/stdlib/math/u64/mean.kru
+@@ -0,0 +1,12 @@
++// Exact unsigned means even when the mathematical sum exceeds the type.
++fn math::u64::mean::floor(a:u64, b:u64)->u64 {
++    ret (a & b) + ((a ^ b) >> 1u64)
++}
++fn math::u64::mean::ceil(a:u64, b:u64)->u64 {
++    ret (a | b) - ((a ^ b) >> 1u64)
++}
++// On a half-integer, round toward the first argument.
++fn math::u64::mean::midpoint(a:u64, b:u64)->u64 {
++    if a <= b { ret a + ((b - a) >> 1u64) }
++    ret a - ((a - b) >> 1u64)
++}
+--- a/tests/r308/test_import_inventory.py
++++ b/tests/r308/test_import_inventory.py
+@@ -7,7 +7,8 @@
+ 
+ def census(wd):
+     records=[]
+-    for line in (ROOT/"compiler/resolver165/stdlib308.sha256").read_text().splitlines():
++    inventory="stdlib312.sha256" if (ROOT/".kru-current").resolve().name.startswith("r312-") else "stdlib308.sha256"
++    for line in (ROOT/"compiler/resolver165"/inventory).read_text().splitlines():
+         _,name=line.split()
+         qualified="std::"+name.removesuffix(".kru").replace("/","::")
+         source=wd/"check.kru"
+--- a/tests/r308/test_library.py
++++ b/tests/r308/test_library.py
+@@ -112,7 +112,8 @@
+     # Use a private copy of the resolver and library. Change only this fixture.
+     # Check every installed module matches its pinned snapshot before mutation.
+     generation=(ROOT/".kru-current").resolve()
+-    inventory=(ROOT/"compiler/resolver165/stdlib308.sha256").read_text().splitlines()
++    inventory_name = "stdlib312.sha256" if generation.name.startswith("r312-") else "stdlib308.sha256"
++    inventory=(ROOT/"compiler/resolver165"/inventory_name).read_text().splitlines()
+     assert sorted(p.relative_to(generation/"stdlib").as_posix() for p in (generation/"stdlib").rglob("*.kru"))==[row.split()[1] for row in inventory]
+     for row in inventory:
+         digest,name=row.split()
+--- a/tests/r309/test_capacity.py
++++ b/tests/r309/test_capacity.py
+@@ -169,15 +169,23 @@
+         for i in range(len(inputs)):
+             execute(image,["x"]*i,19)
+             COUNTS["pressure_full_width_results"]+=1
+-    # Guard cases exceed the Machine slot budget and contain an unsupported
+-    # backedge or a surviving merge. The standalone lowering must refuse.
++    # Retain the historical refusal in R311. R312 extends scalar lowering to these graphs.
+     work="fn widebody(n:i32)->i32{var y:=n;"+"y=(y+1)*3;"*64
+     for name,tail in (("loop","while n>y{y+=1;}ret y;}"),("join","if n>7{y+=n;}ret y;}")):
+         src=source(w,"limit_"+name,work+tail+"pub fn main()->i32{ret widebody(17);}")
+         ssa=compile_to(w,"typed-ssa",src,name+".ssa")
+-        r=run([STAGES/"kru-ssa"],data=ssa.read_bytes())
+-        assert r.returncode>0 and b"254 Machine" in r.stderr and not r.stdout,(name,r)
+-        COUNTS["declined_compact_machine_graphs"]+=1
++        stage=STAGES/"kru-ssa"
++        if STAGES.name.startswith("r312-"):
++            previous,=(ROOT/".kru-releases").glob("r311-*/kru-ssa")
++            retained=run([previous],data=ssa.read_bytes())
++            assert retained.returncode>0 and b"254 Machine" in retained.stderr and not retained.stdout
++            now=run([stage],data=ssa.read_bytes())
++            assert now.returncode==0 and now.stdout.startswith(b"KRM") and not now.stderr,(name,now)
++            COUNTS["previously_declined_graphs_lowered"]+=1
++        else:
++            r=run([stage],data=ssa.read_bytes())
++            assert r.returncode>0 and b"254 Machine" in r.stderr and not r.stdout,(name,r)
++            COUNTS["declined_compact_machine_graphs"]+=1
+     # Exercise each side of a large collection of distinct forward edges.
+     rng=random.Random(309311)
+     bad={i for i in range(1,100) if rng.randrange(4)==0}
+--- /dev/null
++++ b/tests/r312/edge_harness.S
+@@ -0,0 +1,51 @@
++/* Development entry point for the exact PHI move scheduler. Input is a count
++ * and (destination, source) byte pairs. The public SSA path filters self-copies. */
++.intel_syntax noprefix
++.global r312_test_edges
++.section .text
++r312_test_edges:
++    xor edi,edi
++    lea rsi,[rip+edge_fixture]
++    mov edx,512
++    xor eax,eax
++    syscall
++    cmp eax,1
++    jl fail
++    movzx r15d,byte ptr [rsi]
++    lea ecx,[r15*2+1]
++    cmp eax,ecx
++    jne fail
++    lea r8,[rip+copydest]
++    lea r9,[rip+r312_copysrc]
++    xor ecx,ecx
++.Lfixture_read:
++    cmp ecx,r15d
++    jae .Lfixture_schedule
++    movzx eax,byte ptr [rsi+rcx*2+1]
++    mov [r8+rcx*4],eax
++    movzx eax,byte ptr [rsi+rcx*2+2]
++    mov [r9+rcx*4],eax
++    inc ecx
++    jmp .Lfixture_read
++.Lfixture_schedule:
++    mov dword ptr [rip+tempbase],254
++    mov dword ptr [rip+mach_capacity],511
++    call .Lfixture_enter
++    mov edx,[rip+nm]
++    shl edx,3
++    lea rsi,[rip+mach]
++    mov edi,1
++    mov eax,1
++    syscall
++    xor edi,edi
++    mov eax,60
++    syscall
++.Lfixture_enter:
++    push rbx
++    push r12
++    push r13
++    push r14
++    push r15
++    jmp r312_commit_edge
++.section .bss
++edge_fixture: .skip 512
+--- /dev/null
++++ b/tests/r312/library_smoke.kru
+@@ -0,0 +1,16 @@
++use std::bytes::ascii as ascii;
++use std::bytes::packing as pack;
++use std::bytes::crc32 as crc;
++use std::math::u32::mean as m32;
++use std::math::u64::mean as m64;
++use std::math::u64::limb as limb;
++pub fn main(n:i32)->i32{
++  let code := cast<u32>(n) + 64u32;
++  assert_equal(ascii::hex_value(code),10u32);
++  assert_equal(pack::be32(255u32,0u32,0u32,code),4278190145u32);
++  assert_equal(crc::ieee_byte(0u32,code),3554254475u32);
++  assert_equal(m32::midpoint(1u32,0u32),1u32);
++  assert_equal(m64::ceil(0u64,18446744073709551615u64),9223372036854775808u64);
++  assert_equal(limb::mul_hi(18446744073709551615u64,18446744073709551615u64),18446744073709551614u64);
++  ret 19;
++}
+--- /dev/null
++++ b/tests/r312/test_allocator.py
+@@ -0,0 +1,132 @@
++"""Compare complete images and computed values across sparse and dense interference graphs."""
++import argparse
++from collections import Counter
++import json
++import os
++from pathlib import Path
++import random
++import shutil
++import struct
++import subprocess
++import sys
++import tempfile
++
++ROOT = Path(__file__).resolve().parents[2]
++sys.path.insert(0, str(ROOT/'tests/r136'))
++import model
++import independent_compare
++OLD, = (ROOT/'.kru-releases').glob('r311-*/kru-machine')
++CURRENT = ROOT/'.kru-current/kru-machine'
++MODELS = ('qemu64','Conroe','Nehalem','Haswell-noTSX','Opteron_G3,-misalignsse')
++
++
++def invoke(cmd, data=None):
++    return subprocess.run(cmd,input=data,capture_output=True,timeout=25)
++
++
++def remap(records, size, seed):
++    # Preserve ABI argument v0. Jump targets are instruction indices.
++    rng=random.Random(seed)
++    ids=[63,64,127,128,191,192,254]
++    rest=[i for i in range(1,255) if i not in ids]
++    rng.shuffle(rest)
++    ids += rest
++    m=[0,*ids[:size-1]]
++    def field(v):
++        return m[v] if v else 0
++    return [(op,field(d),field(a),field(b),imm) for op,d,a,b,imm in records]
++
++
++def pressure(count):
++    rec=[]
++    for i in range(1,count+1):
++        rec.append((2,i,0,i-1,0))
++    rec.append((1,251,0,0,0))
++    for i in range(count,0,-1):
++        rec.append((27,251,251,i,0))
++    rec.append((6,251,0,0,0))
++    return rec
++
++
++def fullword_packet(records, x, expected):
++    # Wrap a typed model program in an independently checked complete-word main.
++    # The original KRMACH31 format accepts the common scalar operation subset.
++    def word(dst,tmp,n):
++        return [(25,dst,0,0,((n+(1<<31))>>32)&0xffffffff),(1,tmp,0,0,n&0xffffffff),(2,dst,dst,tmp,0)]
++    main = word(0,1,x)+[(5,2,1,0,1)]+word(0,1,expected)+[(9,2,2,0,0),(6,2,0,0,0)]
++    base=len(main)
++    body=[(op,d,a,b,k+base if op in (7,8) else k) for op,d,a,b,k in records]
++    desc=struct.pack('<HHB3xHHB3x',0,base,0,base,len(body),1)
++    return b'KRMACH31'+struct.pack('<II',2,base+len(body))+desc+b''.join(struct.pack('<4BI',*r) for r in main+body)
++
++
++def image(packet, flags=()):
++    ref=invoke([OLD,*flags],packet)
++    new=invoke([CURRENT,*flags],packet)
++    assert ref.returncode==new.returncode==0 and not ref.stderr and not new.stderr
++    assert ref.stdout==new.stdout and new.stdout.startswith(b'\x7fELF')
++    return new.stdout
++
++
++def check(w, guest):
++    counts=Counter()
++    out=w/'image'
++    rng=random.Random(312)
++    seeds=[0,1,2**63-1,2**63,2**64-1]+[rng.getrandbits(64) for _ in range(9)]
++    for index in range(48):
++        records,n=model.make(index)
++        for sparse in (False,True):
++            body=remap(records,n,index) if sparse else records
++            packet=model.encode(body,255 if sparse else n)
++            data=image(packet)
++            assert image(packet,['--compact'])[176:]==data[512:]
++            counts['mode_image_comparisons']+=2
++            out.write_bytes(data)
++            result=invoke([sys.executable,ROOT/'tests/r136/model.py','--execute',out,'--seeds',json.dumps(seeds)])
++            assert result.returncode==0 and not result.stderr
++            assert json.loads(result.stdout)==[model.reference(body,x) for x in seeds]
++            counts['loop_full_width_results']+=len(seeds)
++    for n in (1,4,5,6,15,16,17,31,32,63,64,65,95,127,128,129,191,192,193,240):
++        body=pressure(n)
++        for j in range(3):
++            x=seeds[(j+n)%len(seeds)]
++            expected=model.reference(body,x)
++            packet=fullword_packet(body,x,expected if j!=2 else expected^(1<<47))
++            data=image(packet,['--compact'])
++            out.write_bytes(data)
++            out.chmod(0o755)
++            r=invoke([out])
++            assert (r.returncode,r.stdout,r.stderr)==(1 if j!=2 else 0,b'',b''),(n,j,r)
++            counts['pressure_cases']+=1
++            if guest and j==0 and n in (5,6,64,128,192,240):
++                for cpu in MODELS:
++                    r=invoke([guest,'-cpu',cpu,CURRENT,'--compact'],packet)
++                    assert (r.returncode,r.stdout,r.stderr)==(0,data,b'')
++                    r=invoke([guest,'-cpu',cpu,out])
++                    assert (r.returncode,r.stdout,r.stderr)==(1,b'',b'')
++                    counts['guest_rebuild_and_execute']+=1
++    # Compare typed CALL-capable and leaf frames, branch joins and different widths.
++    for kind in independent_compare.KINDS:
++        for bank in ('caller','callee'):
++            for mode in ('return','fused','live'):
++                for mutable in (False,True):
++                    packet=independent_compare.wire(kind,5,bank,mode,-129,mutable)
++                    image(packet)
++                    counts['typed_cfg_image_comparisons']+=1
++    for packet in (b'',b'KRMACH31',model.encode([(11,3,252,0,0),(6,3,0,0,0)],255),
++                   model.encode([(7,0,0,0,300)],1)):
++        r=invoke([CURRENT],packet)
++        old=invoke([OLD],packet)
++        assert r.returncode==old.returncode>0 and r.stdout==old.stdout==b'' and r.stderr==old.stderr
++        counts['invalid_machine_rejections']+=1
++    return counts
++
++
++if __name__=='__main__':
++    parser=argparse.ArgumentParser(description=__doc__)
++    parser.add_argument('--qemu',action='store_true')
++    args=parser.parse_args()
++    guest=(os.getenv('KRU_QEMU_X86_64') or shutil.which('qemu-x86_64')) if args.qemu else None
++    if args.qemu and not guest: parser.error('qemu-x86_64 required')
++    with tempfile.TemporaryDirectory(prefix='kru312-allocator-') as temp:
++        print(json.dumps(check(Path(temp),guest),indent=2))
+--- /dev/null
++++ b/tests/r312/test_cfg.py
+@@ -0,0 +1,162 @@
++"""Exercise capacity-only CFG lowering and the exact PHI parallel transfer scheduler."""
++import argparse
++from collections import Counter
++import itertools
++import json
++import os
++from pathlib import Path
++import random
++import shutil
++import struct
++import subprocess
++import tempfile
++
++ROOT=Path(__file__).resolve().parents[2]
++KRU=ROOT/'kru'
++OLD,=(ROOT/'.kru-releases').glob('r311-*/kru-ssa')
++MODELS=('qemu64','Conroe','Nehalem','Haswell-noTSX','Opteron_G3,-misalignsse')
++MASK=(1<<32)-1
++
++
++def run(args,data=None,env=None):
++    return subprocess.run(args,input=data,capture_output=True,timeout=30,env=env)
++
++
++def must(cmd,env=None):
++    r=run(cmd,env=env)
++    assert (r.returncode,r.stdout,r.stderr)==(0,b'',b''),(cmd,r)
++
++
++def schedule(w):
++    src=w/'harness.S'
++    src.write_text('.include "compiler/ssa/ssa37.S"\n.include "tests/r312/edge_harness.S"\n')
++    obj=w/'harness.o';exe=w/'harness'
++    must(['as','--64','--defsym','KRU_R309_CAPACITY=1','--defsym','KRU_R312_SPARSE=1','-I',ROOT,'-o',obj,src])
++    must(['ld','-e','r312_test_edges','-o',exe,obj])
++    rng=random.Random(31285)
++    jobs=[]
++    for n in range(1,7):
++        for perm in itertools.permutations(range(n)):jobs.append(list(enumerate(perm)))
++    for n in (8,15,63,64,127,128,192,240):
++        for _ in range(8):
++            targets=rng.sample(range(254),n)
++            jobs.append([(d,rng.choice(targets)) for d in targets])
++    old=[rng.getrandbits(64) for _ in range(255)]
++    longest=0;cyclic=0
++    for pairs in jobs:
++        pairs=[(d,s) for d,s in pairs if d!=s]
++        data=bytes([len(pairs),*(x for pair in pairs for x in pair)])
++        r=run([exe],data)
++        assert r.returncode==0 and not r.stderr
++        state=old.copy();want=old.copy()
++        for d,s in pairs:want[d]=old[s]
++        count=0
++        for op,d,s,b,v in struct.iter_unpack('<4BI',r.stdout):
++            assert op==11 and b==v==0 and max(d,s)<=254
++            state[d]=state[s];count+=1
++        assert state[:254]==want[:254] and len(pairs)<=count<=len(pairs)*2
++        longest=max(longest,count);cyclic+=count>len(pairs)
++    return {'simultaneous_move_sets':len(jobs),'sets_requiring_cycle_scratch':cyclic,'maximum_emitted_moves':longest}
++
++
++def make(nsteps,shape):
++    rng=random.Random(nsteps+3127)
++    vals=[rng.randrange(1,128) for _ in range(nsteps)]
++    pre='fn calculate(n:u32)->u32{var a:=n;var b:=n+99u32;var c:=n+777u32;var x:=n;'
++    pre+=''.join(f'x=(x+{k}u32)*3u32;\n' for k in vals)
++    if shape=='nested':
++        body='var i:=0u32;while i<n{var j:=0u32;while j<i{let t:=a;a=b;b=c;c=t^x;j+=1u32;}i+=1u32;}'
++    elif shape=='diamond':
++        body='if (n&1u32)==0u32{a=x^b;b=c+x;}else{b=x^c;a=b+7u32;}if n>3u32{c=a^b;}'
++    else:
++        body='var i:=0u32;while i<n{if (i&1u32)==0u32{let t:=a;a=b;b=t;}else{let t:=b;b=c;c=t;}i+=1u32;}'
++    prefix=pre+body+'ret ((a*3u32+b)*5u32+c)^x;}\n'
++    checks=[]
++    for n in range(1,9):
++        a=n;b=n+99;c=n+777;x=n
++        for k in vals:x=((x+k)*3)&MASK
++        if shape=='nested':
++            for i in range(n):
++                for _ in range(i):a,b,c=b,c,a^x
++        elif shape=='diamond':
++            if n%2==0:a,b=x^b,(c+x)&MASK
++            else:b=x^c;a=(b+7)&MASK
++            if n>3:c=a^b
++        else:
++            for i in range(n):
++                if i%2==0:a,b=b,a
++                else:b,c=c,b
++        value=(((a*3+b)*5+c)&MASK)^x
++        checks.append(f'if n=={n}{{assert_equal(v,{value}u32);ret 19;}}')
++    return prefix+'pub fn main(n:i32)->i32{let v:=calculate(cast<u32>(n));'+''.join(checks)+'ret 97;}'
++
++
++def mixed(w):
++    # Long u32 prefix forces slot reuse. A u64 rotation crosses a loop
++    # backedge and a conditional checked narrowing must still trap.
++    chunks=['fn mixed(n:i32)->u64{var x:=cast<u32>(n);']
++    for i in range(68):
++        chunks.append(f'x=(x+{i+1}u32)*3u32;')
++    chunks.append('var a:=18364758544493064720u64;var b:=9223372036854775809u64;var i:=0i32;')
++    chunks.append('while i<n{let t:=a;a=b;b=t^cast<u64>(x);i+=1;}')
++    chunks.append('if n==6{ret cast<u64>(cast<u32>(a));}ret a^(b+cast<u64>(x));}')
++    want=[]
++    for n in range(1,7):
++        x=n
++        for i in range(68):x=((x+i+1)*3)&MASK
++        a=18364758544493064720;b=9223372036854775809
++        for _ in range(n):a,b=b,a^x
++        want.append(a^((b+x)&((1<<64)-1)))
++    chunks.append('pub fn main(n:i32)->i32{let x:=mixed(n);')
++    for n,val in enumerate(want[:5],1):
++        chunks.append(f'if n=={n}{{assert_equal(x,{val}u64);ret 19;}}')
++    chunks.append('ret 97;}')
++    src=w/'mixed.kru';src.write_text('\n'.join(chunks))
++    ir=w/'mixed.ssa';must([KRU,'typed-ssa',src,ir])
++    old=run([OLD],ir.read_bytes())
++    assert old.returncode>0 and b'254 Machine' in old.stderr
++    for mode,env in [('build',None),('unified-build',dict(os.environ,KRU_FUSED='0'))]:
++        exe=w/('mixed-'+mode)
++        must([KRU,mode,'--compact',src,exe],env)
++        if mode=='build':base=exe.read_bytes()
++        else:assert exe.read_bytes()==base
++        for n in range(1,7):
++            r=run([exe,*(['x']*(n-1))])
++            assert (r.returncode,r.stdout,r.stderr)==((101,b'',b'kru: invalid integer operation\n') if n==6 else (19,b'',b'')),(n,r)
++    return {'mixed_width_valid_results':10,'checked_narrowing_traps':2}
++
++
++def check(w,guest):
++    counts=Counter()
++    for shape in ('diamond','swaps','nested'):
++        for nsteps in (65,70,75):
++            sub=w/(shape+str(nsteps));sub.mkdir();src=sub/'case.kru';src.write_text(make(nsteps,shape))
++            ssa=sub/'ir';must([KRU,'typed-ssa',src,ssa])
++            old=run([OLD],ssa.read_bytes())
++            assert old.returncode>0 and b'254 Machine' in old.stderr and not old.stdout,(shape,nsteps,old)
++            for name,env in [('build',None),('unified-build',dict(os.environ,KRU_FUSED='0'))]:
++                out=sub/name;must([KRU,name,src,out],env)
++                if name=='build':ref=out.read_bytes()
++                else:assert out.read_bytes()==ref
++                for n in range(1,9):
++                    r=run([out,*(['x']*(n-1))])
++                    assert (r.returncode,r.stdout,r.stderr)==(19,b'',b''),(shape,nsteps,n,r)
++                    counts['cfg_full_width_executions']+=1
++                if guest and name=='build' and nsteps==70:
++                    for cpu in MODELS:
++                        for n in (1,8):
++                            r=run([guest,'-cpu',cpu,out,*(['x']*(n-1))])
++                            assert (r.returncode,r.stdout,r.stderr)==(19,b'',b'')
++                            counts['cfg_guest_full_width_executions']+=1
++            counts['r311_rejections_now_lowered']+=1
++    return dict(counts,**schedule(w),**mixed(w))
++
++
++if __name__=='__main__':
++    p=argparse.ArgumentParser(description=__doc__)
++    p.add_argument('--qemu',action='store_true')
++    a=p.parse_args()
++    guest=(os.getenv('KRU_QEMU_X86_64') or shutil.which('qemu-x86_64')) if a.qemu else None
++    if a.qemu and not guest:p.error('qemu-x86_64 required')
++    with tempfile.TemporaryDirectory(prefix='kru312-cfg-') as d:
++        print(json.dumps(check(Path(d),guest),indent=2))
+--- /dev/null
++++ b/tests/r312/test_library.py
+@@ -0,0 +1,168 @@
++"""Public, full-width independent oracles for byte handling and integer primitives."""
++import argparse
++from collections import Counter, defaultdict
++import itertools
++import json
++import os
++from pathlib import Path
++import random
++import shutil
++import subprocess
++import tempfile
++import zlib
++
++ROOT=Path(__file__).resolve().parents[2]
++CLI=ROOT/'kru'
++MASK=(1<<64)-1
++MODELS=('qemu64','Conroe','Nehalem','Haswell-noTSX','Opteron_G3,-misalignsse')
++MODULES={'ascii':('bytes::ascii',32),'pack':('bytes::packing',32),'crc':('bytes::crc32',32),
++         'm32':('math::u32::mean',32),'m64':('math::u64::mean',64),'limb':('math::u64::limb',64)}
++
++
++def crc32c(data, initial=0):
++    # MSB-first reference with the normal polynomial, independent of the
++    # reflected shift/mask implementation in the public library.
++    def reverse(n,bits):
++        return int(f'{n:0{bits}b}'[::-1],2)
++    reg=reverse(initial^0xffffffff,32)
++    for b in data:
++        reg ^= reverse(b,8)<<24
++        for _ in range(8):
++            reg=((reg<<1)^(0x1edc6f41 if reg>>31 else 0))&0xffffffff
++    return reverse(reg,32)^0xffffffff
++
++
++def cases():
++    rng=random.Random(31213)
++    groups=defaultdict(list)
++    def add(mod,name,args,answer):
++        groups[mod].append((name,tuple(args),answer))
++    for c in [*range(256),256,257,0x110000,0x80000041,0xffffffff]:
++        byte=bytes([c]) if c<256 else None
++        for name in ('lower','upper'):
++            answer=getattr(byte,name)()[0] if byte else c
++            add('ascii',name,[c],answer)
++        add('ascii','hex_value',[c],int(chr(c),16) if c<128 and chr(c) in '0123456789abcdefABCDEF' else 16)
++    for a in [(0,0,0,0),(255,255,255,255),(0x1234,0xff00,0x1337,0x800000ff),
++              *(tuple(255 if i==j else 0 for i in range(4)) for j in range(4)),
++              *(tuple(rng.getrandbits(32) for _ in range(4)) for _ in range(100))]:
++        b=bytes(v&255 for v in a)
++        for order,name in [('little','le32'),('big','be32')]:
++            add('pack',name,a,int.from_bytes(b,order))
++    assert crc32c(b'123456789')==0xe3069283 and zlib.crc32(b'123456789')==0xcbf43926
++    for b in range(256):
++        for seed in (0,rng.getrandbits(32)):
++            val=b|(rng.getrandbits(24)<<8)
++            add('crc','ieee_byte',(seed,val),zlib.crc32(bytes([b]),seed))
++            add('crc','castagnoli_byte',(seed,val),crc32c(bytes([b]),seed))
++    for bits,key in [(32,'m32'),(64,'m64')]:
++        mask=(1<<bits)-1;half=1<<(bits-1)
++        vals=[0,1,2,3,127,128,255,half-1,half,half+1,mask-2,mask-1,mask]
++        pairs=list(itertools.product(vals,repeat=2))+[(rng.getrandbits(bits),rng.getrandbits(bits)) for _ in range(128)]
++        for a,b in pairs:
++            add(key,'floor',(a,b),(a+b)//2)
++            add(key,'ceil',(a,b),(a+b+1)//2)
++            add(key,'midpoint',(a,b),(a+b+(a>b))//2)
++    vals=[0,1,2,(1<<31)-1,(1<<32)-1,1<<32,(1<<32)+1,(1<<63)-1,1<<63,MASK-1,MASK]
++    for a,b in [*itertools.product(vals,repeat=2),*((rng.getrandbits(64),rng.getrandbits(64)) for _ in range(160))]:
++        add('limb','mul_hi',(a,b),(a*b)>>64)
++        for c in (0,1,rng.getrandbits(64)):
++            add('limb','add_carry',(a,b,c),(a+b+(c&1))>>64)
++            add('limb','sub_borrow',(a,b,c),int(a<b+(c&1)))
++    return groups
++
++
++def compile_run(w,source,mode='build',flags=(),guest=None):
++    src=w/'case.kru';out=w/'case.elf'
++    src.write_text(source)
++    p=subprocess.run([CLI,mode,*flags,src,out],capture_output=True,timeout=30)
++    assert (p.returncode,p.stdout,p.stderr)==(0,b'',b''),(mode,source[:750],p.stderr)
++    data=out.read_bytes()
++    def execute(cmd):
++        r=subprocess.run(cmd,capture_output=True,timeout=15)
++        assert (r.returncode,r.stdout,r.stderr)==(19,b'',b''),(cmd,r,source)
++    execute([out])
++    if guest:
++        for cpu in MODELS:execute([guest,'-cpu',cpu,out])
++    out.unlink()
++    return data
++
++
++def streams(w,guest):
++    n=0
++    # Chunk boundaries cross byte, word and page-size counts. An LCG emits
++    # bytes at runtime. Each boundary is compared with an independent oracle.
++    for seed,previous in [(0,0),(1,0xffffffff),(0xdeadbeef,0x13579bdf)]:
++        source=['use std::bytes::crc32 as c;',
++                f'pub fn main(n:i32)->i32{{var x:={seed}u32+cast<u32>(n-1);var i:=0u32;',
++                f'var a:={previous}u32;var b:={previous}u32;']
++        x=seed;data=bytearray()
++        for end in (0,1,7,8,9,255,256,257,4095,4096,4097):
++            while len(data)<end:
++                x=(x*1664525+1013904223)&0xffffffff
++                data.append(x>>24)
++            source.extend([f'while i<{end}u32{{x=x*1664525u32+1013904223u32;',
++                           'let byte:=x>>24u32;a=c::ieee_byte(a,byte);b=c::castagnoli_byte(b,byte);i+=1u32;}',
++                           f'assert_equal(a,{zlib.crc32(data,previous)}u32);assert_equal(b,{crc32c(data,previous)}u32);'])
++            n+=2
++        source.append('ret 19;}')
++        compile_run(w,'\n'.join(source),'unified-build',['--compact'],guest)
++    return n
++
++
++def verify(w,guest):
++    counts=Counter()
++    for key,rows in cases().items():
++        path,bits=MODULES[key]
++        for start in range(0,len(rows),10):
++            group=rows[start:start+10]
++            head=f'use std::{path} as m;\npub fn main(n:i32)->i32{{let d:=cast<u{bits}>(n-1);'
++            lines=[]
++            for name,args,expected in group:
++                fields=[f'({args[0]}u{bits} ^ d)',*(f'{v}u{bits}' for v in args[1:])]
++                lines.append(f'assert_equal(m::{name}('+','.join(fields)+f'),{expected}u{bits});')
++            src='\n'.join([head,*lines,'ret 19;}'])
++            mode='unified-build' if start%20 else 'build'
++            flags=['--compact'] if start%30 else []
++            data=compile_run(w,src,mode,flags,guest if start==0 else None)
++            if start==0:
++                # Changing one full-width answer must trap with a diagnostic.
++                wrong=group[0][2]^(1<<(bits-1))
++                bad=src.replace(f'),{group[0][2]}u{bits});',f'),{wrong}u{bits});',1)
++                (w/'bad.kru').write_text(bad);out=w/'bad.elf'
++                p=subprocess.run([CLI,'build',w/'bad.kru',out],capture_output=True,timeout=30)
++                assert p.returncode==0 and not p.stdout and not p.stderr,p
++                p=subprocess.run([out],capture_output=True,timeout=10)
++                assert p.returncode==101 and p.stderr and not p.stdout,p
++                out.unlink()
++                counts['high_bit_mutations_trapped']+=1
++                assert compile_run(w,src,'build' if mode=='unified-build' else 'unified-build',flags)==data
++            counts[key+'_oracle_results']+=len(group)
++            counts['public_source_batches']+=1
++    counts['stream_checkpoint_results']=streams(w,guest)
++    # A two-limb addition and subtraction chain checks both limbs and carry/borrow.
++    rng=random.Random(31234)
++    for _ in range(20):
++        x,y=[rng.getrandbits(128) for _ in range(2)]
++        a,b=x&MASK,y&MASK;hi,hj=x>>64,y>>64
++        src=f'''use std::math::u64::limb as l;
++pub fn main(n:i32)->i32{{let a:={a}u64^cast<u64>(n-1);let b:={b}u64;
++let hi:={hi}u64;let hj:={hj}u64;
++let carry:=l::add_carry(a,b,0u64);let borrow:=l::sub_borrow(a,b,0u64);
++assert_equal(a+b,{(x+y)&MASK}u64);assert_equal(hi+hj+carry,{((x+y)>>64)&MASK}u64);
++assert_equal(l::add_carry(hi,hj,carry),{(x+y)>>128}u64);
++assert_equal(a-b,{(x-y)&MASK}u64);assert_equal(hi-hj-borrow,{((x-y)>>64)&MASK}u64);
++assert_equal(l::sub_borrow(hi,hj,borrow),{int(x<y)}u64);ret 19;}}'''
++        compile_run(w,src)
++        counts['chained_128bit_checks']+=6
++    return dict(counts)
++
++
++if __name__=='__main__':
++    p=argparse.ArgumentParser(description=__doc__)
++    p.add_argument('--qemu',action='store_true')
++    args=p.parse_args()
++    guest=(os.getenv('KRU_QEMU_X86_64') or shutil.which('qemu-x86_64')) if args.qemu else None
++    if args.qemu and not guest:p.error('qemu-x86_64 required')
++    with tempfile.TemporaryDirectory(prefix='kru312-libs-') as d:
++        print(json.dumps(verify(Path(d),guest),indent=2))
+--- /dev/null
++++ b/tools/development/audit_r312.py
+@@ -0,0 +1,52 @@
++#!/usr/bin/env python3
++"""Clean-extract, verify, rebuild thirteen images and execute the complete gate.
++Usage: audit_r312.py ARCHIVE.zip NEW_EMPTY_PARENT AUDIT.json [--full]
++"""
++from pathlib import Path,PurePosixPath
++import hashlib,json,os,re,stat,subprocess,sys,zipfile
++
++def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
++
++def main():
++ archive=Path(sys.argv[1]).resolve();dest=Path(sys.argv[2]).resolve();report=Path(sys.argv[3]).resolve();full='--full' in sys.argv[4:]
++ if dest.exists():raise SystemExit('clean destination must not exist')
++ dest.mkdir(parents=True)
++ with zipfile.ZipFile(archive) as z:
++  assert z.testzip() is None
++  for i in z.infolist():
++   rel=PurePosixPath(i.filename)
++   if rel.is_absolute() or '..' in rel.parts:raise ValueError('unsafe archive member')
++   p=dest/rel;p.parent.mkdir(parents=True,exist_ok=True);mode=i.external_attr>>16
++   if stat.S_ISLNK(mode):p.symlink_to(os.fsdecode(z.read(i)))
++   elif i.is_dir():p.mkdir(exist_ok=True);p.chmod(mode&0o777)
++   else:p.write_bytes(z.read(i));p.chmod(mode&0o777)
++ roots=list(dest.iterdir());assert len(roots)==1 and roots[0].is_dir();root=roots[0]
++ for d,ds,fs in os.walk(root,followlinks=False):
++  for n in ds+fs:
++   p=Path(d)/n
++   if p.is_symlink():assert p.resolve().is_relative_to(root),'escaping link'
++ env=os.environ.copy();env['PYTHONDONTWRITEBYTECODE']='1'
++ report.with_suffix('.log').write_text('')
++ def run(args,timeout=1200):
++  print('$ '+' '.join(args),flush=True)
++  with report.with_suffix('.log').open('a') as log:
++   log.write('$ '+' '.join(args)+'\n');log.flush()
++   p=subprocess.run(args,cwd=root,env=env,stdout=log,stderr=subprocess.STDOUT,timeout=timeout)
++  if p.returncode:raise RuntimeError((args,p.returncode,str(report.with_suffix('.log'))))
++ run([sys.executable,'tools/development/verify_tree.py'])
++ names=['kru','kru-wide180','kru-phi-copies','kru-phi-edge-lower','kru-phi-machine','kru-phi-cfg-link','kru-ssa-machine','kru-stdlib-resolver','kru-source','kru-fused','kru-ssa','kru-machine','kru-link']
++ generation=(root/'.kru-current').resolve();before={n:sha(generation/n) for n in names}
++ run(['sh','tools/development/rebuild_r312.sh'])
++ aftergen=(root/'.kru-current').resolve();after={n:sha(aftergen/n) for n in names}
++ assert before==after and generation.name==aftergen.name,'nonreproducible native rebuild'
++ run(['sh','tools/development/run_r312_checks.sh','--full' if full else '--quick'])
++ run([sys.executable,'tools/development/verify_tree.py'])
++ meta=json.loads((root/'KIT.json').read_text())
++ summary=report.with_suffix('.log').read_text()
++ verified=re.findall(r'^Verified (\d+) manifest files and (\d+) native pin/inventory references\.$',summary,re.M)
++ hashes=len((root/'SHA256SUMS').read_text().splitlines())
++ assert len(verified)>=2 and all(int(h)==hashes and int(n)==int(verified[0][1]) for h,n in verified)
++ result={'release':'R312','archive':archive.name,'archive_bytes':archive.stat().st_size,'archive_sha256':sha(archive),'zip_integrity':'passed','clean_extraction':'passed','manifest_hash_records':hashes,'symbolic_links_verified':meta['symlink_count'],'native_pin_inventory_references_verified':int(verified[-1][1]),'native_rebuild':'thirteen executables byte-identical; same generation selected','generation':generation.name,'executables':{n:{'sha256':before[n],'bytes':(generation/n).stat().st_size} for n in names},'regression_mode':'full' if full else 'quick','regressions':'passed','retirement_gate':'BLOCKED','all_competitor_performance_gate':'BLOCKED'}
++ report.write_text(json.dumps(result,indent=2)+'\n')
++ print(json.dumps(result,indent=2))
++if __name__=='__main__':main()
+--- a/tools/development/build_fused.py
++++ b/tools/development/build_fused.py
+@@ -8,11 +8,12 @@
+ from pathlib import Path
+ import subprocess, sys
+ root = Path(__file__).resolve().parents[2]
+-layout_mode = sys.argv[1:2] == ['--layout-release']
++sparse_mode = sys.argv[1:2] == ['--sparse-release']
++layout_mode = sparse_mode or sys.argv[1:2] == ['--layout-release']
+ accumulator_mode = layout_mode or sys.argv[1:2] == ['--accumulator-release']
+ release_mode = accumulator_mode or sys.argv[1:2] == ['--capacity-release']
+ if sys.argv[1:] and not (release_mode and len(sys.argv) == 3):
+-    raise SystemExit('usage: build_fused.py [--capacity-release|--accumulator-release|--layout-release OUTPUT_DIR]')
++    raise SystemExit('usage: build_fused.py [--capacity-release|--accumulator-release|--layout-release|--sparse-release OUTPUT_DIR]')
+ out = Path(sys.argv[2]).resolve() if release_mode else root/'build/fused-dev'
+ out.mkdir(parents=True, exist_ok=True)
+ parts={'front':'compiler/frontend/source37.S','ssa':'compiler/ssa/ssa37.S','machine':'compiler/machine/machine37.S'}
+@@ -31,6 +32,8 @@
+         source = '.set KRU_R310_ACCUMULATOR, 1\n' + source
+     if layout_mode and name == 'machine':
+         source = '.set KRU_R311_LAYOUT, 1\n' + source
++    if sparse_mode and name in ('machine', 'ssa'):
++        source = '.set KRU_R312_SPARSE, 1\n' + source
+     assembly=out/f'{name}.S'
+     assembly.write_text(source)
+     subprocess.run(['as','--64','-I',str(root),'-o',str(out/f'{name}.o'),str(assembly)],check=True)
+--- /dev/null
++++ b/tools/development/check_r312_patch.py
+@@ -0,0 +1,72 @@
++#!/usr/bin/env python3
++"""Apply the source delta to exact R311, then rebuild and compare all images.
++
++Usage: check_r312_patch.py BASE.zip PATCH NEW_PARENT REPORT.json
++Generated release evidence and manifests are deliberately outside patch scope.
++"""
++from pathlib import Path, PurePosixPath
++import hashlib, json, os, stat, subprocess, sys, zipfile
++
++ROOT = Path(__file__).resolve().parents[2]
++BASE_SHA = 'aa05282044929942513a29282f4a23f7c5df41b084965b9cd5caeb2727b5138d'
++NAMES = ['kru', 'kru-wide180', 'kru-phi-copies', 'kru-phi-edge-lower',
++         'kru-phi-machine', 'kru-phi-cfg-link', 'kru-ssa-machine','kru-stdlib-resolver','kru-source','kru-fused','kru-ssa','kru-machine','kru-link']
++
++def sha(path):
++    return hashlib.sha256(path.read_bytes()).hexdigest()
++
++def main():
++    archive, patch, dest, report = [Path(s).resolve() for s in sys.argv[1:]]
++    assert sha(archive) == BASE_SHA, 'wrong baseline archive'
++    assert not dest.exists(), 'clean destination must not exist'
++    dest.mkdir(parents=True)
++    with zipfile.ZipFile(archive) as z:
++        assert z.testzip() is None
++        for i in z.infolist():
++            rel = PurePosixPath(i.filename)
++            assert not rel.is_absolute() and '..' not in rel.parts
++            p = dest / rel
++            p.parent.mkdir(parents=True, exist_ok=True)
++            mode = i.external_attr >> 16
++            if stat.S_ISLNK(mode):
++                p.symlink_to(os.fsdecode(z.read(i)))
++            elif i.is_dir():
++                p.mkdir(exist_ok=True)
++                p.chmod(mode & 0o777)
++            else:
++                p.write_bytes(z.read(i))
++                p.chmod(mode & 0o777)
++    roots = list(dest.iterdir())
++    assert len(roots) == 1 and roots[0].is_dir()
++    root = roots[0]
++    for p in root.rglob('*'):
++        if p.is_symlink():
++            assert p.resolve().is_relative_to(root), 'escaping baseline link'
++    logs = []
++    env = dict(os.environ, PYTHONDONTWRITEBYTECODE='1')
++    def run(args):
++        p = subprocess.run(args, cwd=root, env=env, capture_output=True, timeout=180)
++        logs.append('$ ' + ' '.join(map(str, args)) + '\n' +
++                    p.stdout.decode(errors='replace') + p.stderr.decode(errors='replace'))
++        report.with_suffix('.log').write_text('\n\n'.join(logs))
++        assert p.returncode == 0, (args, p.returncode, p.stderr[-1000:])
++    run(['patch', '--dry-run', '-p1', '-i', str(patch)])
++    run(['patch', '-p1', '-i', str(patch)])
++    run(['sh', 'tools/development/rebuild_r312.sh'])
++    expected = (ROOT / '.kru-current').resolve()
++    actual = (root / '.kru-current').resolve()
++    hashes = {n: sha(actual / n) for n in NAMES}
++    assert hashes == {n: sha(expected / n) for n in NAMES}
++    assert actual.name == expected.name
++    result = {
++        'release': 'R312', 'baseline_archive_sha256': BASE_SHA,
++        'patch_sha256': sha(patch), 'dry_run': 'passed', 'apply': 'passed',
++        'native_rebuild': 'all thirteen executables byte-identical to final R312 generation',
++        'selected_generation': actual.name, 'executables': hashes,
++        'scope': 'text-source patch; generated release evidence/manifests are distributed separately in the kit',
++    }
++    report.write_text(json.dumps(result, indent=2) + '\n')
++    print(json.dumps(result, indent=2))
++
++if __name__ == '__main__':
++    main()
+--- /dev/null
++++ b/tools/development/generate_r312_manifest.py
+@@ -0,0 +1,39 @@
++#!/usr/bin/env python3
++"""Offline R312 manifest and R312-generation link inventory.
++
++This is an unsigned integrity consistency audit, not a signature.
++"""
++import hashlib,json,os,stat
++from pathlib import Path
++root=Path(__file__).resolve().parents[2]
++# verify_tree.py selects this link inventory for the active R312 generation.
++skip={'SHA256SUMS','KIT.json','R312_SYMLINKS.json'}
++
++def hash_file(p):
++ h=hashlib.sha256()
++ with p.open('rb') as f:
++  for b in iter(lambda:f.read(1024*1024),b''):h.update(b)
++ return h.hexdigest()
++
++def main():
++ files=[];links={}
++ for dirname,dirs,names in os.walk(root,followlinks=False):
++  dirs[:]=sorted(x for x in dirs if x!='__pycache__')
++  for name in sorted([*dirs,*names]):
++   p=Path(dirname)/name;rel=p.relative_to(root).as_posix()
++   if p.is_symlink():links[rel]=os.readlink(p)
++   elif p.is_file() and rel not in skip:
++    if name.endswith(('.pyc','.pyo')) or name.startswith('.candidate.'):
++     raise ValueError(f'unclean build artifact found: {rel}')
++    files.append({'path':rel,'bytes':p.stat().st_size,'mode':stat.S_IMODE(p.stat().st_mode),'sha256':hash_file(p)})
++ files.sort(key=lambda x:x['path'])
++ linkfile=root/'R312_SYMLINKS.json'
++ linkfile.write_text(json.dumps(dict(sorted(links.items())),indent=2,sort_keys=True)+'\n')
++ files.append({'path':linkfile.name,'bytes':linkfile.stat().st_size,'mode':stat.S_IMODE(linkfile.stat().st_mode),'sha256':hash_file(linkfile)})
++ files.sort(key=lambda x:x['path'])
++ meta={'version':'R312','release_status':'Sparse register allocation and portable byte and integer library; competitor target and v1 incomplete','base':'Kru R311 Compact Linker Working Kit','file_count':len(files),'symlink_count':len(links),'content_bytes':sum(f['bytes'] for f in files),'files':files}
++ (root/'KIT.json').write_text(json.dumps(meta,separators=(',',':'))+'\n')
++ records=[(v['path'],v['sha256']) for v in files]+[('KIT.json',hash_file(root/'KIT.json'))]
++ (root/'SHA256SUMS').write_text(''.join(f'{digest}  {path}\n' for path,digest in sorted(records)))
++ print('R312 sealed',len(records),'regular file hashes,',len(links),'links')
++if __name__=='__main__':main()
+--- /dev/null
++++ b/tools/development/make_r312_patch.py
+@@ -0,0 +1,27 @@
++#!/usr/bin/env python3
++"""Text-source delta from the exact published R311 ZIP.
++
++Generated executables, reports and integrity manifests are rebuilt separately.
++"""
++from pathlib import Path
++import difflib, hashlib, sys, zipfile
++ROOT=Path(__file__).resolve().parents[2]
++BASE_SHA='aa05282044929942513a29282f4a23f7c5df41b084965b9cd5caeb2727b5138d'
++
++def main():
++ baseline=Path(sys.argv[1]);out=Path(sys.argv[2])
++ assert hashlib.sha256(baseline.read_bytes()).hexdigest()==BASE_SHA,'wrong R311 baseline'
++ paths={'compiler/resolver165/stdlib312.sha256','README.md','AGENTS.md','TESTING_REQUIREMENTS.md','VERSION','R312-README.md','R312-Coverage-Matrix.json'}
++ for folder in ('stdlib','compiler','tests','benchmarks','tools/development','tools/verification'):
++  paths.update(p.relative_to(ROOT).as_posix() for p in (ROOT/folder).rglob('*') if p.is_file() and not p.is_symlink() and p.suffix in ('.S','.c','.py','.sh','.kru','.md','.json','.ld','.pl'))
++ chunks=[];changed=[]
++ with zipfile.ZipFile(baseline) as z:
++  prefix=z.namelist()[0].split('/')[0]+'/';names=set(z.namelist())
++  for rel in sorted(paths):
++   key=prefix+rel;old=z.read(key).decode() if key in names else '';new=(ROOT/rel).read_text()
++   delta=list(difflib.unified_diff(old.splitlines(True),new.splitlines(True),fromfile='a/'+rel if key in names else '/dev/null',tofile='b/'+rel))
++   if delta:changed.append(rel);chunks.extend(delta)
++ out.write_text(''.join(chunks))
++ print(out.name,out.stat().st_size,'bytes;',len(changed),'changed text-source files')
++ for path in changed:print(path)
++if __name__=='__main__':main()
+--- /dev/null
++++ b/tools/development/package_r312.py
+@@ -0,0 +1,29 @@
++#!/usr/bin/env python3
++"""Deterministic ZIP with Unix symlinks and modes; output must be outside kit."""
++from pathlib import Path
++import hashlib,os,stat,sys,zipfile
++ROOT=Path(__file__).resolve().parents[2]
++
++def main():
++ out=Path(sys.argv[1]).resolve()
++ if out.is_relative_to(ROOT):raise SystemExit('archive destination must be outside kit')
++ base='Kru-R312-Working-Kit';entries=[ROOT]
++ for dirname,dirs,files in os.walk(ROOT,followlinks=False):
++  entries.extend(Path(dirname)/n for n in dirs+files)
++ with zipfile.ZipFile(out,'w',zipfile.ZIP_DEFLATED,compresslevel=9,strict_timestamps=False) as z:
++  for p in sorted(set(entries),key=lambda x:x.relative_to(ROOT).as_posix()):
++   rel=p.relative_to(ROOT).as_posix();name=base+('/'+rel if rel!='.' else '')
++   mode=p.lstat().st_mode
++   if stat.S_ISDIR(mode):name+='/'
++   info=zipfile.ZipInfo(name,(2026,11,23,0,0,0));info.create_system=3
++   info.external_attr=mode<<16
++   if p.is_symlink():data=os.fsencode(os.readlink(p))
++   elif p.is_dir():data=b''
++   else:data=p.read_bytes()
++   info.compress_type=zipfile.ZIP_DEFLATED
++   z.writestr(info,data,compress_type=zipfile.ZIP_DEFLATED,compresslevel=9)
++ with zipfile.ZipFile(out) as z:
++  bad=z.testzip()
++  if bad:raise RuntimeError(bad)
++ print(out.name,out.stat().st_size,hashlib.sha256(out.read_bytes()).hexdigest())
++if __name__=='__main__':main()
+--- /dev/null
++++ b/tools/development/rebuild_r312.sh
+@@ -0,0 +1,575 @@
++#!/bin/sh
++# R308 — build a complete independently verifiable release generation and
++# atomically change ONE pointer. Root migration is explicit and offline-only.
++# No mutation of root installed executable, SHA pin or CLI seed metadata in
++# the default workflow. Old generations remain for already-running readers.
++set -eu
++ROOT=$(CDPATH= cd -- "$(dirname -- "$0")/../.." && pwd)
++cd "$ROOT"
++functions=4096 input=4 output=8 strings=32778 locals=4096
++ssa_kib=16384 ssa_nodes=131072 ssa_edges=524288
++migrate=0
++while [ "$#" -gt 0 ]; do
++  key=$1; shift
++  case "$key" in
++    --migrate-root) migrate=1;;
++    --functions|--input-mib|--output-mib|--string-bytes|--locals|--ssa-kib|--ssa-nodes|--ssa-edges)
++      [ "$#" -gt 0 ] || { echo "Missing value for $key" >&2; exit 2; }
++      value=$1;shift
++      case "$value" in ''|*[!0-9]*) echo "Invalid integer: $value" >&2;exit 2;; esac
++      value=$(printf '%s' "$value" | sed 's/^0*//'); [ -n "$value" ] || value=0
++      [ "${#value}" -le 7 ] || exit 2
++      case "$key" in
++        --functions) functions=$value;; --input-mib) input=$value;;
++        --output-mib) output=$value;; --string-bytes) strings=$value;;
++        --locals) locals=$value;; --ssa-kib) ssa_kib=$value;;
++        --ssa-nodes) ssa_nodes=$value;; --ssa-edges) ssa_edges=$value;;
++      esac;;
++    --help|-h)
++      echo 'R308 generation publisher: [--migrate-root (offline once)] [--functions 256..65535] [--input-mib 4..256] [--output-mib 8..512] [--string-bytes 256..65535] [--locals 4096..8192] [--ssa-kib 2048..65536] [--ssa-nodes 131072|262144|524288] [--ssa-edges 524288|1048576|2097152]'
++      exit 0;;
++    *) echo "Unexpected option: $key" >&2; exit 2;;
++  esac
++done
++if [ "$functions" -lt 256 ] || [ "$functions" -gt 65535 ] ||
++   [ "$input" -lt 4 ] || [ "$input" -gt 256 ] ||
++   [ "$output" -lt 8 ] || [ "$output" -gt 512 ] ||
++   [ "$strings" -lt 256 ] || [ "$strings" -gt 65535 ] ||
++   [ "$locals" -lt 4096 ] || [ "$locals" -gt 8192 ] ||
++   [ "$ssa_kib" -lt 2048 ] || [ "$ssa_kib" -gt 65536 ] ||
++   { [ "$ssa_nodes" -ne 131072 ] && [ "$ssa_nodes" -ne 262144 ] && [ "$ssa_nodes" -ne 524288 ]; } ||
++   { [ "$ssa_edges" -ne 524288 ] && [ "$ssa_edges" -ne 1048576 ] && [ "$ssa_edges" -ne 2097152 ]; }; then
++  echo 'Invalid R284 build resource profile' >&2; exit 2
++fi
++for tool in python3 as ld sha256sum perl grep cmp mktemp mkdir ln mv rm install sed flock cut strip chmod diff; do
++  command -v "$tool" >/dev/null || exit 2
++done
++exec 9>"$ROOT/.kru-build.lock"
++if ! flock -n 9; then echo 'kru: another native rebuild is already active' >&2; exit 75;fi
++# Fail closed on a malformed half-migrated installation.
++if [ -L "$ROOT/kru" ] && [ ! -L "$ROOT/kru-wide180" ]; then exit 75;fi
++if [ ! -L "$ROOT/kru" ] && [ -L "$ROOT/kru-wide180" ]; then exit 75;fi
++work=$(mktemp -d "$ROOT/.r312-rebuild.XXXXXXXX")
++stage=
++cleanup() {
++  code=$?
++  trap - EXIT HUP INT TERM
++  [ -z "$stage" ] || rm -rf -- "$stage"
++  rm -rf -- "$work"
++  exit "$code"
++}
++trap cleanup EXIT HUP INT TERM
++as --64 \
++  --defsym "KRU_MAX_FUNCTIONS=$functions" \
++  --defsym "KRU_MAX_INPUT_MIB=$input" \
++  --defsym "KRU_MAX_OUTPUT_MIB=$output" \
++  --defsym "KRU_MAX_STRING_BYTES=$strings" \
++  --defsym "KRU_MAX_LOCALS=$locals" \
++  --defsym "KRU_SSA_BUDGET_KIB=$ssa_kib" \
++  --defsym "KRU_SSA_NODES=$ssa_nodes" \
++  --defsym "KRU_SSA_EDGES=$ssa_edges" \
++  -I "$ROOT" -o "$work/backend.o" compiler/machine/wide179.S
++ld -s -pie --no-dynamic-linker --build-id=none -z noexecstack \
++  -o "$work/kru-wide180" "$work/backend.o"
++sha256sum "$work/kru-wide180" | perl -ne 'print pack("H*",(split)[0])' > "$work/new-pin"
++# R282 machine PHI copy scheduler: a separate native assembly executable.
++# It is NOT wired into the production emitter until edge-split, ABI and
++# register-allocation contracts are verified. Version alongside the compiler.
++as --64 -o "$work/phi279.o" compiler/machine/tools/phi_copies279.S
++ld -s -pie --no-dynamic-linker --build-id=none -z noexecstack \
++  -o "$work/kru-phi-copies" "$work/phi279.o"
++# R282: native SSA-edge to ordered-machine-location scheduler. This
++# independently validates and converts each selected real predecessor edge.
++as --64 --defsym KRU_R280_EDGE_MODE=1 -o "$work/edge280.o" \
++  compiler/machine/tools/phi_copies279.S
++ld -s -pie --no-dynamic-linker --build-id=none -z noexecstack \
++  -o "$work/kru-phi-edge-lower" "$work/edge280.o"
++# R282: independently versioned spill-backed Machine CFG edge emitter.
++# It converts real verified SSA PHI copy edges into relocatable x86-64 code.
++as --64 --defsym KRU_R280_EDGE_MODE=1 --defsym KRU_R282_MACHINE_MODE=1 \
++  -o "$work/phi_machine282.o" compiler/machine/tools/phi_machine282.S
++ld -s -pie --no-dynamic-linker --build-id=none -z noexecstack \
++  -o "$work/kru-phi-machine" "$work/phi_machine282.o"
++# R284: a separate syscall-only linker for two validated Machine PHI edges.
++# It materializes executable branch targets, critical-edge blocks and the
++# shared successor, without modifying the established full-function emitter.
++as --64 -o "$work/phi_cfg283.o" compiler/machine/tools/phi_cfg_link283.S
++ld -s -pie --no-dynamic-linker --build-id=none -z noexecstack \
++  -o "$work/kru-phi-cfg-link" "$work/phi_cfg283.o"
++# R284: syscall-only, opt-in typed SSA scalar Machine block emitter.
++# It accepts explicit machine-SSA packets and executes typed definitions
++# in their predecessor basic blocks before the verified R282 PHI edges.
++as --64 -o "$work/ssa284.o" compiler/machine/tools/ssa_machine284.S
++ld -s -pie --no-dynamic-linker --build-id=none -z noexecstack \
++  -o "$work/kru-ssa-machine" "$work/ssa284.o"
++"$work/kru-phi-copies" < tests/r279/fixtures/swap.in > "$work/swap.out"
++cmp tests/r279/fixtures/swap.out "$work/swap.out"
++set +e
++"$work/kru-phi-copies" < tests/r279/fixtures/invalid.in > "$work/invalid.out"
++status=$?
++set -e
++[ "$status" -eq 64 ] && [ ! -s "$work/invalid.out" ] || {
++  echo 'R282 native PHI copy invalid-packet gate failed' >&2;exit 1;
++}
++# Build the generation-specific import resolver from the checked module
++# inventory. Each digest is checked against the actual staged source below.
++export R308_STDLIB_TABLE="$work/stdlib308.inc"
++perl tools/development/stdlib308_table.pl compiler/resolver165/stdlib312.sha256 > "$R308_STDLIB_TABLE"
++perl -pe 's@^\.include "compiler/resolver165/stdlib169\.inc"$@.include "$ENV{R308_STDLIB_TABLE}"@' compiler/resolver165/resolve.S > "$work/resolver.S"
++grep -qF ".include \"$work/stdlib308.inc\"" "$work/resolver.S"
++as --64 -I "$ROOT" -o "$work/resolver.o" "$work/resolver.S"
++ld -s --build-id=none -z noexecstack -e _start -o "$work/kru-stdlib-resolver" "$work/resolver.o"
++export R308_RESOLVER_PIN="$work/resolver-pin"
++sha256sum "$work/kru-stdlib-resolver" | perl -ne 'print pack("H*",(split)[0])' > "$R308_RESOLVER_PIN"
++# Build both source routes with the same frontend and capacity policy.
++python3 tools/development/build_fused.py --sparse-release "$work"
++as --64 --defsym KRU_R309_CAPACITY=1 --defsym KRU_R310_ACCUMULATOR=1 -I "$ROOT" -o "$work/source.o" compiler/frontend/source37.S
++ld -s --build-id=none -z noexecstack -o "$work/kru-source" "$work/source.o"
++as --64 --defsym KRU_R312_SPARSE=1 --defsym KRU_R309_CAPACITY=1 -I "$ROOT" -o "$work/ssa.o" compiler/ssa/ssa37.S
++ld -s --build-id=none -z noexecstack -o "$work/kru-ssa" "$work/ssa.o"
++as --64 --defsym KRU_R312_SPARSE=1 --defsym KRU_R311_LAYOUT=1 --defsym KRU_R310_ACCUMULATOR=1 -I "$ROOT" -o "$work/machine.o" compiler/machine/machine37.S
++ld -s --build-id=none -z noexecstack -o "$work/kru-machine" "$work/machine.o"
++as --64 --defsym KRU_R311_LAYOUT=1 -I "$ROOT" -o "$work/link311.o" compiler/link/elf-link37.S
++ld -s --build-id=none -z noexecstack -o "$work/kru-link" "$work/link311.o"
++for name in source fused ssa machine link; do
++  sha256sum "$work/kru-$name" | perl -ne 'print pack("H*",(split)[0])' > "$work/$name.pin"
++  printf 'r309_%s_pin: .incbin "%s/%s.pin"\n' "$name" "$work" "$name"
++done > "$work/r309-stage-pins.inc"
++# Candidate CLI is assembled with a PRIVATE pin overlay.
++export R308_PIN_PATH="$work/new-pin"
++export R308_COMMANDS_PATH="$work/commands165.S"
++perl -pe 's@Kru R308 native compiler \(bounded integer loop evaluation and mature full-language paths\)@Kru R312 native compiler (sparse register allocation and standard library)@; s@^n179_pin: \.incbin "compiler/machine/wide180\.sha256"$@n179_pin: .incbin "$ENV{R308_PIN_PATH}"@; s@^r308_resolver_pin: \.incbin "compiler/resolver165/r308-resolver\.sha256"$@r308_resolver_pin: .incbin "$ENV{R308_RESOLVER_PIN}"@' \
++    compiler/native_driver/commands165.S > "$work/commands165.S"
++perl -pe 's@^\.include "compiler/native_driver/commands165\.S"$@.include "$ENV{R308_COMMANDS_PATH}"@; s@\QKru R284 native compiler (opt-in typed SSA Machine ALU/PHI blocks)\E@Kru R312 native compiler (sparse register allocation and standard library)@' \
++    compiler/native_driver/driver75.S > "$work/driver283.S"
++grep -qF "n179_pin: .incbin \"$work/new-pin\"" "$work/commands165.S"
++grep -qF ".include \"$work/commands165.S\"" "$work/driver283.S"
++as --64 --defsym KRU_R311_LAYOUT=1 --defsym KRU_R310_ACCUMULATOR=1 --defsym KRU_R308_STDLIB=1 --defsym KRU_R309_CAPACITY=1 -I "$work" -I "$ROOT" -o "$work/driver.o" "$work/driver283.S"
++ld -z noexecstack -nostdlib -o "$work/kru" "$work/driver.o"
++strip -s "$work/kru"
++cat > "$work/pair.kru" <<'KRU'
++struct P{x:i32,y:i32}
++fn f(n:i32)->P{ret P{x:n+1,y:n+2};}
++fn main()->i32{let p:=f(7);ret p.x+p.y;}
++KRU
++printf 'fn main()->i32{ret 19;}\n' > "$work/scalar.kru"
++"$work/kru-wide180" "$work/scalar.kru" "$work/plain.elf"
++set +e
++"$work/plain.elf" </dev/null >/dev/null 2>&1
++status=$?
++set -e
++[ "$status" -eq 19 ] || { echo 'R282 backend scalar smoke failed' >&2;exit 1; }
++"$work/kru" wide-native "$work/pair.kru" "$work/direct.elf"
++"$work/kru" ssa-pair-native "$work/pair.kru" "$work/ssa.elf"
++cmp -s "$work/direct.elf" "$work/ssa.elf" || exit 1
++set +e
++"$work/ssa.elf" </dev/null >/dev/null 2>&1
++status=$?
++set -e
++[ "$status" -eq 17 ] || { echo 'R282 native SSA pair smoke failed' >&2;exit 1; }
++cat > "$work/branch.kru" <<'KRU'
++struct P{x:i32,y:i32}
++fn f(n:i32)->P{var x:i32=5;if n<0{x=7;}else{x=17;}ret P{x:x,y:x+2};}
++fn main()->i32{let p:=f(-1);ret p.x+p.y;}
++KRU
++"$work/kru" wide-native "$work/branch.kru" "$work/branch.direct.elf"
++"$work/kru" ssa-pair-native "$work/branch.kru" "$work/branch.ssa.elf"
++cmp -s "$work/branch.direct.elf" "$work/branch.ssa.elf" || exit 1
++set +e
++"$work/branch.ssa.elf" </dev/null >/dev/null 2>&1
++status=$?
++set -e
++[ "$status" -eq 16 ] || { echo 'R282 native acyclic CFG/PHI smoke failed' >&2;exit 1; }
++cat > "$work/loop.kru" <<'KRU'
++struct P{x:i32,y:i32}
++fn f(n:i32)->P{var a:i32=0;for i in 0..n{a=a+i;}ret P{x:a,y:3};}
++fn main()->i32{let p:=f(4);ret p.x+p.y;}
++KRU
++"$work/kru" wide-native "$work/loop.kru" "$work/loop.direct.elf"
++"$work/kru" ssa-pair-native "$work/loop.kru" "$work/loop.elf"
++cmp -s "$work/loop.direct.elf" "$work/loop.elf" || { echo 'R282 loop SSA output mismatch' >&2;exit 1; }
++set +e
++"$work/loop.elf" </dev/null >/dev/null 2>&1
++status=$?
++set -e
++[ "$status" -eq 9 ] || { echo 'R282 loop smoke failed' >&2;exit 1; }
++# R282 additional release gate: the opt-in optimizer must preserve output
++# and actually remove at least one dead pure scalar definition.
++cat > "$work/dead.kru" <<'KRU'
++struct P{x:i32,y:i32}
++fn f(n:i32)->P{var x:i32=1;for i in 0..n{var unused:i32=(i+3)*(i+9);x=x+i;}ret P{x:x,y:4};}
++fn main()->i32{let p:=f(4);ret p.x+p.y;}
++KRU
++"$work/kru" ssa-pair-native "$work/dead.kru" "$work/dead.base.elf"
++"$work/kru" ssa-dce-native "$work/dead.kru" "$work/dead.dce.elf"
++[ "$(wc -c < "$work/dead.dce.elf")" -lt "$(wc -c < "$work/dead.base.elf")" ] || { echo 'R282 SSA DCE did not reduce dead-code ELF' >&2; exit 1; }
++set +e
++"$work/dead.dce.elf" </dev/null >/dev/null 2>&1
++status=$?
++set -e
++[ "$status" -eq 11 ] || { echo 'R282 SSA DCE changed program result' >&2; exit 1; }
++# R282-specific gate: reads before a pure overwritten/dead definition may
++# not permanently pin that later definition in a strictly forward CFG.
++# R277 cannot elide the final assignment in this fixture, whereas the new
++# backwards suffix guard can. This is independently checked at run time.
++cat > "$work/forward.kru" <<'KRU'
++struct P{x:i32,y:i32}
++fn f(n:i32)->P{var x:i32=n+1;var y:i32=x+1;x=x+3;ret P{x:y,y:7};}
++fn main()->i32{let p:=f(3);ret p.x+p.y;}
++KRU
++"$work/kru" ssa-pair-native "$work/forward.kru" "$work/forward.base.elf"
++"$work/kru" ssa-dce-native "$work/forward.kru" "$work/forward.dce.elf"
++[ "$(wc -c < "$work/forward.dce.elf")" -lt "$(wc -c < "$work/forward.base.elf")" ] || {
++  echo 'R282 forward-only read-after-def DCE smoke failed' >&2;exit 1;
++}
++set +e
++"$work/forward.dce.elf" </dev/null >/dev/null 2>&1
++status=$?
++set -e
++[ "$status" -eq 12 ] || { echo 'R282 forward-only DCE changed program result' >&2;exit 1; }
++# Native, source-proven SSA predecessor-edge export must be published only
++# after a correct ELF and must feed the native PHI copy scheduler.
++cat > "$work/critical.kru" <<'KRU'
++struct P{x:i32,y:i32}
++fn f(n:i32)->P{var a:i32=2;if(n>0){a=9;}ret P{x:a,y:a+1};}
++fn main()->i32{let p:=f(1);ret p.x+p.y;}
++KRU
++"$work/kru" wide-native "$work/critical.kru" "$work/critical.direct.elf"
++"$work/kru" ssa-edge-native "$work/critical.kru" "$work/critical.edge.elf" > "$work/critical.ksed"
++cmp "$work/critical.direct.elf" "$work/critical.edge.elf"
++[ "$(wc -c < "$work/critical.ksed")" -gt 16 ] || exit 1
++"$work/kru-phi-edge-lower" 0 < "$work/critical.ksed" > "$work/critical.kpmv"
++printf 'KPMV279!' > "$work/expected-magic"
++head -c 8 "$work/critical.kpmv" | cmp - "$work/expected-magic"
++"$work/kru-phi-machine" 0 < "$work/critical.ksed" > "$work/critical.kmcf"
++printf 'KMCF282!' > "$work/expected-machine-magic"
++head -c 8 "$work/critical.kmcf" | cmp - "$work/expected-machine-magic"
++"$work/kru-phi-machine" 1 < "$work/critical.ksed" > "$work/critical.false.kmcf"
++perl tools/development/r283_cfg_fixture.pl "$work/critical.ksed" \
++  "$work/critical.kmcf" "$work/critical.false.kmcf" "$work/cfg-smoke"
++for case in 0 1; do
++  "$work/kru-phi-cfg-link" < "$work/cfg-smoke.$case.kcfg" > "$work/cfg-smoke.$case.elf"
++  chmod +x "$work/cfg-smoke.$case.elf"
++  "$work/cfg-smoke.$case.elf" > "$work/cfg-smoke.$case.actual"
++  cmp "$work/cfg-smoke.$case.expected" "$work/cfg-smoke.$case.actual" || {
++    echo 'R284 CFG branch/PHI machine-link stop-ship failure' >&2;exit 1;
++  }
++done
++# Stop-ship integrated codegen smoke: use actual source-derived PHI edges
++# but define both incoming values through R284 native arithmetic before
++# transferring them. Assert observable full-width outputs on both paths.
++perl tools/development/r284_ssa_fixture.pl \
++  "$work/critical.ksed" "$work/cfg-smoke" "$work/ssa-smoke"
++for case in 0 1; do
++  "$work/kru-ssa-machine" < "$work/ssa-smoke.$case.kcfg" > "$work/ssa-smoke.$case.elf"
++  chmod +x "$work/ssa-smoke.$case.elf"
++  "$work/ssa-smoke.$case.elf" > "$work/ssa-smoke.$case.actual"
++  cmp "$work/cfg-smoke.$case.expected" "$work/ssa-smoke.$case.actual" || {
++    echo 'R284 SSA arithmetic/PHI execution gate failed' >&2;exit 1;
++  }
++done
++[ "$(wc -c < "$work/critical.kmcf")" -gt 80 ] || {
++  echo 'R282 Machine-CFG emitted no code' >&2; exit 1;
++}
++set +e
++"$work/critical.edge.elf" </dev/null >/dev/null 2>&1
++status=$?
++set -e
++[ "$status" -eq 19 ] || exit 1
++# Invalid selected-edge index is rejected with no output.
++set +e
++"$work/kru-phi-edge-lower" 4095 < "$work/critical.ksed" > "$work/bad-edge.out"
++status=$?
++set -e
++[ "$status" -eq 64 ] && [ ! -s "$work/bad-edge.out" ] || exit 1
++# R282 stop-ship gate: primary floating-point value returned in RAX must
++# retain all 64 bits through CALL's destination store (and through a PHI).
++cat > "$work/fp-primary.kru" <<'KRU'
++struct FP{x:f64,y:i32}
++fn make(n:i32)->FP{var x:f64=float64(4);if n>0{x=float64(8);}ret FP{x:x,y:7};}
++fn main()->i32{let p:=make(2);ret p.y+(p.x==float64(8));}
++KRU
++"$work/kru" wide-native "$work/fp-primary.kru" "$work/fp-primary.ref.elf"
++"$work/kru" ssa-edge-native "$work/fp-primary.kru" "$work/fp-primary.ssa.elf" > "$work/fp-primary.ksed"
++cmp "$work/fp-primary.ref.elf" "$work/fp-primary.ssa.elf"
++set +e
++"$work/fp-primary.ssa.elf" </dev/null >/dev/null 2>&1
++status=$?
++set -e
++[ "$status" -eq 8 ] || { echo 'R282 loss of primary f64 call result' >&2; exit 1; }
++cat > "$work/u64-primary.kru" <<'KRU'
++struct Wide{x:u64,y:i32}
++fn make()->Wide{ret Wide{x:18446744073709551615,y:7};}
++fn main()->i32{let p:=make();ret p.y+(p.x>0);}
++KRU
++"$work/kru" wide-native "$work/u64-primary.kru" "$work/u64-primary.elf"
++set +e
++"$work/u64-primary.elf" </dev/null >/dev/null 2>&1
++status=$?
++set -e
++[ "$status" -eq 8 ] || { echo 'R282 loss of primary u64 call result' >&2; exit 1; }
++"$work/kru" --version | grep -q 'R312'  
++
++# A release generation is an immutable executable pair with a shared view of
++# the read-only source/library tree. Use .kru-current/kru to read a complete
++# generation. Never overwrite a generation in-place or delete the predecessor.
++mkdir -p "$ROOT/.kru-releases"
++id="r312-$(sha256sum "$work/kru-wide180" |cut -c1-12)-$(sha256sum "$work/kru" |cut -c1-12)-$(sha256sum "$work/kru-phi-copies" |cut -c1-12)-$(sha256sum "$work/kru-phi-edge-lower" |cut -c1-12)-$(sha256sum "$work/kru-phi-machine" |cut -c1-12)-$(sha256sum "$work/kru-phi-cfg-link" |cut -c1-12)-$(sha256sum "$work/kru-ssa-machine" |cut -c1-12)"
++final="$ROOT/.kru-releases/$id"
++stage=$(mktemp -d "$ROOT/.kru-releases/.r312-stage.XXXXXXXX")
++for name in kru-source kru-fused kru-ssa kru-machine kru-link; do install -m 755 "$work/$name" "$stage/$name"; done
++install -m 755 "$work/kru-stdlib-resolver" "$stage/kru-stdlib-resolver"
++mkdir "$stage/stdlib"
++while read -r digest module;do
++  mkdir -p "$stage/stdlib/${module%/*}"
++  install -m 644 "$ROOT/stdlib/$module" "$stage/stdlib/$module"
++done < compiler/resolver165/stdlib312.sha256
++(cd "$stage/stdlib" && sha256sum -c "$ROOT/compiler/resolver165/stdlib312.sha256") >/dev/null
++install -m 755 "$work/kru" "$stage/kru"
++install -m 755 "$work/kru-wide180" "$stage/kru-wide180"
++install -m 755 "$work/kru-phi-copies" "$stage/kru-phi-copies"
++install -m 755 "$work/kru-phi-edge-lower" "$stage/kru-phi-edge-lower"
++install -m 755 "$work/kru-phi-machine" "$stage/kru-phi-machine"
++install -m 755 "$work/kru-phi-cfg-link" "$stage/kru-phi-cfg-link"
++install -m 755 "$work/kru-ssa-machine" "$stage/kru-ssa-machine"
++cp "$work/new-pin" "$stage/backend.sha256"
++(
++  cd "$stage"
++  sha256sum kru kru-wide180 kru-phi-copies kru-phi-edge-lower kru-phi-machine kru-phi-cfg-link kru-ssa-machine kru-stdlib-resolver kru-source kru-fused kru-ssa kru-machine kru-link > RELEASE.SHA256SUMS
++  printf 'functions=%s\ninput_mib=%s\noutput_mib=%s\nstring_bytes=%s\nlocals=%s\nssa_budget_kib=%s\nssa_nodes=%s\nssa_edges=%s\n' \
++    "$functions" "$input" "$output" "$strings" "$locals" "$ssa_kib" "$ssa_nodes" "$ssa_edges" > resource-budget.txt
++)
++for source in "$ROOT"/*;do
++  base=${source##*/}
++  case "$base" in kru|kru-wide180|stdlib) continue;; esac
++  ln -s "../../$base" "$stage/$base"
++done
++# Recheck in the final directory shape: /proc/self/exe resolves to this
++# immutable generation so the CLI selects ITS OWN pinned backend, not root.
++"$stage/kru-phi-copies" < tests/r279/fixtures/swap.in > "$work/stage-swap.out"
++cmp tests/r279/fixtures/swap.out "$work/stage-swap.out"
++"$stage/kru" ssa-edge-native "$work/critical.kru" "$work/critical.stage.elf" > "$work/critical.stage.ksed"
++cmp "$work/critical.ksed" "$work/critical.stage.ksed"
++"$stage/kru-phi-edge-lower" 0 < "$work/critical.stage.ksed" > "$work/critical.stage.kpmv"
++cmp "$work/critical.kpmv" "$work/critical.stage.kpmv"
++"$stage/kru-phi-machine" 0 < "$work/critical.stage.ksed" > "$work/critical.stage.kmcf"
++cmp "$work/critical.kmcf" "$work/critical.stage.kmcf"
++"$stage/kru-phi-cfg-link" < "$work/cfg-smoke.1.kcfg" > "$work/cfg-smoke.stage.elf"
++cmp "$work/cfg-smoke.1.elf" "$work/cfg-smoke.stage.elf"
++"$stage/kru-ssa-machine" < "$work/ssa-smoke.1.kcfg" > "$work/ssa-smoke.stage.elf"
++cmp "$work/ssa-smoke.1.elf" "$work/ssa-smoke.stage.elf"
++# Check all R312 library families using the staged, pinned resolver.
++"$stage/kru" build tests/r312/library_smoke.kru "$work/r312-library.elf"
++status=0
++"$work/r312-library.elf" || status=$?
++[ "$status" -eq 19 ]
++# Exercise both compact emitters and the versioned linker before activation.
++"$stage/kru" build --compact tests/r310/integer_mix.kru "$work/compact.elf"
++KRU_FUSED=0 "$stage/kru" build --compact tests/r310/integer_mix.kru "$work/compact.separate"
++"$stage/kru" object tests/r310/integer_mix.kru "$work/compact.o"
++"$stage/kru" link --compact "$work/compact.linked" "$work/compact.o"
++cmp "$work/compact.elf" "$work/compact.separate"
++cmp "$work/compact.elf" "$work/compact.linked"
++[ "$(wc -c < "$work/compact.elf")" -eq 1191 ]
++status=0
++"$work/compact.elf" x || status=$?
++[ "$status" -eq 19 ]
++# The Machine optimizer must work in the fused and standalone public paths.
++"$stage/kru" build tests/r310/integer_mix.kru "$work/accumulator.elf"
++KRU_FUSED=0 "$stage/kru" build tests/r310/integer_mix.kru "$work/standalone.elf"
++cmp "$work/accumulator.elf" "$work/standalone.elf"
++status=0
++"$work/accumulator.elf" || status=$?
++[ "$status" -eq 19 ] || exit 1
++# Exercise a public import rejected for capacity by R308.
++"$stage/kru" build tests/r309/original.kru "$work/capacity.elf"
++status=0
++"$work/capacity.elf" || status=$?
++[ "$status" -eq 19 ] || exit 1
++# Test public imports through the actual pinned stage and generation layout.
++"$stage/kru" build tests/r308/imports.kru "$work/imports.elf"
++"$work/imports.elf"
++# R308 stop-ship: the first-party unified CLI must select the pinned IR32
++# compiler for source pair-return loops, without changing standard `build`.
++"$stage/kru" unified-build "$work/pair.kru" "$work/r308.unified.elf" 2>"$work/r308.route.log"
++"$stage/kru" wide-native "$work/pair.kru" "$work/r308.direct.elf"
++cmp "$work/r308.unified.elf" "$work/r308.direct.elf"
++grep -q 'verified wide-native IR32 source route selected' "$work/r308.route.log"
++# Invalid source must not publish, and output cannot be overwritten.
++if "$stage/kru" unified-build "$work/pair.kru" "$work/r308.unified.elf" >/dev/null 2>&1; then
++  echo 'R308 no-overwrite output gate failed' >&2;exit 1
++fi
++# R308 stop-ship: this generation must accept and execute a new loop summary.
++"$stage/kru" emit-cfg-loops tests/r298/stride_smoke.kru "$work/r308-loops.klop"
++printf 'KLOP297!' > "$work/r308-loop-magic"
++head -c 8 "$work/r308-loops.klop" | cmp - "$work/r308-loop-magic"
++[ "$(wc -c < "$work/r308-loops.klop")" -eq 96 ] || exit 1
++[ ! -x "$work/r308-loops.klop" ] || exit 1
++"$stage/kru" cfg-native tests/r298/stride_smoke.kru "$work/r308-summary.elf"
++set +e
++"$work/r308-summary.elf" </dev/null > "$work/r308-summary.out"
++status=$?
++set -e
++[ "$status" -eq 19 ] && [ ! -s "$work/r308-summary.out" ] || exit 1
++# R308: an old backend must not pass the new bit-matrix stop-ship gate.
++"$stage/kru" emit-cfg-loops tests/r299/gf_smoke.kru "$work/r308-matrix.klop"
++[ "$(wc -c < "$work/r308-matrix.klop")" -eq 608 ] || exit 1
++"$stage/kru" cfg-native tests/r299/gf_smoke.kru "$work/r308-matrix.elf"
++set +e
++"$work/r308-matrix.elf" </dev/null > "$work/r308-matrix.out"
++status=$?
++set -e
++[ "$status" -eq 19 ] && [ ! -s "$work/r308-matrix.out" ] || exit 1
++# R308 stop-ship: a nonlinear loop must have a conditional backedge.
++"$stage/kru" cfg-native tests/r301/layout_smoke.kru "$work/r308-layout.elf"
++perl -0777 -e '$b=<>; exit(($b =~ /\x0f\x8c(.{4})/s && unpack("l<",$1)<0) ? 0 : 1);' "$work/r308-layout.elf"
++set +e
++"$work/r308-layout.elf" </dev/null > "$work/r308-layout.out"
++status=$?
++set -e
++[ "$status" -eq 19 ] && [ ! -s "$work/r308-layout.out" ] || exit 1
++# R308 stop-ship: a runtime-selected wide multiply must use SHL/ADD.
++"$stage/kru" cfg-native tests/r302/multiply_smoke.kru "$work/r308-multiply.elf"
++perl -0777 -e '$b=<>; exit(($b =~ /[\x48\x49]\xc1[\xe0-\xe7]\x3f[\x48\x49]\x01[\xc8-\xcf]/s) ? 0 : 1);' "$work/r308-multiply.elf"
++set +e
++"$work/r308-multiply.elf" </dev/null > "$work/r308-multiply.out"
++status=$?
++set -e
++[ "$status" -eq 19 ] && [ ! -s "$work/r308-multiply.out" ] || exit 1
++# R308 stop-ship: direct SSA CFG codegen must execute a nested source loop.
++"$stage/kru" cfg-native tests/r294/cfg_loop.kru "$work/r308-cfg.elf"
++"$stage/kru" emit-cfg-ssa tests/r294/cfg_loop.kru "$work/r308-cfg.kssa"
++"$stage/kru" emit-cfg-alloc tests/r294/cfg_loop.kru "$work/r308-cfg.kreg"
++printf 'KREG295!' > "$work/r308-reg-magic"
++head -c 8 "$work/r308-cfg.kreg" | cmp - "$work/r308-reg-magic"
++[ ! -x "$work/r308-cfg.kreg" ] || exit 1
++# R308 allocation packets must advertise phased read/write lifetimes.
++[ "$(od -An -tu4 -j8 -N4 "$work/r308-cfg.kreg" | tr -d ' ')" = 3 ] || exit 1
++"$stage/kru" cfg-native tests/r294/cfg_loop.kru "$work/r308-cfg-stack.elf" --stack-only
++set +e
++"$work/r308-cfg-stack.elf" </dev/null > "$work/r308-cfg-stack.out"
++status=$?
++set -e
++[ "$status" -eq 10 ] && [ ! -s "$work/r308-cfg-stack.out" ] || exit 1
++
++printf 'KSSA294!' > "$work/r308-ssa-magic"
++head -c 8 "$work/r308-cfg.kssa" | cmp - "$work/r308-ssa-magic"
++[ ! -x "$work/r308-cfg.kssa" ] || exit 1
++set +e
++"$work/r308-cfg.elf" </dev/null > "$work/r308-cfg.out"
++status=$?
++set -e
++[ "$status" -eq 10 ] && [ ! -s "$work/r308-cfg.out" ] || {
++  echo 'R308 direct CFG/SSA native execution gate failed' >&2;exit 1;
++}
++# Verify the staged compiler emitted the expected register-to-return leaf.
++"$stage/kru" cfg-native tests/r306/affine_leaf.kru "$work/leaf.elf"
++perl -0777 -ne 'die "unexpected affine return" unless substr($_,-12) eq pack("H*","69c703dc921505114e6037c3")' "$work/leaf.elf"
++status=0
++printf A | "$work/leaf.elf" || status=$?
++[ "$status" -eq 212 ]
++# Check that the staged compiler handles a full-width recursive input.
++"$stage/kru" cfg-native tests/r307/recurrence.kru "$work/recurrence.elf"
++status=0
++timeout 3 "$work/recurrence.elf" || status=$?
++[ "$status" -eq 19 ] || { echo 'R308 wide recurrence smoke failed' >&2; exit 1; }
++# Confirm the installed backend emitted a word table and executed it correctly.
++"$stage/kru" cfg-native tests/r308/loop.kru "$work/lookup.elf"
++perl -0777 -ne 'die "missing guarded table" unless /\x83\xff\x1f\x0f\x87.{4}\x89\xf8\x48\x8d\x0d.{4}\x8b\x04\x81\xc3/s' "$work/lookup.elf"
++status=0
++"$work/lookup.elf" || status=$?
++[ "$status" -eq 19 ] || exit 1
++"$stage/kru" cfg-native tests/r308/masked.kru "$work/masked.elf"
++perl -0777 -ne 'die "missing complete-domain table" unless /\x83\xe7\x0f\x89\xf8\x48\x8d\x0d/s' "$work/masked.elf"
++status=0
++"$work/masked.elf" || status=$?
++[ "$status" -eq 19 ] || exit 1
++# A 258-register graph must survive a real edge and return the high slot.
++perl -e 'print "KRMIR242",pack("V6",1,3,0,3,0,0),
++    pack("V5",1,257,0,0,19),pack("V5",7,0,0,0,2),pack("V5",6,257,0,0,0),
++    "KRMTYP42",pack("V2",1,3),chr(1),chr(0)x16,pack("V",258),chr(1)x258,chr(0)' > "$work/packed.ir"
++"$stage/kru" cfg-native "$work/packed.ir" "$work/packed.elf"
++status=0
++"$work/packed.elf" || status=$?
++[ "$status" -eq 19 ]
++# Require a verified cyclic call to disappear in the first function.
++"$stage/kru" emit-cfg-ssa tests/r304/inline_smoke.kru "$work/inline.ssa"
++perl -0777 -ne '
++  die "bad module" unless substr($_,0,8) eq "KSMD303!";
++  $p=unpack("V",substr($_,28,4));
++  die "bad graph" unless substr($_,$p,8) eq "KSSA294!";
++  ($n,$v,$b)=unpack("V3",substr($_,$p+12,12));
++  die "bad graph sizes" unless $n>0 && $b>1;
++  for ($i=0;$i<$n;$i++) {
++    die "cyclic call still present" if unpack("V",substr($_,$p+40+20*($b+$i),4))==242;
++  }' "$work/inline.ssa"
++"$stage/kru" cfg-native tests/r304/inline_smoke.kru "$work/inline.elf"
++status=0
++"$work/inline.elf" || status=$?
++[ "$status" -eq 19 ]
++# Require recursive execution through the direct SSA emitter before activation.
++"$stage/kru" cfg-native tests/r303/recursive.kru "$work/r308-recursive.elf"
++set +e
++"$work/r308-recursive.elf"
++status=$?
++set -e
++[ "$status" -eq 55 ] || exit 1
++"$stage/kru" ssa-pair-native "$work/pair.kru" "$work/release.elf"
++"$stage/kru" ssa-pair-native "$work/loop.kru" "$work/loop.release.elf"
++"$stage/kru" ssa-dce-native "$work/dead.kru" "$work/dead.stage.elf"
++cmp -s "$work/dead.dce.elf" "$work/dead.stage.elf" || { echo "R282 staged optimizer differed" >&2; exit 1; }
++cmp -s "$work/loop.direct.elf" "$work/loop.release.elf" || { echo 'R282 staged loop SSA mismatch' >&2;exit 1; }
++set +e
++"$work/release.elf" </dev/null >/dev/null 2>&1
++status=$?
++set -e
++[ "$status" -eq 17 ] || { echo 'R282 generation relative-path smoke failed' >&2; exit 1; }
++if [ ! -e "$final" ]; then
++  chmod 755 "$stage"
++  mv -T -- "$stage" "$final"
++  stage=
++else
++  for name in kru-source kru-fused kru-ssa kru-machine kru-link; do cmp "$final/$name" "$work/$name" || exit 1; done
++  cmp "$final/kru-stdlib-resolver" "$work/kru-stdlib-resolver" || exit 1
++  [ ! -L "$final/stdlib" ] || exit 1
++  diff -qr --no-dereference "$stage/stdlib" "$final/stdlib" >/dev/null || exit 1
++  cmp "$final/kru" "$work/kru" || exit 1
++  cmp "$final/kru-wide180" "$work/kru-wide180" || exit 1
++  cmp "$final/kru-phi-copies" "$work/kru-phi-copies" || exit 1
++  cmp "$final/kru-phi-edge-lower" "$work/kru-phi-edge-lower" || exit 1
++  cmp "$final/kru-phi-machine" "$work/kru-phi-machine" || exit 1
++  cmp "$final/kru-phi-cfg-link" "$work/kru-phi-cfg-link" || exit 1
++  cmp "$final/kru-ssa-machine" "$work/kru-ssa-machine" || exit 1
++fi
++if [ "${KRU_R284_FAIL_BEFORE_POINTER:-0}" = 1 ];then
++  echo 'R282 injected pre-pointer failure (installed generation unchanged)' >&2
++  exit 77
++fi
++next="$ROOT/.kru-next.$$"
++rm -f "$next"
++ln -s ".kru-releases/$id" "$next"
++# Same-filesystem rename atomically selects BOTH executables for new readers.
++mv -Tf -- "$next" "$ROOT/.kru-current"
++if [ "${KRU_R284_FAIL_AFTER_POINTER:-0}" = 1 ];then
++  echo 'R282 injected post-pointer exit (new generation is complete)' >&2
++  exit 78
++fi
++if [ "$migrate" -eq 1 ];then
++  # One-time migration requires no external concurrent readers. The first
++  # conversion of two historical root filenames is NOT atomic. Subsequent
++  # rebuilds need only the single pointer rename above.
++  if [ ! -L "$ROOT/kru" ];then
++    [ -f "$ROOT/kru" ] && [ -f "$ROOT/kru-wide180" ] || exit 75
++    [ ! -e "$ROOT/.kru-before-r283" ] || exit 75
++    mkdir "$ROOT/.kru-before-r283"
++    mv "$ROOT/kru" "$ROOT/.kru-before-r283/kru"
++    ln -s '.kru-current/kru' "$ROOT/kru"
++    mv "$ROOT/kru-wide180" "$ROOT/.kru-before-r283/kru-wide180"
++    ln -s '.kru-current/kru-wide180' "$ROOT/kru-wide180"
++  fi
++fi
++(cd "$final" && sha256sum -c RELEASE.SHA256SUMS) >/dev/null
++printf 'R312 versioned generation: %s; thirteen native images verified; pointer switched atomically.\n' "$id"
++if [ ! -L "$ROOT/kru" ]; then
++  echo 'Root launchers remain unchanged; use ./.kru-current/kru or explicitly migrate offline with --migrate-root.'
++fi
+--- /dev/null
++++ b/tools/development/run_r312_checks.sh
+@@ -0,0 +1,14 @@
++#!/bin/sh
++set -eu
++root=$(CDPATH= cd -- "$(dirname -- "$0")/../.." && pwd)
++export PYTHONDONTWRITEBYTECODE=1
++mode=${1:---quick}
++case "$mode" in
++    --full) guest=--qemu ;;
++    --quick) guest= ;;
++    *) exit 2 ;;
++esac
++python3 "$root/tests/r312/test_allocator.py" $guest
++python3 "$root/tests/r312/test_cfg.py" $guest
++python3 "$root/tests/r312/test_library.py" $guest
++sh "$root/tools/development/run_r311_checks.sh" "$mode"
+--- a/tools/development/verify_tree.py
++++ b/tools/development/verify_tree.py
+@@ -58,25 +58,26 @@
+                 failures.append(f'launcher selects wrong generation: {name}')
+         checks = (selected / 'RELEASE.SHA256SUMS').read_text().splitlines()
+         required = {'kru', 'kru-wide180'}
+-        if selected.name.startswith(('r279-', 'r280-', 'r281-', 'r282-', 'r283-', 'r284-', 'r293-', 'r294-', 'r295-', 'r296-', 'r297-', 'r298-', 'r299-', 'r300-', 'r301-', 'r302-', 'r303-', 'r304-', 'r305-', 'r306-', 'r307-', 'r308-', 'r309-', 'r310-', 'r311-')):
++        if selected.name.startswith(('r279-', 'r280-', 'r281-', 'r282-', 'r283-', 'r284-', 'r293-', 'r294-', 'r295-', 'r296-', 'r297-', 'r298-', 'r299-', 'r300-', 'r301-', 'r302-', 'r303-', 'r304-', 'r305-', 'r306-', 'r307-', 'r308-', 'r309-', 'r310-', 'r311-', 'r312-')):
+             required.add('kru-phi-copies')
+-        if selected.name.startswith(('r280-', 'r281-', 'r282-', 'r283-', 'r284-', 'r293-', 'r294-', 'r295-', 'r296-', 'r297-', 'r298-', 'r299-', 'r300-', 'r301-', 'r302-', 'r303-', 'r304-', 'r305-', 'r306-', 'r307-', 'r308-', 'r309-', 'r310-', 'r311-')):
++        if selected.name.startswith(('r280-', 'r281-', 'r282-', 'r283-', 'r284-', 'r293-', 'r294-', 'r295-', 'r296-', 'r297-', 'r298-', 'r299-', 'r300-', 'r301-', 'r302-', 'r303-', 'r304-', 'r305-', 'r306-', 'r307-', 'r308-', 'r309-', 'r310-', 'r311-', 'r312-')):
+             required.add('kru-phi-edge-lower')
+-        if selected.name.startswith(('r282-', 'r283-', 'r284-', 'r293-', 'r294-', 'r295-', 'r296-', 'r297-', 'r298-', 'r299-', 'r300-', 'r301-', 'r302-', 'r303-', 'r304-', 'r305-', 'r306-', 'r307-', 'r308-', 'r309-', 'r310-', 'r311-')):
++        if selected.name.startswith(('r282-', 'r283-', 'r284-', 'r293-', 'r294-', 'r295-', 'r296-', 'r297-', 'r298-', 'r299-', 'r300-', 'r301-', 'r302-', 'r303-', 'r304-', 'r305-', 'r306-', 'r307-', 'r308-', 'r309-', 'r310-', 'r311-', 'r312-')):
+             required.add('kru-phi-machine')
+-        if selected.name.startswith(('r283-', 'r284-', 'r293-', 'r294-', 'r295-', 'r296-', 'r297-', 'r298-', 'r299-', 'r300-', 'r301-', 'r302-', 'r303-', 'r304-', 'r305-', 'r306-', 'r307-', 'r308-', 'r309-', 'r310-', 'r311-')):
++        if selected.name.startswith(('r283-', 'r284-', 'r293-', 'r294-', 'r295-', 'r296-', 'r297-', 'r298-', 'r299-', 'r300-', 'r301-', 'r302-', 'r303-', 'r304-', 'r305-', 'r306-', 'r307-', 'r308-', 'r309-', 'r310-', 'r311-', 'r312-')):
+             required.add('kru-phi-cfg-link')
+-        if selected.name.startswith(('r284-', 'r293-', 'r294-', 'r295-', 'r296-', 'r297-', 'r298-', 'r299-', 'r300-', 'r301-', 'r302-', 'r303-', 'r304-', 'r305-', 'r306-', 'r307-', 'r308-', 'r309-', 'r310-', 'r311-')):
++        if selected.name.startswith(('r284-', 'r293-', 'r294-', 'r295-', 'r296-', 'r297-', 'r298-', 'r299-', 'r300-', 'r301-', 'r302-', 'r303-', 'r304-', 'r305-', 'r306-', 'r307-', 'r308-', 'r309-', 'r310-', 'r311-', 'r312-')):
+             required.add('kru-ssa-machine')
+-        if selected.name.startswith("r311-"):
++        if selected.name.startswith(("r311-", "r312-")):
+             required.add("kru-link")
+-        if selected.name.startswith(("r310-", "r311-")):
++        if selected.name.startswith(("r310-", "r311-", "r312-")):
+             required.add("kru-machine")
+-        if selected.name.startswith(("r309-", "r310-", "r311-")):
++        if selected.name.startswith(("r309-", "r310-", "r311-", "r312-")):
+             required.update(("kru-source", "kru-fused", "kru-ssa"))
+-        if selected.name.startswith(("r308-", "r309-", "r310-", "r311-")):
++        if selected.name.startswith(("r308-", "r309-", "r310-", "r311-", "r312-")):
+             required.add("kru-stdlib-resolver")
+-            inventory = (ROOT / "compiler/resolver165/stdlib308.sha256").read_text().splitlines()
++            inventory_name = "stdlib312.sha256" if selected.name.startswith("r312-") else "stdlib308.sha256"
++            inventory = (ROOT / "compiler/resolver165" / inventory_name).read_text().splitlines()
+             library = selected / "stdlib"
+             if library.is_symlink() or not library.is_dir():
+                 failures.append("selected generation lacks a physical standard library")
+@@ -117,7 +118,7 @@
+             failures.append('selected generation backend pin mismatch')
+         # Link integrity is independently inventoried (including retained
+         # generations); links may not escape this extracted working kit.
+-        expected_links = json.loads((ROOT / ('R311_SYMLINKS.json' if selected.name.startswith('r311-') else 'R310_SYMLINKS.json' if selected.name.startswith('r310-') else 'R309_SYMLINKS.json' if selected.name.startswith('r309-') else 'R308_SYMLINKS.json' if selected.name.startswith('r308-') else 'R307_SYMLINKS.json' if selected.name.startswith('r307-') else 'R306_SYMLINKS.json' if selected.name.startswith('r306-') else 'R305_SYMLINKS.json' if selected.name.startswith('r305-') else 'R304_SYMLINKS.json' if selected.name.startswith('r304-') else 'R303_SYMLINKS.json' if selected.name.startswith('r303-') else 'R302_SYMLINKS.json' if selected.name.startswith('r302-') else 'R301_SYMLINKS.json' if selected.name.startswith('r301-') else 'R300_SYMLINKS.json' if selected.name.startswith('r300-') else 'R299_SYMLINKS.json' if selected.name.startswith('r299-') else 'R298_SYMLINKS.json' if selected.name.startswith('r298-') else 'R297_SYMLINKS.json' if selected.name.startswith('r297-') else 'R296_SYMLINKS.json' if selected.name.startswith('r296-') else 'R295_SYMLINKS.json' if selected.name.startswith('r295-') else 'R294_SYMLINKS.json' if selected.name.startswith('r294-') else 'R293_SYMLINKS.json' if selected.name.startswith('r293-') else 'R284_SYMLINKS.json' if selected.name.startswith('r284-') else 'R283_SYMLINKS.json' if selected.name.startswith('r283-') else 'R282_SYMLINKS.json' if selected.name.startswith('r282-') else 'R281_SYMLINKS.json' if selected.name.startswith('r281-') else 'R280_SYMLINKS.json' if selected.name.startswith('r280-') else 'R279_SYMLINKS.json')).read_text())
++        expected_links = json.loads((ROOT / ('R312_SYMLINKS.json' if selected.name.startswith('r312-') else 'R311_SYMLINKS.json' if selected.name.startswith('r311-') else 'R310_SYMLINKS.json' if selected.name.startswith('r310-') else 'R309_SYMLINKS.json' if selected.name.startswith('r309-') else 'R308_SYMLINKS.json' if selected.name.startswith('r308-') else 'R307_SYMLINKS.json' if selected.name.startswith('r307-') else 'R306_SYMLINKS.json' if selected.name.startswith('r306-') else 'R305_SYMLINKS.json' if selected.name.startswith('r305-') else 'R304_SYMLINKS.json' if selected.name.startswith('r304-') else 'R303_SYMLINKS.json' if selected.name.startswith('r303-') else 'R302_SYMLINKS.json' if selected.name.startswith('r302-') else 'R301_SYMLINKS.json' if selected.name.startswith('r301-') else 'R300_SYMLINKS.json' if selected.name.startswith('r300-') else 'R299_SYMLINKS.json' if selected.name.startswith('r299-') else 'R298_SYMLINKS.json' if selected.name.startswith('r298-') else 'R297_SYMLINKS.json' if selected.name.startswith('r297-') else 'R296_SYMLINKS.json' if selected.name.startswith('r296-') else 'R295_SYMLINKS.json' if selected.name.startswith('r295-') else 'R294_SYMLINKS.json' if selected.name.startswith('r294-') else 'R293_SYMLINKS.json' if selected.name.startswith('r293-') else 'R284_SYMLINKS.json' if selected.name.startswith('r284-') else 'R283_SYMLINKS.json' if selected.name.startswith('r283-') else 'R282_SYMLINKS.json' if selected.name.startswith('r282-') else 'R281_SYMLINKS.json' if selected.name.startswith('r281-') else 'R280_SYMLINKS.json' if selected.name.startswith('r280-') else 'R279_SYMLINKS.json')).read_text())
+         actual_links = {}
+         for here, dirs, files in os.walk(ROOT, followlinks=False):
+             dirs[:] = [name for name in dirs if name != '__pycache__']

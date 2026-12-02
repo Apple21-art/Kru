@@ -1,0 +1,16 @@
+fn main()->i32 {
+    let a:buffer=buf(161);
+    let b:buffer=buf(161);
+    let n:i32=getc(); let m:i32=getc(); let v:i32=getc();
+    for i in 0..n { a[i]=v; }
+    var s:i32=3;
+    var j:i32=0;
+    while j<m { s=(s*5+13)<<4; s=s^j; j+=1; }
+    for k in 0..n { b[k]=a[k]; }
+    var t:i32=7;
+    var q:i32=0;
+    while q<m { t=(t*3+9)<<5; t=t^q; q+=1; }
+    var sum:i32=0;
+    for z in 0..n { sum+=b[z]; }
+    ret sum+s+t;
+}

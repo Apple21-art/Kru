@@ -1,0 +1,41 @@
+fn math::real160::scaling::scalbn(x:u64,n:i64)->u64 {
+    let a := x & 9223372036854775807u64
+    if a == 0u64 { ret x }
+    if a >= 9218868437227405312u64 { ret f64_add_bits(x,0u64) }
+    var count := n
+    if count > 4096i64 { count = 4096i64 }
+    if count < -4096i64 { count = -4096i64 }
+    // A normal-to-normal power-of-two scale only changes the exponent.
+    // Bound count first so adding a caller-supplied i64 cannot overflow.
+    let e := cast<i64>(a >> 52u64)
+    let scaled := e+count
+    if e != 0i64 {
+        if scaled > 0i64 {
+            if scaled < 2047i64 {
+                ret (x & 9227875636482146303u64) | (cast<u64>(scaled) << 52u64)
+            }
+        }
+    }
+    var y := x
+    while count > 1023i64 {
+        y = f64_mul_bits(y,9214364837600034816u64)
+        count = count - 1023i64
+    }
+    while count < -1022i64 {
+        // Reserve 53 exponent steps for the final multiplication. If an
+        // earlier multiplication becomes subnormal, the final value is
+        // already below half the minimum subnormal, avoiding double rounding.
+        y = f64_mul_bits(y,243194379878006784u64)
+        count = count + 969i64
+    }
+    ret f64_mul_bits(y,cast<u64>(count+1023i64) << 52u64)
+}
+// C ilogb-style sentinels, stated explicitly in the public documentation.
+fn math::real160::scaling::ilogb(x:u64)->i64 {
+    let a := x & 9223372036854775807u64
+    if a == 0u64 { ret -2147483648i64 }
+    if a >= 9218868437227405312u64 { ret 2147483647i64 }
+    let e := a >> 52u64
+    if e == 0u64 { ret -1011i64-cast<i64>(clz64(a)) }
+    ret cast<i64>(e)-1023i64
+}

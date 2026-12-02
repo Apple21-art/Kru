@@ -1,0 +1,29 @@
+{
+  "as_only_byte_reproducible": true,
+  "object_sha256": "9a17b737ec3a0fe8de4037b2142fccd253aa18316449dd66a6888bab844da08f",
+  "object_bytes": 3976,
+  "sections": {
+    ".text": 2782,
+    ".data": 0,
+    ".bss": 0,
+    ".rodata": 56,
+    ".note.GNU-stack": 0
+  },
+  "exports": [
+    "kru_sci164_qr_apply",
+    "kru_sci164_qr_factor",
+    "kru_sci164_qr_solve",
+    "kru_sci164_qr_thin_q"
+  ],
+  "undefined_symbols": [],
+  "isa": "x86-64 baseline integer and SSE2 only",
+  "static_frame_bytes": 568,
+  "max_stack_bytes_including_internal_call": 576,
+  "internal_leaf_call_targets": [
+    2620,
+    2686
+  ],
+  "no_writable_static_storage": true,
+  "no_syscalls": true,
+  "source_stack_review": "fixed locals -48..-240; 5 span descriptors -512..-393; saved registers -8..-40; frame ends -560; disjoint"
+}

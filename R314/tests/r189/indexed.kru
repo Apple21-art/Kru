@@ -1,0 +1,6 @@
+fn main()->i32 {
+ let a:buffer=buf(16);
+ a[0]=40;
+ a[15]=82;
+ ret a[0]+a[15];
+}

@@ -1,0 +1,10 @@
+// R129: exact signed 32-bit RAX and unsigned full-width RDX values.
+struct Pair { x: i32, y: u64 }
+fn make() -> Pair { let p := Pair { x: -2147483647i32, y: 18446744073709551615u64 }; ret p }
+fn forward() -> Pair { ret make() }
+pub fn main() -> i32 {
+    let p := forward()
+    assert_equal(p.x, -2147483647i32)
+    assert_equal(p.y, 18446744073709551615u64)
+    ret 0
+}

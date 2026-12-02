@@ -1,0 +1,27 @@
+// Euclid's algorithm plus loop exits and short-circuit truthiness.
+fn gcd(a: i32, b: i32) -> i32 {
+    var x := a
+    var y := b
+    while y != 0 {
+        let remainder := x % y
+        x = y
+        y = remainder
+    }
+    ret x
+}
+
+pub fn main() -> i32 {
+    assert_equal(gcd(1071, 462), 21)
+    var sum := 0
+    var n := 0
+    loop {
+        n += 1
+        if n > 10 { break }
+        if (n & 1) == 0 { continue }
+        sum += n
+    }
+    assert_equal(sum, 25)
+    assert(1 || (1 / 0))
+    if sum == 25 { assert(sum > 0) } else { panic() }
+    ret 0
+}

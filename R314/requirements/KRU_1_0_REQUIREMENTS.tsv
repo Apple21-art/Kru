@@ -1,0 +1,304 @@
+id	priority	description	status	evidence
+A1	BLOCKER	Lexical grammar (frozen).	NOT_ASSESSED	pending
+A2	BLOCKER	Syntax grammar — Appendix A (frozen).	NOT_ASSESSED	pending
+A3	BLOCKER	Type system reference — Appendix B (frozen).	NOT_ASSESSED	pending
+A4	BLOCKER	Semantic rules (name resolution, typing, exhaustiveness).	NOT_ASSESSED	pending
+A5	BLOCKER	Memory model (stack, heap, arena, ref rules).	NOT_ASSESSED	pending
+A6	BLOCKER	Concurrency model — C11/C++11 specified fully.	NOT_ASSESSED	pending
+A7	BLOCKER	Trait system spec — Appendix D (frozen).	NOT_ASSESSED	pending
+A8	BLOCKER	Compile-time execution spec (determinism, limits, sandbox).	NOT_ASSESSED	pending
+A9	BLOCKER	ABI specification — Appendix C (frozen once proven).	NOT_ASSESSED	pending
+A10	BLOCKER	Undefined behavior catalog (exhaustive).	NOT_ASSESSED	pending
+A11	BLOCKER	Panic model (Chapter 18; J.10.69).	NOT_ASSESSED	pending
+A12	BLOCKER	Bounds-checking rules (J.10.70).	NOT_ASSESSED	pending
+A13	BLOCKER	Integer overflow behavior (J.10.68).	NOT_ASSESSED	pending
+A14	BLOCKER	Reference rules (Chapters 10, 24, 25, 26).	NOT_ASSESSED	pending
+A15	BLOCKER	Move/Copy rules.	NOT_ASSESSED	pending
+A16	BLOCKER	unsafe rules (Chapter 27, skipping analyses clarified).	NOT_ASSESSED	pending
+A17	BLOCKER	FFI rules (Appendix C, including variadic).	NOT_ASSESSED	pending
+A18	BLOCKER	Attribute rules (built-in and user-defined).	NOT_ASSESSED	pending
+A19	BLOCKER	Module system (filename-based).	NOT_ASSESSED	pending
+A20	BLOCKER	Package manifest format (kru.toml).	NOT_ASSESSED	pending
+A21	BLOCKER	Lock file format (kru.lock).	NOT_ASSESSED	pending
+A22	BLOCKER	Diagnostic code registry (K1xxx–K5xxx), frozen.	NOT_ASSESSED	pending
+A23	BLOCKER	Reserved words / future keywords (Appendix G).	NOT_ASSESSED	pending
+A24	SHOULD	Target triple format.	NOT_ASSESSED	pending
+A25	BLOCKER	Versioning scheme and compatibility policy.	NOT_ASSESSED	pending
+A26	DEFER	Formal semantics (operational or axiomatic).	NOT_ASSESSED	pending
+A27	BLOCKER	Specification conformance test suite.	NOT_ASSESSED	pending
+B1	BLOCKER	Lexer.	NOT_ASSESSED	pending
+B2	BLOCKER	Parser (recursive descent + Pratt).	NOT_ASSESSED	pending
+B3	BLOCKER	AST with source spans.	NOT_ASSESSED	pending
+B4	BLOCKER	Name resolution.	NOT_ASSESSED	pending
+B5	BLOCKER	Type checker (inference, literal ranges).	NOT_ASSESSED	pending
+B6	BLOCKER	Trait resolver (monomorphization).	NOT_ASSESSED	pending
+B7	BLOCKER	Monomorphizer.	NOT_ASSESSED	pending
+B8	BLOCKER	Move checker.	NOT_ASSESSED	pending
+B9	BLOCKER	Aliasing checker (XOR-mutability).	NOT_ASSESSED	pending
+B10	BLOCKER	Scope-based lifetime checker (K3010/K3011).	NOT_ASSESSED	pending
+B11	BLOCKER	Exhaustiveness checker (match).	NOT_ASSESSED	pending
+B12	BLOCKER	Diagnostic emitter (three-part format).	NOT_ASSESSED	pending
+B13	BLOCKER	Compile-time interpreter (Chapter 49).	NOT_ASSESSED	pending
+B14	BLOCKER	Source-span tracking through all stages.	NOT_ASSESSED	pending
+B15	SHOULD	Incremental compilation cache (Chapter 51).	NOT_ASSESSED	pending
+B16	SHOULD	User-defined comptime attributes.	NOT_ASSESSED	pending
+B17	SHOULD	Error recovery (statement-boundary).	NOT_ASSESSED	pending
+B18	SHOULD	Deprecation warnings.	NOT_ASSESSED	pending
+B19	SHOULD	Feature flags (language version gates).	NOT_ASSESSED	pending
+B20	SHOULD	#![deny(...)] / lint system.	NOT_ASSESSED	pending
+B21	DEFER	Semantic analysis for concurrency (data-race detection in safe code).	NOT_ASSESSED	pending
+C1	BLOCKER	HIR (post-monomorphization).	NOT_ASSESSED	pending
+C2	BLOCKER	MIR (control-flow graph).	NOT_ASSESSED	pending
+C3	BLOCKER	SSA form or value-based MIR.	NOT_ASSESSED	pending
+C4	BLOCKER	Dominance analysis.	NOT_ASSESSED	pending
+C5	BLOCKER	Dataflow framework.	NOT_ASSESSED	pending
+C6	BLOCKER	Constant folding.	NOT_ASSESSED	pending
+C7	BLOCKER	Dead code elimination.	NOT_ASSESSED	pending
+C8	BLOCKER	Dead CFG elimination.	NOT_ASSESSED	pending
+C9	SHOULD	Bounds-check elimination (proof-based).	NOT_ASSESSED	pending
+C10	SHOULD	Inlining pass.	NOT_ASSESSED	pending
+C11	SHOULD	Loop optimization (LICM, unrolling).	NOT_ASSESSED	pending
+C12	SHOULD	Alias analysis.	NOT_ASSESSED	pending
+C13	NICE	Escape analysis (stack vs. heap).	NOT_ASSESSED	pending
+C14	SHOULD	MIR verifier (post-optimization).	NOT_ASSESSED	pending
+C15	NICE	MIR serialization (for debugging).	NOT_ASSESSED	pending
+D1	BLOCKER	Instruction selection (x86-64).	NOT_ASSESSED	pending
+D2	BLOCKER	Register allocation.	NOT_ASSESSED	pending
+D3	BLOCKER	Spill code generation.	NOT_ASSESSED	pending
+D4	BLOCKER	Frame layout.	NOT_ASSESSED	pending
+D5	BLOCKER	Calling convention (SysV AMD64).	NOT_ASSESSED	pending
+D6	BLOCKER	ABI lowering (by-value aggregates).	NOT_ASSESSED	pending
+D7	BLOCKER	ELF64 emission.	NOT_ASSESSED	pending
+D8	SHOULD	Object file emission.	NOT_ASSESSED	pending
+D9	BLOCKER	Relocation handling.	NOT_ASSESSED	pending
+D10	BLOCKER	Static PIE generation.	NOT_ASSESSED	pending
+D11	BLOCKER	Position-independent code.	NOT_ASSESSED	pending
+D12	BLOCKER	Symbol mangling.	NOT_ASSESSED	pending
+D13	SHOULD	DWARF debug information.	NOT_ASSESSED	pending
+D14	SHOULD	Stack unwinding metadata.	NOT_ASSESSED	pending
+D15	NICE	Instruction scheduling.	NOT_ASSESSED	pending
+D16	NICE	Peephole optimization.	NOT_ASSESSED	pending
+D17	SHOULD	TLS support.	NOT_ASSESSED	pending
+D18	BLOCKER	Atomics lowering.	NOT_ASSESSED	pending
+D19	BLOCKER	Inline assembly support.	NOT_ASSESSED	pending
+D20	BLOCKER	Freestanding startup (_start, --no-std).	NOT_ASSESSED	pending
+D21	SHOULD	Vectorization (auto or intrinsic-based).	NOT_ASSESSED	pending
+D22	SHOULD	Cross-compilation support.	NOT_ASSESSED	pending
+D23	SHOULD	Linker (own or -fuse-ld equivalent).	NOT_ASSESSED	pending
+D24	DEFER	Link-time optimization (LTO).	NOT_ASSESSED	pending
+D25	DEFER	Profile-guided optimization (PGO).	NOT_ASSESSED	pending
+E1	BLOCKER	kru::io — stdin/stdout/stderr, buffered.	NOT_ASSESSED	pending
+E2	BLOCKER	kru::mem — Heap and arena primitives.	NOT_ASSESSED	pending
+E3	BLOCKER	kru::fs — files, directories, metadata, paths.	NOT_ASSESSED	pending
+E4	BLOCKER	kru::str — split, join, trim, find, replace, case, parse.	NOT_ASSESSED	pending
+E5	BLOCKER	kru::collections — Vector, Map, HashSet, sort, iterate.	NOT_ASSESSED	pending
+E6	BLOCKER	kru::os — env, args, exit, path.	NOT_ASSESSED	pending
+E7	BLOCKER	kru::process — spawn, wait, pipe.	NOT_ASSESSED	pending
+E8	BLOCKER	kru::time — Instant, Duration, sleep, format.	NOT_ASSESSED	pending
+E9	SHOULD	kru::math — constants, trig, log, pow, round.	NOT_ASSESSED	pending
+E10	BLOCKER	kru::num — parse, format, integer operations.	NOT_ASSESSED	pending
+E11	BLOCKER	kru::fmt — formatting, Display implementations.	NOT_ASSESSED	pending
+E12	SHOULD	kru::iter — iterator traits, adapters.	NOT_ASSESSED	pending
+E13	BLOCKER	Option<T>.	NOT_ASSESSED	pending
+E14	BLOCKER	Result<T,E>.	NOT_ASSESSED	pending
+E15	BLOCKER	kru::error — base Error trait.	NOT_ASSESSED	pending
+E16	BLOCKER	kru::assert — assert, assert_eq, debug_assert.	NOT_ASSESSED	pending
+E17	BLOCKER	kru::panic — panic hook, backtrace.	NOT_ASSESSED	pending
+E18	BLOCKER	kru::test — framework, assertions.	NOT_ASSESSED	pending
+E19	BLOCKER	kru::bit — popcount, clz, ctz, bswap, rotate.	NOT_ASSESSED	pending
+E20	BLOCKER	kru::ptr — unaligned load/store, volatile.	NOT_ASSESSED	pending
+E21	SHOULD	kru::simd — AVX2 intrinsics.	NOT_ASSESSED	pending
+E22	SHOULD	kru::cpu — CPU feature detection.	NOT_ASSESSED	pending
+F1	BLOCKER	kru::json — parse, serialize.	NOT_ASSESSED	pending
+F2	BLOCKER	kru::toml — parse (config files).	NOT_ASSESSED	pending
+F3	SHOULD	kru::csv — parse, serialize.	NOT_ASSESSED	pending
+F4	SHOULD	kru::base64.	NOT_ASSESSED	pending
+F5	SHOULD	kru::hex.	NOT_ASSESSED	pending
+F6	SHOULD	kru::utf8 / Unicode utilities.	NOT_ASSESSED	pending
+F7	BLOCKER	kru::endian — byte order conversion.	NOT_ASSESSED	pending
+F8	NICE	kru::varint.	NOT_ASSESSED	pending
+F9	DEFER	kru::cbor or binary format.	NOT_ASSESSED	pending
+F10	SHOULD	kru::url — URL parsing.	NOT_ASSESSED	pending
+F11	DEFER	kru::regex.	NOT_ASSESSED	pending
+F12	DEFER	kru::yaml.	NOT_ASSESSED	pending
+G1	SHOULD	kru::hash — SHA-256, BLAKE3, CRC32.	NOT_ASSESSED	pending
+G2	SHOULD	kru::hmac.	NOT_ASSESSED	pending
+G3	BLOCKER	kru::rand — secure and pseudorandom.	NOT_ASSESSED	pending
+G4	SHOULD	kru::constant_time — constant-time compare.	NOT_ASSESSED	pending
+G5	DEFER	kru::aead — authenticated encryption.	NOT_ASSESSED	pending
+G6	DEFER	kru::password — password hashing.	NOT_ASSESSED	pending
+G7	DEFER	kru::tls — use FFI to maintained implementation.	NOT_ASSESSED	pending
+H1	BLOCKER	kru::thread — spawn, join, thread-local.	NOT_ASSESSED	pending
+H2	BLOCKER	kru::sync — Mutex, RwLock, Condvar, Once.	NOT_ASSESSED	pending
+H3	BLOCKER	kru::atomic — atomic types, memory order.	NOT_ASSESSED	pending
+H4	SHOULD	kru::channel — mpsc, mpmc.	NOT_ASSESSED	pending
+H5	SHOULD	kru::barrier / WaitGroup.	NOT_ASSESSED	pending
+H6	NICE	kru::queue — lock-free queue.	NOT_ASSESSED	pending
+H7	NICE	kru::thread_pool.	NOT_ASSESSED	pending
+H8	DEFER	kru::parallel — parallel iterators.	NOT_ASSESSED	pending
+H9	DEFER	kru::async — async/await.	NOT_ASSESSED	pending
+I1	SHOULD	kru::net — TCP, UDP.	NOT_ASSESSED	pending
+I2	SHOULD	kru::net::http — HTTP/1.1 client + server.	NOT_ASSESSED	pending
+I3	SHOULD	kru::net::dns.	NOT_ASSESSED	pending
+I4	SHOULD	kru::net::socket — raw sockets.	NOT_ASSESSED	pending
+I5	DEFER	kru::net::tls.	NOT_ASSESSED	pending
+I6	DEFER	kru::net::http2.	NOT_ASSESSED	pending
+I7	DEFER	kru::net::websocket.	NOT_ASSESSED	pending
+I8	DEFER	kru::net::quic.	NOT_ASSESSED	pending
+J1	SHOULD	kru::sys — syscall wrappers.	NOT_ASSESSED	pending
+J2	SHOULD	kru::signal — signal handling.	NOT_ASSESSED	pending
+J3	SHOULD	kru::dlopen — dynamic loading.	NOT_ASSESSED	pending
+J4	SHOULD	kru::mmap — memory mapping.	NOT_ASSESSED	pending
+J5	DEFER	kru::ioctl.	NOT_ASSESSED	pending
+J6	SHOULD	kru::term — terminal control, ANSI codes.	NOT_ASSESSED	pending
+J7	SHOULD	kru::platform — feature detection.	NOT_ASSESSED	pending
+J8	NICE	kru::user — uid/gid lookups.	NOT_ASSESSED	pending
+K1	DEFER	kru::zstd.	NOT_ASSESSED	pending
+K2	DEFER	kru::gzip.	NOT_ASSESSED	pending
+K3	DEFER	kru::zip.	NOT_ASSESSED	pending
+K4	DEFER	kru::brotli.	NOT_ASSESSED	pending
+L1	BLOCKER	kru build — build driver.	NOT_ASSESSED	pending
+L2	BLOCKER	Build profiles — debug, release, custom.	NOT_ASSESSED	pending
+L3	SHOULD	Feature flags.	NOT_ASSESSED	pending
+L4	SHOULD	Incremental compilation.	NOT_ASSESSED	pending
+L5	SHOULD	Build cache.	NOT_ASSESSED	pending
+L6	BLOCKER	Dependency resolution.	NOT_ASSESSED	pending
+L7	BLOCKER	Lock file management.	NOT_ASSESSED	pending
+L8	SHOULD	Cross-compilation.	NOT_ASSESSED	pending
+L9	NICE	Parallel builds.	NOT_ASSESSED	pending
+L10	BLOCKER	Build error reporting.	NOT_ASSESSED	pending
+M1	SHOULD	kru pkg — CLI.	NOT_ASSESSED	pending
+M2	SHOULD	Package registry service.	NOT_ASSESSED	pending
+M3	SHOULD	Package publishing.	NOT_ASSESSED	pending
+M4	BLOCKER	Package versioning (SemVer).	NOT_ASSESSED	pending
+M5	BLOCKER	Vendor directory support.	NOT_ASSESSED	pending
+M6	BLOCKER	Local path dependencies.	NOT_ASSESSED	pending
+M7	BLOCKER	Git dependencies.	NOT_ASSESSED	pending
+M8	BLOCKER	Content-addressed verification.	NOT_ASSESSED	pending
+M9	DEFER	Package signing.	NOT_ASSESSED	pending
+M10	NICE	Registry mirroring.	NOT_ASSESSED	pending
+N1	SHOULD	kru fmt.	NOT_ASSESSED	pending
+N2	BLOCKER	Idempotency guarantee.	NOT_ASSESSED	pending
+N3	SHOULD	Format configuration in kru.toml.	NOT_ASSESSED	pending
+N4	SHOULD	Editor integration.	NOT_ASSESSED	pending
+N5	SHOULD	CI check mode (--check).	NOT_ASSESSED	pending
+O1	BLOCKER	kru test.	NOT_ASSESSED	pending
+O2	BLOCKER	Test discovery.	NOT_ASSESSED	pending
+O3	BLOCKER	Assertion library.	NOT_ASSESSED	pending
+O4	SHOULD	Test filtering.	NOT_ASSESSED	pending
+O5	SHOULD	Test parallelism.	NOT_ASSESSED	pending
+O6	SHOULD	TAP and JUnit XML reporting.	NOT_ASSESSED	pending
+O7	SHOULD	Benchmark integration.	NOT_ASSESSED	pending
+O8	NICE	Coverage integration.	NOT_ASSESSED	pending
+P1	SHOULD	kru doc.	NOT_ASSESSED	pending
+P2	SHOULD	Doc comments (///).	NOT_ASSESSED	pending
+P3	SHOULD	HTML output.	NOT_ASSESSED	pending
+P4	SHOULD	Cross-referencing.	NOT_ASSESSED	pending
+P5	NICE	Search index generation.	NOT_ASSESSED	pending
+P6	SHOULD	Compile-tested doc examples.	NOT_ASSESSED	pending
+Q1	SHOULD	kru lsp.	NOT_ASSESSED	pending
+Q2	SHOULD	Diagnostics.	NOT_ASSESSED	pending
+Q3	SHOULD	Completion.	NOT_ASSESSED	pending
+Q4	SHOULD	Go-to-definition.	NOT_ASSESSED	pending
+Q5	SHOULD	Find references.	NOT_ASSESSED	pending
+Q6	SHOULD	Rename.	NOT_ASSESSED	pending
+Q7	SHOULD	Formatting.	NOT_ASSESSED	pending
+Q8	SHOULD	Hover documentation.	NOT_ASSESSED	pending
+Q9	SHOULD	Signature help.	NOT_ASSESSED	pending
+Q10	NICE	Code actions.	NOT_ASSESSED	pending
+R1	NICE	kru dbg.	NOT_ASSESSED	pending
+R2	NICE	Breakpoints.	NOT_ASSESSED	pending
+R3	NICE	Stack inspection.	NOT_ASSESSED	pending
+R4	NICE	Variable inspection.	NOT_ASSESSED	pending
+R5	NICE	Memory inspection.	NOT_ASSESSED	pending
+R6	NICE	Thread inspection.	NOT_ASSESSED	pending
+R7	SHOULD	DWARF integration.	NOT_ASSESSED	pending
+S1	SHOULD	kru profiler or perf integration.	NOT_ASSESSED	pending
+S2	NICE	kru coverage.	NOT_ASSESSED	pending
+S3	SHOULD	kru fuzz.	NOT_ASSESSED	pending
+S4	SHOULD	kru bench.	NOT_ASSESSED	pending
+S5	SHOULD	kru repl or script runner.	NOT_ASSESSED	pending
+S6	NICE	kru doctor.	NOT_ASSESSED	pending
+S7	DEFER	kru migrate.	NOT_ASSESSED	pending
+S8	SHOULD	kru upgrade.	NOT_ASSESSED	pending
+S9	BLOCKER	kru gen-header (.kh generation).	NOT_ASSESSED	pending
+S10	NICE	kru sbom.	NOT_ASSESSED	pending
+T1	BLOCKER	x86-64 Linux System V.	NOT_ASSESSED	pending
+T2	SHOULD	Target triple specification.	NOT_ASSESSED	pending
+T3	SHOULD	Cross-compilation toolchains.	NOT_ASSESSED	pending
+T4	BLOCKER	Freestanding / no_std.	NOT_ASSESSED	pending
+T5	BLOCKER	Static PIE.	NOT_ASSESSED	pending
+T6	SHOULD	Docker images.	NOT_ASSESSED	pending
+T7	SHOULD	x86-64 Linux musl.	NOT_ASSESSED	pending
+T8	SHOULD	aarch64 Linux (1.1).	NOT_ASSESSED	pending
+T9	DEFER	WebAssembly.	NOT_ASSESSED	pending
+T10	DEFER	Windows.	NOT_ASSESSED	pending
+T11	DEFER	macOS.	NOT_ASSESSED	pending
+T12	DEFER	Bare-metal embedded target.	NOT_ASSESSED	pending
+U1	DEFER	Memory safety proof or formal analysis.	NOT_ASSESSED	pending
+U2	DEFER	Thread safety proof.	NOT_ASSESSED	pending
+U3	BLOCKER	Undefined behavior catalog.	NOT_ASSESSED	pending
+U4	BLOCKER	Panic behavior tests.	NOT_ASSESSED	pending
+U5	BLOCKER	Bounds check tests.	NOT_ASSESSED	pending
+U6	BLOCKER	Overflow tests.	NOT_ASSESSED	pending
+U7	SHOULD	ASan integration.	NOT_ASSESSED	pending
+U8	SHOULD	UBSan integration.	NOT_ASSESSED	pending
+U9	SHOULD	TSan integration (unsafe).	NOT_ASSESSED	pending
+U10	SHOULD	Valgrind integration.	NOT_ASSESSED	pending
+U11	SHOULD	Fuzz corpus.	NOT_ASSESSED	pending
+U12	BLOCKER	Conformance test suite.	NOT_ASSESSED	pending
+U13	SHOULD	Differential testing vs. Clang.	NOT_ASSESSED	pending
+U14	BLOCKER	Regression test suite.	NOT_ASSESSED	pending
+U15	BLOCKER	Security policy.	NOT_ASSESSED	pending
+V1	BLOCKER	Language reference (spec).	NOT_ASSESSED	pending
+V2	BLOCKER	The Book (tutorial).	NOT_ASSESSED	pending
+V3	SHOULD	Cookbook.	NOT_ASSESSED	pending
+V4	BLOCKER	API documentation.	NOT_ASSESSED	pending
+V5	SHOULD	Migration guide from C/Rust/Go.	NOT_ASSESSED	pending
+V6	SHOULD	Style guide.	NOT_ASSESSED	pending
+V7	SHOULD	FAQ.	NOT_ASSESSED	pending
+V8	BLOCKER	Changelog.	NOT_ASSESSED	pending
+V9	SHOULD	Performance guide.	NOT_ASSESSED	pending
+V10	SHOULD	Unsafe-code guide.	NOT_ASSESSED	pending
+V11	SHOULD	Platform-specific guides.	NOT_ASSESSED	pending
+V12	BLOCKER	Release-notes template.	NOT_ASSESSED	pending
+W1	BLOCKER	Semantic versioning policy.	NOT_ASSESSED	pending
+W2	BLOCKER	Deprecation policy.	NOT_ASSESSED	pending
+W3	SHOULD	RFC process.	NOT_ASSESSED	pending
+W4	BLOCKER	Security disclosure policy.	NOT_ASSESSED	pending
+W5	BLOCKER	License decision.	NOT_ASSESSED	pending
+W6	SHOULD	CLA or no-CLA policy.	NOT_ASSESSED	pending
+W7	SHOULD	Code of Conduct.	NOT_ASSESSED	pending
+W8	SHOULD	Contributing guide.	NOT_ASSESSED	pending
+W9	SHOULD	Governance model.	NOT_ASSESSED	pending
+W10	SHOULD	Public roadmap.	NOT_ASSESSED	pending
+W11	SHOULD	Website.	NOT_ASSESSED	pending
+W12	NICE	Logo / branding.	NOT_ASSESSED	pending
+X1	SHOULD	Package registry service.	NOT_ASSESSED	pending
+X2	SHOULD	Documentation hosting.	NOT_ASSESSED	pending
+X3	SHOULD	CI/CD templates (GitHub Actions).	NOT_ASSESSED	pending
+X4	SHOULD	Editor integrations (VS Code, Kate, Vim, Emacs).	NOT_ASSESSED	pending
+X5	BLOCKER	Syntax highlighting (TextMate/tree-sitter).	NOT_ASSESSED	pending
+X6	SHOULD	Docker official image.	NOT_ASSESSED	pending
+X7	SHOULD	GitHub Actions.	NOT_ASSESSED	pending
+X8	NICE	GitLab CI.	NOT_ASSESSED	pending
+X9	NICE	Web playground.	NOT_ASSESSED	pending
+X10	SHOULD	Community forum/Discord.	NOT_ASSESSED	pending
+Y1	BLOCKER	Compiler unit tests.	NOT_ASSESSED	pending
+Y2	BLOCKER	Integration tests.	NOT_ASSESSED	pending
+Y3	BLOCKER	End-to-end compile/run tests.	NOT_ASSESSED	pending
+Y4	BLOCKER	Differential tests.	NOT_ASSESSED	pending
+Y5	BLOCKER	Fuzzing infrastructure.	NOT_ASSESSED	pending
+Y6	BLOCKER	Benchmark suite.	NOT_ASSESSED	pending
+Y7	SHOULD	CI matrix (x86-64/musl/aarch64).	NOT_ASSESSED	pending
+Y8	BLOCKER	Reproducibility tests.	NOT_ASSESSED	pending
+Y9	SHOULD	Performance regression tests.	NOT_ASSESSED	pending
+Y10	SHOULD	Memory leak tests.	NOT_ASSESSED	pending
+Z1	BLOCKER	Baseline benchmarks.	NOT_ASSESSED	pending
+Z2	BLOCKER	Optimization passes.	NOT_ASSESSED	pending
+Z3	DEFER	Profile-guided optimization.	NOT_ASSESSED	pending
+Z4	DEFER	Link-time optimization.	NOT_ASSESSED	pending
+Z5	SHOULD	Size optimization (-Os).	NOT_ASSESSED	pending
+Z6	SHOULD	Binary size benchmarks.	NOT_ASSESSED	pending
+Z7	BLOCKER	Compile-time benchmarks.	NOT_ASSESSED	pending
+Z8	SHOULD	Memory usage benchmarks.	NOT_ASSESSED	pending

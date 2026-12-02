@@ -1,0 +1,2 @@
+Kru current native source/SSA/Machine/object/link and R75 CLI stages verified
+R89 PASS: four scalar widths, SSA-demand production parity with explicit flag, no duplicated machine streams, direct/linked parity, no host tools

@@ -1,0 +1,217 @@
+{
+  "profile": "R160 baseline",
+  "success": false,
+  "tests": 16,
+  "failures": [
+    "__main__.Capacity.test_global_record_65535",
+    "__main__.Capacity.test_independent_large_elf_object_and_link",
+    "__main__.Capacity.test_large_wire_calls_last_callee_255",
+    "__main__.Capacity.test_late_function_branches_use_global_indices",
+    "__main__.Capacity.test_local_record_511",
+    "__main__.Capacity.test_new_and_legacy_small_generated_bytes_match",
+    "__main__.Capacity.test_two_panic_relocations_per_instruction_and_large_object"
+  ],
+  "errors": [],
+  "stages": [
+    {
+      "stage": "machine37",
+      "input_bytes": 559392,
+      "output_bytes": 0,
+      "status": 2,
+      "seconds": 0.001492,
+      "address_space": 12582912
+    },
+    {
+      "stage": "machine37",
+      "input_bytes": 628,
+      "output_bytes": 0,
+      "status": 2,
+      "seconds": 0.000523,
+      "address_space": null
+    },
+    {
+      "stage": "machine37",
+      "input_bytes": 560690,
+      "output_bytes": 0,
+      "status": 2,
+      "seconds": 0.000485,
+      "address_space": null
+    },
+    {
+      "stage": "machine37",
+      "input_bytes": 330,
+      "output_bytes": 0,
+      "status": 2,
+      "seconds": 0.000365,
+      "address_space": null
+    },
+    {
+      "stage": "machine37",
+      "input_bytes": 330,
+      "output_bytes": 0,
+      "status": 2,
+      "seconds": 0.000339,
+      "address_space": null
+    },
+    {
+      "stage": "machine37",
+      "input_bytes": 330,
+      "output_bytes": 0,
+      "status": 2,
+      "seconds": 0.000223,
+      "address_space": null
+    },
+    {
+      "stage": "machine37",
+      "input_bytes": 330,
+      "output_bytes": 0,
+      "status": 2,
+      "seconds": 0.000347,
+      "address_space": null
+    },
+    {
+      "stage": "machine37",
+      "input_bytes": 330,
+      "output_bytes": 605,
+      "status": 0,
+      "seconds": 0.00049,
+      "address_space": null
+    },
+    {
+      "stage": "elf-object34",
+      "input_bytes": 24000,
+      "output_bytes": 0,
+      "status": 2,
+      "seconds": 0.000307,
+      "address_space": null
+    },
+    {
+      "stage": "machine37",
+      "input_bytes": 76320,
+      "output_bytes": 0,
+      "status": 2,
+      "seconds": 0.000412,
+      "address_space": null
+    },
+    {
+      "stage": "machine37",
+      "input_bytes": 76328,
+      "output_bytes": 0,
+      "status": 2,
+      "seconds": 0.000287,
+      "address_space": null
+    },
+    {
+      "stage": "machine37",
+      "input_bytes": 76320,
+      "output_bytes": 0,
+      "status": 2,
+      "seconds": 0.000282,
+      "address_space": null
+    },
+    {
+      "stage": "machine37",
+      "input_bytes": 23920,
+      "output_bytes": 0,
+      "status": 2,
+      "seconds": 0.000576,
+      "address_space": null
+    },
+    {
+      "stage": "machine37",
+      "input_bytes": 76312,
+      "output_bytes": 0,
+      "status": 2,
+      "seconds": 0.000382,
+      "address_space": null
+    },
+    {
+      "stage": "machine37",
+      "input_bytes": 19402,
+      "output_bytes": 0,
+      "status": 2,
+      "seconds": 0.000422,
+      "address_space": null
+    },
+    {
+      "stage": "machine37",
+      "input_bytes": 4700,
+      "output_bytes": 0,
+      "status": 2,
+      "seconds": 0.000232,
+      "address_space": null
+    },
+    {
+      "stage": "machine37",
+      "input_bytes": 4402,
+      "output_bytes": 0,
+      "status": 2,
+      "seconds": 0.000325,
+      "address_space": null
+    },
+    {
+      "stage": "machine37",
+      "input_bytes": 4410,
+      "output_bytes": 0,
+      "status": 2,
+      "seconds": 0.000484,
+      "address_space": null
+    },
+    {
+      "stage": "machine37",
+      "input_bytes": 330,
+      "output_bytes": 605,
+      "status": 0,
+      "seconds": 0.000433,
+      "address_space": null
+    },
+    {
+      "stage": "machine37",
+      "input_bytes": 330,
+      "output_bytes": 0,
+      "status": 2,
+      "seconds": 0.000197,
+      "address_space": null
+    },
+    {
+      "stage": "machine37",
+      "input_bytes": 76319,
+      "output_bytes": 0,
+      "status": 2,
+      "seconds": 0.000266,
+      "address_space": null
+    },
+    {
+      "stage": "machine37",
+      "input_bytes": 76321,
+      "output_bytes": 0,
+      "status": 2,
+      "seconds": 0.000288,
+      "address_space": null
+    },
+    {
+      "stage": "machine37",
+      "input_bytes": 15,
+      "output_bytes": 0,
+      "status": 2,
+      "seconds": 0.000185,
+      "address_space": null
+    },
+    {
+      "stage": "machine37",
+      "input_bytes": 1000,
+      "output_bytes": 0,
+      "status": 2,
+      "seconds": 0.000239,
+      "address_space": null
+    },
+    {
+      "stage": "machine37",
+      "input_bytes": 9070,
+      "output_bytes": 0,
+      "status": 2,
+      "seconds": 0.000219,
+      "address_space": null
+    }
+  ]
+}

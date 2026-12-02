@@ -1,0 +1,11 @@
+{
+  "cases": 900,
+  "passed": 900,
+  "failures": [],
+  "mutations_accepted_but_not_assumed_invalid": {
+    "0": 7,
+    "1": 0,
+    "2": 8
+  },
+  "note": "reject invalid IR with no output; accepted mutations may be semantically valid"
+}

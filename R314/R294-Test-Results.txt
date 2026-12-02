@@ -1,0 +1,85 @@
+{
+  "release": "R294",
+  "counts": {
+    "source_cases": 191,
+    "raw_cases": 2,
+    "executions": 400,
+    "graphs": 207,
+    "assertions": 48277,
+    "mutation_rejects": 1386,
+    "mutation_accepts": 14
+  },
+  "elapsed_seconds": 1.617
+}
+{
+  "release": "R294",
+  "publication_checks": 27,
+  "writers": 24,
+  "abort_test": "native SIGSTOP precommit barrier, then SIGKILL: no visible output"
+}
+R293 native full-route/ABI/transaction gate: 545 assertions passed; 0.20s
+R293 mature compiler byte-parity: 610 compilation, execution and ELF assertions passed
+R292 native ABI compiler tools published: 19f16b90316d8fa05568b1e0
+R292 cross-feature gate: 226 assertions; 56 compiles; 56 executions; 7 expected rejections
+v1 legacy retirement gate: BLOCKED (unmet: 12 )
+Report: /tmp/kru-r292-test.zzuEgSKG/full-feature-gate.json
+R292 runtime ABI/cmp matrix: 314 assertions passed on 12 source forms / 144 executions per backend
+R292 full-language compatibility router: 42 assertions passed; explicit provenance and strict failure modes verified
+R292 malformed native ABI packet corpus: 3200 mutations; 3082 rejected; 118 structurally accepted; no observed native crashes
+R292 native ABI publication safety: 11 checks passed
+R291 native runtime-CFG generation published: 3d18e53cd9b555a284f50b1b
+R291 dual runtime-input SSA differential: 3679 assertions passed
+R291 release safety: 10 checks passed
+R291 mutated IR32/KCFG corpus: 3200 checks; 3086 rejected, 114 structurally accepted; no observed crashes or partial output
+R290 runtime source differential: 2372 assertions passed
+R289 source CFG differential: 2085 assertions passed, 120 randomized real Kru branch programs, 300 mutated IR packets
+R289 compact ELF differential: 604 assertions passed; 120 GPR/XMM machine programs
+R288 source-derived Machine SSA: 2477 assertions passed; 140 randomized source programs; 15 structurally valid mutations
+R289 release safety: 10 checks passed (publication, collisions, lock, rollback, baseline hashes)
+R271 native wide-source pair return: 2255 checks passed
+R276 native cyclic CFG/SSA PHI differential: 1296 checks passed
+R281 call-result type-width semantic regression: 2781 checks passed
+R205 SysV f64 ABI and DWARF formal locations: 64 checks passed
+R206 scoped DWARF, complete prologue/return CFI, and compact mixed-call ABI: 26 checks passed
+Verified 5516 manifest files and 93 native pin/inventory references.
+Warning: SHA256SUMS and pinned binaries are locally consistent but UNSIGNED.
+R292 multi-feature integration regression suite PASSED (v1 retirement remains blocked)
+01/35 tests/r242/test_ir32_arenas.py: PASS
+02/35 tests/r243/test_wide_native.py: PASS
+03/35 tests/r244/test_allocator_parity.py: PASS
+04/35 tests/r244/test_wide_cfg.py: PASS
+05/35 tests/r245/test_native_ir32_inspect.py: PASS
+06/35 tests/r246/test_wide_native.py: PASS
+07/35 tests/r247/test_wide_calls.py: PASS
+08/35 tests/r248/test_recursive_float.py: PASS
+09/35 tests/r249/test_ssa_wide_native.py: PASS
+10/35 tests/r250/test_cfg_wide_parity.py: PASS
+11/35 tests/r251/test_feature_migration.py: PASS
+12/35 tests/r252/test_shared_codegen.py: PASS
+13/35 tests/r252/test_wide_hardening.py: PASS
+14/35 tests/r253/test_ir32_mutation_fuzz.py: PASS
+15/35 tests/r253/test_ssa_identity_cache.py: PASS
+16/35 tests/r254/test_ieee_migration.py: PASS
+17/35 tests/r255/test_adaptive_cpu.py: PASS
+18/35 tests/r256/test_avx_bulk.py: PASS
+19/35 tests/r257/test_cpu_probe_and_byte_outlining.py: PASS
+20/35 tests/r258/test_arithmetic_oracles.py: PASS
+21/35 tests/r258/test_capacity_profiles.py: PASS
+22/35 tests/r259/test_ssa_remap_profiles.py: PASS
+23/35 tests/r260/test_local_index.py: PASS
+24/35 tests/r260/test_symbol_index.py: PASS
+25/35 tests/r261/test_hash_hardening.py: PASS
+26/35 tests/r262/test_ir32_import_preflight.py: PASS
+27/35 tests/r263/test_native_encoding.py: PASS
+28/35 tests/r264/test_sparse_relocations.py: PASS
+29/35 tests/r265/test_flat_aggregates.py: PASS
+30/35 tests/r266/test_aggregate_parameters.py: PASS
+31/35 tests/r267/test_scalar_nominal_returns.py: PASS
+32/35 tests/r268/test_nominal_composition.py: PASS
+33/35 tests/r269/test_aggregate_literal_args.py: PASS
+34/35 tests/r270/test_pair_return_ir32.py: PASS
+35/35 tests/r271/test_pair_source.py: PASS
+Verified 5516 manifest files and 93 native pin/inventory references.
+Warning: SHA256SUMS and pinned binaries are locally consistent but UNSIGNED.
+R293 verification PASSED; full self-hosted v1 replacement remains blocked.
+R294 scalar CFG SSA verification PASSED; full-language v1 remains blocked.

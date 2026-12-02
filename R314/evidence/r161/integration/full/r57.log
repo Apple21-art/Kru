@@ -1,0 +1,5 @@
+Kru current native source/SSA/Machine/object/link and R75 CLI stages verified
+R57 full-width compound/semicolon equivalence 35 PASS
+R57 full-width compound/semicolon equivalence 70 PASS
+R57 full-width compound/semicolon equivalence 105 PASS
+R57 PASS: 164 full-width compiled runs, deterministic semicolon equivalence, malformed input rejection, runtime checked shift

@@ -1,0 +1,15 @@
+fn rotate(n:i32)->i32 {
+    var a:i32=1;
+    var b:i32=2;
+    var c:i32=3;
+    var i:i32=0;
+    while i<n {
+        let old:i32=a;
+        a=b;
+        b=c;
+        c=old;
+        i+=1;
+    }
+    ret a*100+b*10+c;
+}
+fn main()->i32 { ret rotate(getc()); }

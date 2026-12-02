@@ -1,0 +1,72 @@
+{
+  "seed": 1600160,
+  "cases": 3890,
+  "passed": 3890,
+  "builds": 3302,
+  "api_count": 47,
+  "modes": [
+    "fast-build",
+    "build"
+  ],
+  "failures": [],
+  "elf_bytes": {
+    "bits": {
+      "min": 2225,
+      "max": 2611
+    },
+    "cvt": {
+      "min": 1763,
+      "max": 2001
+    },
+    "exp": {
+      "min": 4012,
+      "max": 4302
+    },
+    "hyperbolic": {
+      "min": 4105,
+      "max": 4144
+    },
+    "ipow": {
+      "min": 1614,
+      "max": 1709
+    },
+    "log": {
+      "min": 3752,
+      "max": 3870
+    },
+    "mix": {
+      "min": 3807,
+      "max": 3949
+    },
+    "next": {
+      "min": 1943,
+      "max": 2081
+    },
+    "power": {
+      "min": 4421,
+      "max": 4471
+    },
+    "roots": {
+      "min": 2160,
+      "max": 2337
+    },
+    "round": {
+      "min": 2639,
+      "max": 2914
+    },
+    "scaling": {
+      "min": 1684,
+      "max": 1892
+    },
+    "spec": {
+      "min": 3732,
+      "max": 3750
+    },
+    "trig": {
+      "min": 3543,
+      "max": 3851
+    }
+  },
+  "oracle": "Python standard-library math / exact bit and integer expectations",
+  "note": "Actual compiled Kru executables; finite comparisons use independently computed intervals."
+}

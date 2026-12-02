@@ -1,0 +1,17 @@
+{
+  "scalbn_checks": 150380,
+  "hypot_checks": 100000,
+  "failures": [],
+  "failure_count": 0,
+  "meta": {
+    "scaling.scalbn": {
+      "elf_bytes": 1407,
+      "entry": 901
+    },
+    "roots.hypot": {
+      "elf_bytes": 1765,
+      "entry": 660
+    }
+  },
+  "oracle": "Python math.ldexp/math.hypot; actual Kru compiled machine functions via mapped entrypoint"
+}

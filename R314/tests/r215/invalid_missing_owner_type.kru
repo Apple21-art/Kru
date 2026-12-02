@@ -1,0 +1,2 @@
+fn make()->own buffer {own b:buffer=buf(8);ret moveown(b);}
+fn main()->i32 {own b=make();ret 0;}

@@ -1,0 +1,9 @@
+fn take(own a:buffer, n:i32)->i32 {
+    if n>0 {ret a[0];}
+    ret 9;
+}
+fn main()->i32 {
+    own a:buffer=buf64(128);
+    a[0]=83;
+    ret take(moveown(a),1);
+}

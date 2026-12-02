@@ -1,0 +1,45 @@
+[
+  {
+    "large": false,
+    "mode": "fast-build",
+    "exit": 0,
+    "field_corrupted": false
+  },
+  {
+    "large": false,
+    "mode": "build",
+    "exit": 0,
+    "field_corrupted": false
+  },
+  {
+    "large": false,
+    "mode": "object",
+    "exit": 0,
+    "field_corrupted": false
+  },
+  {
+    "large": true,
+    "mode": "fast-build",
+    "exit": 0,
+    "field_corrupted": false
+  },
+  {
+    "large": true,
+    "mode": "build",
+    "exit": 0,
+    "field_corrupted": false
+  },
+  {
+    "large": true,
+    "mode": "object",
+    "exit": 0,
+    "field_corrupted": false
+  },
+  {
+    "namespace_calls_and_comments": "PASS",
+    "unfused": "PASS"
+  },
+  {
+    "field_name_alias_suffix_boundary": "PASS"
+  }
+]

@@ -1,0 +1,2 @@
+use std::math::real160::hyperbolic as lib;
+pub fn main()->u64{ret math::real160::hyperbolic::cosh(0u64)}

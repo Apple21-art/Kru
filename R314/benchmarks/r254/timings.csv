@@ -1,0 +1,5 @@
+case,R253_median_ms,R254_median_ms,R253_elf_bytes,R254_elf_bytes,byte_identical
+tiny,0.9031,0.6695,354,354,True
+recursive,0.8243,0.6833,919,919,True
+joins-100,1.8993,1.7276,17326,17326,True
+joins-300,2.9634,3.0422,51326,51326,True

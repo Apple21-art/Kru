@@ -1,0 +1,23 @@
+test_private_seventeen_limb_leaf_uses_shared_estimate (__main__.ReciprocalReuse.test_private_seventeen_limb_leaf_uses_shared_estimate) ... FAIL
+test_recursive_public_division_reuses_one_reciprocal (__main__.ReciprocalReuse.test_recursive_public_division_reuses_one_reciprocal) ... FAIL
+
+======================================================================
+FAIL: test_private_seventeen_limb_leaf_uses_shared_estimate (__main__.ReciprocalReuse.test_private_seventeen_limb_leaf_uses_shared_estimate)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/b6c22ab17477/work/Kru-R159/tests/r160/bigint_reciprocal.py", line 53, in test_private_seventeen_limb_leaf_uses_shared_estimate
+    self.assertEqual(calls[0], 1, 'a leaf root amortizes setup over all seventeen digits')
+AssertionError: 17 != 1 : a leaf root amortizes setup over all seventeen digits
+
+======================================================================
+FAIL: test_recursive_public_division_reuses_one_reciprocal (__main__.ReciprocalReuse.test_recursive_public_division_reuses_one_reciprocal)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/b6c22ab17477/work/Kru-R159/tests/r160/bigint_reciprocal.py", line 37, in test_recursive_public_division_reuses_one_reciprocal
+    self.assertEqual(calls[0], 1, 'recursive leaves must share one reciprocal setup')
+AssertionError: 517 != 1 : recursive leaves must share one reciprocal setup
+
+----------------------------------------------------------------------
+Ran 2 tests in 1.839s
+
+FAILED (failures=2)

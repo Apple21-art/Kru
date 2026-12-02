@@ -1,0 +1,78 @@
+{
+  "date": "2026-11-12",
+  "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+  "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+  "compiler_command": [
+    "gcc",
+    "-O2",
+    "-std=c11",
+    "-D_POSIX_C_SOURCE=200809L",
+    "-o",
+    "/mnt/data/kru_r170/Kru-R169.1-Patched/build/r170-mulmod-benchmark",
+    "/mnt/data/kru_r170/Kru-R169.1-Patched/tests/r170/bench_modword170.c",
+    "/mnt/data/kru_r170/Kru-R169.1-Patched/runtime/modword170/modword170.o"
+  ],
+  "C_reference": "unsigned __int128 modulo, checked output and modulus, GCC -O2",
+  "native_object_sha256": "042e01fcff5194fa1b14f30854d5e7de93ec382507a3fea96094cb966a189ffe",
+  "benchmark_binary_sha256": "5225935d66144687d66bcb3ed69b8900c6a6e81788fb46868bc2d192ee6c9c95",
+  "method": "9 alternating paired trials per profile, 4096 fixed inputs x400 repeats per trial; warmed; CLOCK_MONOTONIC_RAW; no core pinning or frequency control; no subtraction of loop overhead; one AA control per profile",
+  "limitations": "microbenchmark only, not matched R167 protocol or independent stable frequency control; no speed ranking claim; C benchmark adapter only",
+  "profiles": {
+    "full_odd": {
+      "kru_median_ns": 3.476,
+      "c_u128_median_ns": 3.643,
+      "paired_ratio_geomean": 0.9763545836739779,
+      "sample_count": 9,
+      "kru_min_ns": 3.411,
+      "kru_max_ns": 4.066,
+      "same_code_AA_ns": [
+        [
+          3.418,
+          3.519
+        ]
+      ]
+    },
+    "full_even": {
+      "kru_median_ns": 3.473,
+      "c_u128_median_ns": 3.527,
+      "paired_ratio_geomean": 0.9849902793859877,
+      "sample_count": 9,
+      "kru_min_ns": 3.402,
+      "kru_max_ns": 3.701,
+      "same_code_AA_ns": [
+        [
+          4.761,
+          3.421
+        ]
+      ]
+    },
+    "small_odd": {
+      "kru_median_ns": 5.593,
+      "c_u128_median_ns": 5.678,
+      "paired_ratio_geomean": 0.9385982385057667,
+      "sample_count": 9,
+      "kru_min_ns": 5.509,
+      "kru_max_ns": 5.92,
+      "same_code_AA_ns": [
+        [
+          5.586,
+          5.709
+        ]
+      ]
+    },
+    "modulus_one": {
+      "kru_median_ns": 2.326,
+      "c_u128_median_ns": 5.265,
+      "paired_ratio_geomean": 0.44596956679603605,
+      "sample_count": 9,
+      "kru_min_ns": 2.191,
+      "kru_max_ns": 2.577,
+      "same_code_AA_ns": [
+        [
+          5.319,
+          5.273
+        ]
+      ]
+    }
+  }
+}

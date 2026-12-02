@@ -1,0 +1,11 @@
+fn mix(a:f64,b:f64)->f64 {
+  let c:f64=(a+b)*b;
+  let d:f64=c+b;
+  ret d*b;
+}
+fn main()->i32 {
+  let a:f64=float64(5);
+  let b:f64=float64(2);
+  if mix(a,b)==float64(32) {ret 90;}
+  ret 1;
+}

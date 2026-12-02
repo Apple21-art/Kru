@@ -1,0 +1,8 @@
+struct Big { bits: u64 }
+fn get(b:Big)->Big { ret b }
+pub fn main()->i32 {
+ let b := Big { bits: 18446744073709551615u64 }
+ let out := get(b)
+ assert_equal(out.bits, 18446744073709551615u64)
+ ret 0
+}

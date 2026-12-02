@@ -1,0 +1,5 @@
+fn main()->i32 {
+  own b:buffer=buf64(8);
+  let too_big:i64=writefd64(b,2,9);
+  ret 0;
+}

@@ -1,0 +1,5 @@
+R133 negative: 10 invalid source x 2 CLI modes, 1 forged HIR, 5 forged Machine streams rejected
+R133 SWARM: 64/64 passed; 0 NaN payload consensus differences; 0 unresolved oracle differences; 0 failures
+R133 chained SSE2: 32 / 32 passed; NaN class checks: 0 failures: 0
+R133 F64 IR FUZZ: 180 / 180 non-crash checks; accepted: {'0': 1, '1': 0, '2': 1} failures: 0
+R133 PASS: source-level SSE2 bit intrinsics, typed SSA, exact oracle consensus, NaN class, source/IR negatives

@@ -1,0 +1,14 @@
+// First-party u64 integer helpers, written in Kru; no allocation.
+// Exact modular arithmetic, as specified by Revised 6 Chapter 9.
+fn math::u64::wrapping::add(a: u64, b: u64) -> u64 {
+    ret a + b
+}
+fn math::u64::wrapping::sub(a: u64, b: u64) -> u64 {
+    ret a - b
+}
+fn math::u64::wrapping::mul(a: u64, b: u64) -> u64 {
+    ret a * b
+}
+fn math::u64::wrapping::neg(a: u64) -> u64 {
+    ret -a
+}

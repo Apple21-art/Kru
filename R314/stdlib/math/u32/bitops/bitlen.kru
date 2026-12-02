@@ -1,0 +1,4 @@
+// The native count is defined on zero and returns the full word width.
+fn math::u32::bitops::bitlen(value: u32) -> u32 {
+    ret 32u32 - clz32(value)
+}

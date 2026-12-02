@@ -1,0 +1,9 @@
+struct Pair { high: i64, low: u32 }
+fn gethigh(p: Pair) -> i64 { ret p.high }
+fn getlow(p: Pair) -> u32 { ret p.low }
+pub fn main() -> i32 {
+  let p := Pair { low: 4294967295u32, high: -9223372036854775807i64 }
+  assert_equal(gethigh(p), -9223372036854775807i64)
+  assert_equal(getlow(p), 4294967295u32)
+  ret 0
+}

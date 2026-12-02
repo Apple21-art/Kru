@@ -1,0 +1,2 @@
+use std::math::real160::spec as lib;
+pub fn main()->u64{ret math::real160::spec::erfc(0u64)}
