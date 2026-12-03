@@ -32,7 +32,7 @@ For a release download, extract the tar.gz and use `cd Kru-R314` instead. Choose
 - [SDK](sdk/) — the complete, unchanged portable compiler and its companions.
 - [Standard library](sdk/stdlib/), [runtime](sdk/runtime/), [headers](sdk/include/) and [examples](sdk/examples/).
 - [Implementation sources](source/) — compiler and runtime source reference, without my development workspace. It is not a standalone compiler rebuild kit.
-- [Engineering report](docs/Kru-R314-Engineering-Report.md) and [release notes](RELEASE.md).
+- [Engineering report](docs/Kru-R314-Engineering-Report.md) and [release notes](RELEASE.md). [Small revision](USER-MANUAL.md) is now out incase someone wishes to learn how to utilize this experimental version.
 
 No historical generations, full development archive or intermediate build trees are part of this distribution. The internal compiler version is still R314. The historical image bootstrap can be reproduced using `./kru native-bootstrap` in a writable SDK directory; a complete source bootstrap is still unfinished.
 
